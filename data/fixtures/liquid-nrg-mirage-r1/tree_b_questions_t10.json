@@ -6,17 +6,17 @@
     {
       "id": "B1_pov_choice",
       "primitive": "Choice",
-      "instructions": "You are a professional CS2 broadcast observer. Pick the single best player to show RIGHT NOW so viewers are most likely to see the next fight and understand skill. Prefer players on lines about to contact. If two stories compete, still pick one but low confidence is OK.",
+      "instructions": "You are a professional CS2 broadcast observer. Choice is among POV candidates bound to the primary event. Which POV best expresses the primary event so viewers see what matters and why? Do not rank players by who is most likely to frag. If two stories compete, still pick one but low confidence is OK.",
       "criteria": ["malbsMd", "JT", "NAF", "Grim"]
     },
     {
       "id": "B2_spectator_value",
       "primitive": "Score",
-      "instructions": "How valuable is the current moment for a spectator who wants fights, skill, and tension?",
+      "instructions": "Score(X): expected viewing value over horizon H of following that POV. Not kill-density alone.",
       "levels": {
-        "0": "Quiet setup with little chance of a fight soon",
-        "1": "Building tension or information play; fight possible soon",
-        "2": "Imminent or ongoing fight / high skill moment worth prioritizing"
+        "0": "Low expected viewing value over the next horizon: the bound event is unlikely, or this POV cannot show why it happens",
+        "1": "Moderate expected viewing value: tension or a possible fight, and the cause is partly readable",
+        "2": "High expected viewing value: the event matters to the round and this POV can show the fight, a multi-kill, or why it happened. Not kill-density alone"
       }
     },
     {
