@@ -82,6 +82,8 @@ def test_rule_baseline_leaves_dead_pov_despite_min_dwell():
     assert decision.target_player_id != "P1"
     assert "DEAD_POV" in decision.reason_codes
     assert "MIN_DWELL" not in decision.reason_codes
+    assert decision.meta["switch_guard"]["version"] == "v0"
+    assert decision.meta["switch_guard"]["min_dwell_ticks"] == 192
 
 
 def test_rule_baseline_records_generated_clutch_candidate():

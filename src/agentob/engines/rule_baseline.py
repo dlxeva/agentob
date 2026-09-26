@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from agentob.candidates import generate_candidates, merge_candidate_events
+from agentob.engines.base import SWITCH_GUARD_VERSION
 from agentob.models import CandidateEvent, Decision, GameState, Player
 
 
@@ -161,7 +162,20 @@ class RuleBaselineEngine:
             reason_codes=uniq_reasons,
             confidence=confidence,
             story_id=story_id,
-            meta={"generated_candidates": [item.as_dict() for item in generated]},
+            meta={
+                "generated_candidates": [item.as_dict() for item in generated],
+                "switch_guard": {
+                    "version": SWITCH_GUARD_VERSION,
+                    "min_dwell_ticks": int(
+                        state.meta.get("min_dwell_ticks", self.config.min_dwell_ticks)
+                    ),
+                    "ping_pong_window_ticks": int(
+                        state.meta.get(
+                            "ping_pong_window_ticks", self.config.ping_pong_window_ticks
+                        )
+                    ),
+                },
+            },
         )
 
     # ----- rule helpers -----

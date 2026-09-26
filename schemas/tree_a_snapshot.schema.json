@@ -9,7 +9,10 @@
     "map": { "type": "string" },
     "round": { "type": "integer", "minimum": 1 },
     "t_sec_rel": { "type": "number", "description": "Seconds after freeze_end" },
-    "tick": { "type": ["integer", "null"] },
+    "tick": {
+      "type": ["integer", "null"],
+      "description": "Model-facing snapshots use an integer tick. This hand snapshot sets freeze_end as tick 0, so +10s at 64 tick is 640. A null absolute demo tick belongs only in analyst metadata and must not be sent to Jev."
+    },
     "economy_class": { "type": "string", "enum": ["pistol", "eco", "force", "full"] },
     "pace_prior": { "type": "string", "enum": ["rushish", "defaultish", "late_execute", "unknown"] },
     "split": { "type": "boolean" },

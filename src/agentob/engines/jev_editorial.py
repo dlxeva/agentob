@@ -16,6 +16,10 @@ swap inside that band.
 ``Decision.confidence`` is the Choice answer's own confidence. Spectator
 scores, choice probabilities, rule guards, and the final action live in
 separate ``meta`` fields.
+
+The request body is a projection of Tree A at T. Analyst notes and any
+timed note, evidence, summary, or event after T are not sent. ``meta``
+records Jev's suggested action separately from the guard-allowed final action.
 """
 
 from __future__ import annotations
@@ -34,6 +38,7 @@ from agentob.candidates import (
     merge_candidate_events,
     merge_into_tree_a,
 )
+from agentob.engines.base import SWITCH_GUARD_VERSION
 from agentob.models import CandidateEvent, Decision, GameState, Player
 
 
@@ -54,6 +59,17 @@ DEFAULT_SCORE_LEVELS = [
     "Building tension or information play; fight possible soon",
     "Imminent or ongoing fight / high skill moment worth prioritizing",
 ]
+
+# Post-hoc commentary. Never copied into the TypeSafe state payload.
+_NON_MODEL_KEYS = frozenset({
+    "analyst",
+    "analyst_notes",
+    "post_hoc",
+    "question_design",
+    "absolute_demo_tick",
+    "absolute_demo_tick_reason",
+    "invalidated_smoke",
+})
 
 
 class JevEditorialError(RuntimeError):
@@ -198,7 +214,7 @@ class JevEditorialEngine:
             self._owns_client = False
 
     def decide(self, state: GameState) -> Decision:
-        tree_a = _require_tree_a(state)
+        tree_a = project_model_tree_a(_require_tree_a(state), as_of_tick=state.tick)
         generated = generate_candidates(state)
         tree_a = merge_into_tree_a(tree_a, generated)
         template = _template_from_state(state)
@@ -247,6 +263,7 @@ class JevEditorialEngine:
                 model_blocks,
                 self._story,
                 generated,
+                _switch_guard_log(state, self.config),
             ),
         )
 
@@ -651,12 +668,125 @@ def _template_from_state(state: GameState) -> dict[str, Any] | None:
     return dict(raw)
 
 
+class _Omit:
+    """Sentinel: a projected field must not appear in the model payload."""
+
+
+_OMIT = _Omit()
+
+
+def project_model_tree_a(raw: Mapping[str, Any], *, as_of_tick: int) -> dict[str, Any]:
+    """World evidence Jev may see at ``as_of_tick``.
+
+    Drops analyst notes. Keeps a timed note, evidence line, summary, or event
+    only when its tick is an integer ≤ T. ``tick: null`` is not model-facing.
+    The emitted top-level ``tick`` is always an integer.
+    """
+    if isinstance(as_of_tick, bool) or not isinstance(as_of_tick, int) or as_of_tick < 0:
+        raise JevEditorialConfigError("as_of_tick must be an integer tick >= 0.")
+    projected: dict[str, Any] = {}
+    for key, value in raw.items():
+        if key in _NON_MODEL_KEYS or key == "tick":
+            continue
+        if key in {"players", "lines"} and isinstance(value, list):
+            projected[key] = [
+                item
+                for item in (
+                    _project_record(entry, as_of_tick)
+                    for entry in value
+                    if isinstance(entry, Mapping)
+                )
+                if item
+            ]
+            continue
+        kept = _project_field(value, as_of_tick)
+        if kept is not _OMIT:
+            projected[key] = kept
+    projected["tick"] = _model_tick(raw, as_of_tick)
+    return projected
+
+
+def _project_field(value: Any, as_of_tick: int) -> Any:
+    if isinstance(value, Mapping):
+        projected = _project_record(value, as_of_tick)
+        return projected if projected else _OMIT
+    if isinstance(value, list):
+        kept = _project_list(value, as_of_tick)
+        return kept if kept else _OMIT
+    return value
+
+
+def _project_list(items: list[Any], as_of_tick: int) -> list[Any]:
+    kept: list[Any] = []
+    for item in items:
+        if isinstance(item, str):
+            if item:
+                kept.append(item)
+            continue
+        if isinstance(item, Mapping):
+            projected = _project_record(item, as_of_tick)
+            if projected:
+                kept.append(projected)
+            continue
+        if isinstance(item, list):
+            nested = _project_list(item, as_of_tick)
+            if nested:
+                kept.append(nested)
+            continue
+        kept.append(item)
+    return kept
+
+
+def _project_record(item: Mapping[str, Any], as_of_tick: int) -> dict[str, Any] | None:
+    if "tick" in item and not _tick_visible(item.get("tick"), as_of_tick):
+        return None
+    out: dict[str, Any] = {}
+    for key, value in item.items():
+        if key in _NON_MODEL_KEYS:
+            continue
+        projected = _project_field(value, as_of_tick)
+        if projected is _OMIT:
+            continue
+        out[key] = projected
+    return out
+
+
+def _tick_visible(tick: Any, as_of_tick: int) -> bool:
+    if isinstance(tick, bool) or not isinstance(tick, int):
+        return False
+    return tick <= as_of_tick
+
+
+def _model_tick(raw: Mapping[str, Any], as_of_tick: int) -> int:
+    raw_tick = raw.get("tick")
+    if _tick_visible(raw_tick, as_of_tick):
+        return int(raw_tick)
+    t_sec = raw.get("t_sec_rel")
+    if isinstance(t_sec, (int, float)) and not isinstance(t_sec, bool):
+        derived = int(round(float(t_sec) * TICK_RATE))
+        if derived <= as_of_tick:
+            return derived
+    return as_of_tick
+
+
+def _switch_guard_log(state: GameState, config: JevEditorialConfig) -> dict[str, Any]:
+    return {
+        "version": SWITCH_GUARD_VERSION,
+        "min_dwell_ticks": int(state.meta.get("min_dwell_ticks", config.min_dwell_ticks)),
+        "ping_pong_window_ticks": int(
+            state.meta.get("ping_pong_window_ticks", config.ping_pong_window_ticks)
+        ),
+        "trade_window_ticks": int(state.meta.get("trade_window_ticks", config.trade_window_ticks)),
+    }
+
+
 def _build_ask(
     state: GameState,
     tree_a: Mapping[str, Any],
     template: Mapping[str, Any] | None,
     generated: list[GeneratedCandidate],
 ) -> _Ask:
+    tree_a = project_model_tree_a(tree_a, as_of_tick=state.tick)
     questions_spec = list((template or {}).get("questions") or [])
     by_primitive = {str(q.get("primitive")): q for q in questions_spec if isinstance(q, Mapping)}
     choice_q = by_primitive.get("Choice") or {}
@@ -720,8 +850,9 @@ def _build_ask(
         "generated_candidates": [item.as_dict() for item in generated],
         "recent_events": [
             {"tick": ev.tick, "type": ev.type, "player_id": ev.player_id}
-            for ev in state.recent_events[-8:]
-        ],
+            for ev in state.recent_events
+            if ev.tick <= state.tick
+        ][-8:],
         "question_binding": (
             "Questions are independent. Each Score and Noul names exactly one player "
             "and does not see the Choice answer."
@@ -790,9 +921,12 @@ def _decision_meta(
     model_blocks: list[str],
     story: StoryMemory | None,
     generated: list[GeneratedCandidate],
+    switch_guard: Mapping[str, Any],
 ) -> dict[str, Any]:
     selected = editorial.desired
     rule_set = set(rule_codes)
+    current = state.current_pov
+    suggested = "KEEP" if current is not None and selected == current else "SWITCH"
     return {
         "rule_priority": {
             "clutch": editorial.clutch,
@@ -827,12 +961,17 @@ def _decision_meta(
             "selected_target": selected,
             "selected_score": judgment.scores.get(selected),
         },
+        "suggested_action": {
+            "action": suggested,
+            "target": selected,
+        },
         "final_action": {
             "action": action,
             "target": target,
             "desired_target": editorial.desired,
             "blocked_by": [*rule_codes, *model_blocks],
         },
+        "switch_guard": dict(switch_guard),
         "story": story.as_dict() if story else _pending_story(editorial),
         "dual_story": editorial.dual_story,
         "dual_story_basis": editorial.basis,
@@ -1033,6 +1172,20 @@ def _line_probabilities(tree_a: Mapping[str, Any]) -> dict[str, float]:
     return out
 
 
+def _note_texts(notes: Any) -> list[str]:
+    if isinstance(notes, str):
+        return [notes] if notes else []
+    if isinstance(notes, Mapping):
+        text = notes.get("text")
+        return [str(text)] if text else []
+    if isinstance(notes, list):
+        texts: list[str] = []
+        for item in notes:
+            texts.extend(_note_texts(item))
+        return texts
+    return []
+
+
 def _player_blurbs(tree_a: Mapping[str, Any]) -> dict[str, str]:
     blurbs: dict[str, str] = {}
     for player in tree_a.get("players") or []:
@@ -1046,8 +1199,7 @@ def _player_blurbs(tree_a: Mapping[str, Any]) -> dict[str, str]:
             bits.append(f"t_contact_s={player['t_contact_s']}")
         if player.get("is_c4_carrier"):
             bits.append("c4")
-        if player.get("notes"):
-            bits.append(str(player["notes"]))
+        bits.extend(_note_texts(player.get("notes")))
         blurbs[str(player["id"])] = "; ".join(bits)
     return blurbs
 

@@ -25,8 +25,9 @@ FIXTURE_DIR = ROOT / "data" / "fixtures" / "liquid-nrg-mirage-r1"
 TREE_A_PATH = FIXTURE_DIR / "tree_a_t10.json"
 TREE_B_PATH = FIXTURE_DIR / "tree_b_questions_t10.json"
 
-# Soft regression from a prior live jev-1.13.0 smoke. Tests replay these numbers
-# through a mock client; they must pass with no API key.
+# Numbers from a historical jev-1.13.0 smoke. That call used a fixture that
+# leaked post-T notes, so the numbers are a mock regression only — not
+# no-lookahead evidence. Tests replay them with no API key.
 SMOKE_PROBS = {"malbsMd": 0.56, "JT": 0.43, "NAF": 0.01, "Grim": 0.0}
 SMOKE_SCORE = 1.56
 SMOKE_NOUL = 0.66
@@ -231,7 +232,12 @@ def test_min_dwell_keeps_even_when_noul_is_high():
     assert decision.meta["model_distributions"]["nouls"]["JT"] == pytest.approx(SMOKE_NOUL)
     assert decision.meta["model_distributions"]["editorial_pov"] == "JT"
     assert "MIN_DWELL" in decision.meta["rule_priority"]["codes"]
+    assert decision.meta["suggested_action"] == {"action": "SWITCH", "target": "JT"}
+    assert decision.meta["final_action"]["action"] == "KEEP"
+    assert decision.meta["final_action"]["target"] == "Grim"
+    assert "MIN_DWELL" in decision.meta["final_action"]["blocked_by"]
     assert decision.meta["final_action"]["desired_target"] == "JT"
+    assert decision.meta["switch_guard"]["version"] == "v0"
 
 
 def test_low_score_suppresses_switch():
@@ -418,6 +424,185 @@ def test_missing_sdk_raises_install_error(monkeypatch):
     engine = JevEditorialEngine()
     with pytest.raises(InstallError, match="typesafe-sdk"):
         engine.decide(_r1_state())
+
+
+_LEAK_PHRASES = (
+    "later A plant",
+    "later plants",
+    "+15s",
+    "despite later",
+)
+_ANALYST_KEYS = {
+    "analyst",
+    "analyst_notes",
+    "post_hoc",
+    "question_design",
+    "absolute_demo_tick",
+    "absolute_demo_tick_reason",
+    "invalidated_smoke",
+}
+
+
+def _noncausal(node: object, tick: int) -> bool:
+    if not isinstance(node, dict) or "tick" not in node:
+        return False
+    raw = node.get("tick")
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        return True
+    return raw > tick
+
+
+def _mutate_after(value, tick: int, *, rewrite: bool = False):
+    if isinstance(value, str):
+        return "MUTATED later A plant +15s despite later" if rewrite else value
+    if isinstance(value, list):
+        return [_mutate_after(item, tick, rewrite=rewrite) for item in value]
+    if isinstance(value, dict):
+        self_rewrite = rewrite or _noncausal(value, tick)
+        out = {}
+        for key, item in value.items():
+            child_rewrite = True if key in _ANALYST_KEYS else self_rewrite
+            out[key] = _mutate_after(item, tick, rewrite=child_rewrite)
+        if self_rewrite and "type" in value:
+            out["type"] = "mutated_future_event"
+        if self_rewrite and "site" in value:
+            out["site"] = "Z"
+        if self_rewrite and "tick" in value and isinstance(value["tick"], int) and not isinstance(value["tick"], bool):
+            out["tick"] = value["tick"] + 50
+        return out
+    return value
+
+
+def _delete_after(value, tick: int):
+    if isinstance(value, list):
+        kept = []
+        for item in value:
+            if _noncausal(item, tick):
+                continue
+            kept.append(_delete_after(item, tick))
+        return kept
+    if isinstance(value, dict):
+        if _noncausal(value, tick):
+            return None
+        out = {}
+        for key, item in value.items():
+            if key in _ANALYST_KEYS or _noncausal(item, tick):
+                continue
+            out[key] = _delete_after(item, tick)
+        return out
+    return value
+
+
+def _contaminated_tree(tree_a: dict) -> dict:
+    bundle = json.loads(json.dumps(tree_a))
+    bundle["notes"] = [
+        {"tick": 640, "text": "at T mid cluster is the story so far"},
+        {"tick": 960, "text": "live +15s pathing: JT alone B"},
+    ]
+    bundle["summary"] = [
+        {"tick": 640, "text": "split still open at T"},
+        {"tick": None, "text": "despite later A plant"},
+    ]
+    bundle["evidence"] = list(bundle["evidence"]) + [
+        {"tick": 1500, "text": "later A plant on A site"},
+    ]
+    bundle["events"] = [
+        {"tick": 400, "type": "weapon_fire", "player_id": "NAF"},
+        {
+            "tick": 1500,
+            "type": "bomb_planted",
+            "site": "A",
+            "player_id": "Jorko",
+            "notes": "later plants A",
+        },
+        {"tick": None, "type": "bomb_planted", "site": "A", "summary": "despite later A plant"},
+    ]
+    for player in bundle["players"]:
+        if player["id"] == "Jorko":
+            player["path_notes"] = [
+                {"tick": 640, "text": "with mid cluster at T"},
+                {"tick": 1500, "text": "later plants A"},
+            ]
+    bundle["analyst"] = {
+        "absolute_demo_tick": None,
+        "text": "question design only: later A plant and live +15s pathing",
+    }
+    return bundle
+
+
+def _request_body(tree_a: dict, recent_events: list[EventRecord]) -> str:
+    client = FakeClient(_smoke_spec())
+    engine = JevEditorialEngine(client=client)
+    state = game_state_from_tree_a(tree_a, tree_b=json.loads(TREE_B_PATH.read_text(encoding="utf-8")))
+    state.recent_events = list(recent_events)
+    engine.decide(state)
+    call = client.calls[0]
+    return json.dumps(
+        {"state": call["state"], "questions": call["questions"]},
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+
+
+def test_model_fixture_has_no_post_t_notes_and_concrete_tick():
+    model_text = TREE_A_PATH.read_text(encoding="utf-8")
+    model = json.loads(model_text)
+    assert model["tick"] == 640
+    for phrase in _LEAK_PHRASES:
+        assert phrase not in model_text
+    analyst = json.loads((FIXTURE_DIR / "tree_a_t10_analyst.json").read_text(encoding="utf-8"))
+    analyst_text = json.dumps(analyst)
+    assert analyst["absolute_demo_tick"] is None
+    for phrase in _LEAK_PHRASES:
+        assert phrase in analyst_text
+    body = _request_body(model, [])
+    for phrase in _LEAK_PHRASES:
+        assert phrase not in body
+    assert '"tick":null' not in body
+    assert '"tick":640' in body
+
+
+def test_request_ignores_match_data_after_t():
+    """Deleting or rewriting post-T notes, evidence, summaries, and events
+    leaves the world evidence in the Jev request byte-identical.
+    """
+    tree_a, _tree_b = _load_pair()
+    full = _contaminated_tree(tree_a)
+    mutated = _mutate_after(json.loads(json.dumps(full)), 640)
+    deleted = _delete_after(json.loads(json.dumps(full)), 640)
+    causal_events = [EventRecord(tick=400, type="weapon_fire", player_id="NAF")]
+    future_events = [
+        EventRecord(
+            tick=2000,
+            type="bomb_planted",
+            player_id="Jorko",
+            extra={"notes": "later A plant", "summary": "live +15s pathing"},
+        )
+    ]
+    mutated_future = [
+        EventRecord(
+            tick=2200,
+            type="bomb_exploded",
+            player_id="NAF",
+            extra={"notes": "despite later A plant"},
+        )
+    ]
+    full_body = _request_body(full, [*causal_events, *future_events])
+    mutated_body = _request_body(mutated, [*causal_events, *mutated_future])
+    deleted_body = _request_body(deleted, causal_events)
+    assert full_body == mutated_body == deleted_body
+    for phrase in _LEAK_PHRASES:
+        assert phrase not in full_body
+    assert '"tick":null' not in full_body
+    assert "at T mid cluster is the story so far" in full_body
+    assert "split still open at T" in full_body
+    assert "with mid cluster at T" in full_body
+    assert '"type":"weapon_fire"' in full_body
+    assert '"tick":400' in full_body
+    assert "bomb_planted" not in full_body
+    assert "mutated_future_event" not in full_body
+    assert "absolute_demo_tick" not in full_body
 
 
 def test_smoke_cli_without_key_exits_cleanly(monkeypatch, capsys):

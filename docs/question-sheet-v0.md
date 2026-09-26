@@ -105,22 +105,22 @@ Jev 负责「软判断」；规则负责「别犯蠢」。
 
 ## 5. Liquid–NRG Mirage R1 样例（约 +10s）
 
-**树 A 证据包（已从 Demo 填过）：**
+**模型可见的树 A** 是手填快照，只作问题设计参考：`data/fixtures/liquid-nrg-mirage-r1/tree_a_t10.json`。
 
-- 手枪局；混合甲；NAF/JT/Grim 有烟；NAF ~+0.4s 丢烟  
-- JT 单独偏 B-short/apps；malbsMd/Jorko/NAF 中路簇  
-- 结论：`split`；双线 `P(contact)` 都不可忽视；**不能单靠出生点猜后来的 A 下包**
+- 手枪局；混合甲；NAF/JT/Grim 有烟；NAF ~+0.4s 丢烟
+- JT 在 B-apps，接触时钟 5s；malbsMd/Jorko/NAF 在中路
+- `split`；两条线的 `P(contact)` 都不可忽视
+- 时钟：demo 不在仓库里，不知道 `round_freeze_end` 的绝对 tick。模型字段用 freeze_end = 0，`tick = 0 + 10 * 64 = 640`。绝对 tick 的 null 只写在分析备注里
+
+**不进模型的事后备注：** `tree_a_t10_analyst.json`（后来的 A 点下包、+15s 走位、以及「出生点推不出后来的下包」）。这些句子不能出现在发给 Jev 的 notes、evidence、summary 或带 tick 的事件里。
 
 **树 B 题干（摘要）：**  
 候选人 Grim / JT / malbsMd / NAF；问 B1/B2/B3。
 
-**Jev 冒烟实绩：**  
-Choice malbsMd 0.56 vs JT 0.43（dual_story）；Score ~1.56；Noul(切离 Grim) 0.66。  
+**历史冒烟不能当无前瞻证据。** 早先一次实况把泄漏版夹具发给了模型，数字大约是 Choice malbsMd 0.56 vs JT 0.43、Score ~1.56、Noul 0.66。单元测试仍用这些数字做 mock。`data/derived/liquid-vs-nrg-m2-mirage/jev_smoke_r1.json` 若还在，也是那次泄漏调用的输出，不能引用成因果结果。要用模型可见夹具重跑之后，才能再谈无前瞻。
 
 **v0 策略解释：**  
-跟中路信息源合理，但必须把 JT 放进 watchlist；若 B 先响枪而中路未响，应允许 SWITCH→JT 且不受「盲信 Choice 第一」绑定。
-
-样例原始输出：`data/derived/liquid-vs-nrg-m2-mirage/jev_smoke_r1.json`
+两条线都可能先打响时，镜头承诺一条，另一条留在 watchlist；B 先响枪而中路未响，才按升级条件离开主线。
 
 ---
 
@@ -129,24 +129,28 @@ Choice malbsMd 0.56 vs JT 0.43（dual_story）；Score ~1.56；Noul(切离 Grim)
 1. **本文档入库**（本文件）  
 2. 把 R1 树 A 快照落成 JSON schema（`schemas/tree_a_snapshot.schema.json` + 一份 R1 fixture）  
 3. Harness 增加 `JevEditorial` 引擎插件：只在触发器时刻调用；输出写入 `decisions.jsonl` 的 `engine=jev` 字段  
-4. 同一 R1 时间轴做三列对照：RuleBaseline | Jev | GOTV chase（VOD 多模态后补第四列）  
+4. 同一 R1 时间轴做对照：RuleBaseline | Jev |（GOTV chase 以后再加）。口径见第 10 节，这条还不能跑  
 5. 用对照结果改问题措辞与 dual_story 阈值，再扩到非手枪/非整图  
 
 ---
 
-## 7. 成功标准（怎样算这张问题单「有用」）
+## 7. 效果标准（不是合并标准）
 
-- 第一枪发生前，目标 POV 已在正确「线」上的比例明显高于随机 / 纯追击杀  
-- dual_story 时刻不再出现「锁死第一名导致错过另一线开打」  
-- 乒乓切镜次数不差于 RuleBaseline  
-- 每个 SWITCH 能回放出：当时树 A 证据 + B1/B2/B3 数字（可解释）
+下面是这张问题单以后好不好用，**不是**合并门槛。Jev 比 Rule 差，也是有效结果，不能拿来挡合并。
+
+- 第一枪发生前，目标 POV 已在正确「线」上的比例
+- dual_story 时刻是否还把镜头锁死在第一名、错过另一线
+- 乒乓切镜次数与 RuleBaseline 的对照
+- 每个 SWITCH 能否回放当时的树 A 证据和 B1/B2/B3 数字
+
+合并只看第 11 节。
 
 ---
 
 ## 8. 和旧 DU 种子的关系
 
 `decision-unit-seeds.md` 里的 DU-01～10 继续当 **规则层回归测试**。  
-本问题单是 **Jev/预测层的提问契约**。两者并存：规则保底，Jev 做难例与提前量。
+本问题单是 **Jev/预测层的提问契约**。两者并存，各记一列。谁更好不是合并条件。
 
 ---
 
@@ -158,3 +162,29 @@ TypeSafe 在同一次请求里独立回答每道题，Score / Noul 看不到 Cho
 - B3 按切镜目标各问一次「离开当前 POV 去跟此人吗」。
 - 双故事不每 tick 对切：主线承诺 + watchlist，只有写明的升级/失败条件才换故事。
 - `Decision.confidence` 不是观赏分，也不是规则分。
+
+---
+
+## 10. 同输入对照（Rule 与 Jev）
+
+验收句：**world inputs identical; initial conditions identical; decision histories diverge independently.**
+
+两边共用「新底座」：
+
+- 同一时刻 T 的世界状态（在写上任一臂的镜头之前）
+- 同一份 `generate_candidates` 结果
+- 同一套 switch-guard 版本和共用阈值（`SWITCH_GUARD_VERSION`、最短停留、乒乓窗口）
+
+炸弹按回合截断、`is_defusing` 取消、死亡或无效 POV 必须离开，都在这层底座上，Rule 和 Jev 一起吃。对照的是「新底座 + Rule」和「新底座 + Jev」。
+
+各臂自己演化、互不拷贝：`current_pov`、故事、watchlist。下一拍的镜头只能来自该臂自己的上一条决策。世界状态要先复制，再写入该臂的 `current_pov`。
+
+Harness 的 parquet 路径现在只跑一个引擎，也不会按 tick 挂上树 A。设计写在 `src/agentob/harness.py` 模块说明里。这条对照还不能跑。
+
+日志分开记 Jev 的建议动作（守卫之前）和守卫放行后的最终动作，这样能看出是模型想切、还是守卫把切镜拦下了。
+
+## 11. 合并门槛
+
+语义（Score/Noul 绑到具体选手）、故事升级/失败、状态按回合重置、无效 POV 必须离开，这些测试在最终提交上是绿的，并且实验链条说得清、追得回，就可以合并。
+
+不要求 Jev 打赢 Rule。Jev 更差是有效结果。

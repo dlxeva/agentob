@@ -1,0 +1,19 @@
+{
+  "role": "question-design reference only. Do not load this file into JevEditorialEngine or system_one.",
+  "applies_to": "tree_a_t10.json",
+  "absolute_demo_tick": null,
+  "absolute_demo_tick_reason": "The GOTV demo is not in this repo, so round_freeze_end's absolute tick is unknown. The model-facing snapshot uses freeze_end as tick 0: tick = 0 + 10 * 64 = 640. That null stays here and is not a model field.",
+  "invalidated_smoke": "Any live or smoke call that sent the pre-split tree_a_t10.json (notes or evidence mentioning later A plant, despite later A plant, or live +15s pathing, or tick null) is not no-lookahead evidence. Re-run against the model-facing fixture before citing a causal result.",
+  "post_hoc": {
+    "players": {
+      "Jorko": "with mid cluster; later plants A (not predictable from spawn alone)"
+    },
+    "lines": {
+      "A_palace_ramp": "low at +10s despite later A plant"
+    },
+    "evidence": [
+      "live +15s pathing: JT alone B; mid cluster malbsMd/Jorko/NAF — split open",
+      "spawn priors alone cannot predict later A plant"
+    ]
+  }
+}
