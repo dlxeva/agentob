@@ -255,6 +255,11 @@ def build_tree_a(
                 "evidence": list(candidate.evidence),
                 "valid_from_tick": candidate.valid_from_tick,
                 "valid_until_tick": candidate.valid_until_tick,
+                "decision_unit": candidate.decision_unit,
+                "priority": candidate.priority,
+                "probability": candidate.probability,
+                "impact": candidate.impact,
+                "clear_p0": candidate.clear_p0,
             }
         )
 

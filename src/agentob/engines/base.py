@@ -6,10 +6,11 @@ from typing import Protocol, runtime_checkable
 
 from agentob.models import Decision, GameState
 
-# Shared legality layer for a Rule-vs-Jev run. Bump this when min-dwell,
-# ping-pong, or the dead/invalid POV exit changes. Jev-only score/noul
+# Shared legality layer for a Rule-vs-Jev run. Bump when hard/soft semantics
+# change. v1: dead POV, invalid target, and time travel are hard; min-dwell
+# and ping-pong are soft and a clear P0 may override them. Jev-only score/noul
 # blocks are not part of this version; they show up as suggested vs final.
-SWITCH_GUARD_VERSION = "v0"
+SWITCH_GUARD_VERSION = "v1"
 
 
 @runtime_checkable

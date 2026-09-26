@@ -171,11 +171,16 @@ def test_dual_story_switches_to_shorter_contact(monkeypatch):
         score_q = questions[f"B2_score__{pid}"]
         assert score_q["type"] == "score"
         assert pid in score_q["instructions"]
-        assert score_q["criteria"][0].startswith("Quiet")
+        assert score_q["criteria"][0].startswith("Low expected")
+        assert "expected viewing value" in score_q["instructions"]
+        assert "kill-density" in score_q["instructions"]
+    assert "expresses the primary event" in questions["B1_pov_choice"]["instructions"]
+    assert "frag" in questions["B1_pov_choice"]["instructions"]
     assert "B3_noul_to__Grim" not in questions
     jt_noul = questions["B3_noul_to__JT"]["instructions"]
     assert "LEAVE Grim" in jt_noul
     assert "follow JT" in jt_noul
+    assert "Noul(Current→JT)" in jt_noul
     assert "malbsMd" not in jt_noul
     assert call["state"]["tree_a"]["match_id"] == "liquid-vs-nrg-m2-mirage"
     assert "does not see the Choice" in call["state"]["question_binding"]
@@ -237,7 +242,7 @@ def test_min_dwell_keeps_even_when_noul_is_high():
     assert decision.meta["final_action"]["target"] == "Grim"
     assert "MIN_DWELL" in decision.meta["final_action"]["blocked_by"]
     assert decision.meta["final_action"]["desired_target"] == "JT"
-    assert decision.meta["switch_guard"]["version"] == "v0"
+    assert decision.meta["switch_guard"]["version"] == "v1"
 
 
 def test_low_score_suppresses_switch():

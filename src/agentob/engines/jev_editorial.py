@@ -3,10 +3,11 @@
 TypeSafe answers every question in one request independently. Score and Noul
 do not see the Choice result, so each question names its target:
 
-* **B1 Choice** — which candidate POV is best right now
-* **B2 Score** — spectator value of following one named player (every Choice
-  candidate, which covers the current POV and whoever ends up top-2)
-* **B3 Noul** — whether to leave the current POV for one named switch target
+* **Choice** — which event-bound POV best expresses the primary event
+* **Score(X)** — expected viewing value over horizon H of following POV X
+  (not kill-density alone)
+* **Noul(Current→X)** — whether leaving the current POV for X covers the
+  interruption
 
 Code then composes KEEP/SWITCH. A close Choice (dual story) commits the camera
 to one primary and parks the other on a watchlist with explicit upgrade
@@ -34,9 +35,13 @@ from typing import Any, Mapping
 
 from agentob.candidates import (
     GeneratedCandidate,
+    engagement_lock_pov,
     generate_candidates,
+    global_clutch_player,
+    log_p0_soft_guard,
     merge_candidate_events,
     merge_into_tree_a,
+    select_primary_event,
 )
 from agentob.engines.base import SWITCH_GUARD_VERSION
 from agentob.models import CandidateEvent, Decision, GameState, Player
@@ -51,13 +56,16 @@ GUNFIRE_EVENT_TYPES = KILL_EVENT_TYPES | frozenset({"weapon_fire", "player_hurt"
 
 DEFAULT_CHOICE_INSTRUCTIONS = (
     "You are a professional CS2 broadcast observer. "
-    "Which candidate POV is the best person to show RIGHT NOW so viewers see the next fight? "
+    "Choice is among POV candidates bound to the current primary event "
+    "(options are labeled with P0 or P1). "
+    "Which POV best expresses that event so a viewer can see what matters and why? "
+    "Do not rank players by who is most likely to get the next frag. "
     "Judge only who should be on camera. Do not decide whether to cut."
 )
 DEFAULT_SCORE_LEVELS = [
-    "Quiet setup with little chance of a fight soon",
-    "Building tension or information play; fight possible soon",
-    "Imminent or ongoing fight / high skill moment worth prioritizing",
+    "Low expected viewing value over the next horizon: the bound event is unlikely, or this POV cannot show why it happens",
+    "Moderate expected viewing value: tension or a possible fight, and the cause is partly readable",
+    "High expected viewing value: the event matters to the round and this POV can show the fight, a multi-kill, or why it happened. Not kill-density alone",
 ]
 
 # Post-hoc commentary. Never copied into the TypeSafe state payload.
@@ -102,6 +110,7 @@ class JevEditorialConfig:
 class _History:
     last_switch_tick: int | None = None
     pov_started_tick: int | None = None
+    last_tick: int | None = None
     recent_povs: list[tuple[int, str]] = field(default_factory=list)
 
 
@@ -166,6 +175,13 @@ class _Editorial:
     gap: float
     upgrade_fired: str | None
     hold_story: bool
+    engagement: bool = False
+    clear_p0: bool = False
+    p0: bool = False
+    winning_unit: str | None = None
+    story_conflict: bool = False
+    soft_overridden: list[str] = field(default_factory=list)
+    soft_blocked_p0: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -225,9 +241,11 @@ class JevEditorialEngine:
             model=self.config.model,
         )
         judgment = _parse_judgment(response, ask, self.config.model)
-        editorial = self._compose(state, tree_a, judgment)
+        editorial = self._compose(state, tree_a, judgment, generated, ask.candidates)
         action, target, rule_codes, model_blocks = self._apply_guards(state, editorial, judgment)
         self._remember_camera(state, action, target)
+        if self._hist.last_tick is None or state.tick > self._hist.last_tick:
+            self._hist.last_tick = state.tick
         self._remember_story(state, tree_a, editorial, action, target)
 
         reasons = ["JEV_CHOICE"]
@@ -296,8 +314,23 @@ class JevEditorialEngine:
         key = os.environ.get("TYPESAFE_API_KEY", "").strip()
         return key or None
 
-    def _compose(self, state: GameState, tree_a: Mapping[str, Any], judgment: _Judgment) -> _Editorial:
-        ranked = sorted(judgment.probabilities.items(), key=lambda kv: (-kv[1], kv[0]))
+    def _compose(
+        self,
+        state: GameState,
+        tree_a: Mapping[str, Any],
+        judgment: _Judgment,
+        generated: list[GeneratedCandidate],
+        allowed: list[str],
+    ) -> _Editorial:
+        allowed_set = set(allowed)
+        ranked_source = {
+            player_id: prob
+            for player_id, prob in judgment.probabilities.items()
+            if player_id in allowed_set
+        }
+        if not ranked_source:
+            ranked_source = dict(judgment.probabilities)
+        ranked = sorted(ranked_source.items(), key=lambda kv: (-kv[1], kv[0]))
         if not ranked:
             raise JevEditorialError("Choice probabilities are empty.")
         top1, p1 = ranked[0]
@@ -317,9 +350,43 @@ class JevEditorialEngine:
                 state, tree_a, top1, top2, dual
             )
 
-        clutch_pov = _clutch_target(state)
+        primary = select_primary_event(generated)
+        engagement = engagement_lock_pov(state, window_ticks=self.config.trade_window_ticks)
+        clutch_player = global_clutch_player(state)
+        clutch_pov = clutch_player.id if clutch_player else None
+        desired = editorial_pov
+        clear = False
+        p0 = False
+        unit: str | None = None
+        engagement_flag = False
+        if clutch_pov:
+            desired = clutch_pov
+            clear = True
+            p0 = True
+            unit = "global_clutch"
+        elif primary is not None and primary.decision_unit == "defuse" and primary.player_id:
+            desired = primary.player_id
+            clear = primary.clear_p0
+            p0 = True
+            unit = "defuse"
+        elif engagement and _engagement_beats(primary):
+            desired = engagement
+            clear = True
+            p0 = True
+            unit = "engagement_lock"
+            engagement_flag = True
+        elif primary is not None and primary.priority.startswith("P0") and primary.player_id:
+            options = {opt.player_id for opt in primary.pov_options}
+            desired = top1 if top1 in options else primary.player_id
+            clear = primary.clear_p0
+            p0 = True
+            unit = primary.decision_unit
+
+        story_conflict = bool(hold and desired != editorial_pov)
+        if story_conflict:
+            hold = False
         return _Editorial(
-            desired=clutch_pov or editorial_pov,
+            desired=desired,
             editorial_pov=editorial_pov,
             alt_pov=alt,
             dual_story=dual or basis == "story_hold" and memory is not None and memory.alt_pov is not None,
@@ -330,6 +397,11 @@ class JevEditorialEngine:
             gap=gap,
             upgrade_fired=upgrade,
             hold_story=hold,
+            engagement=engagement_flag,
+            clear_p0=clear,
+            p0=p0,
+            winning_unit=unit,
+            story_conflict=story_conflict,
         )
 
     def _fresh(
@@ -377,7 +449,7 @@ class JevEditorialEngine:
         editorial: _Editorial,
         judgment: _Judgment,
     ) -> tuple[str, str, list[str], list[str]]:
-        """Legality first, then the score/noul of the specific target."""
+        """Hard guards, then soft guards. A clear P0 may override soft guards."""
         current = state.current_pov
         target = editorial.desired
 
@@ -390,43 +462,77 @@ class JevEditorialEngine:
                     target = alive[0].id
             return "SWITCH", target, [code], []
 
+        if (
+            current is not None
+            and self._hist.last_tick is not None
+            and state.tick < self._hist.last_tick
+            and state.pov_is_live(current)
+        ):
+            return "KEEP", current, ["TIME_TRAVEL"], []
+
+        if not state.pov_is_live(target):
+            if current is not None and state.pov_is_live(current):
+                return "KEEP", current, ["INVALID_TARGET"], []
+            alive = state.alive_players()
+            if alive:
+                return "SWITCH", alive[0].id, ["INVALID_TARGET"], []
+            return "KEEP", target, ["INVALID_TARGET"], []
+
         if current is None:
             return "SWITCH", target, [], []
 
         if target == current:
-            extra: list[str] = ["CLUTCH"] if editorial.clutch else []
+            extra: list[str] = []
+            if editorial.clutch:
+                extra.append("CLUTCH")
+            if editorial.engagement:
+                extra.extend(["ENGAGEMENT_LOCK", "TRADE_WINDOW"])
             return "KEEP", current, extra, []
 
-        rule_codes: list[str] = []
-        model_blocks: list[str] = []
-        if self._in_trade_window(state):
-            rule_codes.append("TRADE_WINDOW")
+        dest_score = float(judgment.scores.get(target, 0.0))
+        dest_noul = float(judgment.nouls.get(target, 0.0))
+        score_floor = _meta_float(state, "score_switch_floor", self.config.score_switch_floor)
+        noul_threshold = _meta_float(state, "noul_switch_threshold", self.config.noul_switch_threshold)
+        dwell_override = _meta_float(state, "noul_dwell_override", self.config.noul_dwell_override)
+        min_dwell = int(state.meta.get("min_dwell_ticks", self.config.min_dwell_ticks))
+        soft: list[str] = []
         if self._is_ping_pong(state, target):
-            rule_codes.extend(["SWITCH_COST", "PING_PONG"])
+            soft.extend(["SWITCH_COST", "PING_PONG"])
+        if editorial.story_conflict:
+            soft.append("STORY_CONTINUITY")
+        if self._dwell_ticks(state) < min_dwell and dest_noul < dwell_override:
+            soft.extend(["SWITCH_COST", "MIN_DWELL"])
+        soft = _uniq(soft)
 
-        if not editorial.clutch:
-            dest_score = float(judgment.scores.get(target, 0.0))
-            dest_noul = float(judgment.nouls.get(target, 0.0))
-            score_floor = _meta_float(state, "score_switch_floor", self.config.score_switch_floor)
-            noul_threshold = _meta_float(
-                state, "noul_switch_threshold", self.config.noul_switch_threshold
-            )
-            dwell_override = _meta_float(
-                state, "noul_dwell_override", self.config.noul_dwell_override
-            )
-            min_dwell = int(state.meta.get("min_dwell_ticks", self.config.min_dwell_ticks))
-            if dest_score < score_floor:
-                model_blocks.append("JEV_SCORE")
-            if dest_noul < noul_threshold:
-                model_blocks.append("JEV_NOUL")
-            if self._dwell_ticks(state) < min_dwell and dest_noul < dwell_override:
-                rule_codes.extend(["SWITCH_COST", "MIN_DWELL"])
+        if editorial.clear_p0:
+            if soft:
+                editorial.soft_overridden = list(soft)
+                log_p0_soft_guard(
+                    state,
+                    target=target,
+                    event=editorial.winning_unit,
+                    overridden=soft,
+                    blocked=[],
+                )
+            return "SWITCH", target, _p0_switch_codes(editorial), []
 
-        if editorial.clutch and not rule_codes:
-            return "SWITCH", target, ["CLUTCH"], []
-        if rule_codes or model_blocks:
-            prefix = ["CLUTCH"] if editorial.clutch else []
-            return "KEEP", current, prefix + rule_codes, [] if editorial.clutch else model_blocks
+        model_blocks: list[str] = []
+        if dest_score < score_floor:
+            model_blocks.append("JEV_SCORE")
+        if dest_noul < noul_threshold:
+            model_blocks.append("JEV_NOUL")
+        if soft and editorial.p0:
+            editorial.soft_blocked_p0 = list(soft)
+            log_p0_soft_guard(
+                state,
+                target=target,
+                event=editorial.winning_unit,
+                overridden=[],
+                blocked=soft,
+            )
+            soft = [*soft, "SOFT_BLOCKED_P0"]
+        if soft or model_blocks:
+            return "KEEP", current, soft, model_blocks
         return "SWITCH", target, ["JEV_NOUL"], []
 
     def _dwell_ticks(self, state: GameState) -> int:
@@ -446,18 +552,6 @@ class JevEditorialEngine:
         recent = [pov for (t, pov) in self._hist.recent_povs if state.tick - t <= window]
         if len(recent) >= 2 and preferred in recent and state.current_pov in recent:
             if recent[-1] != preferred and preferred in recent[:-1]:
-                return True
-        return False
-
-    def _in_trade_window(self, state: GameState) -> bool:
-        if state.meta.get("trade_window"):
-            return True
-        window = int(state.meta.get("trade_window_ticks", self.config.trade_window_ticks))
-        for ev in state.recent_events:
-            if ev.type not in KILL_EVENT_TYPES:
-                continue
-            dt = state.tick - ev.tick
-            if 0 <= dt <= window:
                 return True
         return False
 
@@ -792,7 +886,7 @@ def _build_ask(
     choice_q = by_primitive.get("Choice") or {}
     score_q = by_primitive.get("Score") or {}
 
-    candidates = _candidates(state, tree_a, template, choice_q)
+    candidates = _candidates(state, tree_a, template, choice_q, generated)
     if state.current_pov and state.current_pov not in candidates:
         candidates.append(state.current_pov)
     if len(candidates) < 1:
@@ -800,6 +894,7 @@ def _build_ask(
 
     blurbs = _player_blurbs(tree_a)
     criteria = _choice_criteria(candidates, choice_q.get("criteria"), blurbs)
+    _annotate_event_criteria(criteria, generated)
     choice_id = str(choice_q.get("id") or Q_CHOICE)
     choice_instructions = str(choice_q.get("instructions") or DEFAULT_CHOICE_INSTRUCTIONS)
     score_levels = _score_levels(score_q.get("levels"), score_q.get("criteria"))
@@ -818,6 +913,11 @@ def _build_ask(
         questions[qid] = {
             "type": "score",
             "instructions": (
+                f"Score({pid}): expected viewing value over horizon H if the camera follows {pid}. "
+                "Include the chance of seeing the bound event (a kill or multi-kill is only one part), "
+                "how much that event matters to the round, whether a viewer can follow the cause, "
+                "and whether this POV expresses the event. "
+                "This is not kill-density alone. "
                 f"Spectator value of FOLLOWING {pid} right now, with the camera held on {pid}. "
                 "Judge only this player."
             ),
@@ -834,6 +934,8 @@ def _build_ask(
             questions[qid] = {
                 "type": "noul",
                 "instructions": (
+                    f"Noul(Current→{pid}): does leaving {current} to follow {pid} "
+                    "pay for the story it interrupts, over horizon H? "
                     f"Should the camera LEAVE {current} now to follow {pid}? "
                     "Yes means this specific switch is justified. Do not compare other players."
                 ),
@@ -855,8 +957,10 @@ def _build_ask(
         ][-8:],
         "question_binding": (
             "Questions are independent. Each Score and Noul names exactly one player "
-            "and does not see the Choice answer."
+            "and does not see the Choice answer. "
+            "Choice options are POV candidates for the primary event when one is bound."
         ),
+        "primary_event": _primary_payload(generated),
     }
     return _Ask(
         payload=payload,
@@ -930,11 +1034,16 @@ def _decision_meta(
     return {
         "rule_priority": {
             "clutch": editorial.clutch,
+            "engagement_lock": editorial.engagement,
+            "winning_unit": editorial.winning_unit,
+            "clear_p0": editorial.clear_p0,
             "dead_pov": "DEAD_POV" in rule_set,
             "invalid_pov": "INVALID_POV" in rule_set,
             "trade_window": "TRADE_WINDOW" in rule_set,
             "min_dwell": "MIN_DWELL" in rule_set,
             "ping_pong": "PING_PONG" in rule_set,
+            "soft_overridden": list(editorial.soft_overridden),
+            "soft_blocked_p0": list(editorial.soft_blocked_p0),
             "codes": list(rule_codes),
         },
         "model_distributions": {
@@ -1037,7 +1146,15 @@ def _candidates(
     tree_a: Mapping[str, Any],
     template: Mapping[str, Any] | None,
     choice_q: Mapping[str, Any],
+    generated: list[GeneratedCandidate],
 ) -> list[str]:
+    """POV options for the winning event, otherwise the template / alive list."""
+    primary = select_primary_event(generated)
+    if primary is not None and primary.pov_options and str(primary.priority).startswith("P0"):
+        live = {player.id for player in state.alive_players()}
+        names = [opt.player_id for opt in primary.pov_options if not live or opt.player_id in live]
+        if names:
+            return _uniq(names)
     alive = _alive_ids(tree_a)
     raw: list[Any] | None = None
     if template is not None and template.get("candidates"):
@@ -1054,6 +1171,28 @@ def _candidates(
     if alive:
         return alive
     return [p.id for p in state.alive_players()]
+
+
+def _primary_payload(generated: list[GeneratedCandidate]) -> dict[str, Any] | None:
+    primary = select_primary_event(generated)
+    if primary is None:
+        return None
+    return primary.as_dict()
+
+
+def _annotate_event_criteria(criteria: dict[str, str | None], generated: list[GeneratedCandidate]) -> None:
+    """Label Choice options with the event they express. No-op when nothing is P0."""
+    primary = select_primary_event(generated)
+    if primary is None or not str(primary.priority).startswith("P0"):
+        return
+    by_id = {opt.player_id: opt for opt in primary.pov_options}
+    for name in list(criteria):
+        opt = by_id.get(name)
+        label = f"event={primary.decision_unit} {primary.priority}"
+        if opt is not None:
+            label += f" expression={opt.expression:.2f}"
+        previous = criteria.get(name)
+        criteria[name] = label if not previous else f"{label}; {previous}"
 
 
 def _choice_criteria(
@@ -1131,14 +1270,23 @@ def _line_overtake(chosen: str, other: str, tree_a: Mapping[str, Any], margin: f
     return chosen
 
 
-def _clutch_target(state: GameState) -> str | None:
-    ct = state.alive_players("CT")
-    t_side = state.alive_players("T")
-    if len(ct) == 1 and len(t_side) > 1:
-        return ct[0].id
-    if len(t_side) == 1 and len(ct) > 1:
-        return t_side[0].id
-    return None
+def _engagement_beats(primary: GeneratedCandidate | None) -> bool:
+    """Engagement lock outranks unrealized local events, not clutch or defuse."""
+    if primary is None:
+        return True
+    return primary.decision_unit not in {"global_clutch", "defuse"}
+
+
+def _p0_switch_codes(editorial: _Editorial) -> list[str]:
+    if editorial.clutch:
+        return ["CLUTCH"]
+    if editorial.winning_unit == "engagement_lock":
+        return ["ENGAGEMENT_LOCK", "TRADE_WINDOW"]
+    if editorial.winning_unit == "defuse":
+        return ["DEFUSE", "CLUTCH"]
+    if editorial.winning_unit == "local_anchor":
+        return ["LOCAL_ANCHOR", "JEV_NOUL"]
+    return ["JEV_NOUL"]
 
 
 def _contact_index(tree_a: Mapping[str, Any]) -> dict[str, float | None]:

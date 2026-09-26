@@ -73,3 +73,5 @@ def test_site_pressure_many_versus_one():
     assert found["site_pressure"].player_id == "CT1"
     assert found["site_pressure"].area == "site"
     assert found["clutch"].player_id == "CT1"
+    assert found["clutch"].decision_unit == "global_clutch"
+    assert "local_anchor" not in found

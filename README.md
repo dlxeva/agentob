@@ -47,11 +47,11 @@ agentob-harness --engine rule --fixtures tests/fixtures
 
 树 A 回答「接下来世界会怎样」，把证据放进 `GameState.meta["tree_a"]`。树 B 是导播。TypeSafe 同一次请求里的题目彼此独立，所以 `JevEditorialEngine`（`--engine jev`）把对象写进题干，而不是让 Score/Noul 去读 Choice：
 
-1. **Choice**：哪个候选 POV 现在最好。
-2. **Score**：跟住某一个具体选手值不值得看（当前 POV 和每个候选人都问一遍，因此一定盖住 Choice 的前两名）。
-3. **Noul**：要不要从当前 POV 切到某一个具体目标（例如离开 Grim 去跟 JT）。
+1. **Choice**：在当前主事件绑定的 POV 里，哪个视角最能把这件事讲清楚（不是全场谁更像要杀人）。
+2. **Score(X)**：未来一段 horizon 里跟住 X 的预期观看价值（击杀只是其中一项，还要看事件分量和因果能不能看懂）。
+3. **Noul(Current→X)**：从当前 POV 切到这一个 X，收益够不够付打断当前故事的成本。
 
-代码再合成 KEEP/SWITCH。最短停留、击杀补枪窗、乒乓来回可以拦住切镜；当前 POV 已经死亡或无效时，这些守卫不能把镜头留在尸体上。1vX 仍由规则层跟少人方（`CLUTCH`）。
+代码再合成 KEEP/SWITCH。死亡、无效目标和时间倒退是 Hard Guard。最短停留、乒乓和普通故事延续是 Soft Guard，明确的 P0 可以盖过它们；Soft 真的拦住一次 P0 切换时会打日志。当前 POV 自己的交战/补枪窗是 P0 Engagement Lock，用来把这场讲完。全局 1vX 跟少人方（`CLUTCH`）；局部一守多攻是另一条 Local Anchor，不会被记成全局 clutch。
 
 前两名 Choice 概率差在 0.15 以内时记 `DUAL_STORY`：镜头承诺一条主线（默认接触时钟更短的那条），另一条进 `watchlist`，并写明升级条件（对线接触概率反超、那一侧交火、或 Choice 领先超过 0.15）。概率只是来回晃、条件没满足时，不每 tick 对切。
 

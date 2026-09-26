@@ -447,7 +447,7 @@ def render_compare_md(
         f"| candidate | 守卫前建议的人不同，且随后没有汇合 | {counts['candidate']} |",
         f"| value | 建议的是同一个人，分值或 Noul 门槛不同 | {counts['value']} |",
         f"| timing | 这一拍镜头不同，但 {TIMING_WINDOW} 拍内汇合到同一人 | {counts['timing']} |",
-        f"| hold | 最短停留、乒乓、补枪窗拦住切镜，或故事保持把镜头留在原 POV | {counts['hold']} |",
+        f"| hold | 最短停留、乒乓或普通故事延续拦住切镜；当前 POV 的交战锁定不算 hold | {counts['hold']} |",
         f"| latency | 上面都不是，且 Jev 耗时超过步长 | {counts['latency']} |",
         "",
         f"一致的最终动作: {agreements} / {compared}",
