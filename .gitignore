@@ -1,0 +1,20 @@
+
+!data/demos/.gitkeep
+!data/derived/.gitkeep
+# Local / heavy (never push)
+*.egg-info/
+*.parquet
+*.py[cod]
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+build/
+data/demos/*.dem
+data/demos/*.rar
+data/demos/*.zip
+data/derived/
+data/derived/**
+dist/

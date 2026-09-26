@@ -1,0 +1,30 @@
+{
+  "tick": 130000,
+  "t_sec": 2031.25,
+  "map": "de_dust2",
+  "round": 13,
+  "phase": "live",
+  "round_clock": 55.0,
+  "bomb": { "state": "carried", "carrier_id": "P6" },
+  "score": { "ct": 6, "t": 6 },
+  "current_pov": "P10",
+  "story": { "story_id": "s13-b-duel", "started_tick": 129800, "protagonist": "P10" },
+  "tags": ["site_pressure", "execute_buildup"],
+  "players": [
+    { "id": "P1", "name": "lone_CT_A", "team": "CT", "alive": true, "hp": 100, "x": 0, "y": 0, "z": 0, "role": "site_anchor", "tags": ["site_anchor"] },
+    { "id": "P2", "name": "CT_B_far", "team": "CT", "alive": true, "hp": 100, "x": 5000, "y": 5000, "z": 0, "tags": ["distant_duel"] },
+    { "id": "P3", "name": "dead_CT", "team": "CT", "alive": false, "hp": 0 },
+    { "id": "P6", "name": "T1", "team": "T", "alive": true, "hp": 100, "x": 200, "y": 50, "z": 0 },
+    { "id": "P7", "name": "T2", "team": "T", "alive": true, "hp": 100, "x": 220, "y": 60, "z": 0 },
+    { "id": "P8", "name": "T3", "team": "T", "alive": true, "hp": 100, "x": 180, "y": 40, "z": 0 },
+    { "id": "P9", "name": "T4", "team": "T", "alive": true, "hp": 100, "x": 240, "y": 70, "z": 0 },
+    { "id": "P10", "name": "T5_B_duel", "team": "T", "alive": true, "hp": 100, "x": 5100, "y": 5100, "z": 0, "tags": ["low_value_contact"] }
+  ],
+  "recent_events": [],
+  "expected": {
+    "action": "SWITCH",
+    "target_player_id": "P1",
+    "reason_codes": ["SITE_ANCHOR", "EXECUTE_BUILDUP"],
+    "comment": "DU-02: 5T onto lone CT site — follow site_anchor, not far B duel"
+  }
+}

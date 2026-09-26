@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentob.local/schemas/game_state.schema.json",
+  "title": "GameState",
+  "type": "object",
+  "required": ["tick", "t_sec", "map", "round", "phase", "players"],
+  "properties": {
+    "tick": { "type": "integer", "minimum": 0 },
+    "t_sec": { "type": "number" },
+    "map": { "type": "string" },
+    "round": { "type": "integer", "minimum": 0 },
+    "phase": {
+      "type": "string",
+      "enum": ["freeze", "live", "planted", "over", "warmup"]
+    },
+    "round_clock": { "type": ["number", "null"] },
+    "bomb": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["carried", "dropped", "planted", "defusing", "exploded", "defused"]
+        },
+        "carrier_id": { "type": ["string", "null"] },
+        "site": { "type": ["string", "null"] },
+        "plant_tick": { "type": ["integer", "null"] },
+        "defuser_id": { "type": ["string", "null"] }
+      }
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "ct": { "type": "integer" },
+        "t": { "type": "integer" }
+      }
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "team", "alive"],
+        "properties": {
+          "id": { "type": "string" },
+          "steamid": { "type": ["string", "null"] },
+          "name": { "type": ["string", "null"] },
+          "team": { "type": "string", "enum": ["CT", "T"] },
+          "alive": { "type": "boolean" },
+          "hp": { "type": "number" },
+          "armor": { "type": "number" },
+          "helmet": { "type": "boolean" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "z": { "type": "number" },
+          "pitch": { "type": "number" },
+          "yaw": { "type": "number" },
+          "weapon": { "type": ["string", "null"] },
+          "has_defuser": { "type": "boolean" },
+          "flash_duration": { "type": "number" },
+          "money": { "type": "integer" },
+          "inventory": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "role": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "recent_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tick", "type"],
+        "properties": {
+          "tick": { "type": "integer" },
+          "type": { "type": "string" },
+          "player_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "current_pov": { "type": ["string", "null"] },
+    "story": {
+      "type": ["object", "null"],
+      "properties": {
+        "story_id": { "type": "string" },
+        "started_tick": { "type": "integer" },
+        "protagonist": { "type": "string" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "meta": { "type": "object" }
+  }
+}

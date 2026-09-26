@@ -1,0 +1,31 @@
+{
+  "tick": 135000,
+  "t_sec": 2109.375,
+  "map": "de_dust2",
+  "round": 14,
+  "phase": "live",
+  "round_clock": 40.0,
+  "bomb": { "state": "carried", "carrier_id": "P7" },
+  "score": { "ct": 7, "t": 6 },
+  "current_pov": "P10",
+  "story": { "story_id": "s14-lurk", "started_tick": 134500, "protagonist": "P10" },
+  "tags": ["execute_imminent"],
+  "meta": { "execute_imminent": true },
+  "players": [
+    { "id": "P1", "name": "CT_site_anchor", "team": "CT", "alive": true, "hp": 100, "x": 50, "y": 50, "z": 0, "role": "site_anchor", "tags": ["site_anchor", "ct_anchor"] },
+    { "id": "P2", "name": "CT2", "team": "CT", "alive": true, "hp": 100 },
+    { "id": "P3", "name": "CT3", "team": "CT", "alive": true, "hp": 80 },
+    { "id": "P6", "name": "T1", "team": "T", "alive": true, "hp": 100, "x": 200, "y": 80, "z": 0 },
+    { "id": "P7", "name": "T2", "team": "T", "alive": true, "hp": 100, "x": 220, "y": 90, "z": 0 },
+    { "id": "P8", "name": "T3", "team": "T", "alive": true, "hp": 100, "x": 180, "y": 70, "z": 0 },
+    { "id": "P9", "name": "T4", "team": "T", "alive": true, "hp": 100 },
+    { "id": "P10", "name": "T_lurker", "team": "T", "alive": true, "hp": 100, "x": 2000, "y": 2000, "z": 0, "tags": ["lurker"] }
+  ],
+  "recent_events": [],
+  "expected": {
+    "action": "SWITCH",
+    "target_player_id": "P1",
+    "reason_codes": ["EXECUTE_HANDOFF", "SITE_ANCHOR"],
+    "comment": "DU-04: pre-execute — handoff from T lurker to CT site anchor"
+  }
+}

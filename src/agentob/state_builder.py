@@ -1,0 +1,336 @@
+"""GameStateBuilder — causal tick cursor over parquet / in-memory frames.
+
+Hard rule: at(T) may only expose ticks/events with tick <= T.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import polars as pl
+
+from agentob.models import Bomb, EventRecord, GameState, Player, Score, Story
+
+
+class CausalLeakError(AssertionError):
+    """Raised when future (tick > T) data would be visible."""
+
+
+class StateBuilder:
+    """Build GameState snapshots from tick/event tables with causal filtering."""
+
+    def __init__(
+        self,
+        ticks: pl.DataFrame | None = None,
+        events: pl.DataFrame | None = None,
+        *,
+        map_name: str = "de_dust2",
+        tick_rate: float = 64.0,
+    ) -> None:
+        self.ticks = ticks if ticks is not None else pl.DataFrame()
+        self.events = events if events is not None else pl.DataFrame()
+        self.map_name = map_name
+        self.tick_rate = tick_rate
+        self._assert_sorted()
+        self._freeze_ends = self._collect_event_ticks("round_freeze_end")
+        self._round_ends = self._collect_round_ends()
+
+    @classmethod
+    def from_parquet(
+        cls,
+        ticks_path: str | Path,
+        events_path: str | Path | None = None,
+        **kwargs: Any,
+    ) -> StateBuilder:
+        ticks = pl.read_parquet(ticks_path)
+        events = pl.read_parquet(events_path) if events_path else pl.DataFrame()
+        # Prefer map_name from sibling parse_meta.json when not overridden
+        if "map_name" not in kwargs:
+            meta_path = Path(ticks_path).parent / "parse_meta.json"
+            if meta_path.exists():
+                import json
+
+                try:
+                    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                    if meta.get("map_name"):
+                        kwargs["map_name"] = meta["map_name"]
+                except Exception:
+                    pass
+        return cls(ticks=ticks, events=events, **kwargs)
+
+    @classmethod
+    def from_frames(
+        cls,
+        ticks: list[dict[str, Any]] | pl.DataFrame,
+        events: list[dict[str, Any]] | pl.DataFrame | None = None,
+        **kwargs: Any,
+    ) -> StateBuilder:
+        tdf = ticks if isinstance(ticks, pl.DataFrame) else pl.DataFrame(ticks)
+        edf = (
+            events
+            if isinstance(events, pl.DataFrame)
+            else pl.DataFrame(events or [])
+        )
+        return cls(ticks=tdf, events=edf, **kwargs)
+
+    def _assert_sorted(self) -> None:
+        for name, df in (("ticks", self.ticks), ("events", self.events)):
+            if df.is_empty() or "tick" not in df.columns:
+                continue
+            ticks = df["tick"].to_list()
+            if ticks != sorted(ticks):
+                # soft: we filter by <=T anyway; keep unsorted OK
+                pass
+
+    def _event_type_expr(self) -> pl.Expr | None:
+        if self.events.is_empty():
+            return None
+        if "type" in self.events.columns:
+            return pl.col("type")
+        if "event_name" in self.events.columns:
+            return pl.col("event_name")
+        return None
+
+    def _collect_event_ticks(self, event_type: str) -> list[int]:
+        expr = self._event_type_expr()
+        if expr is None or "tick" not in self.events.columns:
+            return []
+        df = self.events.filter(expr == event_type)
+        if df.is_empty():
+            return []
+        return sorted(int(t) for t in df["tick"].to_list())
+
+    def _collect_round_ends(self) -> list[dict[str, Any]]:
+        expr = self._event_type_expr()
+        if expr is None or "tick" not in self.events.columns:
+            return []
+        df = self.events.filter(expr == "round_end")
+        if df.is_empty():
+            return []
+        return df.sort("tick").to_dicts()
+
+    def at(self, tick: int, *, assert_causal: bool = True) -> GameState:
+        """Return GameState at tick T using only rows with frame.tick <= T."""
+        tick_rows = self._ticks_at_or_before(tick)
+        # Bomb needs full bomb-related history ≤ T; recent_events uses a short window.
+        bomb_events = self._events_of_types_at_or_before(
+            tick,
+            {
+                "bomb_planted",
+                "bomb_defused",
+                "bomb_exploded",
+                "bomb_begindefuse",
+            },
+        )
+        window = int(5 * self.tick_rate)
+        recent_rows = self._events_at_or_before(tick, min_tick=tick - window)
+
+        if assert_causal:
+            self.assert_no_future(tick, tick_rows, bomb_events + recent_rows)
+
+        players = self._players_from_ticks(tick_rows)
+        recent = [
+            EventRecord(
+                tick=int(r["tick"]),
+                type=str(r.get("type", r.get("event_name", "unknown"))),
+                player_id=_event_player_id(r),
+            )
+            for r in recent_rows
+        ]
+
+        bomb = self._bomb_from_events(bomb_events, players)
+        t_sec = tick / self.tick_rate if self.tick_rate else 0.0
+
+        round_num = self._round_at(tick, tick_rows)
+        phase = "live"
+        if not tick_rows.is_empty() and "phase" in tick_rows.columns:
+            phase = str(tick_rows["phase"][-1])
+
+        score = self._score_at(tick)
+        tags: list[str] = []
+        meta: dict[str, Any] = {}
+        # Infer early-round phase from last freeze_end ≤ T (first ~20s)
+        if self._freeze_ends:
+            last_fe = max((t for t in self._freeze_ends if t <= tick), default=None)
+            if last_fe is not None:
+                since = tick - last_fe
+                meta["since_freeze_end"] = since
+                if since <= int(20 * self.tick_rate) and bomb.state == "carried":
+                    tags.append("early_round")
+                    meta["round_phase"] = "early"
+
+        return GameState(
+            tick=tick,
+            t_sec=t_sec,
+            map=self.map_name,
+            round=round_num,
+            phase=phase,  # type: ignore[arg-type]
+            players=players,
+            recent_events=recent,
+            bomb=bomb,
+            score=score,
+            current_pov=None,
+            story=None,
+            tags=tags,
+            meta=meta,
+        )
+
+    def _round_at(self, tick: int, tick_rows: pl.DataFrame) -> int:
+        if not tick_rows.is_empty() and "round" in tick_rows.columns:
+            val = tick_rows["round"][-1]
+            if val is not None:
+                return int(val)
+        # Fallback: count round_end events with tick < T, +1
+        n_ended = sum(1 for e in self._round_ends if int(e["tick"]) < tick)
+        return max(1, n_ended + 1)
+
+    def _score_at(self, tick: int) -> Score:
+        ct = t = 0
+        for e in self._round_ends:
+            if int(e["tick"]) > tick:
+                break
+            winner = str(e.get("winner") or "").upper()
+            if winner == "CT":
+                ct += 1
+            elif winner == "T":
+                t += 1
+        return Score(ct=ct, t=t)
+
+    def _ticks_at_or_before(self, tick: int) -> pl.DataFrame:
+        if self.ticks.is_empty() or "tick" not in self.ticks.columns:
+            return pl.DataFrame()
+        # Latest row per player at or before T
+        filtered = self.ticks.filter(pl.col("tick") <= tick)
+        if filtered.is_empty():
+            return filtered
+        id_col = "player_id" if "player_id" in filtered.columns else (
+            "steamid" if "steamid" in filtered.columns else (
+                "name" if "name" in filtered.columns else None
+            )
+        )
+        if id_col is None:
+            return filtered.filter(pl.col("tick") == filtered["tick"].max())
+        return filtered.sort("tick").group_by(id_col).tail(1)
+
+    def _events_at_or_before(
+        self, tick: int, *, min_tick: int | None = None
+    ) -> list[dict[str, Any]]:
+        if self.events.is_empty() or "tick" not in self.events.columns:
+            return []
+        filt = pl.col("tick") <= tick
+        if min_tick is not None:
+            filt = filt & (pl.col("tick") >= min_tick)
+        filtered = self.events.filter(filt)
+        return filtered.to_dicts()
+
+    def _events_of_types_at_or_before(
+        self, tick: int, types: set[str]
+    ) -> list[dict[str, Any]]:
+        expr = self._event_type_expr()
+        if expr is None or "tick" not in self.events.columns:
+            return []
+        filtered = self.events.filter((pl.col("tick") <= tick) & expr.is_in(list(types)))
+        return filtered.to_dicts()
+
+    def assert_no_future(
+        self,
+        tick: int,
+        tick_rows: pl.DataFrame,
+        event_rows: list[dict[str, Any]],
+    ) -> None:
+        """Causal assertion helper — used by tests and callers."""
+        if not tick_rows.is_empty() and "tick" in tick_rows.columns:
+            mx = int(tick_rows["tick"].max())
+            if mx > tick:
+                raise CausalLeakError(f"tick frame {mx} > requested T={tick}")
+        for e in event_rows:
+            et = int(e["tick"])
+            if et > tick:
+                raise CausalLeakError(f"event tick {et} > requested T={tick}")
+
+    @staticmethod
+    def filter_events_causal(
+        events: list[dict[str, Any]], tick: int
+    ) -> list[dict[str, Any]]:
+        """Public helper: drop any event with tick > T."""
+        return [e for e in events if int(e["tick"]) <= tick]
+
+    def _players_from_ticks(self, tick_rows: pl.DataFrame) -> list[Player]:
+        if tick_rows.is_empty():
+            return []
+        players: list[Player] = []
+        for row in tick_rows.to_dicts():
+            pid = str(
+                row.get("player_id")
+                or row.get("name")
+                or row.get("steamid")
+                or "P?"
+            )
+            team_raw = str(row.get("team") or row.get("team_name") or "CT").upper()
+            team = "T" if team_raw in ("T", "TERRORIST", "TERRORISTS") else "CT"
+            hp = float(row.get("hp") or row.get("health") or 0)
+            alive = bool(row.get("alive", row.get("is_alive", hp > 0)))
+            players.append(
+                Player(
+                    id=pid,
+                    steamid=str(row["steamid"]) if row.get("steamid") is not None else None,
+                    name=row.get("name"),
+                    team=team,  # type: ignore[arg-type]
+                    alive=alive,
+                    hp=hp,
+                    armor=float(row.get("armor") or row.get("armor_value") or 0),
+                    x=float(row.get("x") or row.get("X") or 0),
+                    y=float(row.get("y") or row.get("Y") or 0),
+                    z=float(row.get("z") or row.get("Z") or 0),
+                    pitch=float(row.get("pitch") or 0),
+                    yaw=float(row.get("yaw") or 0),
+                    weapon=row.get("weapon") or row.get("active_weapon_name"),
+                    has_defuser=bool(row.get("has_defuser") or False),
+                    flash_duration=float(row.get("flash_duration") or 0),
+                    money=int(row.get("balance") or row.get("money") or 0),
+                )
+            )
+        # Stable order so first-alive heuristics are deterministic across ticks
+        players.sort(key=lambda p: (p.team, p.id))
+        return players
+
+    def _bomb_from_events(
+        self, event_rows: list[dict[str, Any]], players: list[Player]
+    ) -> Bomb:
+        bomb = Bomb()
+        for e in event_rows:
+            etype = str(e.get("type") or e.get("event_name") or "")
+            if etype == "bomb_planted":
+                bomb.state = "planted"
+                bomb.plant_tick = int(e["tick"])
+                site = e.get("site")
+                bomb.site = str(site) if site is not None else None
+                bomb.carrier_id = _event_player_id(e)
+                bomb.defuser_id = None  # new plant clears prior defuser
+            elif etype == "bomb_defused":
+                bomb.state = "defused"
+                bomb.defuser_id = _event_player_id(e)
+            elif etype == "bomb_exploded":
+                bomb.state = "exploded"
+                bomb.defuser_id = None
+            elif etype == "bomb_begindefuse":
+                bomb.state = "defusing"
+                bomb.defuser_id = _event_player_id(e)
+        return bomb
+
+
+def _event_player_id(e: dict[str, Any]) -> str | None:
+    for key in ("player_id", "user_name", "user_steamid", "attacker_name"):
+        val = e.get(key)
+        if val is not None and str(val) not in ("", "nan", "None"):
+            return str(val)
+    return None
+
+
+def load_game_state_json(path: str | Path) -> GameState:
+    """Load a Stage 0 fixture GameState from JSON."""
+    import json
+
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return GameState.model_validate(data)

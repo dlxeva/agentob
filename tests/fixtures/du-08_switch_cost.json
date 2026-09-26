@@ -1,0 +1,125 @@
+{
+  "tick": 140000,
+  "t_sec": 2187.5,
+  "map": "de_inferno",
+  "round": 15,
+  "phase": "live",
+  "round_clock": 70.0,
+  "bomb": {
+    "state": "carried",
+    "carrier_id": "P6"
+  },
+  "score": {
+    "ct": 7,
+    "t": 7
+  },
+  "current_pov": "P1",
+  "story": {
+    "story_id": "s15-established",
+    "started_tick": 139700,
+    "protagonist": "P1"
+  },
+  "tags": [
+    "switch_cost_test"
+  ],
+  "meta": {
+    "force_switch_cost": true,
+    "pov_started_tick": 139700,
+    "current_score": 0.8,
+    "candidate_bump": 0.05,
+    "min_dwell_ticks": 192,
+    "switch_margin": 0.15,
+    "tempting_target": "P6"
+  },
+  "players": [
+    {
+      "id": "P1",
+      "name": "current_story",
+      "team": "CT",
+      "alive": true,
+      "hp": 100,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": "P2",
+      "name": "CT2",
+      "team": "CT",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P3",
+      "name": "CT3",
+      "team": "CT",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P4",
+      "name": "CT4",
+      "team": "CT",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P5",
+      "name": "CT5",
+      "team": "CT",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P6",
+      "name": "T_marginal",
+      "team": "T",
+      "alive": true,
+      "hp": 100,
+      "x": 100,
+      "y": 100,
+      "z": 0,
+      "tags": [
+        "marginal_candidate"
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "T2",
+      "team": "T",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P8",
+      "name": "T3",
+      "team": "T",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P9",
+      "name": "T4",
+      "team": "T",
+      "alive": true,
+      "hp": 100
+    },
+    {
+      "id": "P10",
+      "name": "T5",
+      "team": "T",
+      "alive": true,
+      "hp": 100
+    }
+  ],
+  "recent_events": [],
+  "expected": {
+    "action": "KEEP",
+    "target_player_id": "P1",
+    "reason_codes": [
+      "SWITCH_COST",
+      "MIN_DWELL"
+    ],
+    "comment": "DU-08: story established ~4.7s; candidate only +5% \u2014 KEEP"
+  }
+}

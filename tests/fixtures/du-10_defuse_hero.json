@@ -1,0 +1,34 @@
+{
+  "tick": 150000,
+  "t_sec": 2343.75,
+  "map": "de_nuke",
+  "round": 18,
+  "phase": "planted",
+  "round_clock": 8.0,
+  "bomb": {
+    "state": "defusing",
+    "site": "A",
+    "plant_tick": 148500,
+    "defuser_id": "P1"
+  },
+  "score": { "ct": 9, "t": 8 },
+  "current_pov": "P6",
+  "story": { "story_id": "s18-lurk-t", "started_tick": 149500, "protagonist": "P6" },
+  "tags": ["defuse_hero"],
+  "players": [
+    { "id": "P1", "name": "defuser", "team": "CT", "alive": true, "hp": 20, "x": 0, "y": 0, "z": 0, "has_defuser": true, "role": "defuser", "tags": ["defusing"] },
+    { "id": "P2", "name": "dead_CT", "team": "CT", "alive": false, "hp": 0 },
+    { "id": "P6", "name": "lurking_T", "team": "T", "alive": true, "hp": 100, "x": 400, "y": 100, "z": 0, "tags": ["can_interfere"] },
+    { "id": "P7", "name": "dead_T", "team": "T", "alive": false, "hp": 0 }
+  ],
+  "recent_events": [
+    { "tick": 148500, "type": "bomb_planted", "player_id": "P6" },
+    { "tick": 149900, "type": "bomb_begindefuse", "player_id": "P1" }
+  ],
+  "expected": {
+    "action": "SWITCH",
+    "target_player_id": "P1",
+    "reason_codes": ["DEFUSE", "CLUTCH"],
+    "comment": "DU-10: naked/tense defuse — follow defuser"
+  }
+}
