@@ -112,3 +112,7 @@ class Decision(BaseModel):
     reason_codes: list[str] = Field(default_factory=list)
     confidence: float = 0.5
     story_id: str | None = None
+    # Set by engines that need an id in decisions.jsonl (JevEditorial uses "jev").
+    engine: str | None = None
+    # Explainability payload. Jev stores Choice probabilities, Score, Noul, dual_story.
+    meta: dict[str, Any] = Field(default_factory=dict)

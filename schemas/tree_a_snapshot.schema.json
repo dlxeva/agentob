@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentob.local/schemas/tree_a_snapshot.schema.json",
+  "title": "TreeASnapshot",
+  "type": "object",
+  "required": ["match_id", "map", "round", "t_sec_rel", "economy_class", "lines", "players", "priors"],
+  "properties": {
+    "match_id": { "type": "string" },
+    "map": { "type": "string" },
+    "round": { "type": "integer", "minimum": 1 },
+    "t_sec_rel": { "type": "number", "description": "Seconds after freeze_end" },
+    "tick": { "type": ["integer", "null"] },
+    "economy_class": { "type": "string", "enum": ["pistol", "eco", "force", "full"] },
+    "pace_prior": { "type": "string", "enum": ["rushish", "defaultish", "late_execute", "unknown"] },
+    "split": { "type": "boolean" },
+    "dual_story": { "type": "boolean" },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "team", "alive"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "team": { "type": "string", "enum": ["CT", "T"] },
+          "alive": { "type": "boolean" },
+          "armor": { "type": "boolean" },
+          "has_smoke": { "type": "boolean" },
+          "is_c4_carrier": { "type": "boolean" },
+          "intent": { "type": "string" },
+          "role_hint": { "type": "string" },
+          "line_id": { "type": ["string", "null"] },
+          "t_contact_s": { "type": ["number", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line_id", "p_first_contact"],
+        "properties": {
+          "line_id": { "type": "string" },
+          "p_first_contact": { "type": "number", "minimum": 0, "maximum": 1 },
+          "t_players": { "type": "array", "items": { "type": "string" } },
+          "ct_players": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "priors": {
+      "type": "object",
+      "properties": {
+        "P_early_B_apps": { "type": "number" },
+        "P_A_palace_ramp": { "type": "number" },
+        "P_default_mid_info": { "type": "number" },
+        "P_fast_rush": { "type": "number" },
+        "P_slow_default": { "type": "number" }
+      }
+    },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "candidate_events_for_tree_b": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "player_id": { "type": "string" },
+          "score": { "type": "number" }
+        }
+      }
+    }
+  }
+}

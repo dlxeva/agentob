@@ -1,0 +1,29 @@
+{
+  "t_sec_rel": 10.0,
+  "current_pov": "Grim",
+  "candidates": ["malbsMd", "JT", "NAF", "Grim"],
+  "questions": [
+    {
+      "id": "B1_pov_choice",
+      "primitive": "Choice",
+      "instructions": "You are a professional CS2 broadcast observer. Pick the single best player to show RIGHT NOW so viewers are most likely to see the next fight and understand skill. Prefer players on lines about to contact. If two stories compete, still pick one but low confidence is OK.",
+      "criteria": ["malbsMd", "JT", "NAF", "Grim"]
+    },
+    {
+      "id": "B2_spectator_value",
+      "primitive": "Score",
+      "instructions": "How valuable is the current moment for a spectator who wants fights, skill, and tension?",
+      "levels": {
+        "0": "Quiet setup with little chance of a fight soon",
+        "1": "Building tension or information play; fight possible soon",
+        "2": "Imminent or ongoing fight / high skill moment worth prioritizing"
+      }
+    },
+    {
+      "id": "B3_switch_from_current",
+      "primitive": "Noul",
+      "instructions": "Should the camera LEAVE the current POV (Grim) now to chase a better story? Yes means switch is justified."
+    }
+  ],
+  "dual_story_policy": "If top-2 Choice probabilities within 0.15, set dual_story=true; follow shorter t_contact line by default; keep other on watchlist."
+}

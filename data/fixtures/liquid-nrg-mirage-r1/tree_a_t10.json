@@ -1,0 +1,66 @@
+{
+  "match_id": "liquid-vs-nrg-m2-mirage",
+  "map": "de_mirage",
+  "round": 1,
+  "t_sec_rel": 10.0,
+  "tick": null,
+  "economy_class": "pistol",
+  "pace_prior": "defaultish",
+  "split": true,
+  "dual_story": true,
+  "players": [
+    {"id": "EliGE", "name": "EliGE", "team": "T", "alive": true, "armor": true, "has_smoke": false, "is_c4_carrier": false, "intent": "unknown", "role_hint": "support", "line_id": null, "t_contact_s": null, "notes": "armor on pistol"},
+    {"id": "NAF", "name": "NAF", "team": "T", "alive": true, "armor": true, "has_smoke": true, "is_c4_carrier": false, "intent": "mid_info", "role_hint": "mid_info", "line_id": "mid", "t_contact_s": 8.0, "notes": "smoked ~+0.4s; mid cluster"},
+    {"id": "malbsMd", "name": "malbsMd", "team": "T", "alive": true, "armor": true, "has_smoke": false, "is_c4_carrier": false, "intent": "peek", "role_hint": "entry", "line_id": "mid", "t_contact_s": 6.0, "notes": "mid cluster tip"},
+    {"id": "JT", "name": "JT", "team": "T", "alive": true, "armor": false, "has_smoke": true, "is_c4_carrier": false, "intent": "peek", "role_hint": "entry", "line_id": "B_apps", "t_contact_s": 5.0, "notes": "alone toward B-short/apps"},
+    {"id": "Jorko", "name": "Jorko", "team": "T", "alive": true, "armor": false, "has_smoke": false, "is_c4_carrier": true, "intent": "unknown", "role_hint": "carrier", "line_id": "mid", "t_contact_s": 9.0, "notes": "with mid cluster; later plants A (not predictable from spawn alone)"},
+    {"id": "nitr0", "name": "nitr0", "team": "CT", "alive": true, "armor": true, "has_smoke": false, "is_c4_carrier": false, "intent": "hold", "role_hint": "anchor", "line_id": null, "t_contact_s": null, "notes": "USP; armor"},
+    {"id": "Grim", "name": "Grim", "team": "CT", "alive": true, "armor": true, "has_smoke": true, "is_c4_carrier": false, "intent": "hold", "role_hint": "anchor", "line_id": "mid", "t_contact_s": 12.0, "notes": "not yet main story at +10s"},
+    {"id": "Sonic", "name": "Sonic", "team": "CT", "alive": true, "armor": false, "has_smoke": false, "is_c4_carrier": false, "intent": "hold", "role_hint": "anchor", "line_id": null, "t_contact_s": null, "notes": ""},
+    {"id": "hallzerk", "name": "hallzerk", "team": "CT", "alive": true, "armor": true, "has_smoke": false, "is_c4_carrier": false, "intent": "hold", "role_hint": "anchor", "line_id": null, "t_contact_s": null, "notes": ""},
+    {"id": "jeorge", "name": "jeorge", "team": "CT", "alive": true, "armor": true, "has_smoke": false, "is_c4_carrier": false, "intent": "hold", "role_hint": "anchor", "line_id": null, "t_contact_s": null, "notes": ""}
+  ],
+  "lines": [
+    {
+      "line_id": "B_apps",
+      "p_first_contact": 0.48,
+      "t_players": ["JT"],
+      "ct_players": [],
+      "notes": "lone T toward B; likely first contact if CT holds apps/short"
+    },
+    {
+      "line_id": "mid",
+      "p_first_contact": 0.45,
+      "t_players": ["malbsMd", "Jorko", "NAF"],
+      "ct_players": ["Grim"],
+      "notes": "majority info; smoke already used; dual story vs B"
+    },
+    {
+      "line_id": "A_palace_ramp",
+      "p_first_contact": 0.07,
+      "t_players": [],
+      "ct_players": [],
+      "notes": "low at +10s despite later A plant"
+    }
+  ],
+  "priors": {
+    "P_early_B_apps": 0.35,
+    "P_A_palace_ramp": 0.15,
+    "P_default_mid_info": 0.40,
+    "P_fast_rush": 0.20,
+    "P_slow_default": 0.55
+  },
+  "evidence": [
+    "pistol round; mixed armor T EliGE/malbsMd/NAF and CT Grim/hallzerk/jeorge/nitr0",
+    "no armor: Jorko/JT/Sonic",
+    "NAF/JT/Grim had smoke; NAF smoked ~+0.4s",
+    "spawn mixed not extreme site cluster",
+    "live +15s pathing: JT alone B; mid cluster malbsMd/Jorko/NAF — split open",
+    "spawn priors alone cannot predict later A plant"
+  ],
+  "candidate_events_for_tree_b": [
+    {"type": "first_contact_line", "player_id": "JT", "score": 0.48},
+    {"type": "mid_info_cluster", "player_id": "malbsMd", "score": 0.45},
+    {"type": "mid_info_cluster", "player_id": "NAF", "score": 0.35}
+  ]
+}

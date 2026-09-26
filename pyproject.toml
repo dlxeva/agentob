@@ -18,10 +18,12 @@ dependencies = [
 [project.optional-dependencies]
 demo = ["demoparser2"]
 dev = ["pytest>=7.0", "demoparser2"]
+jev = ["typesafe-sdk"]
 
 [project.scripts]
 agentob-harness = "agentob.harness:main"
 agentob-parse = "agentob.parse_demo:main"
+agentob-jev-smoke = "agentob.jev_smoke:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

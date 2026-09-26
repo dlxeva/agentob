@@ -8,6 +8,7 @@ import sys
 import time
 from pathlib import Path
 
+from agentob.engines.jev_editorial import JevEditorialEngine
 from agentob.engines.passthrough import PassthroughEngine
 from agentob.engines.rule_baseline import RuleBaselineEngine
 from agentob.models import Decision, GameState
@@ -17,6 +18,7 @@ from agentob.state_builder import StateBuilder, load_game_state_json
 ENGINES = {
     "rule": RuleBaselineEngine,
     "passthrough": PassthroughEngine,
+    "jev": JevEditorialEngine,
 }
 
 
