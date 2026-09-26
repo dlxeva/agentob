@@ -86,6 +86,18 @@ def test_rule_baseline_leaves_dead_pov_despite_min_dwell():
     assert decision.meta["switch_guard"]["min_dwell_ticks"] == 192
 
 
+def test_rule_logs_suggested_action_before_guards():
+    state, _ = _load("du-08_switch_cost.json")
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.action == "KEEP"
+    assert decision.target_player_id == "P1"
+    assert decision.meta["suggested_action"] == {"action": "SWITCH", "target": "P6"}
+    assert decision.meta["final_action"]["action"] == "KEEP"
+    assert decision.meta["final_action"]["target"] == "P1"
+    assert decision.meta["final_action"]["desired_target"] == "P6"
+    assert "MIN_DWELL" in decision.meta["final_action"]["blocked_by"]
+
+
 def test_rule_baseline_records_generated_clutch_candidate():
     state, _ = _load("du-01_clutch_1v2.json")
     engine = RuleBaselineEngine()

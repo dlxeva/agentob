@@ -70,6 +70,21 @@ python -m agentob.jev_smoke
 
 默认读取 Liquid–NRG Mirage R1 约 +10s 的模型可见夹具（`tick` 640，freeze_end 记为 0），模型 `jev-1.13.0`。事后备注在 `tree_a_t10_analyst.json`，不会被这条命令读入。早先一次冒烟的 Choice 大约是 malbsMd 0.56 vs JT 0.43，但那次用的是泄漏了 +15s 走位和后来 A 点下包的夹具，不能当作无前瞻证据。按双故事规则，第一次承诺跟接触时钟更短的 JT，malbsMd 留在 watchlist；Score / Noul 要按「跟 JT」「离开 Grim 去跟 JT」分别问。
 
+## Round-1 Rule vs Jev（同一世界输入）
+
+自动树 A 和双臂对照不读手填夹具。决策 tick 来自 `data/derived/liquid-vs-nrg-m2-mirage/` 里的 `ticks.parquet` / `events.parquet`（有这份目录才读；不要把 `.dem` 提交进仓库）。每个 tick 只把 ≤T 的 `GameState` 交给 `build_tree_a` 和 `generate_candidates`。Rule 与 Jev 共用这份世界、候选和守卫配置；镜头、story、watchlist 各自演化。
+
+没有密钥时 `pytest` 用 mock，不访问网络。实况效果报告要等本机 derived 数据和 `TYPESAFE_API_KEY` 都在。完整步骤见 `docs/r1-compare.md`。有数据时的效果命令是：
+
+```bash
+TYPESAFE_API_KEY=... python -m agentob.r1_compare \
+  --derived data/derived/liquid-vs-nrg-m2-mirage \
+  --jev-mode live \
+  -o data/derived/liquid-vs-nrg-m2-mirage/r1-compare
+```
+
+写出 `decisions_rule.jsonl`、`decisions_jev.jsonl` 和 `compare.md`。
+
 ## 有 .dem 时的下一步
 
 1. 从 HLTV 下载一场职业 GOTV `.dem`，放到 `data/demos/`。
@@ -97,8 +112,9 @@ python -m agentob.harness \
 ## 仓库结构
 
 ```text
-src/agentob/          # models / parse_demo / state_builder / engines / harness / metrics
+src/agentob/          # models / parse_demo / state_builder / tree_a / engines / harness / r1_compare
 docs/question-sheet-v0.md
+docs/r1-compare.md
 schemas/              # GameState、Decision、Tree A snapshot
 tests/fixtures/       # Stage 0 DU JSON
 data/fixtures/        # Tree A / Tree B 样例（Liquid–NRG Mirage R1）
