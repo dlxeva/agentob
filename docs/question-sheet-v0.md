@@ -192,3 +192,7 @@ TypeSafe 在同一次请求里独立回答每道题，Score / Noul 看不到 Cho
 语义（Score/Noul 绑到具体选手）、故事升级/失败、状态按回合重置、无效 POV 必须离开，这些测试在最终提交上是绿的，并且实验链条说得清、追得回，就可以合并。
 
 不要求 Jev 打赢 Rule。Jev 更差是有效结果。
+
+## 12. 镜头优先级梯子
+
+镜头决策优先级见 [`ob-priority-ladder-v0.md`](ob-priority-ladder-v0.md)。新增 DU 项必须明确引用 P0、P1 或 P2，避免把未归类的经验直接写进代码。
