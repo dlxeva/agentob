@@ -70,6 +70,29 @@ def test_clutch_keep_when_already_on_lone():
     assert d.target_player_id == "P1"
 
 
+def test_rule_baseline_leaves_dead_pov_despite_min_dwell():
+    state, _ = _load("du-08_switch_cost.json")
+    current = state.player_by_id("P1")
+    assert current is not None
+    current.alive = False
+    engine = RuleBaselineEngine()
+    engine.reset()
+    decision = engine.decide(state)
+    assert decision.action == "SWITCH"
+    assert decision.target_player_id != "P1"
+    assert "DEAD_POV" in decision.reason_codes
+    assert "MIN_DWELL" not in decision.reason_codes
+
+
+def test_rule_baseline_records_generated_clutch_candidate():
+    state, _ = _load("du-01_clutch_1v2.json")
+    engine = RuleBaselineEngine()
+    decision = engine.decide(state)
+    kinds = {item["type"] for item in decision.meta["generated_candidates"]}
+    assert "clutch" in kinds
+    assert any(ev.type == "clutch" for ev in decision.candidate_events)
+
+
 def test_all_fixture_files_parse():
     files = sorted(FIXTURES.glob("du-*.json"))
     assert len(files) >= 6

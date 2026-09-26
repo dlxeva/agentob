@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from agentob.candidates import generate_candidates, merge_candidate_events
 from agentob.models import CandidateEvent, Decision, GameState, Player
 
 
@@ -149,16 +150,18 @@ class RuleBaselineEngine:
 
         story_id = state.story.story_id if state.story else None
         confidence = min(1.0, max(0.0, preferred_score))
+        generated = generate_candidates(state)
 
         return Decision(
             tick=state.tick,
             t_sec=state.t_sec,
             action=action,
             target_player_id=preferred,
-            candidate_events=candidates,
+            candidate_events=merge_candidate_events(candidates, generated),
             reason_codes=uniq_reasons,
             confidence=confidence,
             story_id=story_id,
+            meta={"generated_candidates": [item.as_dict() for item in generated]},
         )
 
     # ----- rule helpers -----
@@ -249,6 +252,14 @@ class RuleBaselineEngine:
         if current is None:
             return "SWITCH", preferred, reasons
 
+        if not state.pov_is_live(current):
+            holder = state.player_by_id(current)
+            code = "DEAD_POV" if holder is not None and not holder.alive else "INVALID_POV"
+            target = preferred if state.pov_is_live(preferred) else self._first_alive(state)
+            if target is None:
+                return "KEEP", current, [code]
+            return "SWITCH", target, [code]
+
         if preferred == current:
             return "KEEP", current, reasons
 
@@ -300,6 +311,10 @@ class RuleBaselineEngine:
             if recent[-1] != preferred and preferred in recent[:-1]:
                 return True
         return False
+
+    def _first_alive(self, state: GameState) -> str | None:
+        alive = state.alive_players()
+        return alive[0].id if alive else None
 
     def _fallback_target(self, state: GameState) -> str:
         if state.current_pov:

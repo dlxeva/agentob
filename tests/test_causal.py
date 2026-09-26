@@ -58,6 +58,57 @@ def test_assert_no_future_raises_on_leak():
         )
 
 
+def test_bomb_resets_on_next_round_start():
+    ticks = [
+        {"tick": 50, "player_id": "P1", "team": "T", "hp": 100, "alive": True},
+        {"tick": 450, "player_id": "P1", "team": "T", "hp": 100, "alive": True},
+    ]
+    events = [
+        {"tick": 10, "type": "round_start"},
+        {"tick": 100, "type": "bomb_planted", "player_id": "P1", "site": "A"},
+        {"tick": 200, "type": "round_end", "winner": "T"},
+        {"tick": 300, "type": "round_start"},
+    ]
+    builder = StateBuilder.from_frames(ticks, events)
+    during = builder.at(150)
+    assert during.bomb.state == "planted"
+    nxt = builder.at(450)
+    assert nxt.bomb.state == "carried"
+    assert nxt.bomb.defuser_id is None
+
+
+def test_is_defusing_and_cancel_without_defused_event():
+    ticks = [
+        {"tick": 80, "player_id": "P1", "team": "CT", "hp": 100, "alive": True, "is_defusing": False},
+        {"tick": 120, "player_id": "P1", "team": "CT", "hp": 100, "alive": True, "is_defusing": True},
+        {"tick": 180, "player_id": "P1", "team": "CT", "hp": 100, "alive": True, "is_defusing": False},
+    ]
+    events = [
+        {"tick": 50, "type": "bomb_planted", "player_id": "P2", "site": "B"},
+        {"tick": 100, "type": "bomb_begindefuse", "player_id": "P1"},
+    ]
+    builder = StateBuilder.from_frames(ticks, events)
+    active = builder.at(120)
+    assert active.bomb.state == "defusing"
+    assert active.bomb.defuser_id == "P1"
+    assert active.player_by_id("P1").is_defusing is True
+    cancelled = builder.at(180)
+    assert cancelled.bomb.state == "planted"
+    assert cancelled.bomb.defuser_id is None
+    assert cancelled.player_by_id("P1").is_defusing is False
+
+
+def test_begindefuse_sticks_when_is_defusing_column_absent():
+    ticks = [{"tick": 120, "player_id": "P1", "team": "CT", "hp": 100, "alive": True}]
+    events = [
+        {"tick": 50, "type": "bomb_planted", "player_id": "P2"},
+        {"tick": 100, "type": "bomb_begindefuse", "player_id": "P1"},
+    ]
+    state = StateBuilder.from_frames(ticks, events).at(120)
+    assert state.bomb.state == "defusing"
+    assert state.bomb.defuser_id == "P1"
+
+
 def test_at_empty_frames():
     builder = StateBuilder.from_frames([], [])
     state = builder.at(0)

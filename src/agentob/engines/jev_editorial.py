@@ -1,28 +1,21 @@
 """JevEditorial — Tree B observer decisions on top of Tree A evidence.
 
-Tree A (world model) answers what the round is about to do. This engine does
-not predict that itself. It reads a Tree A bundle from ``GameState.meta["tree_a"]``
-and asks TypeSafe Jev three Tree B questions in one ``system_one`` call:
+TypeSafe answers every question in one request independently. Score and Noul
+do not see the Choice result, so each question names its target:
 
-* **Choice** (B1) — who should be on camera
-* **Score** (B2) — how worth watching the moment is (0 / 1 / 2)
-* **Noul** (B3) — whether leaving the current POV is justified
+* **B1 Choice** — which candidate POV is best right now
+* **B2 Score** — spectator value of following one named player (every Choice
+  candidate, which covers the current POV and whoever ends up top-2)
+* **B3 Noul** — whether to leave the current POV for one named switch target
 
-Code, not the model, applies the dual-story rule, minimum dwell, ping-pong
-guard, post-kill trade window, and 1vX clutch priority. See
-``docs/question-sheet-v0.md``.
+Code then composes KEEP/SWITCH. A close Choice (dual story) commits the camera
+to one primary and parks the other on a watchlist with explicit upgrade
+conditions. Later ticks do not alternate just because the two probabilities
+swap inside that band.
 
-Live calls need ``typesafe-sdk`` and ``TYPESAFE_API_KEY`` (model
-``jev-1.13.0``). Unit tests inject ``client`` and never touch the network.
-Questions are sent as dictionaries, which the Python SDK accepts directly.
-
-``GameState.meta`` keys this engine reads:
-
-* ``tree_a`` (required) — Tree A snapshot object, or a JSON string
-* ``tree_b`` (optional) — question template; ``tree_b_questions`` is also accepted
-* ``pov_started_tick``, ``min_dwell_ticks``, ``ping_pong_risk``, ``trade_window``
-* ``dual_story_gap``, ``noul_switch_threshold``, ``score_switch_floor``,
-  ``noul_dwell_override``, ``line_overtake_margin``, ``trade_window_ticks``
+``Decision.confidence`` is the Choice answer's own confidence. Spectator
+scores, choice probabilities, rule guards, and the final action live in
+separate ``meta`` fields.
 """
 
 from __future__ import annotations
@@ -35,37 +28,32 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Mapping
 
+from agentob.candidates import (
+    GeneratedCandidate,
+    generate_candidates,
+    merge_candidate_events,
+    merge_into_tree_a,
+)
 from agentob.models import CandidateEvent, Decision, GameState, Player
 
 
 DEFAULT_MODEL = "jev-1.13.0"
 TICK_RATE = 64
-
 Q_CHOICE = "B1_pov_choice"
-Q_SCORE = "B2_spectator_value"
-Q_NOUL = "B3_switch_from_current"
 
 KILL_EVENT_TYPES = frozenset({"player_death", "kill", "player_killed"})
 GUNFIRE_EVENT_TYPES = KILL_EVENT_TYPES | frozenset({"weapon_fire", "player_hurt"})
 
 DEFAULT_CHOICE_INSTRUCTIONS = (
-    "You are a professional CS2 broadcast observer. Pick the single best player "
-    "to show RIGHT NOW so viewers are most likely to see the next fight and "
-    "understand skill. Prefer players on lines about to contact. If two stories "
-    "compete, still pick one but low confidence is OK."
-)
-DEFAULT_SCORE_INSTRUCTIONS = (
-    "How valuable is the current moment for a spectator who wants fights, skill, and tension?"
+    "You are a professional CS2 broadcast observer. "
+    "Which candidate POV is the best person to show RIGHT NOW so viewers see the next fight? "
+    "Judge only who should be on camera. Do not decide whether to cut."
 )
 DEFAULT_SCORE_LEVELS = [
     "Quiet setup with little chance of a fight soon",
     "Building tension or information play; fight possible soon",
     "Imminent or ongoing fight / high skill moment worth prioritizing",
 ]
-DEFAULT_DUAL_STORY_POLICY = (
-    "If top-2 Choice probabilities within 0.15, set dual_story=true; "
-    "follow shorter t_contact line by default; keep other on watchlist."
-)
 
 
 class JevEditorialError(RuntimeError):
@@ -88,9 +76,10 @@ class JevEditorialConfig:
     noul_switch_threshold: float = 0.55
     score_switch_floor: float = 1.0
     noul_dwell_override: float = 0.85
-    min_dwell_ticks: int = 192  # ~3s @ 64 tick, same order as RuleBaseline
-    ping_pong_window_ticks: int = 128  # ~2s
+    min_dwell_ticks: int = 192  # ~3s @ 64 tick
+    ping_pong_window_ticks: int = 128
     trade_window_ticks: int = 128
+    story_recheck_ticks: int = 64
 
 
 @dataclass
@@ -101,27 +90,66 @@ class _History:
 
 
 @dataclass
+class StoryMemory:
+    """One camera, one story, plus the watchlist that could take over."""
+
+    current_story: str
+    pov: str
+    why: str
+    waiting_for: str
+    alt_story: dict[str, Any] | None
+    upgrade_conditions: list[dict[str, Any]]
+    fail_conditions: list[dict[str, Any]]
+    next_recheck: int
+    started_tick: int
+    committed: bool = True
+
+    @property
+    def alt_pov(self) -> str | None:
+        if not self.alt_story:
+            return None
+        pov = self.alt_story.get("pov")
+        return str(pov) if pov else None
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "current_story": self.current_story,
+            "pov": self.pov,
+            "why": self.why,
+            "waiting_for": self.waiting_for,
+            "alt_story": self.alt_story,
+            "upgrade_conditions": self.upgrade_conditions,
+            "fail_conditions": self.fail_conditions,
+            "next_recheck": self.next_recheck,
+            "started_tick": self.started_tick,
+            "committed": self.committed,
+        }
+
+
+@dataclass
 class _Judgment:
     choice: str
     choice_confidence: float
     probabilities: dict[str, float]
-    score: float
-    score_confidence: float
-    noul: float
+    scores: dict[str, float]
+    score_confidence: dict[str, float]
+    nouls: dict[str, float]
     model: str
 
 
 @dataclass
-class _Policy:
-    target: str
+class _Editorial:
+    desired: str
+    editorial_pov: str
+    alt_pov: str | None
     dual_story: bool
-    watchlist: list[str]
     basis: str
-    editorial_target: str
+    clutch: bool
     top1: str
     top2: str | None
     gap: float
-    clutch: bool = False
+    upgrade_fired: str | None
+    hold_story: bool
 
 
 @dataclass
@@ -129,13 +157,13 @@ class _Ask:
     payload: dict[str, Any]
     questions: dict[str, dict[str, Any]]
     choice_id: str
-    score_id: str
-    noul_id: str
+    score_ids: dict[str, str]
+    noul_ids: dict[str, str]
     candidates: list[str]
 
 
 class JevEditorialEngine:
-    """DecisionEngine: Tree A evidence in, KEEP/SWITCH out, via Jev when configured."""
+    """DecisionEngine: explicit Tree B questions, then local KEEP/SWITCH."""
 
     name = "jev"
 
@@ -152,12 +180,13 @@ class JevEditorialEngine:
             self.config = replace(self.config, model=model)
         self._client = client
         self._owns_client = False
-        # None → read TYPESAFE_API_KEY at call time. Explicit "" does not fall back.
         self._api_key = api_key
         self._hist = _History()
+        self._story: StoryMemory | None = None
 
     def reset(self) -> None:
         self._hist = _History()
+        self._story = None
 
     def close(self) -> None:
         """Close a client this engine constructed. Injected clients are left open."""
@@ -170,39 +199,55 @@ class JevEditorialEngine:
 
     def decide(self, state: GameState) -> Decision:
         tree_a = _require_tree_a(state)
+        generated = generate_candidates(state)
+        tree_a = merge_into_tree_a(tree_a, generated)
         template = _template_from_state(state)
-        ask = _build_ask(state, tree_a, template)
+        ask = _build_ask(state, tree_a, template, generated)
         response = self._client_or_create().system_one(
             ask.payload,
             ask.questions,
             model=self.config.model,
         )
         judgment = _parse_judgment(response, ask, self.config.model)
-        policy = _resolve_policy(state, tree_a, judgment, self.config)
-        action, target, guard_reasons = self._apply_guards(state, policy, judgment)
+        editorial = self._compose(state, tree_a, judgment)
+        action, target, rule_codes, model_blocks = self._apply_guards(state, editorial, judgment)
+        self._remember_camera(state, action, target)
+        self._remember_story(state, tree_a, editorial, action, target)
 
         reasons = ["JEV_CHOICE"]
-        if policy.dual_story:
+        if editorial.dual_story:
             reasons.append("DUAL_STORY")
-        reasons.extend(guard_reasons)
+        if editorial.hold_story and action == "KEEP" and target == editorial.editorial_pov:
+            reasons.append("STORY_HOLD")
+        reasons.extend(rule_codes)
+        reasons.extend(model_blocks)
 
-        self._remember(state, action, target)
-
-        editorial_prob = judgment.probabilities.get(
-            policy.editorial_target, judgment.choice_confidence
-        )
-        confidence = min(1.0, max(0.0, float(editorial_prob)))
+        confidence = min(1.0, max(0.0, float(judgment.choice_confidence)))
+        story_id = self._story.current_story if self._story and self._story.committed else None
+        if state.story and story_id is None:
+            story_id = state.story.story_id
         return Decision(
             tick=state.tick,
             t_sec=state.t_sec,
             action=action,
             target_player_id=target,
-            candidate_events=_candidate_events(tree_a, judgment),
+            candidate_events=_candidate_events(tree_a, judgment, generated),
             reason_codes=_uniq(reasons),
             confidence=confidence,
-            story_id=state.story.story_id if state.story else None,
+            story_id=story_id,
             engine=self.name,
-            meta=_decision_meta(state, tree_a, judgment, policy),
+            meta=_decision_meta(
+                state,
+                tree_a,
+                judgment,
+                editorial,
+                action,
+                target,
+                rule_codes,
+                model_blocks,
+                self._story,
+                generated,
+            ),
         )
 
     def _client_or_create(self) -> Any:
@@ -234,32 +279,117 @@ class JevEditorialEngine:
         key = os.environ.get("TYPESAFE_API_KEY", "").strip()
         return key or None
 
+    def _compose(self, state: GameState, tree_a: Mapping[str, Any], judgment: _Judgment) -> _Editorial:
+        ranked = sorted(judgment.probabilities.items(), key=lambda kv: (-kv[1], kv[0]))
+        if not ranked:
+            raise JevEditorialError("Choice probabilities are empty.")
+        top1, p1 = ranked[0]
+        top2 = ranked[1][0] if len(ranked) > 1 else None
+        p2 = ranked[1][1] if top2 is not None else 0.0
+        gap = float(p1) - float(p2)
+        gap_limit = _meta_float(state, "dual_story_gap", self.config.dual_story_gap)
+        dual = top2 is not None and gap <= gap_limit + 1e-9
+
+        memory = self._story
+        if memory is not None and state.pov_is_live(memory.pov):
+            editorial_pov, alt, basis, upgrade, hold = self._from_memory(
+                state, tree_a, judgment, memory, top1, gap_limit, dual
+            )
+        else:
+            editorial_pov, alt, basis, upgrade, hold = self._fresh(
+                state, tree_a, top1, top2, dual
+            )
+
+        clutch_pov = _clutch_target(state)
+        return _Editorial(
+            desired=clutch_pov or editorial_pov,
+            editorial_pov=editorial_pov,
+            alt_pov=alt,
+            dual_story=dual or basis == "story_hold" and memory is not None and memory.alt_pov is not None,
+            basis=basis,
+            clutch=clutch_pov is not None,
+            top1=top1,
+            top2=top2,
+            gap=gap,
+            upgrade_fired=upgrade,
+            hold_story=hold,
+        )
+
+    def _fresh(
+        self,
+        state: GameState,
+        tree_a: Mapping[str, Any],
+        top1: str,
+        top2: str | None,
+        dual: bool,
+    ) -> tuple[str, str | None, str, str | None, bool]:
+        if dual and top2 is not None:
+            primary, basis = _shorter_contact(top1, top2, _contact_index(tree_a))
+            alt = top2 if primary == top1 else top1
+        else:
+            primary, basis, alt = top1, "choice", None
+        fired = _upgrade_reason(primary, alt, state, tree_a, self.config)
+        if fired and alt is not None:
+            return alt, primary, fired, fired, False
+        return primary, alt, basis, None, False
+
+    def _from_memory(
+        self,
+        state: GameState,
+        tree_a: Mapping[str, Any],
+        judgment: _Judgment,
+        memory: StoryMemory,
+        top1: str,
+        gap_limit: float,
+        dual: bool,
+    ) -> tuple[str, str | None, str, str | None, bool]:
+        del dual  # stickiness does not depend on this tick's band alone
+        primary = memory.pov
+        alt = memory.alt_pov
+        fired = _upgrade_reason(primary, alt, state, tree_a, self.config)
+        if fired and alt is not None:
+            return alt, primary, fired, fired, False
+        lead = judgment.probabilities.get(top1, 0.0) - judgment.probabilities.get(primary, 0.0)
+        if top1 != primary and lead > gap_limit:
+            return top1, primary, "choice_gap_breaks", "choice_gap_breaks", False
+        return primary, alt, "story_hold", None, True
+
     def _apply_guards(
         self,
         state: GameState,
-        policy: _Policy,
+        editorial: _Editorial,
         judgment: _Judgment,
-    ) -> tuple[str, str, list[str]]:
-        """Score, Noul, min dwell, ping-pong, trade window → KEEP or SWITCH."""
+    ) -> tuple[str, str, list[str], list[str]]:
+        """Legality first, then the score/noul of the specific target."""
         current = state.current_pov
-        target = policy.target
-        holder = state.player_by_id(current) if current else None
-        must_leave = current is None or (holder is not None and not holder.alive)
+        target = editorial.desired
 
-        if must_leave:
-            extra = ["CLUTCH"] if policy.clutch else ["JEV_NOUL"]
-            return "SWITCH", target, extra
+        if current is not None and not state.pov_is_live(current):
+            holder = state.player_by_id(current)
+            code = "DEAD_POV" if holder is not None and not holder.alive else "INVALID_POV"
+            if not state.pov_is_live(target):
+                alive = state.alive_players()
+                if alive:
+                    target = alive[0].id
+            return "SWITCH", target, [code], []
+
+        if current is None:
+            return "SWITCH", target, [], []
 
         if target == current:
-            return "KEEP", current, ["CLUTCH"] if policy.clutch else []
+            extra: list[str] = ["CLUTCH"] if editorial.clutch else []
+            return "KEEP", current, extra, []
 
-        blocks: list[str] = []
+        rule_codes: list[str] = []
+        model_blocks: list[str] = []
         if self._in_trade_window(state):
-            blocks.append("TRADE_WINDOW")
+            rule_codes.append("TRADE_WINDOW")
         if self._is_ping_pong(state, target):
-            blocks.extend(["SWITCH_COST", "PING_PONG"])
+            rule_codes.extend(["SWITCH_COST", "PING_PONG"])
 
-        if not policy.clutch:
+        if not editorial.clutch:
+            dest_score = float(judgment.scores.get(target, 0.0))
+            dest_noul = float(judgment.nouls.get(target, 0.0))
             score_floor = _meta_float(state, "score_switch_floor", self.config.score_switch_floor)
             noul_threshold = _meta_float(
                 state, "noul_switch_threshold", self.config.noul_switch_threshold
@@ -268,18 +398,19 @@ class JevEditorialEngine:
                 state, "noul_dwell_override", self.config.noul_dwell_override
             )
             min_dwell = int(state.meta.get("min_dwell_ticks", self.config.min_dwell_ticks))
-            if judgment.score < score_floor:
-                blocks.append("JEV_SCORE")
-            if judgment.noul < noul_threshold:
-                blocks.append("JEV_NOUL")
-            if self._dwell_ticks(state) < min_dwell and judgment.noul < dwell_override:
-                blocks.extend(["SWITCH_COST", "MIN_DWELL"])
+            if dest_score < score_floor:
+                model_blocks.append("JEV_SCORE")
+            if dest_noul < noul_threshold:
+                model_blocks.append("JEV_NOUL")
+            if self._dwell_ticks(state) < min_dwell and dest_noul < dwell_override:
+                rule_codes.extend(["SWITCH_COST", "MIN_DWELL"])
 
-        if blocks:
-            prefix = ["CLUTCH"] if policy.clutch else []
-            return "KEEP", current, prefix + blocks
-        extra = ["CLUTCH"] if policy.clutch else ["JEV_NOUL"]
-        return "SWITCH", target, extra
+        if editorial.clutch and not rule_codes:
+            return "SWITCH", target, ["CLUTCH"], []
+        if rule_codes or model_blocks:
+            prefix = ["CLUTCH"] if editorial.clutch else []
+            return "KEEP", current, prefix + rule_codes, [] if editorial.clutch else model_blocks
+        return "SWITCH", target, ["JEV_NOUL"], []
 
     def _dwell_ticks(self, state: GameState) -> int:
         start = self._hist.pov_started_tick
@@ -313,7 +444,7 @@ class JevEditorialEngine:
                 return True
         return False
 
-    def _remember(self, state: GameState, action: str, target: str) -> None:
+    def _remember_camera(self, state: GameState, action: str, target: str) -> None:
         current = state.current_pov
         if action == "SWITCH" and target != current:
             self._hist.last_switch_tick = state.tick
@@ -324,6 +455,134 @@ class JevEditorialEngine:
             self._hist.pov_started_tick = (
                 state.story.started_tick if state.story else state.tick
             )
+
+    def _remember_story(
+        self,
+        state: GameState,
+        tree_a: Mapping[str, Any],
+        editorial: _Editorial,
+        action: str,
+        target: str,
+    ) -> None:
+        """Commit only when the camera is actually on the chosen story."""
+        if target != editorial.desired:
+            return
+        if action == "KEEP" and target != state.current_pov:
+            return
+        self._story = _make_story(state, tree_a, editorial, self.config, self._story)
+
+
+def _make_story(
+    state: GameState,
+    tree_a: Mapping[str, Any],
+    editorial: _Editorial,
+    config: JevEditorialConfig,
+    previous: StoryMemory | None,
+) -> StoryMemory:
+    pov = editorial.desired
+    alt = editorial.editorial_pov if editorial.clutch and editorial.editorial_pov != pov else editorial.alt_pov
+    if alt == pov:
+        alt = editorial.alt_pov
+    line = _player_lines(tree_a).get(pov)
+    if editorial.clutch:
+        story_id = f"clutch:{pov}"
+        why = "clutch"
+    elif line:
+        story_id = f"line:{line}"
+        why = editorial.basis
+    else:
+        story_id = f"pov:{pov}"
+        why = editorial.basis
+    alt_line = _player_lines(tree_a).get(alt) if alt else None
+    alt_story = None
+    if alt:
+        alt_story = {
+            "pov": alt,
+            "line_id": alt_line,
+            "story_id": f"line:{alt_line}" if alt_line else f"pov:{alt}",
+        }
+    upgrades = _upgrade_specs(pov, alt, config)
+    fails = [item for item in upgrades if item["kind"] in {"primary_dead", "gunfire"}]
+    if alt:
+        waiting = (
+            f"watchlist {alt}: switch only on line overtake, gunfire, "
+            f"or a Choice lead beyond {config.dual_story_gap}"
+        )
+    else:
+        waiting = "no alternate story"
+    started = previous.started_tick if previous and previous.pov == pov else state.tick
+    return StoryMemory(
+        current_story=story_id,
+        pov=pov,
+        why=why,
+        waiting_for=waiting,
+        alt_story=alt_story,
+        upgrade_conditions=upgrades,
+        fail_conditions=fails,
+        next_recheck=state.tick + config.story_recheck_ticks,
+        started_tick=started,
+        committed=True,
+    )
+
+
+def _upgrade_specs(primary: str, alt: str | None, config: JevEditorialConfig) -> list[dict[str, Any]]:
+    specs = [{"kind": "primary_dead", "pov": primary}]
+    if not alt:
+        return specs
+    return [
+        {
+            "kind": "line_overtake",
+            "margin": config.line_overtake_margin,
+            "primary": primary,
+            "alt": alt,
+        },
+        {"kind": "gunfire", "alt": alt, "primary": primary},
+        {
+            "kind": "choice_gap_breaks",
+            "margin": config.dual_story_gap,
+            "primary": primary,
+            "alt": alt,
+        },
+        *specs,
+    ]
+
+
+def _upgrade_reason(
+    primary: str,
+    alt: str | None,
+    state: GameState,
+    tree_a: Mapping[str, Any],
+    config: JevEditorialConfig,
+) -> str | None:
+    if not state.pov_is_live(primary):
+        return "primary_dead"
+    if alt is None:
+        return None
+    alt_fire = _latest_event_tick(state, alt, GUNFIRE_EVENT_TYPES)
+    primary_fire = _latest_event_tick(state, primary, GUNFIRE_EVENT_TYPES)
+    if alt_fire is not None and (primary_fire is None or alt_fire > primary_fire):
+        return "gunfire"
+    if _line_overtake(primary, alt, tree_a, config.line_overtake_margin) == alt:
+        return "line_overtake"
+    return None
+
+
+def _latest_event_tick(state: GameState, player_id: str, types: frozenset[str]) -> int | None:
+    best: int | None = None
+    for ev in state.recent_events:
+        if ev.type not in types or ev.player_id != player_id:
+            continue
+        if best is None or ev.tick >= best:
+            best = ev.tick
+    return best
+
+
+def score_qid(player_id: str) -> str:
+    return f"B2_score__{player_id}"
+
+
+def noul_qid(player_id: str) -> str:
+    return f"B3_noul_to__{player_id}"
 
 
 def game_state_from_tree_a(
@@ -396,89 +655,90 @@ def _build_ask(
     state: GameState,
     tree_a: Mapping[str, Any],
     template: Mapping[str, Any] | None,
+    generated: list[GeneratedCandidate],
 ) -> _Ask:
     questions_spec = list((template or {}).get("questions") or [])
     by_primitive = {str(q.get("primitive")): q for q in questions_spec if isinstance(q, Mapping)}
     choice_q = by_primitive.get("Choice") or {}
     score_q = by_primitive.get("Score") or {}
-    noul_q = by_primitive.get("Noul") or {}
 
     candidates = _candidates(state, tree_a, template, choice_q)
+    if state.current_pov and state.current_pov not in candidates:
+        candidates.append(state.current_pov)
     if len(candidates) < 1:
         raise JevEditorialConfigError("Tree B Choice needs at least one candidate player.")
 
     blurbs = _player_blurbs(tree_a)
     criteria = _choice_criteria(candidates, choice_q.get("criteria"), blurbs)
     choice_id = str(choice_q.get("id") or Q_CHOICE)
-    score_id = str(score_q.get("id") or Q_SCORE)
-    noul_id = str(noul_q.get("id") or Q_NOUL)
-
     choice_instructions = str(choice_q.get("instructions") or DEFAULT_CHOICE_INSTRUCTIONS)
-    score_instructions = str(score_q.get("instructions") or DEFAULT_SCORE_INSTRUCTIONS)
-    noul_instructions = str(
-        noul_q.get("instructions")
-        or (
-            "Should the camera LEAVE the current POV "
-            f"({state.current_pov or 'none'}) now to chase a better story? "
-            "Yes means switch is justified."
-        )
-    )
-    if state.current_pov and state.current_pov not in noul_instructions:
-        noul_instructions = f"{noul_instructions}\nCurrent POV is {state.current_pov}."
-
     score_levels = _score_levels(score_q.get("levels"), score_q.get("criteria"))
+
     questions: dict[str, dict[str, Any]] = {
         choice_id: {
             "type": "choice",
             "instructions": choice_instructions,
             "criteria": criteria,
-        },
-        score_id: {
-            "type": "score",
-            "instructions": score_instructions,
-            "criteria": score_levels,
-        },
-        noul_id: {
-            "type": "noul",
-            "instructions": noul_instructions,
-        },
+        }
     }
-    noul_criteria = noul_q.get("criteria")
-    if isinstance(noul_criteria, Mapping):
-        questions[noul_id]["criteria"] = dict(noul_criteria)
+    score_ids: dict[str, str] = {}
+    for pid in candidates:
+        qid = score_qid(pid)
+        score_ids[pid] = qid
+        questions[qid] = {
+            "type": "score",
+            "instructions": (
+                f"Spectator value of FOLLOWING {pid} right now, with the camera held on {pid}. "
+                "Judge only this player."
+            ),
+            "criteria": list(score_levels),
+        }
+    noul_ids: dict[str, str] = {}
+    current = state.current_pov
+    if current:
+        for pid in candidates:
+            if pid == current:
+                continue
+            qid = noul_qid(pid)
+            noul_ids[pid] = qid
+            questions[qid] = {
+                "type": "noul",
+                "instructions": (
+                    f"Should the camera LEAVE {current} now to follow {pid}? "
+                    "Yes means this specific switch is justified. Do not compare other players."
+                ),
+            }
 
-    policy_text = None
-    if template is not None:
-        policy_text = template.get("dual_story_policy")
     payload: dict[str, Any] = {
-        "current_pov": state.current_pov,
+        "current_pov": current,
         "tick": state.tick,
         "t_sec": state.t_sec,
         "map": state.map,
         "round": state.round,
         "phase": state.phase,
         "tree_a": dict(tree_a),
+        "generated_candidates": [item.as_dict() for item in generated],
         "recent_events": [
             {"tick": ev.tick, "type": ev.type, "player_id": ev.player_id}
             for ev in state.recent_events[-8:]
         ],
-        "dual_story_policy": policy_text or DEFAULT_DUAL_STORY_POLICY,
+        "question_binding": (
+            "Questions are independent. Each Score and Noul names exactly one player "
+            "and does not see the Choice answer."
+        ),
     }
     return _Ask(
         payload=payload,
         questions=questions,
         choice_id=choice_id,
-        score_id=score_id,
-        noul_id=noul_id,
+        score_ids=score_ids,
+        noul_ids=noul_ids,
         candidates=candidates,
     )
 
 
 def _parse_judgment(response: Any, ask: _Ask, fallback_model: str) -> _Judgment:
     choice_ans = _lookup_answer(response, ask.choice_id, "choices", "choice")
-    score_ans = _lookup_answer(response, ask.score_id, "scores", "score")
-    noul_ans = _lookup_answer(response, ask.noul_id, "nouls", "noul")
-
     probabilities = _float_map(_field(choice_ans, "probabilities"))
     choice = _field(choice_ans, "choice")
     if not choice:
@@ -489,123 +749,134 @@ def _parse_judgment(response: Any, ask: _Ask, fallback_model: str) -> _Judgment:
     if choice not in probabilities:
         probabilities[choice] = 1.0 if not probabilities else probabilities.get(choice, 0.0)
 
-    score = _field(score_ans, "score")
-    noul = _field(noul_ans, "noul")
-    if score is None or noul is None:
-        raise JevEditorialError("TypeSafe response is missing Score.score or Noul.noul.")
+    scores: dict[str, float] = {}
+    score_confidence: dict[str, float] = {}
+    for pid, qid in ask.score_ids.items():
+        ans = _lookup_answer(response, qid, "scores", "score")
+        raw_score = _field(ans, "score")
+        if raw_score is None:
+            raise JevEditorialError(f"Score answer {qid!r} has no score.")
+        scores[pid] = float(raw_score)
+        score_confidence[pid] = float(_field(ans, "confidence") or 0.0)
+
+    nouls: dict[str, float] = {}
+    for pid, qid in ask.noul_ids.items():
+        ans = _lookup_answer(response, qid, "nouls", "noul")
+        raw_noul = _field(ans, "noul")
+        if raw_noul is None:
+            raise JevEditorialError(f"Noul answer {qid!r} has no noul.")
+        nouls[pid] = float(raw_noul)
 
     model = _field(response, "model") or fallback_model
     return _Judgment(
         choice=choice,
         choice_confidence=float(_field(choice_ans, "confidence") or 0.0),
         probabilities=probabilities,
-        score=float(score),
-        score_confidence=float(_field(score_ans, "confidence") or 0.0),
-        noul=float(noul),
+        scores=scores,
+        score_confidence=score_confidence,
+        nouls=nouls,
         model=str(model),
     )
-
-
-def _resolve_policy(
-    state: GameState,
-    tree_a: Mapping[str, Any],
-    judgment: _Judgment,
-    config: JevEditorialConfig,
-) -> _Policy:
-    ranked = sorted(judgment.probabilities.items(), key=lambda kv: (-kv[1], kv[0]))
-    if not ranked:
-        raise JevEditorialError("Choice probabilities are empty.")
-    top1, p1 = ranked[0]
-    top2 = ranked[1][0] if len(ranked) > 1 else None
-    p2 = ranked[1][1] if len(ranked) > 1 else 0.0
-    gap = float(p1) - float(p2)
-    gap_limit = _meta_float(state, "dual_story_gap", config.dual_story_gap)
-
-    if top2 is None or gap > gap_limit:
-        editorial = top1
-        policy = _Policy(
-            target=editorial,
-            dual_story=False,
-            watchlist=[],
-            basis="choice",
-            editorial_target=editorial,
-            top1=top1,
-            top2=top2,
-            gap=gap,
-        )
-    else:
-        contacts = _contact_index(tree_a)
-        chosen, basis = _shorter_contact(top1, top2, contacts)
-        other = top2 if chosen == top1 else top1
-        margin = _meta_float(state, "line_overtake_margin", config.line_overtake_margin)
-        overtaken = _line_overtake(chosen, other, tree_a, margin)
-        if overtaken != chosen:
-            chosen = overtaken
-            basis = "line_overtake"
-            other = top2 if chosen == top1 else top1
-        fired = _gunfire_player(state, {top1, top2})
-        if fired is not None:
-            chosen = fired
-            basis = "gunfire"
-            other = top2 if chosen == top1 else top1
-        policy = _Policy(
-            target=chosen,
-            dual_story=True,
-            watchlist=[other],
-            basis=basis,
-            editorial_target=chosen,
-            top1=top1,
-            top2=top2,
-            gap=gap,
-        )
-
-    clutch = _clutch_target(state)
-    if clutch is not None:
-        policy.target = clutch
-        policy.clutch = True
-    return policy
 
 
 def _decision_meta(
     state: GameState,
     tree_a: Mapping[str, Any],
     judgment: _Judgment,
-    policy: _Policy,
+    editorial: _Editorial,
+    action: str,
+    target: str,
+    rule_codes: list[str],
+    model_blocks: list[str],
+    story: StoryMemory | None,
+    generated: list[GeneratedCandidate],
 ) -> dict[str, Any]:
-    lines = []
-    for line in tree_a.get("lines") or []:
-        if not isinstance(line, Mapping) or "line_id" not in line:
-            continue
-        lines.append(
-            {
-                "line_id": line.get("line_id"),
-                "p_first_contact": line.get("p_first_contact"),
-            }
-        )
+    selected = editorial.desired
+    rule_set = set(rule_codes)
     return {
-        "model": judgment.model,
-        "choice": judgment.choice,
-        "choice_confidence": judgment.choice_confidence,
-        "probabilities": dict(judgment.probabilities),
-        "score": judgment.score,
-        "score_confidence": judgment.score_confidence,
-        "noul": judgment.noul,
-        "dual_story": policy.dual_story,
-        "dual_story_basis": policy.basis,
-        "clutch": policy.clutch,
-        "watchlist": list(policy.watchlist),
-        "policy_target": policy.target,
-        "editorial_target": policy.editorial_target,
-        "top1": policy.top1,
-        "top2": policy.top2,
-        "top2_gap": policy.gap,
+        "rule_priority": {
+            "clutch": editorial.clutch,
+            "dead_pov": "DEAD_POV" in rule_set,
+            "invalid_pov": "INVALID_POV" in rule_set,
+            "trade_window": "TRADE_WINDOW" in rule_set,
+            "min_dwell": "MIN_DWELL" in rule_set,
+            "ping_pong": "PING_PONG" in rule_set,
+            "codes": list(rule_codes),
+        },
+        "model_distributions": {
+            "model": judgment.model,
+            "choice": judgment.choice,
+            "choice_confidence": judgment.choice_confidence,
+            "probabilities": dict(judgment.probabilities),
+            "scores": {
+                pid: {
+                    "score": judgment.scores.get(pid),
+                    "confidence": judgment.score_confidence.get(pid, 0.0),
+                }
+                for pid in judgment.scores
+            },
+            "nouls": dict(judgment.nouls),
+            "editorial_pov": editorial.editorial_pov,
+            "top1": editorial.top1,
+            "top2": editorial.top2,
+            "top2_gap": editorial.gap,
+        },
+        "spectator_score": {
+            "by_player": dict(judgment.scores),
+            "current_pov": judgment.scores.get(state.current_pov) if state.current_pov else None,
+            "selected_target": selected,
+            "selected_score": judgment.scores.get(selected),
+        },
+        "final_action": {
+            "action": action,
+            "target": target,
+            "desired_target": editorial.desired,
+            "blocked_by": [*rule_codes, *model_blocks],
+        },
+        "story": story.as_dict() if story else _pending_story(editorial),
+        "dual_story": editorial.dual_story,
+        "dual_story_basis": editorial.basis,
+        "watchlist": _watchlist(editorial),
+        "upgrade_fired": editorial.upgrade_fired,
         "t_contact_s": _contact_index(tree_a),
-        "lines": lines,
+        "generated_candidates": [item.as_dict() for item in generated],
         "current_pov": state.current_pov,
     }
 
 
-def _candidate_events(tree_a: Mapping[str, Any], judgment: _Judgment) -> list[CandidateEvent]:
+def _pending_story(editorial: _Editorial) -> dict[str, Any]:
+    return {
+        "current_story": None,
+        "pov": None,
+        "why": editorial.basis,
+        "waiting_for": "camera has not committed; legality blocked the cut",
+        "alt_story": {"pov": editorial.alt_pov} if editorial.alt_pov else None,
+        "upgrade_conditions": [],
+        "fail_conditions": [],
+        "next_recheck": None,
+        "started_tick": None,
+        "committed": False,
+        "pending_pov": editorial.editorial_pov,
+    }
+
+
+def _watchlist(editorial: _Editorial) -> list[dict[str, Any]]:
+    if not editorial.alt_pov:
+        return []
+    return [
+        {
+            "pov": editorial.alt_pov,
+            "upgrade_conditions": ["line_overtake", "gunfire", "choice_gap_breaks"],
+            "fail_conditions": ["primary_dead", "gunfire"],
+        }
+    ]
+
+
+def _candidate_events(
+    tree_a: Mapping[str, Any],
+    judgment: _Judgment,
+    generated: list[GeneratedCandidate],
+) -> list[CandidateEvent]:
     events: list[CandidateEvent] = []
     for player_id, prob in sorted(judgment.probabilities.items(), key=lambda kv: -kv[1]):
         events.append(CandidateEvent(type="jev_choice", score=float(prob), player_id=player_id))
@@ -619,7 +890,7 @@ def _candidate_events(tree_a: Mapping[str, Any], judgment: _Judgment) -> list[Ca
                 player_id=raw.get("player_id"),
             )
         )
-    return events
+    return merge_candidate_events(events, generated)
 
 
 def _candidates(
@@ -705,12 +976,7 @@ def _shorter_contact(
     return top1, "choice"
 
 
-def _line_overtake(
-    chosen: str,
-    other: str,
-    tree_a: Mapping[str, Any],
-    margin: float,
-) -> str:
+def _line_overtake(chosen: str, other: str, tree_a: Mapping[str, Any], margin: float) -> str:
     line_of = _player_lines(tree_a)
     p_line = _line_probabilities(tree_a)
     chosen_line = line_of.get(chosen)
@@ -724,18 +990,6 @@ def _line_overtake(
     if p_other >= p_chosen + margin:
         return other
     return chosen
-
-
-def _gunfire_player(state: GameState, candidates: set[str]) -> str | None:
-    best: str | None = None
-    best_tick = -1
-    for ev in state.recent_events:
-        if ev.type not in GUNFIRE_EVENT_TYPES or ev.player_id not in candidates:
-            continue
-        if ev.tick >= best_tick:
-            best = ev.player_id
-            best_tick = ev.tick
-    return best
 
 
 def _clutch_target(state: GameState) -> str | None:
@@ -927,10 +1181,12 @@ def main(argv: list[str] | None = None) -> int:
 
     print(decision.model_dump_json(indent=2))
     meta = decision.meta
+    distributions = meta.get("model_distributions") or {}
     print(
         f"{decision.action} → {decision.target_player_id}  "
-        f"choice={meta.get('choice')}  score={meta.get('score')}  "
-        f"noul={meta.get('noul')}  dual_story={meta.get('dual_story')}  "
+        f"choice={distributions.get('choice')}  "
+        f"score={(meta.get('spectator_score') or {}).get('selected_score')}  "
+        f"dual_story={meta.get('dual_story')}  "
         f"reasons={','.join(decision.reason_codes)}",
         file=sys.stderr,
     )

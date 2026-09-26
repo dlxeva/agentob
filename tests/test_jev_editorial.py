@@ -46,25 +46,35 @@ class FakeClient:
         self._i += 1
         probabilities = dict(spec["probabilities"])
         choice = max(probabilities, key=probabilities.get)
-        return SimpleNamespace(
-            model=kwargs.get("model") or DEFAULT_MODEL,
-            choices={
-                "B1_pov_choice": SimpleNamespace(
+        choices = {}
+        scores = {}
+        nouls = {}
+        for qid, question in questions.items():
+            kind = question.get("type")
+            if kind == "choice":
+                choices[qid] = SimpleNamespace(
                     choice=choice,
                     confidence=spec.get("confidence", 0.62),
                     probabilities=probabilities,
                 )
-            },
-            scores={
-                "B2_spectator_value": SimpleNamespace(
-                    score=spec.get("score", SMOKE_SCORE),
+            elif kind == "score":
+                pid = qid.split("__", 1)[-1]
+                per = spec.get("scores") or {}
+                scores[qid] = SimpleNamespace(
+                    score=per.get(pid, spec.get("score", SMOKE_SCORE)),
                     confidence=0.8,
                     probabilities={},
+                    legend={},
                 )
-            },
-            nouls={
-                "B3_switch_from_current": SimpleNamespace(noul=spec.get("noul", SMOKE_NOUL))
-            },
+            elif kind == "noul":
+                pid = qid.split("__", 1)[-1]
+                per = spec.get("nouls") or {}
+                nouls[qid] = SimpleNamespace(noul=per.get(pid, spec.get("noul", SMOKE_NOUL)))
+        return SimpleNamespace(
+            model=kwargs.get("model") or DEFAULT_MODEL,
+            choices=choices,
+            scores=scores,
+            nouls=nouls,
         )
 
 
@@ -125,17 +135,28 @@ def test_dual_story_switches_to_shorter_contact(monkeypatch):
     assert decision.engine == "jev"
     for code in ("JEV_CHOICE", "DUAL_STORY", "JEV_NOUL"):
         assert code in decision.reason_codes
-    assert decision.meta["choice"] == "malbsMd"
-    assert decision.meta["probabilities"]["malbsMd"] == pytest.approx(0.56)
-    assert decision.meta["probabilities"]["JT"] == pytest.approx(0.43)
-    assert decision.meta["score"] == pytest.approx(SMOKE_SCORE)
-    assert decision.meta["noul"] == pytest.approx(SMOKE_NOUL)
+    distributions = decision.meta["model_distributions"]
+    assert distributions["choice"] == "malbsMd"
+    assert distributions["probabilities"]["malbsMd"] == pytest.approx(0.56)
+    assert distributions["probabilities"]["JT"] == pytest.approx(0.43)
+    assert distributions["nouls"]["JT"] == pytest.approx(SMOKE_NOUL)
+    assert distributions["choice_confidence"] == pytest.approx(0.62)
+    assert decision.confidence == pytest.approx(0.62)
+    assert decision.meta["spectator_score"]["selected_target"] == "JT"
+    assert decision.meta["spectator_score"]["selected_score"] == pytest.approx(SMOKE_SCORE)
+    assert decision.confidence != decision.meta["spectator_score"]["selected_score"]
+    assert decision.meta["final_action"]["action"] == "SWITCH"
+    assert decision.meta["final_action"]["target"] == "JT"
+    assert decision.meta["rule_priority"]["min_dwell"] is False
     assert decision.meta["dual_story"] is True
     assert decision.meta["dual_story_basis"] == "shorter_t_contact"
-    assert decision.meta["editorial_target"] == "JT"
-    assert decision.meta["watchlist"] == ["malbsMd"]
-    assert decision.meta["model"] == DEFAULT_MODEL
-    assert 0.0 <= decision.confidence <= 1.0
+    assert distributions["editorial_pov"] == "JT"
+    assert decision.meta["watchlist"][0]["pov"] == "malbsMd"
+    assert "line_overtake" in decision.meta["watchlist"][0]["upgrade_conditions"]
+    assert decision.meta["story"]["committed"] is True
+    assert decision.meta["story"]["pov"] == "JT"
+    assert decision.meta["story"]["alt_story"]["pov"] == "malbsMd"
+    assert decision.meta["model_distributions"]["model"] == DEFAULT_MODEL
 
     call = client.calls[0]
     assert call["model"] == DEFAULT_MODEL
@@ -143,35 +164,46 @@ def test_dual_story_switches_to_shorter_contact(monkeypatch):
     assert questions["B1_pov_choice"]["type"] == "choice"
     assert list(questions["B1_pov_choice"]["criteria"]) == ["malbsMd", "JT", "NAF", "Grim"]
     assert "t_contact_s=5.0" in questions["B1_pov_choice"]["criteria"]["JT"]
-    assert questions["B2_spectator_value"]["type"] == "score"
-    assert questions["B2_spectator_value"]["criteria"][0].startswith("Quiet")
-    assert questions["B3_switch_from_current"]["type"] == "noul"
-    assert "Grim" in questions["B3_switch_from_current"]["instructions"]
+    assert "B2_spectator_value" not in questions
+    assert "B3_switch_from_current" not in questions
+    for pid in ("malbsMd", "JT", "NAF", "Grim"):
+        score_q = questions[f"B2_score__{pid}"]
+        assert score_q["type"] == "score"
+        assert pid in score_q["instructions"]
+        assert score_q["criteria"][0].startswith("Quiet")
+    assert "B3_noul_to__Grim" not in questions
+    jt_noul = questions["B3_noul_to__JT"]["instructions"]
+    assert "LEAVE Grim" in jt_noul
+    assert "follow JT" in jt_noul
+    assert "malbsMd" not in jt_noul
     assert call["state"]["tree_a"]["match_id"] == "liquid-vs-nrg-m2-mirage"
+    assert "does not see the Choice" in call["state"]["question_binding"]
     assert any(ev.type == "jev_choice" and ev.player_id == "JT" for ev in decision.candidate_events)
 
 
 def test_low_noul_keeps_current_pov():
     class DictClient:
         def system_one(self, state, questions, **kwargs):
-            return {
-                "model": DEFAULT_MODEL,
-                "answers": {
-                    "B1_pov_choice": {
+            answers = {}
+            for qid, question in questions.items():
+                if question["type"] == "choice":
+                    answers[qid] = {
                         "type": "choice",
                         "choice": "malbsMd",
                         "confidence": 0.4,
                         "probabilities": dict(SMOKE_PROBS),
-                    },
-                    "B2_spectator_value": {
+                    }
+                elif question["type"] == "score":
+                    answers[qid] = {
                         "type": "score",
                         "score": SMOKE_SCORE,
                         "confidence": 0.5,
-                        "probabilities": {"0": 0.1, "1": 0.3, "2": 0.6},
-                    },
-                    "B3_switch_from_current": {"type": "noul", "noul": 0.2},
-                },
-            }
+                        "probabilities": {},
+                        "legend": {},
+                    }
+                elif question["type"] == "noul":
+                    answers[qid] = {"type": "noul", "noul": 0.2}
+            return {"model": DEFAULT_MODEL, "answers": answers}
 
     engine = JevEditorialEngine(client=DictClient())
     decision = engine.decide(_r1_state(pov_started_tick=0))
@@ -180,8 +212,10 @@ def test_low_noul_keeps_current_pov():
     assert "JEV_NOUL" in decision.reason_codes
     assert "MIN_DWELL" not in decision.reason_codes
     assert "DUAL_STORY" in decision.reason_codes
-    assert decision.meta["editorial_target"] == "JT"
-    assert decision.meta["noul"] == pytest.approx(0.2)
+    assert decision.meta["model_distributions"]["editorial_pov"] == "JT"
+    assert decision.meta["model_distributions"]["nouls"]["JT"] == pytest.approx(0.2)
+    assert decision.meta["story"]["committed"] is False
+    assert decision.confidence == pytest.approx(0.4)
 
 
 def test_min_dwell_keeps_even_when_noul_is_high():
@@ -194,8 +228,10 @@ def test_min_dwell_keeps_even_when_noul_is_high():
     assert "MIN_DWELL" in decision.reason_codes
     assert "SWITCH_COST" in decision.reason_codes
     assert "JEV_NOUL" not in decision.reason_codes
-    assert decision.meta["noul"] == pytest.approx(SMOKE_NOUL)
-    assert decision.meta["editorial_target"] == "JT"
+    assert decision.meta["model_distributions"]["nouls"]["JT"] == pytest.approx(SMOKE_NOUL)
+    assert decision.meta["model_distributions"]["editorial_pov"] == "JT"
+    assert "MIN_DWELL" in decision.meta["rule_priority"]["codes"]
+    assert decision.meta["final_action"]["desired_target"] == "JT"
 
 
 def test_low_score_suppresses_switch():
@@ -217,6 +253,7 @@ def test_clear_choice_winner_skips_dual_story():
     assert "DUAL_STORY" not in decision.reason_codes
     assert decision.meta["dual_story"] is False
     assert decision.meta["dual_story_basis"] == "choice"
+    assert decision.meta["watchlist"] == []
 
 
 def test_line_overtake_prefers_hotter_line_inside_dual_story():
@@ -233,7 +270,7 @@ def test_line_overtake_prefers_hotter_line_inside_dual_story():
     assert decision.target_player_id == "malbsMd"
     assert decision.meta["dual_story"] is True
     assert decision.meta["dual_story_basis"] == "line_overtake"
-    assert decision.meta["watchlist"] == ["JT"]
+    assert decision.meta["watchlist"][0]["pov"] == "JT"
 
 
 def test_gunfire_breaks_the_shorter_contact_default():
@@ -259,9 +296,9 @@ def test_clutch_overrides_noul_and_dwell():
     assert decision.target_player_id == "malbsMd"
     assert "CLUTCH" in decision.reason_codes
     assert "MIN_DWELL" not in decision.reason_codes
-    assert decision.meta["clutch"] is True
-    assert decision.meta["editorial_target"] == "JT"
-    assert decision.meta["policy_target"] == "malbsMd"
+    assert decision.meta["rule_priority"]["clutch"] is True
+    assert decision.meta["final_action"]["target"] == "malbsMd"
+    assert decision.meta["story"]["why"] == "clutch"
 
 
 def test_trade_window_and_ping_pong_flag_keep():
@@ -311,6 +348,50 @@ def test_ping_pong_history_blocks_return_switch():
     d4 = engine.decide(third)
     assert d4.action == "SWITCH"
     assert d4.target_player_id == "JT"
+
+
+def test_dual_story_does_not_alternate_inside_the_band():
+    """Close probabilities must not bounce the camera off the committed story."""
+    flipped = {"malbsMd": 0.52, "JT": 0.48, "NAF": 0.0, "Grim": 0.0}
+    engine = JevEditorialEngine(
+        client=FakeClient(
+            [
+                _smoke_spec(),
+                _smoke_spec(probabilities=flipped, nouls={"malbsMd": 0.99, "JT": 0.99, "NAF": 0.99}),
+            ]
+        )
+    )
+    first = engine.decide(_r1_state(pov_started_tick=0))
+    assert first.action == "SWITCH"
+    assert first.target_player_id == "JT"
+
+    second_state = _r1_state(current_pov="JT", pov_started_tick=0)
+    second_state.tick = first.tick + 32
+    second = engine.decide(second_state)
+    assert second.action == "KEEP"
+    assert second.target_player_id == "JT"
+    assert "STORY_HOLD" in second.reason_codes
+    assert "PING_PONG" not in second.reason_codes
+    assert second.meta["story"]["pov"] == "JT"
+    assert second.meta["story"]["alt_story"]["pov"] == "malbsMd"
+    assert second.meta["watchlist"][0]["pov"] == "malbsMd"
+    assert "next_recheck" in second.meta["story"]
+
+
+def test_dead_pov_ignores_dwell_and_low_noul():
+    engine = JevEditorialEngine(client=FakeClient(_smoke_spec(noul=0.1, score=0.2)))
+    state = _r1_state(pov_started_tick=0)
+    state.meta["pov_started_tick"] = state.tick
+    state.meta["trade_window"] = True
+    grim = state.player_by_id("Grim")
+    assert grim is not None
+    grim.alive = False
+    decision = engine.decide(state)
+    assert decision.action == "SWITCH"
+    assert decision.target_player_id != "Grim"
+    assert "DEAD_POV" in decision.reason_codes
+    assert "MIN_DWELL" not in decision.reason_codes
+    assert "TRADE_WINDOW" not in decision.reason_codes
 
 
 def test_missing_tree_a_does_not_call_client():

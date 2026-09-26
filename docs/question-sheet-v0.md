@@ -147,3 +147,14 @@ Choice malbsMd 0.56 vs JT 0.43（dual_story）；Score ~1.56；Noul(切离 Grim)
 
 `decision-unit-seeds.md` 里的 DU-01～10 继续当 **规则层回归测试**。  
 本问题单是 **Jev/预测层的提问契约**。两者并存：规则保底，Jev 做难例与提前量。
+
+---
+
+## 9. 实现注记（问题独立）
+
+TypeSafe 在同一次请求里独立回答每道题，Score / Noul 看不到 Choice。因此：
+
+- B2 按候选人各问一次「跟住此人的观赏价值」，至少覆盖当前 POV 与 Choice 前两名。
+- B3 按切镜目标各问一次「离开当前 POV 去跟此人吗」。
+- 双故事不每 tick 对切：主线承诺 + watchlist，只有写明的升级/失败条件才换故事。
+- `Decision.confidence` 不是观赏分，也不是规则分。

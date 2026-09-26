@@ -55,6 +55,7 @@
           "yaw": { "type": "number" },
           "weapon": { "type": ["string", "null"] },
           "has_defuser": { "type": "boolean" },
+          "is_defusing": { "type": "boolean" },
           "flash_duration": { "type": "number" },
           "money": { "type": "integer" },
           "inventory": { "type": "array", "items": { "type": "string" } },

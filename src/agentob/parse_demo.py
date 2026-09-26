@@ -147,6 +147,7 @@ def parse_demo(
         "active_weapon_name",
         "is_alive",
         "has_defuser",
+        "is_defusing",
         "flash_duration",
         "balance",
     ]
