@@ -195,4 +195,6 @@ TypeSafe 在同一次请求里独立回答每道题，Score / Noul 看不到 Cho
 
 ## 12. 镜头优先级梯子
 
-镜头决策优先级见 [`ob-priority-ladder-v0.md`](ob-priority-ladder-v0.md)。新增 DU 项必须明确引用 P0、P1 或 P2，避免把未归类的经验直接写进代码。
+镜头决策优先级见 [`ob-priority-ladder-v0.md`](ob-priority-ladder-v0.md)（Event→POV→KEEP/SWITCH；P0 高价值事件/决胜权，非纯击杀密度）。
+
+新经验必须说明如何提升北极星，并进入现有 taxonomy。无法归类但有明确证据的新模式：先新增 Decision Unit / 修订梯子，再进代码。
