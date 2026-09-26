@@ -24,6 +24,7 @@ jev = ["typesafe-sdk"]
 agentob-harness = "agentob.harness:main"
 agentob-parse = "agentob.parse_demo:main"
 agentob-jev-smoke = "agentob.jev_smoke:main"
+agentob-r1-compare = "agentob.r1_compare:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

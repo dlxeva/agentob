@@ -125,10 +125,14 @@ class RuleBaselineEngine:
         current_score = self._current_story_score(state)
 
         # --- DU-08 Switch cost / min dwell + ping-pong ---
+        # `desired` is the target before guards. The returned target may be
+        # the current POV when a guard blocks the cut.
+        desired = preferred
         action, preferred, switch_reasons = self._apply_switch_guards(
             state, preferred, preferred_score, current_score
         )
         reasons.extend(switch_reasons)
+        suggested_action = "KEEP" if current is not None and desired == current else "SWITCH"
 
         # Deduplicate reason codes preserving order
         seen: set[str] = set()
@@ -164,6 +168,13 @@ class RuleBaselineEngine:
             story_id=story_id,
             meta={
                 "generated_candidates": [item.as_dict() for item in generated],
+                "suggested_action": {"action": suggested_action, "target": desired},
+                "final_action": {
+                    "action": action,
+                    "target": preferred,
+                    "desired_target": desired,
+                    "blocked_by": list(switch_reasons),
+                },
                 "switch_guard": {
                     "version": SWITCH_GUARD_VERSION,
                     "min_dwell_ticks": int(

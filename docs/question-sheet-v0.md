@@ -129,7 +129,7 @@ Jev 负责「软判断」；规则负责「别犯蠢」。
 1. **本文档入库**（本文件）  
 2. 把 R1 树 A 快照落成 JSON schema（`schemas/tree_a_snapshot.schema.json` + 一份 R1 fixture）  
 3. Harness 增加 `JevEditorial` 引擎插件：只在触发器时刻调用；输出写入 `decisions.jsonl` 的 `engine=jev` 字段  
-4. 同一 R1 时间轴做对照：RuleBaseline | Jev |（GOTV chase 以后再加）。口径见第 10 节，这条还不能跑  
+4. 同一 R1 时间轴做对照：RuleBaseline | Jev |（GOTV chase 以后再加）。口径见第 10 节。跑法见 `docs/r1-compare.md`  
 5. 用对照结果改问题措辞与 dual_story 阈值，再扩到非手枪/非整图  
 
 ---
@@ -179,9 +179,13 @@ TypeSafe 在同一次请求里独立回答每道题，Score / Noul 看不到 Cho
 
 各臂自己演化、互不拷贝：`current_pov`、故事、watchlist。下一拍的镜头只能来自该臂自己的上一条决策。世界状态要先复制，再写入该臂的 `current_pov`。
 
-Harness 的 parquet 路径现在只跑一个引擎，也不会按 tick 挂上树 A。设计写在 `src/agentob/harness.py` 模块说明里。这条对照还不能跑。
+单引擎的 parquet 路径仍在 `harness.py`，一次只跑一个引擎。R1 对照是另一条命令：`python -m agentob.r1_compare`。它在每个决策 tick 上先取 `StateBuilder.at(T)`，再用 `build_tree_a` 和 `generate_candidates` 做成共享世界，然后把复制品分别交给 Rule 和 Jev。树 A 只用这一份 ≤T 快照，不读 T 之后的 tick 或事件。
 
-日志分开记 Jev 的建议动作（守卫之前）和守卫放行后的最终动作，这样能看出是模型想切、还是守卫把切镜拦下了。
+各臂的下一次 `current_pov` 只来自自己的最终动作。Jev 的 watchlist 留在 Jev 引擎里。
+
+日志分开记建议动作（守卫之前）和最终动作（守卫之后）。Rule 和 Jev 都写。对照表 `compare.md` 把分歧标成 state / candidate / value / timing / hold / latency。
+
+没有 `TYPESAFE_API_KEY` 时不要发实况请求。`--jev-mode auto` 会跳过 Jev，仍写出 Rule 日志，并在 `compare.md` 里给出本机实况命令。`--jev-mode mock` 或 `--jev-recorded` 用来在没有密钥时把链条跑通；mock 不是效果报告。
 
 ## 11. 合并门槛
 
