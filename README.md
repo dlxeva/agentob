@@ -29,7 +29,7 @@ cd /workspace/agentob
 pytest -q
 ```
 
-覆盖：因果断言（未来事件不可见）、DU-01/02/03/04/08/10、Passthrough sanity。
+覆盖：因果断言（未来事件不可见）、DU-01/02/03/04/08/10、Passthrough sanity、JevEditorial（mock，不需要 `TYPESAFE_API_KEY`）。
 
 ## Harness（fixtures → timeline）
 
@@ -40,6 +40,35 @@ agentob-harness --engine rule --fixtures tests/fixtures
 ```
 
 输出：`data/derived/decisions.jsonl` 与 `decisions_timeline.txt`。
+
+引擎选择：`--engine rule`（默认）、`passthrough`、`jev`。
+
+## JevEditorial（树 A → 树 B）
+
+树 A 回答「接下来世界会怎样」，把证据放进 `GameState.meta["tree_a"]`。树 B 是导播。TypeSafe 同一次请求里的题目彼此独立，所以 `JevEditorialEngine`（`--engine jev`）把对象写进题干，而不是让 Score/Noul 去读 Choice：
+
+1. **Choice**：哪个候选 POV 现在最好。
+2. **Score**：跟住某一个具体选手值不值得看（当前 POV 和每个候选人都问一遍，因此一定盖住 Choice 的前两名）。
+3. **Noul**：要不要从当前 POV 切到某一个具体目标（例如离开 Grim 去跟 JT）。
+
+代码再合成 KEEP/SWITCH。最短停留、击杀补枪窗、乒乓来回可以拦住切镜；当前 POV 已经死亡或无效时，这些守卫不能把镜头留在尸体上。1vX 仍由规则层跟少人方（`CLUTCH`）。
+
+前两名 Choice 概率差在 0.15 以内时记 `DUAL_STORY`：镜头承诺一条主线（默认接触时钟更短的那条），另一条进 `watchlist`，并写明升级条件（对线接触概率反超、那一侧交火、或 Choice 领先超过 0.15）。概率只是来回晃、条件没满足时，不每 tick 对切。
+
+`Decision.confidence` 只保留 Choice 模型自己的置信度。规则优先级、概率分布、观赏 Score 分开放。Jev 的建议动作（守卫之前）和守卫放行后的最终动作也分开记在 `Decision.meta`。发给模型的树 A 会丢掉分析备注，以及 tick 晚于 T 的 notes / evidence / summary / 事件；`tick: null` 不会进请求。
+
+契约：`docs/question-sheet-v0.md`。第一回合样例：`data/fixtures/liquid-nrg-mirage-r1/`。
+
+没有 `TYPESAFE_API_KEY` 时引擎直接报错，不会访问网络。单元测试注入假客户端。实况调用需要可选依赖，密钥只放环境变量，不要写进仓库：
+
+```bash
+pip install -e ".[jev]"
+export TYPESAFE_API_KEY=...   # 仅本机
+python -m agentob.jev_smoke
+# 或 agentob-jev-smoke
+```
+
+默认读取 Liquid–NRG Mirage R1 约 +10s 的模型可见夹具（`tick` 640，freeze_end 记为 0），模型 `jev-1.13.0`。事后备注在 `tree_a_t10_analyst.json`，不会被这条命令读入。早先一次冒烟的 Choice 大约是 malbsMd 0.56 vs JT 0.43，但那次用的是泄漏了 +15s 走位和后来 A 点下包的夹具，不能当作无前瞻证据。按双故事规则，第一次承诺跟接触时钟更短的 JT，malbsMd 留在 watchlist；Score / Noul 要按「跟 JT」「离开 Grim 去跟 JT」分别问。
 
 ## 有 .dem 时的下一步
 
@@ -69,10 +98,12 @@ python -m agentob.harness \
 
 ```text
 src/agentob/          # models / parse_demo / state_builder / engines / harness / metrics
-schemas/              # GameState & Decision JSON Schema
+docs/question-sheet-v0.md
+schemas/              # GameState、Decision、Tree A snapshot
 tests/fixtures/       # Stage 0 DU JSON
+data/fixtures/        # Tree A / Tree B 样例（Liquid–NRG Mirage R1）
 data/demos/           # 放置 .dem（gitkeep）
-data/derived/         # parquet / jsonl 输出
+data/derived/         # parquet / jsonl 输出（gitignore）
 ```
 
 详见 `SCAFFOLD_NOTES.md`。

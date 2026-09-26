@@ -1,4 +1,29 @@
-"""CLI harness: fixtures or derived parquet → decisions.jsonl + readable timeline."""
+"""CLI harness: fixtures or derived parquet → decisions.jsonl + readable timeline.
+
+Identical-input experiment (not implemented here; this is the contract):
+
+Acceptance: world inputs identical; initial conditions identical; decision
+histories diverge independently.
+
+Shared across Rule and Jev, taken from the new base (candidate generator,
+bomb/defuse round reset, is_defusing cancel, dead/invalid POV exit):
+
+- the same world state at T, before either arm's camera is written onto it
+- the same ``generate_candidates(state)`` result
+- the same switch-guard version and shared thresholds (``SWITCH_GUARD_VERSION``,
+  min dwell, ping-pong window)
+
+Independent per arm: ``current_pov``, story, and watchlist come only from that
+arm's own previous decisions. Copy the world state before setting
+``current_pov``. Do not reuse one mutated GameState for both arms.
+
+``decisions.jsonl`` is the log. Jev rows record ``suggested_action`` (before
+guards) and ``final_action`` (after guards) separately so a guard bailout is
+visible. A worse Jev column is a valid result; it is not a merge criterion.
+
+The parquet path below still runs one engine and does not attach a per-tick
+Tree A snapshot, so it is not yet this experiment.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +33,7 @@ import sys
 import time
 from pathlib import Path
 
+from agentob.engines.jev_editorial import JevEditorialEngine
 from agentob.engines.passthrough import PassthroughEngine
 from agentob.engines.rule_baseline import RuleBaselineEngine
 from agentob.models import Decision, GameState
@@ -17,6 +43,7 @@ from agentob.state_builder import StateBuilder, load_game_state_json
 ENGINES = {
     "rule": RuleBaselineEngine,
     "passthrough": PassthroughEngine,
+    "jev": JevEditorialEngine,
 }
 
 

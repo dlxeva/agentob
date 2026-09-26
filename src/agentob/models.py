@@ -29,6 +29,7 @@ class Player(BaseModel):
     yaw: float = 0.0
     weapon: str | None = None
     has_defuser: bool = False
+    is_defusing: bool = False
     flash_duration: float = 0.0
     money: int = 0
     inventory: list[str] = Field(default_factory=list)
@@ -96,6 +97,13 @@ class GameState(BaseModel):
         """Return (ct_alive, t_alive)."""
         return len(self.alive_players("CT")), len(self.alive_players("T"))
 
+    def pov_is_live(self, pov: str | None) -> bool:
+        """True when this POV names a player who is still in the state and alive."""
+        if not pov:
+            return False
+        player = self.player_by_id(pov)
+        return player is not None and player.alive
+
 
 class CandidateEvent(BaseModel):
     type: str
@@ -112,3 +120,9 @@ class Decision(BaseModel):
     reason_codes: list[str] = Field(default_factory=list)
     confidence: float = 0.5
     story_id: str | None = None
+    # Set by engines that need an id in decisions.jsonl (JevEditorial uses "jev").
+    engine: str | None = None
+    # Explainability. Jev keeps rule_priority, model distributions, spectator
+    # scores, and final_action separate. confidence is the Choice model's
+    # own confidence, not a spectator score.
+    meta: dict[str, Any] = Field(default_factory=dict)

@@ -34,7 +34,12 @@ class StateBuilder:
         self.tick_rate = tick_rate
         self._assert_sorted()
         self._freeze_ends = self._collect_event_ticks("round_freeze_end")
+        self._round_starts = self._collect_event_ticks("round_start")
         self._round_ends = self._collect_round_ends()
+        self._round_end_ticks = self._collect_event_ticks("round_end")
+        self._round_end_ticks = sorted(
+            set(self._round_end_ticks) | set(self._collect_event_ticks("round_officially_ended"))
+        )
 
     @classmethod
     def from_parquet(
@@ -129,7 +134,7 @@ class StateBuilder:
         if assert_causal:
             self.assert_no_future(tick, tick_rows, bomb_events + recent_rows)
 
-        players = self._players_from_ticks(tick_rows)
+        players, is_defusing_known = self._players_from_ticks(tick_rows)
         recent = [
             EventRecord(
                 tick=int(r["tick"]),
@@ -139,7 +144,13 @@ class StateBuilder:
             for r in recent_rows
         ]
 
-        bomb = self._bomb_from_events(bomb_events, players)
+        epoch = self._bomb_epoch(tick)
+        bomb_events = [e for e in bomb_events if int(e["tick"]) >= epoch]
+        bomb = self._bomb_from_events(
+            bomb_events,
+            players,
+            is_defusing_known=is_defusing_known,
+        )
         t_sec = tick / self.tick_rate if self.tick_rate else 0.0
 
         round_num = self._round_at(tick, tick_rows)
@@ -256,10 +267,27 @@ class StateBuilder:
         """Public helper: drop any event with tick > T."""
         return [e for e in events if int(e["tick"]) <= tick]
 
-    def _players_from_ticks(self, tick_rows: pl.DataFrame) -> list[Player]:
+    def _bomb_epoch(self, tick: int) -> int:
+        """First tick whose bomb events belong to the round containing ``tick``.
+
+        A plant in a previous round must not stay planted after the next
+        ``round_start``. Between ``round_end`` and the next start, the ended
+        round's bomb timeline is kept so a defuse/explode is still visible.
+        """
+        starts = [t for t in self._round_starts if t <= tick]
+        ends = [t for t in self._round_end_ticks if t <= tick]
+        epoch = max(starts) if starts else 0
+        if ends and max(ends) >= epoch:
+            last_end = max(ends)
+            prior = [t for t in starts if t <= last_end]
+            epoch = max(prior) if prior else 0
+        return epoch
+
+    def _players_from_ticks(self, tick_rows: pl.DataFrame) -> tuple[list[Player], bool]:
         if tick_rows.is_empty():
-            return []
+            return [], False
         players: list[Player] = []
+        is_defusing_known = False
         for row in tick_rows.to_dicts():
             pid = str(
                 row.get("player_id")
@@ -271,6 +299,11 @@ class StateBuilder:
             team = "T" if team_raw in ("T", "TERRORIST", "TERRORISTS") else "CT"
             hp = float(row.get("hp") or row.get("health") or 0)
             alive = bool(row.get("alive", row.get("is_alive", hp > 0)))
+            raw_defusing = row.get("is_defusing", None)
+            if "is_defusing" in row and raw_defusing is not None:
+                is_defusing_known = True
+            is_defusing = _as_bool(raw_defusing) if raw_defusing is not None else False
+            tags: list[str] = ["defusing"] if is_defusing else []
             players.append(
                 Player(
                     id=pid,
@@ -287,16 +320,22 @@ class StateBuilder:
                     yaw=float(row.get("yaw") or 0),
                     weapon=row.get("weapon") or row.get("active_weapon_name"),
                     has_defuser=bool(row.get("has_defuser") or False),
+                    is_defusing=is_defusing,
                     flash_duration=float(row.get("flash_duration") or 0),
                     money=int(row.get("balance") or row.get("money") or 0),
+                    tags=tags,
                 )
             )
         # Stable order so first-alive heuristics are deterministic across ticks
         players.sort(key=lambda p: (p.team, p.id))
-        return players
+        return players, is_defusing_known
 
     def _bomb_from_events(
-        self, event_rows: list[dict[str, Any]], players: list[Player]
+        self,
+        event_rows: list[dict[str, Any]],
+        players: list[Player],
+        *,
+        is_defusing_known: bool = False,
     ) -> Bomb:
         bomb = Bomb()
         for e in event_rows:
@@ -317,7 +356,23 @@ class StateBuilder:
             elif etype == "bomb_begindefuse":
                 bomb.state = "defusing"
                 bomb.defuser_id = _event_player_id(e)
+        if not is_defusing_known or bomb.state in ("defused", "exploded"):
+            return bomb
+        active = [p for p in players if p.is_defusing and p.alive]
+        if active and bomb.state in ("planted", "defusing"):
+            bomb.state = "defusing"
+            bomb.defuser_id = active[0].id
+        elif bomb.state == "defusing" and not active:
+            # is_defusing fell back to false without bomb_defused: cancel.
+            bomb.state = "planted"
+            bomb.defuser_id = None
         return bomb
+
+
+def _as_bool(val: Any) -> bool:
+    if isinstance(val, str):
+        return val.strip().lower() in {"1", "true", "yes"}
+    return bool(val)
 
 
 def _event_player_id(e: dict[str, Any]) -> str | None:

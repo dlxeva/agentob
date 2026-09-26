@@ -6,6 +6,11 @@ from typing import Protocol, runtime_checkable
 
 from agentob.models import Decision, GameState
 
+# Shared legality layer for a Rule-vs-Jev run. Bump this when min-dwell,
+# ping-pong, or the dead/invalid POV exit changes. Jev-only score/noul
+# blocks are not part of this version; they show up as suggested vs final.
+SWITCH_GUARD_VERSION = "v0"
+
 
 @runtime_checkable
 class DecisionEngine(Protocol):
