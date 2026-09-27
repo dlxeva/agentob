@@ -87,6 +87,13 @@ TYPESAFE_API_KEY=... python -m agentob.r1_compare \
 
 汇总脚本 `scripts/summarize_round_compares.py` 里的一致率、candidate 计数和 DEFAULT_KEEP 只是诊断。post-plant clutch 只认独立的全局 1vX 事实，不用最常见 POV。见 `docs/eval-metrics-v0.md`。
 
+同一回合要并排审 Rule 与 Jev 的镜头，而不只看 `compare.md` 的 tick 表。优先一个高一致回合（R1 或 R6）加高分歧的 R4。步骤见 `docs/watchable-dual-pov-v0.md`。本机已有 `r1-compare-v5` 时：
+
+```bash
+python scripts/export_dual_pov_timeline.py \
+  --compare-dir data/derived/liquid-vs-nrg-m2-mirage/r1-compare-v5
+```
+
 ## 有 .dem 时的下一步
 
 1. 从 HLTV 下载一场职业 GOTV `.dem`，放到 `data/demos/`。
@@ -115,8 +122,10 @@ python -m agentob.harness \
 
 ```text
 src/agentob/          # models / parse_demo / state_builder / tree_a / engines / harness / r1_compare
+scripts/export_dual_pov_timeline.py
 docs/question-sheet-v0.md
 docs/r1-compare.md
+docs/watchable-dual-pov-v0.md
 schemas/              # GameState、Decision、Tree A snapshot
 tests/fixtures/       # Stage 0 DU JSON
 data/fixtures/        # Tree A / Tree B 样例（Liquid–NRG Mirage R1）

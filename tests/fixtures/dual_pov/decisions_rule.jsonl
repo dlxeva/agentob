@@ -1,0 +1,4 @@
+{"tick": 100, "t_sec": 10.0, "action": "KEEP", "target_player_id": "Grim", "reason_codes": ["CLUTCH"], "candidate_events": [{"type": "global_clutch", "score": 0.9, "player_id": "Grim", "event_id": "clutch-1"}]}
+{"tick": 164, "t_sec": 11.0, "action": "KEEP", "target_player_id": "Grim", "reason_codes": ["CLUTCH"], "candidate_events": [{"type": "global_clutch", "score": 0.9, "player_id": "Grim", "event_id": "clutch-1"}]}
+{"tick": 228, "t_sec": 12.0, "action": "SWITCH", "target_player_id": "nitr0", "reason_codes": ["EARLY_ROUND_T_BIAS"], "candidate_events": [{"type": "early_round", "score": 0.5, "player_id": "nitr0"}]}
+{"tick": 292, "t_sec": 13.0, "action": "KEEP", "target_player_id": "nitr0", "reason_codes": ["DEFAULT_KEEP"], "candidate_events": []}

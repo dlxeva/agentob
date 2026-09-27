@@ -1,0 +1,4 @@
+{"tick": 100, "t_sec": 10.0, "action": "KEEP", "target_player_id": "Grim", "reason_codes": ["CLUTCH"], "candidate_events": [{"type": "global_clutch", "score": 0.8, "player_id": "Grim", "event_id": "clutch-1"}], "meta": {"generated_candidates": [{"type": "global_clutch", "player_id": "Grim", "extra": {"event_id": "clutch-extra"}}]}}
+{"tick": 164, "t_sec": 11.0, "action": "SWITCH", "target_player_id": "Grim", "reason_codes": ["CLUTCH", "JEV_NOUL"], "candidate_events": [{"type": "global_clutch", "player_id": "Grim", "event_id": "clutch-1"}]}
+{"tick": 228, "t_sec": 12.0, "action": "KEEP", "target_player_id": "JT", "reason_codes": ["LOCAL_ANCHOR"], "candidate_events": [{"type": "local_anchor", "player_id": "JT", "id": "anchor-9"}]}
+{"tick": 400, "t_sec": 16.5, "action": "KEEP", "target_player_id": "malbsMd", "reason_codes": ["PLANT"], "candidate_events": [{"type": "plant", "player_id": "malbsMd"}]}

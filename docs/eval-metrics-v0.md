@@ -109,3 +109,7 @@ python scripts/summarize_round_compares.py \
 - 最终 POV 不同：两边 `target_player_id`
 
 如果日志没有 `model_distributions.choice`，raw 比较改用 `suggested_action.target`，并在账本里写明这是 editorial 之后、切换守卫之前，不是原始 Choice。没有概率字段时，多选项计数为 unknown，不记 0。Jev jsonl 为空（跳过实况）时整本账为 unknown。
+
+## 可看的双视角
+
+尺子只回答诊断数字。同一回合的 Rule / Jev 要按镜头段审，不只看 tick 表。优先 R1 或 R6，再加 R4。见 [`watchable-dual-pov-v0.md`](watchable-dual-pov-v0.md)。那条路径不改阈值。
