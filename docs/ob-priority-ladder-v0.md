@@ -7,6 +7,12 @@
 
 **P0** 决定「现在最值得发生什么」；**P1** 决定「观众现在正在理解什么」；**P2** 决定「摄像机怎样安全、稳定地表达它」。
 
+## 当前优先：Candidate Event Set
+
+English: the next cut is Tree A, not a wider Jev. Emit a **Candidate Event Set** (up to K=3 spatially distinct contacts) before anyone ranks a single global nearest pair into oblivion. The hard predictive metric is **First Blood Pre-roll** ([`first-blood-preroll-v0.md`](first-blood-preroll-v0.md)): at 3s/2s/1s before each round's first death, is Rule on the killer or the victim? R1–R6 baseline is **−3s 0/6, −2s 3/6, −1s 3/6**. `agree(Rule↔Jev)` is diagnostics only. This ladder still picks one primary event for the camera. Jev multi-event Choice is Tree B, later. Do not retune `CLEAR_P0` against R1–R6.
+
+中文：下一步在树 A，不在加宽 Jev。先给出 **Candidate Event Set**（最多 K=3 个空间上分开的接触），不要在进树 B 之前只留全场最近的一对。硬指标是 **First Blood Pre-roll**。R1–R6 基线是 **−3s 0/6、−2s 3/6、−1s 3/6**。`agree(Rule↔Jev)` 只是诊断。本梯子的镜头仍只承诺一个主事件。Jev 的多事件 Choice 是下一步的树 B。不要对着 R1–R6 去拧 `CLEAR_P0`。
+
 ## 北极星
 
 主镜最大化：**可感知的高价值回合变化**（含击杀/连杀/决胜，但不限于击杀）与 **观众能听懂的因果故事**。

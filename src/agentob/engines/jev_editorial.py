@@ -1321,7 +1321,9 @@ def _contact_index(tree_a: Mapping[str, Any]) -> dict[str, float | None]:
     for player in tree_a.get("players") or []:
         if not isinstance(player, Mapping) or not player.get("id"):
             continue
-        raw = player.get("t_contact_s")
+        raw = player.get("distance_time_proxy")
+        if raw is None:
+            raw = player.get("t_contact_s")
         out[str(player["id"])] = None if raw is None else float(raw)
     return out
 
@@ -1370,6 +1372,12 @@ def _player_blurbs(tree_a: Mapping[str, Any]) -> dict[str, str]:
         for key in ("team", "role_hint", "intent", "line_id"):
             if player.get(key):
                 bits.append(f"{key}={player[key]}")
+        proxy = player.get("distance_time_proxy")
+        if proxy is None:
+            proxy = player.get("t_contact_s")
+        if proxy is not None:
+            bits.append(f"distance_time_proxy={proxy}")
+        # Alias kept so older criteria text and tests still match.
         if player.get("t_contact_s") is not None:
             bits.append(f"t_contact_s={player['t_contact_s']}")
         if player.get("is_c4_carrier"):

@@ -1,6 +1,8 @@
 # 分析工具链 v0
 
-Liquid vs NRG · Mirage（地图 2）从 demo 到画面优先审片的一条路径。策略旋钮、`CLEAR_P0`、Jev 阈值不在这里改。数字（一致率、candidate、DEFAULT_KEEP）是诊断，不是质量分。见 [`eval-metrics-v0.md`](eval-metrics-v0.md)。
+Liquid vs NRG · Mirage（地图 2）从 demo 到画面优先审片的一条路径。策略旋钮、`CLEAR_P0`、Jev 阈值不在这里改。
+
+当前优先是 **Tree A Candidate Event Set**（最多 K=3 个空间上分开的接触），不是把 Jev 扩成多事件 Choice。硬预测指标是 **First Blood Pre-roll**（回合第一次 `player_death` 之前 3s/2s/1s，Rule 是否已在击杀者或死者身上）。R1–R6 基线：**−3s 0/6，−2s 3/6，−1s 3/6**。`agree(Rule↔Jev)`、一致率、candidate、DEFAULT_KEEP 仍是诊断，不是质量分。见 [`first-blood-preroll-v0.md`](first-blood-preroll-v0.md) 与 [`eval-metrics-v0.md`](eval-metrics-v0.md)。
 
 `.dem`、parquet、对照 jsonl 和双视角导出都在本机。仓库里只有方法、小夹具和 Release 下载说明。
 
@@ -187,10 +189,22 @@ Mirage 这场的 VOD（fl0m，地图 2 从约 3h2m17s 起）：https://www.twitc
 
 逐步清单和人工回放在 [`watchable-dual-pov-v0.md`](watchable-dual-pov-v0.md)。
 
+## 7. First Blood Pre-roll（不需要 .dem）
+
+审计语料在 [`oracle-raw-demo-r1-r6/`](oracle-raw-demo-r1-r6/README.md)。黄金检查只读 CSV：
+
+```bash
+python -m agentob.eval_preroll --check-golden
+```
+
+有本机 decisions jsonl 和 events parquet 时，同一模块可以重算覆盖率。口径、R4 tick 21080，以及从 Release dem 再生的命令在 [`first-blood-preroll-v0.md`](first-blood-preroll-v0.md)。
+
 ## 相关文档
 
 | 文档 | 内容 |
 | --- | --- |
+| [`first-blood-preroll-v0.md`](first-blood-preroll-v0.md) | 硬指标：First Blood Pre-roll；R1–R6 基线；R4 tick 21080 |
+| [`oracle-raw-demo-r1-r6/README.md`](oracle-raw-demo-r1-r6/README.md) | 独立重解析的审计语料（对照 Release dem） |
 | [`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md) | Release 下载、SHA256、HLTV 回退、比赛与 VOD |
 | [`r1-compare.md`](r1-compare.md) | 同一世界输入下的 Rule vs Jev |
 | [`eval-metrics-v0.md`](eval-metrics-v0.md) | 诊断尺子、clutch 事实、Jev 账本 |

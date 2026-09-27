@@ -177,14 +177,19 @@ class MockTreeAClient:
 
 
 def spec_from_tree_a(tree_a: dict[str, Any], current_pov: str | None) -> dict[str, Any]:
-    """Rank alive players by shorter ``t_contact_s``. Stable, no network."""
+    """Rank alive players by shorter distance-time proxy. Stable, no network.
+
+    Reads ``distance_time_proxy`` and falls back to the ``t_contact_s`` alias.
+    """
     ranked: list[tuple[bool, float, str]] = []
     for player in tree_a.get("players") or []:
         if not isinstance(player, dict) or not player.get("id"):
             continue
         if not player.get("alive", True):
             continue
-        raw = player.get("t_contact_s")
+        raw = player.get("distance_time_proxy")
+        if raw is None:
+            raw = player.get("t_contact_s")
         missing = raw is None
         ranked.append((missing, float(raw) if raw is not None else 1e9, str(player["id"])))
     ranked.sort()

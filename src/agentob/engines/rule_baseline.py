@@ -11,12 +11,14 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from agentob.candidates import (
+    DEFAULT_CANDIDATE_K,
     GeneratedCandidate,
     early_round_focus,
     engagement_lock_pov,
     generate_candidates,
     log_p0_soft_guard,
     merge_candidate_events,
+    rank_contact_set,
     select_primary_event,
 )
 from agentob.engines.base import SWITCH_GUARD_VERSION
@@ -73,6 +75,9 @@ class RuleBaselineEngine:
 
     def decide(self, state: GameState) -> Decision:
         generated = generate_candidates(state)
+        # Rule ranks the contact set and still emits one primary. Jev
+        # multi-event Choice is a later Tree B step; this meta is the set.
+        contact_set = rank_contact_set(generated)
         choice = self._choose(state, generated)
         current = state.current_pov
         desired = choice.player_id or self._fallback_target(state)
@@ -139,6 +144,12 @@ class RuleBaselineEngine:
                     "clear_p0": choice.clear_p0,
                     "soft_overridden": list(guard.overridden),
                     "soft_blocked_p0": list(guard.blocked_p0),
+                    # Top-K contact set. Selection above is still one primary
+                    # event. ``jev_multi_event_choice`` stays false until Tree B
+                    # ranks competing events instead of one event's POVs.
+                    "candidate_event_set": [item.as_dict() for item in contact_set],
+                    "candidate_set_k": int(state.meta.get("candidate_set_k", DEFAULT_CANDIDATE_K)),
+                    "jev_multi_event_choice": False,
                 },
             },
         )
