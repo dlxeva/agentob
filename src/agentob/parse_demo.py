@@ -20,6 +20,23 @@ class DemoParseError(RuntimeError):
     """Raised when demo parsing cannot proceed."""
 
 
+# Deaths, hurt, and fire so contact candidates can see a fight that has
+# already started. Bomb and round events stay in the causal world model.
+DEFAULT_EVENT_NAMES = [
+    "player_death",
+    "player_hurt",
+    "weapon_fire",
+    "bomb_planted",
+    "bomb_defused",
+    "bomb_exploded",
+    "bomb_begindefuse",
+    "round_freeze_end",
+    "round_start",
+    "round_end",
+    "round_officially_ended",
+]
+
+
 def _import_demoparser2() -> Any:
     try:
         from demoparser2 import DemoParser  # type: ignore
@@ -154,18 +171,10 @@ def parse_demo(
         "flash_duration",
         "balance",
     ]
-    # weapon_fire omitted by default (high volume, unused by RuleBaseline)
-    default_events = event_names or [
-        "player_death",
-        "bomb_planted",
-        "bomb_defused",
-        "bomb_exploded",
-        "bomb_begindefuse",
-        "round_freeze_end",
-        "round_start",
-        "round_end",
-        "round_officially_ended",
-    ]
+    # player_hurt / weapon_fire feed Candidate Event activity. They are
+    # high volume; regenerate from the Release dem when a derived tree
+    # predates this default (see docs/first-blood-preroll-v0.md).
+    default_events = event_names or list(DEFAULT_EVENT_NAMES)
 
     t0 = time.perf_counter()
     parser = DemoParser(str(dem_path))

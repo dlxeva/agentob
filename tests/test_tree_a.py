@@ -57,6 +57,8 @@ def test_tree_a_at_t_does_not_see_the_later_death():
     assert by_id["Sonic"]["alive"] is True
     assert by_id["JT"]["line_id"] == "B_apps"
     assert by_id["JT"]["t_contact_s"] < by_id["EliGE"]["t_contact_s"]
+    assert by_id["JT"]["distance_time_proxy"] == by_id["JT"]["t_contact_s"]
+    assert by_id["EliGE"]["distance_time_proxy"] == by_id["EliGE"]["t_contact_s"]
     assert by_id["Jorko"]["is_c4_carrier"] is True
     assert early["economy_class"] == "pistol"
     assert abs(sum(line["p_first_contact"] for line in early["lines"]) - 1.0) < 1e-3

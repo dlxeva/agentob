@@ -117,7 +117,7 @@ class StateBuilder:
 
     def at(self, tick: int, *, assert_causal: bool = True) -> GameState:
         """Return GameState at tick T using only rows with frame.tick <= T."""
-        tick_rows = self._ticks_at_or_before(tick)
+        tick_rows, prev_rows = self._current_and_prev(tick)
         # Bomb needs full bomb-related history ≤ T; recent_events uses a short window.
         bomb_events = self._events_of_types_at_or_before(
             tick,
@@ -140,6 +140,7 @@ class StateBuilder:
                 tick=int(r["tick"]),
                 type=str(r.get("type", r.get("event_name", "unknown"))),
                 player_id=_event_player_id(r),
+                extra=_event_extra(r),
             )
             for r in recent_rows
         ]
@@ -170,6 +171,8 @@ class StateBuilder:
                 if since <= int(20 * self.tick_rate) and bomb.state == "carried":
                     tags.append("early_round")
                     meta["round_phase"] = "early"
+        meta["tick_rate"] = self.tick_rate
+        meta["prev_positions"] = _positions_from_rows(prev_rows)
 
         return GameState(
             tick=tick,
@@ -209,20 +212,39 @@ class StateBuilder:
         return Score(ct=ct, t=t)
 
     def _ticks_at_or_before(self, tick: int) -> pl.DataFrame:
+        current, _prev = self._current_and_prev(tick)
+        return current
+
+    def _current_and_prev(self, tick: int) -> tuple[pl.DataFrame, pl.DataFrame]:
+        """Latest row per player at or before T, and the sample strictly before it.
+
+        The previous sample feeds closing speed. Both frames are ≤ T.
+        """
+        empty = pl.DataFrame()
         if self.ticks.is_empty() or "tick" not in self.ticks.columns:
-            return pl.DataFrame()
-        # Latest row per player at or before T
+            return empty, empty
         filtered = self.ticks.filter(pl.col("tick") <= tick)
         if filtered.is_empty():
-            return filtered
+            return filtered, filtered.clear()
         id_col = "player_id" if "player_id" in filtered.columns else (
             "steamid" if "steamid" in filtered.columns else (
                 "name" if "name" in filtered.columns else None
             )
         )
         if id_col is None:
-            return filtered.filter(pl.col("tick") == filtered["tick"].max())
-        return filtered.sort("tick").group_by(id_col).tail(1)
+            latest_tick = filtered["tick"].max()
+            current = filtered.filter(pl.col("tick") == latest_tick)
+            earlier = filtered.filter(pl.col("tick") < latest_tick)
+            if earlier.is_empty():
+                return current, earlier
+            prev_tick = earlier["tick"].max()
+            return current, earlier.filter(pl.col("tick") == prev_tick)
+        ranked = filtered.sort("tick").with_columns(
+            pl.col("tick").rank(method="ordinal", descending=True).over(id_col).alias("_rn")
+        )
+        current = ranked.filter(pl.col("_rn") == 1).drop("_rn")
+        prev = ranked.filter(pl.col("_rn") == 2).drop("_rn")
+        return current, prev
 
     def _events_at_or_before(
         self, tick: int, *, min_tick: int | None = None
@@ -373,6 +395,56 @@ def _as_bool(val: Any) -> bool:
     if isinstance(val, str):
         return val.strip().lower() in {"1", "true", "yes"}
     return bool(val)
+
+
+_EVENT_EXTRA_KEYS = (
+    "attacker_name",
+    "attacker_steamid",
+    "user_name",
+    "user_steamid",
+    "weapon",
+    "headshot",
+    "hitgroup",
+    "dmg_health",
+    "dmg_armor",
+    "distance",
+    "thrusmoke",
+    "penetrated",
+    "noscope",
+    "attackerblind",
+)
+
+
+def _positions_from_rows(frame: pl.DataFrame) -> dict[str, dict[str, float | int]]:
+    if frame is None or frame.is_empty():
+        return {}
+    out: dict[str, dict[str, float | int]] = {}
+    for row in frame.to_dicts():
+        pid = str(row.get("player_id") or row.get("name") or row.get("steamid") or "")
+        if not pid:
+            continue
+        out[pid] = {
+            "x": float(row.get("x") or row.get("X") or 0),
+            "y": float(row.get("y") or row.get("Y") or 0),
+            "z": float(row.get("z") or row.get("Z") or 0),
+            "tick": int(row["tick"]),
+        }
+    return out
+
+
+def _event_extra(row: dict[str, Any]) -> dict[str, Any]:
+    extra: dict[str, Any] = {}
+    for key in _EVENT_EXTRA_KEYS:
+        if key not in row or row[key] is None:
+            continue
+        val = row[key]
+        if isinstance(val, float) and val != val:  # NaN
+            continue
+        extra[key] = val
+    attacker = extra.get("attacker_name") or extra.get("attacker_steamid")
+    if attacker is not None and "attacker_id" not in extra:
+        extra["attacker_id"] = str(attacker)
+    return extra
 
 
 def _event_player_id(e: dict[str, Any]) -> str | None:
