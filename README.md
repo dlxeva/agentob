@@ -85,6 +85,8 @@ TYPESAFE_API_KEY=... python -m agentob.r1_compare \
 
 写出 `decisions_rule.jsonl`、`decisions_jev.jsonl` 和 `compare.md`。
 
+汇总脚本 `scripts/summarize_round_compares.py` 里的一致率、candidate 计数和 DEFAULT_KEEP 只是诊断。post-plant clutch 只认独立的全局 1vX 事实，不用最常见 POV。见 `docs/eval-metrics-v0.md`。
+
 ## 有 .dem 时的下一步
 
 1. 从 HLTV 下载一场职业 GOTV `.dem`，放到 `data/demos/`。
