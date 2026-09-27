@@ -40,19 +40,25 @@ jobs:
             --tick-stride 8 \
             --events player_death,player_hurt,weapon_fire,bomb_planted,bomb_defused,bomb_exploded,bomb_begindefuse,round_freeze_end,round_start,round_end,round_officially_ended
           python - <<'PY'
-          import gzip, json
+          import gzip
           import polars as pl
           from pathlib import Path
           root=Path('/tmp/oracle-derived')
           for stem in ('ticks','events'):
               df=pl.read_parquet(root/f'{stem}.parquet')
-              csv=df.write_csv().encode('utf-8')
               with gzip.open(root/f'{stem}.csv.gz','wb',compresslevel=6) as f:
-                  f.write(csv)
-              print(stem, df.shape, df.columns)
+                  f.write(df.write_csv().encode('utf-8'))
           PY
-          ls -lh /tmp/oracle-derived
-          cat /tmp/oracle-derived/parse_meta.json
+      - name: Run current Rule on R1-R6
+        run: |
+          set -euo pipefail
+          python -m agentob.r1_compare \
+            --derived /tmp/oracle-derived \
+            --rounds 1-6 \
+            --out-root /tmp/rule-out \
+            --out-suffix oracle-rule \
+            --jev-mode skip
+          find /tmp/rule-out -type f -maxdepth 2 -print
       - name: Upload oracle portable
         uses: actions/upload-artifact@v4
         with:
@@ -62,4 +68,11 @@ jobs:
             /tmp/oracle-derived/events.csv.gz
             /tmp/oracle-derived/parse_meta.json
           compression-level: 0
+          retention-days: 1
+      - name: Upload rule decisions
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-mirage-rule-r1-r6
+          path: /tmp/rule-out/
+          compression-level: 6
           retention-days: 1
