@@ -251,6 +251,75 @@ def load_recorded_client(path: Path) -> ScriptedJevClient:
     return ScriptedJevClient(specs, default)
 
 
+def round_tick_bounds(
+    builder: StateBuilder,
+    round_number: int = 1,
+) -> tuple[int, int] | None:
+    """Return ``(freeze_end_tick, round_end_tick)`` for ``round_number``, or None.
+
+    Prefer the freeze / end that fall inside the tick table's ``round`` column
+    span. Fall back to the N-th freeze_end / round_end pair when the column is
+    missing (synthetic fixtures often only label round 1).
+    """
+    if round_number < 1:
+        raise ValueError(f"round_number must be >= 1, got {round_number}")
+    span_lo: int | None = None
+    span_hi: int | None = None
+    if not builder.ticks.is_empty() and "tick" in builder.ticks.columns:
+        frame = builder.ticks
+        if "round" in frame.columns:
+            import polars as pl
+
+            scoped = frame.filter(pl.col("round") == round_number)
+            if scoped.is_empty():
+                return None
+            span_lo = int(scoped["tick"].min())
+            span_hi = int(scoped["tick"].max())
+        else:
+            sampled = [int(t) for t in frame["tick"].to_list()]
+            if not sampled:
+                return None
+            span_lo, span_hi = min(sampled), max(sampled)
+
+    freeze: int | None = None
+    if span_lo is not None and span_hi is not None:
+        in_span = [t for t in builder._freeze_ends if span_lo <= t <= span_hi]
+        if in_span:
+            freeze = in_span[0]
+    if freeze is None:
+        if round_number == 1 and builder._freeze_ends:
+            freeze = builder._freeze_ends[0]
+        elif len(builder._freeze_ends) >= round_number:
+            freeze = builder._freeze_ends[round_number - 1]
+        elif span_lo is not None:
+            freeze = span_lo
+        else:
+            return None
+
+    end: int | None = None
+    if span_hi is not None:
+        # Prefer true round_end over officially_ended when both exist.
+        true_ends = builder._collect_event_ticks("round_end")
+        in_span_true = [t for t in true_ends if freeze < t <= span_hi]
+        if in_span_true:
+            end = in_span_true[0]
+        else:
+            in_span_any = [t for t in builder._round_end_ticks if freeze < t <= span_hi]
+            if in_span_any:
+                end = in_span_any[0]
+    if end is None:
+        true_ends = builder._collect_event_ticks("round_end")
+        later_true = [t for t in true_ends if t > freeze]
+        if later_true:
+            end = later_true[0]
+        else:
+            later = [t for t in builder._round_end_ticks if t > freeze]
+            end = later[0] if later else span_hi
+    if end is None:
+        return None
+    return freeze, end
+
+
 def r1_decision_ticks(
     builder: StateBuilder,
     *,
@@ -267,28 +336,22 @@ def r1_decision_ticks(
         raise ValueError(f"every_n_ticks must be >= 1, got {every_n_ticks}")
     if builder.ticks.is_empty() or "tick" not in builder.ticks.columns:
         return []
+    bounds = round_tick_bounds(builder, round_number)
+    if bounds is None:
+        return []
+    start_event, end_event = bounds
     frame = builder.ticks
     if "round" in frame.columns:
         import polars as pl
 
         scoped = frame.filter(pl.col("round") == round_number)
         if scoped.is_empty():
-            scoped = frame
+            return []
     else:
         scoped = frame
     sampled = sorted({int(t) for t in scoped["tick"].to_list()})
     if not sampled:
         return []
-    span_hi = sampled[-1]
-    if round_number == 1 and builder._freeze_ends:
-        start_event = builder._freeze_ends[0]
-    elif builder._round_starts:
-        starts = [t for t in builder._round_starts if t <= span_hi]
-        start_event = starts[0] if starts else sampled[0]
-    else:
-        start_event = sampled[0]
-    later_ends = [t for t in builder._round_end_ticks if t > start_event]
-    end_event = later_ends[0] if later_ends else span_hi
     window = [t for t in sampled if start_event <= t <= end_event]
     chosen: list[int] = []
     last: int | None = None
@@ -360,6 +423,7 @@ def run_r1_compare(
         error=error,
         every_n_ticks=every_n_ticks,
         match_id=match_id,
+        round_number=round_number,
     )
     (out_dir / "compare.md").write_text(report, encoding="utf-8")
     return CompareResult(
@@ -396,6 +460,7 @@ def render_compare_md(
     error: str | None,
     every_n_ticks: int,
     match_id: str,
+    round_number: int = 1,
 ) -> str:
     counts = {name: 0 for name in ("state", "candidate", "value", "timing", "hold", "latency")}
     for row in rows:
@@ -420,9 +485,10 @@ def render_compare_md(
     else:
         identical_text = "no"
     lines = [
-        "# Round-1 Rule vs Jev",
+        f"# Round-{round_number} Rule vs Jev",
         "",
         f"- match: `{match_id}`",
+        f"- round: {round_number}",
         f"- decision ticks: {len(rows)}",
         f"- stride: every {every_n_ticks} ticks",
         f"- switch guard: `{SHARED_GUARD['version']}` "
@@ -510,9 +576,31 @@ def render_compare_md(
     return "\n".join(lines)
 
 
+def parse_rounds_arg(raw: str | None, single: int | None) -> list[int]:
+    """Parse ``--rounds 1-6`` / ``1,2,3`` or fall back to ``--round N``."""
+    if raw:
+        rounds: list[int] = []
+        for part in raw.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            if "-" in part:
+                lo_s, hi_s = part.split("-", 1)
+                lo, hi = int(lo_s), int(hi_s)
+                if hi < lo:
+                    raise ValueError(f"bad rounds range {part!r}")
+                rounds.extend(range(lo, hi + 1))
+            else:
+                rounds.append(int(part))
+        if not rounds:
+            raise ValueError("empty --rounds")
+        return sorted(set(rounds))
+    return [1 if single is None else single]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Round-1 Rule vs Jev compare on a derived demo directory."
+        description="Rule vs Jev compare on a derived demo directory (per round)."
     )
     parser.add_argument(
         "--derived",
@@ -525,7 +613,19 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir",
         type=Path,
         default=None,
-        help="Default: <derived>/r1-compare",
+        help="Single-round out dir. Default: <derived>/r{N}-compare. "
+        "With --rounds, ignored unless --out-root is unset; prefer --out-root.",
+    )
+    parser.add_argument(
+        "--out-root",
+        type=Path,
+        default=None,
+        help="Multi-round root. Writes <out-root>/r{N}-compare-v2/ per round.",
+    )
+    parser.add_argument(
+        "--out-suffix",
+        default="compare-v2",
+        help="Directory name suffix under --out-root (default: compare-v2 → r1-compare-v2).",
     )
     parser.add_argument(
         "--jev-mode",
@@ -537,7 +637,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--every-n-ticks", type=int, default=64)
     parser.add_argument("--match-id", default=None)
     parser.add_argument("--model", default=None)
-    parser.add_argument("--round", dest="round_number", type=int, default=1)
+    parser.add_argument("--round", dest="round_number", type=int, default=None)
+    parser.add_argument(
+        "--rounds",
+        default=None,
+        help="Comma list or range, e.g. 1-6 or 1,2,3. Overrides --round.",
+    )
     args = parser.parse_args(argv)
 
     ticks_path = args.derived / "ticks.parquet"
@@ -545,29 +650,52 @@ def main(argv: list[str] | None = None) -> int:
     if not ticks_path.is_file() or not events_path.is_file():
         print(_missing_derived_message(args.derived), file=sys.stderr)
         return 2
+    try:
+        rounds = parse_rounds_arg(args.rounds, args.round_number)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     builder = StateBuilder.from_parquet(ticks_path, events_path)
     match_id = args.match_id or args.derived.name
-    out_dir = args.out_dir or (args.derived / "r1-compare")
-    result = run_r1_compare(
-        builder,
-        out_dir,
-        jev_mode=args.jev_mode,
-        recorded_path=args.jev_recorded,
-        every_n_ticks=args.every_n_ticks,
-        match_id=match_id,
-        model=args.model,
-        round_number=args.round_number,
-    )
-    print(
-        f"Wrote {out_dir / 'decisions_rule.jsonl'} ({len(result.decisions_rule)} rows)"
-    )
-    print(
-        f"Wrote {out_dir / 'decisions_jev.jsonl'} ({len(result.decisions_jev)} rows, {result.jev_status})"
-    )
-    print(f"Wrote {out_dir / 'compare.md'}")
-    if result.error:
-        print(f"ERROR: {result.error}", file=sys.stderr)
-    return result.exit_code
+    exit_code = 0
+    for round_number in rounds:
+        bounds = round_tick_bounds(builder, round_number)
+        if bounds is None:
+            print(f"SKIP R{round_number}: no tick/event bounds in derived data", file=sys.stderr)
+            exit_code = max(exit_code, 2)
+            continue
+        if args.out_root is not None or (args.rounds and args.out_dir is None):
+            root = args.out_root or args.derived
+            out_dir = root / f"r{round_number}-{args.out_suffix}"
+        elif args.out_dir is not None and len(rounds) == 1:
+            out_dir = args.out_dir
+        elif args.out_dir is not None:
+            out_dir = args.out_dir / f"r{round_number}-{args.out_suffix}"
+        else:
+            out_dir = args.derived / f"r{round_number}-compare"
+        freeze, end = bounds
+        print(f"=== R{round_number}: freeze={freeze} end={end} → {out_dir}")
+        result = run_r1_compare(
+            builder,
+            out_dir,
+            jev_mode=args.jev_mode,
+            recorded_path=args.jev_recorded,
+            every_n_ticks=args.every_n_ticks,
+            match_id=match_id,
+            model=args.model,
+            round_number=round_number,
+        )
+        print(
+            f"Wrote {out_dir / 'decisions_rule.jsonl'} ({len(result.decisions_rule)} rows)"
+        )
+        print(
+            f"Wrote {out_dir / 'decisions_jev.jsonl'} ({len(result.decisions_jev)} rows, {result.jev_status})"
+        )
+        print(f"Wrote {out_dir / 'compare.md'}")
+        if result.error:
+            print(f"ERROR R{round_number}: {result.error}", file=sys.stderr)
+        exit_code = max(exit_code, result.exit_code)
+    return exit_code
 
 
 def _resolve_jev_mode(mode: str) -> tuple[str, str, int]:

@@ -351,3 +351,186 @@ def test_jev_time_travel_beats_clutch():
     assert decision.action == "KEEP"
     assert decision.target_player_id == "Grim"
     assert "TIME_TRAVEL" in decision.reason_codes
+
+
+def test_approaching_contact_picks_facing_defender_over_blind_attacker():
+    """1v1 pre-plant: event is the contact; POV is whoever can show it."""
+    state = GameState(
+        tick=4000,
+        t_sec=60.0,
+        current_pov="CAM",
+        players=[
+            _player("CAM", "T", x=5000, y=5000, yaw=0),
+            _player("T_push", "T", x=10, y=0, yaw=180),  # looking away
+            _player("CT_hold", "CT", x=310, y=0, yaw=180),  # looking at T
+            _player("T2", "T", x=4000, y=4000, yaw=0),
+            _player("CT2", "CT", x=-4000, y=-4000, yaw=0),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert "local_anchor" not in found
+    contact = found["approaching_contact"]
+    assert contact.decision_unit == "approaching_contact"
+    assert contact.player_id == "CT_hold"
+    assert {opt.player_id for opt in contact.pov_options} == {"T_push", "CT_hold"}
+    by_id = {opt.player_id: opt.expression for opt in contact.pov_options}
+    assert by_id["CT_hold"] > by_id["T_push"]
+
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.action == "SWITCH"
+    assert decision.target_player_id == "CT_hold"
+    assert "APPROACHING_CONTACT" in decision.reason_codes
+    assert decision.meta["editorial"]["winning_unit"] == "approaching_contact"
+
+
+def test_global_clutch_still_beats_approaching_contact():
+    state = GameState(
+        tick=4500,
+        t_sec=70.0,
+        current_pov="T2",
+        bomb=Bomb(state="planted", carrier_id="T1", site="A", plant_tick=4400),
+        players=[
+            _player("T1", "T", x=10, y=10, yaw=0),
+            _player("CT1", "CT", x=200, y=0, yaw=180),
+            _player("CT2", "CT", x=220, y=20, yaw=180),
+            _player("CT3", "CT", x=180, y=-10, yaw=180),
+            _player("T2", "T", x=5000, y=0, yaw=0, alive=False),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert found["clutch"].player_id == "T1"
+    assert "approaching_contact" in found
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.target_player_id == "T1"
+    assert decision.meta["editorial"]["winning_unit"] == "global_clutch"
+    assert "CLUTCH" in decision.reason_codes
+
+
+def test_initiative_fills_mid_round_default_keep():
+    """Separated mid-round sides: tip of T push, not DEFAULT_KEEP."""
+    state = GameState(
+        tick=5000,
+        t_sec=80.0,
+        current_pov="CAM",
+        bomb=Bomb(state="carried"),
+        players=[
+            _player("CAM", "CT", x=-5000, y=100, yaw=0),
+            _player("T_tip", "T", x=100, y=0, yaw=0),
+            _player("T_back", "T", x=-800, y=50, yaw=0),
+            _player("CT_site", "CT", x=2000, y=0, yaw=180),
+            _player("CT2", "CT", x=2200, y=100, yaw=180),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert "approaching_contact" not in found
+    assert "local_anchor" not in found
+    init = found["initiative"]
+    assert init.decision_unit == "initiative"
+    assert init.priority == "P1"
+    assert init.player_id == "T_tip"
+    assert init.clear_p0 is False
+    assert "T_tip" in {opt.player_id for opt in init.pov_options}
+
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.action == "SWITCH"
+    assert decision.target_player_id == "T_tip"
+    assert "INITIATIVE" in decision.reason_codes
+    assert "DEFAULT_KEEP" not in decision.reason_codes
+    assert decision.meta["editorial"]["winning_unit"] == "initiative"
+    assert decision.meta["editorial"]["clear_p0"] is False
+
+
+def test_early_round_still_beats_initiative():
+    state = GameState(
+        tick=100,
+        t_sec=1.0,
+        current_pov=None,
+        bomb=Bomb(state="carried"),
+        tags=["early_round"],
+        meta={"round_phase": "early"},
+        players=[
+            _player("T_entry", "T", x=-500, y=0, role="entry", tags=["entry"]),
+            _player("T_tip", "T", x=100, y=0),
+            _player("T3", "T", x=-600, y=40),
+            _player("CT1", "CT", x=2000, y=0),
+            _player("CT2", "CT", x=2100, y=50),
+            _player("CT3", "CT", x=2200, y=-40),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert "initiative" in found
+    assert "early_round" in found
+    assert found["early_round"].player_id == "T_entry"
+    assert found["initiative"].player_id == "T_tip"
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.target_player_id == "T_entry"
+    assert decision.meta["editorial"]["winning_unit"] == "early_round"
+    assert "EARLY_ROUND_T_BIAS" in decision.reason_codes
+
+
+def test_early_round_without_entry_uses_initiative_tip():
+    """Live demos lack role tags; shared focus must match tip, not list-order first T."""
+    state = GameState(
+        tick=100,
+        t_sec=1.0,
+        current_pov=None,
+        bomb=Bomb(state="carried"),
+        tags=["early_round"],
+        meta={"round_phase": "early"},
+        players=[
+            _player("T_back", "T", x=-800, y=0),
+            _player("T_tip", "T", x=100, y=0),
+            _player("T3", "T", x=-600, y=40),
+            _player("CT1", "CT", x=2000, y=0),
+            _player("CT2", "CT", x=2100, y=50),
+            _player("CT3", "CT", x=2200, y=-40),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert found["early_round"].player_id == "T_tip"
+    assert found["initiative"].player_id == "T_tip"
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.target_player_id == "T_tip"
+    assert decision.meta["editorial"]["winning_unit"] == "early_round"
+    assert "EARLY_ROUND_T_BIAS" in decision.reason_codes
+
+
+def test_approaching_contact_still_beats_initiative():
+    state = GameState(
+        tick=5000,
+        t_sec=80.0,
+        current_pov="CAM",
+        bomb=Bomb(state="carried"),
+        players=[
+            _player("CAM", "T", x=5000, y=5000, yaw=0),
+            _player("T_push", "T", x=10, y=0, yaw=0),
+            _player("CT_hold", "CT", x=400, y=0, yaw=180),
+            _player("T2", "T", x=4000, y=4000, yaw=0),
+            _player("CT2", "CT", x=-4000, y=-4000, yaw=0),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert "approaching_contact" in found
+    assert "initiative" in found
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.meta["editorial"]["winning_unit"] == "approaching_contact"
+    assert "INITIATIVE" not in decision.reason_codes
+
+
+def test_initiative_absent_post_plant_clutch():
+    state = GameState(
+        tick=5000,
+        t_sec=80.0,
+        current_pov="CT1",
+        bomb=Bomb(state="planted", carrier_id="T1", site="A", plant_tick=4900),
+        players=[
+            _player("T1", "T", x=10, y=10),
+            _player("CT1", "CT", x=400, y=0),
+            _player("CT2", "CT", x=420, y=20),
+        ],
+    )
+    found = {item.type: item for item in generate_candidates(state)}
+    assert "initiative" not in found
+    decision = RuleBaselineEngine().decide(state)
+    assert decision.target_player_id == "T1"
+    assert decision.meta["editorial"]["winning_unit"] == "global_clutch"

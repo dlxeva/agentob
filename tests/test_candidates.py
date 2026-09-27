@@ -22,8 +22,12 @@ def test_approaching_contact_uses_distance_and_skips_unplaced_players():
     found = generate_candidates(state)
     contact = [c for c in found if c.type == "approaching_contact"]
     assert len(contact) == 1
+    # T2 yaw=0 faces +x toward CT2; CT2 looks the same way — T2 expresses better.
     assert contact[0].player_id == "T2"
     assert set(contact[0].participants) == {"T2", "CT2"}
+    assert contact[0].decision_unit == "approaching_contact"
+    assert contact[0].priority == "P0-2"
+    assert len(contact[0].pov_options) == 2
     assert contact[0].valid_from_tick == 100
     assert contact[0].valid_until_tick > 100
     assert contact[0].area == "proximity"

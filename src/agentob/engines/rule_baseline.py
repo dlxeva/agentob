@@ -1,7 +1,7 @@
 """RuleBaseline — Stage 0 hard rules for core Decision Units.
 
 Event order follows the editorial ladder: Global Clutch, in-progress defuse,
-Engagement Lock, execute handoff, Local Anchor, then P1 early-round initiative.
+Engagement Lock, execute handoff, Local Anchor, approaching contact, then P1 early-round / mid-round initiative.
 Soft guards (min dwell, ping-pong) may yield to a clear P0. Hard guards
 (dead POV, invalid target, time travel) always apply.
 """
@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 
 from agentob.candidates import (
     GeneratedCandidate,
+    early_round_focus,
     engagement_lock_pov,
     generate_candidates,
     log_p0_soft_guard,
@@ -22,7 +23,7 @@ from agentob.engines.base import SWITCH_GUARD_VERSION
 from agentob.models import Decision, GameState, Player
 
 
-_ENGAGEMENT_BEATS = frozenset({"execute_handoff", "local_anchor", "plant"})
+_ENGAGEMENT_BEATS = frozenset({"execute_handoff", "local_anchor", "plant", "approaching_contact"})
 
 
 @dataclass
@@ -149,7 +150,11 @@ class RuleBaselineEngine:
             return _from_event(primary)
         if primary is not None and primary.decision_unit == "defuse":
             return _from_event(primary)
-        if engagement and (primary is None or primary.decision_unit in _ENGAGEMENT_BEATS):
+        if engagement and (
+            primary is None
+            or primary.decision_unit in _ENGAGEMENT_BEATS
+            or primary.decision_unit in {"initiative", "early_round"}
+        ):
             return _Choice(
                 player_id=engagement,
                 score=0.88,
@@ -161,7 +166,10 @@ class RuleBaselineEngine:
         if primary is not None and primary.decision_unit in _ENGAGEMENT_BEATS:
             return _from_event(primary)
 
-        entry = self._early_round_t_bias(state)
+        # Shared early_round candidate (entry prior, else tip) beats initiative.
+        if primary is not None and primary.decision_unit == "early_round" and primary.player_id:
+            return _from_event(primary)
+        entry = early_round_focus(state)
         if entry is not None:
             return _Choice(
                 player_id=entry.id,
@@ -171,6 +179,9 @@ class RuleBaselineEngine:
                 clear_p0=False,
                 p0=False,
             )
+        # Mid-round P1: tip of T push / bomb story when no closer P0 fired.
+        if primary is not None and primary.decision_unit == "initiative" and primary.player_id:
+            return _from_event(primary)
         if state.meta.get("force_switch_cost") or "switch_cost_test" in state.tags:
             tempt = state.meta.get("tempting_target")
             if tempt and state.player_by_id(str(tempt)):
@@ -194,19 +205,8 @@ class RuleBaselineEngine:
         )
 
     def _early_round_t_bias(self, state: GameState) -> Player | None:
-        early = (
-            "round_phase=early" in state.tags
-            or state.meta.get("round_phase") == "early"
-            or "early_round" in state.tags
-            or (state.phase == "live" and state.round_clock is not None and state.round_clock >= 100)
-        )
-        if not early:
-            return None
-        for player in state.alive_players("T"):
-            if player.role == "entry" or "entry" in player.tags or "mid_controller" in player.tags:
-                return player
-        t_alive = state.alive_players("T")
-        return t_alive[0] if t_alive else None
+        """Deprecated path: shared ``early_round_focus`` (entry prior, else tip)."""
+        return early_round_focus(state)
 
     def _current_story_score(self, state: GameState) -> float:
         if "current_score" in state.meta:
@@ -350,7 +350,7 @@ def _from_event(event: GeneratedCandidate) -> _Choice:
         reasons=[str(item) for item in reasons],
         unit=event.decision_unit,
         clear_p0=event.clear_p0,
-        p0=True,
+        p0=str(event.priority or "").startswith("P0"),
     )
 
 

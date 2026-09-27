@@ -13,7 +13,9 @@ from agentob.r1_compare import (
     TickRow,
     classify_layers,
     main,
+    parse_rounds_arg,
     r1_decision_ticks,
+    round_tick_bounds,
     run_r1_compare,
 )
 from agentob.state_builder import StateBuilder
@@ -80,10 +82,15 @@ def test_mock_arms_share_world_and_diverge_on_their_own_history(tmp_path: Path, 
     assert result.rows[0].jev_pov_in is None
     assert result.rows[1].rule_pov_in == result.rows[0].rule.target
     assert result.rows[1].jev_pov_in == result.rows[0].jev.target
-    assert result.rows[1].rule_pov_in != result.rows[1].jev_pov_in
+    # Shared clear P0 (e.g. approaching_contact) may align both arms; histories
+    # still stay independent. Divergence is allowed but not required.
     assert {row.layer for row in result.rows} <= {"candidate", "value", "timing", "hold", "latency", None}
     assert "state" not in {row.layer for row in result.rows}
-    assert any(row.layer == "candidate" for row in result.rows)
+    if result.rows[0].rule.target != result.rows[0].jev.target:
+        assert result.rows[1].rule_pov_in != result.rows[1].jev_pov_in
+        assert any(row.layer == "candidate" for row in result.rows)
+    else:
+        assert all(row.rule_view == row.jev_view for row in result.rows)
 
     for row in result.rows:
         for view in (row.rule_view, row.jev_view):
@@ -197,6 +204,72 @@ def test_cli_missing_derived_and_present_parquet(tmp_path: Path, monkeypatch):
     assert (out / "decisions_jev.jsonl").is_file()
     assert (out / "compare.md").is_file()
     assert "identical world snapshots: **yes**" in (out / "compare.md").read_text(encoding="utf-8")
+
+
+def test_round_tick_bounds_and_multi_round_cli_parse(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+    assert parse_rounds_arg("1-3", None) == [1, 2, 3]
+    assert parse_rounds_arg("1,3,5", None) == [1, 3, 5]
+    assert parse_rounds_arg(None, None) == [1]
+    assert parse_rounds_arg(None, 4) == [4]
+
+    # Two labelled rounds: freeze/end pair per round column span.
+    ticks = []
+    for tick in (1100, 1500, 1800):
+        ticks.extend(_roster(tick, 0.0, round_number=1))
+    for tick in (3200, 3500, 3800):
+        ticks.extend(_roster(tick, 0.0, round_number=2))
+    events = [
+        {"tick": 900, "type": "round_start"},
+        {"tick": 1000, "type": "round_freeze_end"},
+        {"tick": 1600, "type": "player_death", "player_id": "Sonic"},
+        {"tick": 2000, "type": "round_end", "winner": "CT"},
+        {"tick": 2100, "type": "round_officially_ended"},
+        {"tick": 3000, "type": "round_start"},
+        {"tick": 3100, "type": "round_freeze_end"},
+        {"tick": 3400, "type": "player_death", "player_id": "JT"},
+        {"tick": 3900, "type": "round_end", "winner": "T"},
+    ]
+    builder = StateBuilder.from_frames(ticks, events, map_name="de_mirage", tick_rate=64.0)
+    assert round_tick_bounds(builder, 1) == (1000, 2000)
+    assert round_tick_bounds(builder, 2) == (3100, 3900)
+    assert round_tick_bounds(builder, 9) is None
+    r1 = r1_decision_ticks(builder, every_n_ticks=128, round_number=1)
+    r2 = r1_decision_ticks(builder, every_n_ticks=128, round_number=2)
+    assert 1600 in r1 and all(1000 <= t <= 2000 for t in r1)
+    assert 3400 in r2 and all(3100 <= t <= 3900 for t in r2)
+    assert not (set(r1) & set(r2))
+
+    derived = tmp_path / "liquid-vs-nrg-m2-mirage"
+    derived.mkdir()
+    builder.ticks.write_parquet(derived / "ticks.parquet")
+    builder.events.write_parquet(derived / "events.parquet")
+    (derived / "parse_meta.json").write_text(
+        __import__("json").dumps({"map_name": "de_mirage"}), encoding="utf-8"
+    )
+    code = main(
+        [
+            "--derived",
+            str(derived),
+            "--jev-mode",
+            "mock",
+            "--every-n-ticks",
+            "128",
+            "--rounds",
+            "1-2",
+            "--out-root",
+            str(derived),
+            "--out-suffix",
+            "compare-v2",
+        ]
+    )
+    assert code == 0
+    assert (derived / "r1-compare-v2" / "compare.md").is_file()
+    assert (derived / "r2-compare-v2" / "compare.md").is_file()
+    assert "Round-2 Rule vs Jev" in (derived / "r2-compare-v2" / "compare.md").read_text(
+        encoding="utf-8"
+    )
+
 
 
 def mirage_r1_builder() -> StateBuilder:
