@@ -124,7 +124,10 @@ def parse_demo(
     if not dem_path.exists():
         raise DemoParseError(
             f"Demo file not found: {dem_path}\n"
-            "Place an HLTV GOTV .dem under data/demos/ and retry.\n"
+            "The Liquid–NRG Mirage demo is a GitHub Release asset, not a git blob.\n"
+            "Download liquid-vs-nrg-m2-mirage.dem into data/demos/ "
+            "(tag demo-liquid-nrg-m2-mirage-v0; see data/demos/MANIFEST.md).\n"
+            "HLTV demo id 111966 is the fallback. "
             "No local CS2 install is required for offline parsing."
         )
     if dem_path.suffix.lower() != ".dem":
