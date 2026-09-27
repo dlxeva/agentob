@@ -13,20 +13,22 @@
 | 资产名 | `liquid-vs-nrg-m2-mirage.dem` |
 | 直接下载 | https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem |
 | 放到 | `data/demos/liquid-vs-nrg-m2-mirage.dem` |
-| 大小 | **316,605,633** 字节（约 302 MiB） |
+| 大小 | **316605633** bytes（约 302 MiB） |
 | SHA256 | `d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f` |
 
-SHA256 是该 Release 资产的 digest（撰写本文时 tag `demo-liquid-nrg-m2-mirage-v0` 上的 `liquid-vs-nrg-m2-mirage.dem`）。若资产被替换，以 Release 页面上的 digest 为准。
+这些是已发布 Release `demo-liquid-nrg-m2-mirage-v0` 上 `liquid-vs-nrg-m2-mirage.dem` 的值。
 
 ```bash
 mkdir -p data/demos
 curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
   https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
+```
 
-sha256sum data/demos/liquid-vs-nrg-m2-mirage.dem
-# d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem
+已登录 `gh` 时也可以：
 
-# 可选：用已登录的 gh
+```bash
 gh release download demo-liquid-nrg-m2-mirage-v0 \
   --repo dlxeva/agentob \
   --pattern liquid-vs-nrg-m2-mirage.dem \
@@ -47,7 +49,7 @@ Release 不可用时，从 HLTV 重下同一场 GOTV，解出 Mirage，放到上
 | 保留 | 只留 Mirage，命名为 `data/demos/liquid-vs-nrg-m2-mirage.dem` |
 | 不保留 | Map 1 Dust2 `.dem`（未压缩约 321 MiB）和父级 `.rar` |
 
-当时抓取笔记（2026-09-26）：HLTV 页面和 demo CDN 用 `curl_cffi` 的 Chrome 伪装才能过（普通 curl 会遇到 Cloudflare 403）。压缩包用 `unar` 解出。核对通过的条件是：大小 316,605,633 字节，SHA256 与上表一致，文件头为 `PBDEMS2`。
+当时抓取笔记（2026-09-26）：HLTV 页面和 demo CDN 用 `curl_cffi` 的 Chrome 伪装才能过（普通 curl 会遇到 Cloudflare 403）。压缩包用 `unar` 解出。核对通过的条件是：大小 316605633 字节，SHA256 与上表一致，文件头为 `PBDEMS2`。
 
 ## 文件身份
 
@@ -55,7 +57,7 @@ Release 不可用时，从 HLTV 重下同一场 GOTV，解出 Mirage，放到上
 | --- | --- |
 | Filename | `liquid-vs-nrg-m2-mirage.dem` |
 | Repo path (local only) | `data/demos/liquid-vs-nrg-m2-mirage.dem` |
-| Size | **316,605,633 bytes** (~302 MiB) |
+| Size | **316605633 bytes** (~302 MiB) |
 | Map | `de_mirage` (Map 2) |
 | Score (this map) | Liquid 13 – 10 NRG |
 | Demo header (parsed) | `client_name=SourceTV Demo`, `server_name=fmlcs1: NRG vs Liquid`, `demo_version_name=valve_demo_2`, `patch_version=14185` |

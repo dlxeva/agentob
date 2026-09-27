@@ -54,15 +54,14 @@ pip install -e ".[dev]"
 
 只要跑测试、不解析 demo：`pytest -q`（不需要 `.dem`，也不需要 `TYPESAFE_API_KEY`）。
 
-下载与校验（完整说明、HLTV demo id `111966` 回退）：[`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)。
+Release 已发布。Tag `demo-liquid-nrg-m2-mirage-v0`，页面 https://github.com/dlxeva/agentob/releases/tag/demo-liquid-nrg-m2-mirage-v0 ，文件 316605633 字节（约 302 MiB），SHA256 `d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f`。HLTV demo id `111966` 回退见 [`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)。
 
 ```bash
 mkdir -p data/demos
 curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
   https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
-
-sha256sum data/demos/liquid-vs-nrg-m2-mirage.dem
-# d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
 ```
 
 ## 1. 解析 → parquet

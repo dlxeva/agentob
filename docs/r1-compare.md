@@ -50,6 +50,8 @@ Demo 和 derived parquet 不在 git 里。Liquid–NRG Mirage 的 `.dem` 从 Git
 mkdir -p data/demos
 curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
   https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
 
 python -m agentob.parse_demo data/demos/liquid-vs-nrg-m2-mirage.dem \
   -o data/derived/liquid-vs-nrg-m2-mirage \

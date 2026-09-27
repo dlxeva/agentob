@@ -7,14 +7,19 @@ Stage 1：HLTV GOTV `.dem` → demoparser2 → parquet → GameStateBuilder（�
 
 ## 本仓库的 demo（Liquid vs NRG · Mirage）
 
-样本是 iBUYPOWER Masters FML 2026，Liquid vs NRG，地图 2 `de_mirage`。文件 `liquid-vs-nrg-m2-mirage.dem` 约 302 MiB（316,605,633 字节），不进 git 历史。从 GitHub Release 下载到 `data/demos/`：
+样本是 iBUYPOWER Masters FML 2026，Liquid vs NRG，地图 2 `de_mirage`。文件 `liquid-vs-nrg-m2-mirage.dem` 为 316605633 字节（约 302 MiB），不进 git 历史。Release 已发布：
+
+- Tag：`demo-liquid-nrg-m2-mirage-v0`
+- 页面：https://github.com/dlxeva/agentob/releases/tag/demo-liquid-nrg-m2-mirage-v0
+- 下载：https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+- SHA256：`d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f`
 
 ```bash
 mkdir -p data/demos
 curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
   https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
-sha256sum data/demos/liquid-vs-nrg-m2-mirage.dem
-# d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
 ```
 
 校验、HLTV demo id `111966` 回退、比赛与 VOD：[`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)。  
