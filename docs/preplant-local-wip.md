@@ -1,5 +1,7 @@
 # Pre-plant Event→POV 本地 WIP
 
+> **评测冻结（issue #7）：** 一致率、candidate=0、DEFAULT_KEEP=0 只是诊断，不是质量。基线是 `1c0256c`；R1–R6 是开发样本。不要为这些数字再调阈值、`CLEAR_P0`、接触半径或 editorial 旋钮。口径见 [`eval-metrics-v0.md`](eval-metrics-v0.md)。
+
 详见对照笔记：
 
 `data/derived/liquid-vs-nrg-m2-mirage/NOTES-r1-r6.md`（v5）与 `r{N}-compare-v5/NOTES.md`
