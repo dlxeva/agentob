@@ -12,7 +12,7 @@ jobs:
   fetch-demo:
     runs-on: ubuntu-latest
     steps:
-      - name: Download private release asset
+      - name: Download and split private release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,11 +24,76 @@ jobs:
             "https://api.github.com/repos/dlxeva/agentob/releases/assets/593501089" \
             -o liquid-vs-nrg-m2-mirage.dem
           echo "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  liquid-vs-nrg-m2-mirage.dem" | sha256sum -c -
-          ls -lh liquid-vs-nrg-m2-mirage.dem
-      - name: Upload demo artifact
+          mkdir -p parts
+          split -b 32M -d -a 2 liquid-vs-nrg-m2-mirage.dem parts/demo.part.
+          ls -lh parts
+      - name: Upload part 00
         uses: actions/upload-artifact@v4
         with:
-          name: liquid-vs-nrg-m2-mirage-demo
-          path: liquid-vs-nrg-m2-mirage.dem
+          name: liquid-nrg-demo-part-00
+          path: parts/demo.part.00
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-01
+          path: parts/demo.part.01
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-02
+          path: parts/demo.part.02
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-03
+          path: parts/demo.part.03
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 04
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-04
+          path: parts/demo.part.04
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 05
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-05
+          path: parts/demo.part.05
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 06
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-06
+          path: parts/demo.part.06
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 07
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-07
+          path: parts/demo.part.07
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 08
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-08
+          path: parts/demo.part.08
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 09
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-nrg-demo-part-09
+          path: parts/demo.part.09
           compression-level: 0
           retention-days: 1
