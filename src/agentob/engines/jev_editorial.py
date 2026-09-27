@@ -97,8 +97,13 @@ class JevEditorialConfig:
     model: str = DEFAULT_MODEL
     dual_story_gap: float = 0.15
     line_overtake_margin: float = 0.15
-    noul_switch_threshold: float = 0.55
-    score_switch_floor: float = 1.0
+    noul_switch_threshold: float = 0.45
+    # P0 Choice may clear a lower interruption bar than speculative P1 switches.
+    p0_noul_threshold: float = 0.28
+    # Absolute junk floor only; live approaching_contact Scores often sit 0.3–0.9.
+    score_switch_floor: float = 0.25
+    # Dest must not lose to Current by more than this (relative Score gate).
+    score_rel_margin: float = 0.0
     noul_dwell_override: float = 0.85
     min_dwell_ticks: int = 192  # ~3s @ 64 tick
     ping_pong_window_ticks: int = 128
@@ -375,11 +380,13 @@ class JevEditorialEngine:
             p0 = True
             unit = "engagement_lock"
             engagement_flag = True
-        elif primary is not None and primary.priority.startswith("P0") and primary.player_id:
+        elif primary is not None and primary.player_id and (
+            str(primary.priority).startswith("P0") or primary.decision_unit in {"initiative", "early_round"}
+        ):
             options = {opt.player_id for opt in primary.pov_options}
             desired = top1 if top1 in options else primary.player_id
             clear = primary.clear_p0
-            p0 = True
+            p0 = primary.priority.startswith("P0")
             unit = primary.decision_unit
 
         story_conflict = bool(hold and desired != editorial_pov)
@@ -491,8 +498,15 @@ class JevEditorialEngine:
 
         dest_score = float(judgment.scores.get(target, 0.0))
         dest_noul = float(judgment.nouls.get(target, 0.0))
+        cur_score = judgment.scores.get(current)
         score_floor = _meta_float(state, "score_switch_floor", self.config.score_switch_floor)
+        score_rel_margin = _meta_float(state, "score_rel_margin", self.config.score_rel_margin)
         noul_threshold = _meta_float(state, "noul_switch_threshold", self.config.noul_switch_threshold)
+        if editorial.p0:
+            p0_noul = _meta_float(state, "p0_noul_threshold", self.config.p0_noul_threshold)
+            noul_threshold = min(noul_threshold, p0_noul)
+            if cur_score is not None and dest_score > float(cur_score) + 1e-9:
+                noul_threshold = min(noul_threshold, max(0.22, p0_noul - 0.06))
         dwell_override = _meta_float(state, "noul_dwell_override", self.config.noul_dwell_override)
         min_dwell = int(state.meta.get("min_dwell_ticks", self.config.min_dwell_ticks))
         soft: list[str] = []
@@ -517,7 +531,10 @@ class JevEditorialEngine:
             return "SWITCH", target, _p0_switch_codes(editorial), []
 
         model_blocks: list[str] = []
+        # Absolute floor rejects near-zero junk; relative gate blocks a worse POV.
         if dest_score < score_floor:
+            model_blocks.append("JEV_SCORE")
+        elif cur_score is not None and dest_score + 1e-9 < float(cur_score) - score_rel_margin:
             model_blocks.append("JEV_SCORE")
         if dest_noul < noul_threshold:
             model_blocks.append("JEV_NOUL")
@@ -1150,7 +1167,9 @@ def _candidates(
 ) -> list[str]:
     """POV options for the winning event, otherwise the template / alive list."""
     primary = select_primary_event(generated)
-    if primary is not None and primary.pov_options and str(primary.priority).startswith("P0"):
+    if primary is not None and primary.pov_options and (
+        str(primary.priority).startswith("P0") or primary.decision_unit in {"initiative", "early_round"}
+    ):
         live = {player.id for player in state.alive_players()}
         names = [opt.player_id for opt in primary.pov_options if not live or opt.player_id in live]
         if names:
@@ -1183,7 +1202,9 @@ def _primary_payload(generated: list[GeneratedCandidate]) -> dict[str, Any] | No
 def _annotate_event_criteria(criteria: dict[str, str | None], generated: list[GeneratedCandidate]) -> None:
     """Label Choice options with the event they express. No-op when nothing is P0."""
     primary = select_primary_event(generated)
-    if primary is None or not str(primary.priority).startswith("P0"):
+    if primary is None or not (
+        str(primary.priority).startswith("P0") or primary.decision_unit in {"initiative", "early_round"}
+    ):
         return
     by_id = {opt.player_id: opt for opt in primary.pov_options}
     for name in list(criteria):
@@ -1286,6 +1307,12 @@ def _p0_switch_codes(editorial: _Editorial) -> list[str]:
         return ["DEFUSE", "CLUTCH"]
     if editorial.winning_unit == "local_anchor":
         return ["LOCAL_ANCHOR", "JEV_NOUL"]
+    if editorial.winning_unit == "approaching_contact":
+        return ["APPROACHING_CONTACT", "JEV_NOUL"]
+    if editorial.winning_unit == "early_round":
+        return ["EARLY_ROUND_T_BIAS", "JEV_NOUL"]
+    if editorial.winning_unit == "initiative":
+        return ["INITIATIVE", "MID_ROUND", "JEV_NOUL"]
     return ["JEV_NOUL"]
 
 

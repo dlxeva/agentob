@@ -21,13 +21,19 @@ from typing import Any
 from agentob.models import CandidateEvent, GameState, Player
 
 
-CONTACT_DISTANCE = 1000.0
+# Proximity for approaching_contact. 1200 catches mid-round near-misses
+# (R4 voids sat just over 1000) without swallowing half the map.
+CONTACT_DISTANCE = 1200.0
+# Drop near-threshold pairs that neither express nor close the gap —
+# they used to force Rule SWITCH while Jev Noul correctly refused.
+MIN_CONTACT_EXPRESSION = 0.20
+MIN_CONTACT_PROXIMITY = 0.20  # distance <= 0.8 * CONTACT_DISTANCE
 # Choke radius for P0-2. Tighter than approaching-contact so a nearby 1v1
 # does not swallow a different site's players.
 LOCAL_ANCHOR_RADIUS = 700.0
 TRADE_WINDOW_TICKS = 128
 CANDIDATE_HOLD_TICKS = 128
-CLEAR_P0_EXPRESSION = 0.45
+CLEAR_P0_EXPRESSION = 0.40  # shared: slightly more approaching_contact/local_anchor clear_p0
 KILL_EVENT_TYPES = frozenset({"player_death", "kill", "player_killed"})
 FIRE_EVENT_TYPES = frozenset({"weapon_fire", "player_hurt"})
 
@@ -53,6 +59,15 @@ P0_UNIT_RANK: dict[str, int] = {
     "execute_handoff": 2,
     "local_anchor": 3,
     "plant": 4,
+    # Pre-plant 1v1 / proximity contact. Below plant so Global Clutch and
+    # Local Anchor still win; fills the DEFAULT_KEEP hole when no pocket forms.
+    "approaching_contact": 5,
+    # P1 early-round T story (entry prior, else push tip). Shared candidate so
+    # Rule and Jev Choice bind the same POV; still above mid-round initiative.
+    "early_round": 6,
+    # P1 mid-round initiative (T push tip / bomb story). Softest ranked unit;
+    # engines prefer early_round while freeze+20s still applies.
+    "initiative": 7,
 }
 
 logger = logging.getLogger("agentob.editorial")
@@ -103,6 +118,8 @@ def generate_candidates(state: GameState) -> list[GeneratedCandidate]:
     found.extend(_clutch_targets(state))
     found.extend(_local_anchors(state))
     found.extend(_execute_handoffs(state))
+    found.extend(_early_round_line(state))
+    found.extend(_initiative_line(state))
     return _dedupe(found)
 
 
@@ -111,7 +128,8 @@ def select_primary_event(candidates: list[GeneratedCandidate]) -> GeneratedCandi
 
     Engagement depends on which POV the arm is already on, so engines apply
     it after this pick: Global Clutch, then in-progress defuse, then
-    Engagement Lock, then execute / local anchor / plant.
+    Engagement Lock, then execute / local anchor / plant / approaching contact,
+    then early_round, then mid-round initiative.
     """
     pool = [item for item in candidates if item.decision_unit in P0_UNIT_RANK and item.player_id]
     if not pool:
@@ -303,6 +321,13 @@ def _event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
 
 
 def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
+    """Nearest T–CT proximity pair as a Candidate Event, then best expressing POV.
+
+    Always picking the T attacker made pre-plant 1v1 windows fall through to
+    DEFAULT_KEEP (no decision_unit) or follow a player looking the wrong way.
+    Local multi-contact stays Local Anchor (higher rank); Global Clutch stays
+    above both.
+    """
     ts = [p for p in state.alive_players("T") if _placed(p)]
     cts = [p for p in state.alive_players("CT") if _placed(p)]
     best: tuple[float, Player, Player] | None = None
@@ -316,18 +341,46 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
     if best is None:
         return []
     dist, attacker, defender = best
+    proximity = max(0.0, 1.0 - dist / CONTACT_DISTANCE)
+    options: list[PovOption] = []
+    for player, threat in ((attacker, defender), (defender, attacker)):
+        mates = (len(ts) - 1) if player.team == "T" else (len(cts) - 1)
+        features = readability_features(player, [threat], teammates=max(0, mates))
+        score = expression_score(features)
+        options.append(
+            PovOption(
+                player_id=player.id,
+                expression=score,
+                features=features,
+                evidence=[f"{name}={value:.2f}" for name, value in features.items()],
+            )
+        )
+    options.sort(key=lambda opt: (-opt.expression, opt.player_id))
+    focus = options[0]
+    if focus.expression < MIN_CONTACT_EXPRESSION and proximity < MIN_CONTACT_PROXIMITY:
+        return []
+    clear = focus.expression >= CLEAR_P0_EXPRESSION
     return [
         GeneratedCandidate(
             type="approaching_contact",
-            player_id=attacker.id,
+            player_id=focus.player_id,
             participants=[attacker.id, defender.id],
             area="proximity",
-            evidence=[f"distance={dist:.0f}", f"threshold={CONTACT_DISTANCE:.0f}"],
+            evidence=[
+                f"distance={dist:.0f}",
+                f"threshold={CONTACT_DISTANCE:.0f}",
+                f"expression={focus.expression:.2f}",
+            ],
             valid_from_tick=state.tick,
             valid_until_tick=state.tick + CANDIDATE_HOLD_TICKS,
-            score=max(0.0, 1.0 - dist / CONTACT_DISTANCE),
-            probability=max(0.0, 1.0 - dist / CONTACT_DISTANCE),
-            impact=0.4,
+            score=max(proximity, focus.expression),
+            extra={"reason_codes": ["APPROACHING_CONTACT"]},
+            decision_unit="approaching_contact",
+            priority="P0-2",
+            probability=proximity,
+            impact=0.55,
+            pov_options=options,
+            clear_p0=clear,
         )
     ]
 
@@ -627,6 +680,189 @@ def _execute_handoffs(state: GameState) -> list[GeneratedCandidate]:
             impact=0.84,
             pov_options=_static_options([anchor.id], anchor.id),
             clear_p0=True,
+        )
+    ]
+
+
+
+def is_early_round(state: GameState) -> bool:
+    """True for freeze+~20s while bomb is still the pre-plant story."""
+    return (
+        "round_phase=early" in state.tags
+        or state.meta.get("round_phase") == "early"
+        or "early_round" in state.tags
+        or (state.phase == "live" and state.round_clock is not None and state.round_clock >= 100)
+    )
+
+
+def early_round_focus(state: GameState) -> Player | None:
+    """Shared early-round POV: tagged entry/mid_controller, else T push tip.
+
+    Without roles (live demos), list-order first-T disagreed with Jev Choice on
+    the initiative tip and cascaded hold. Tip fallback keeps early_round above
+    initiative as a *unit* while binding both engines to the same player.
+    """
+    if not is_early_round(state):
+        return None
+    for player in state.alive_players("T"):
+        if player.role == "entry" or "entry" in player.tags or "mid_controller" in player.tags:
+            return player
+    return _initiative_tip(state)
+
+
+def _early_round_line(state: GameState) -> list[GeneratedCandidate]:
+    """P1 early-round candidate. Rank above initiative; entry prior else tip."""
+    focus = early_round_focus(state)
+    if focus is None:
+        return []
+    tip = _initiative_tip(state)
+    evidence = [f"focus={focus.id}"]
+    if tip is not None:
+        evidence.append(f"tip={tip.id}")
+        if tip.id == focus.id:
+            evidence.append("focus=tip")
+        else:
+            evidence.append("focus=entry_prior")
+    options = [
+        PovOption(
+            player_id=focus.id,
+            expression=0.70,
+            features={"early_round": 1.0},
+            evidence=list(evidence),
+        )
+    ]
+    return [
+        GeneratedCandidate(
+            type="early_round",
+            player_id=focus.id,
+            participants=[focus.id],
+            area="early_round",
+            evidence=evidence,
+            valid_from_tick=state.tick,
+            valid_until_tick=state.tick + CANDIDATE_HOLD_TICKS,
+            score=0.70,
+            extra={"reason_codes": ["EARLY_ROUND_T_BIAS"]},
+            decision_unit="early_round",
+            priority="P1",
+            probability=0.6,
+            impact=0.35,
+            pov_options=options,
+            clear_p0=False,
+        )
+    ]
+
+
+def _initiative_tip(state: GameState) -> Player | None:
+    """Tip of the T push (or bomb carrier when known). None if sides not placed."""
+    if state.bomb.state not in ("carried", "dropped"):
+        return None
+    if global_clutch_player(state) is not None:
+        return None
+    ts = [p for p in state.alive_players("T") if _placed(p)]
+    cts = [p for p in state.alive_players("CT") if _placed(p)]
+    if not ts or not cts:
+        return None
+    ranked: list[tuple[float, Player]] = []
+    for attacker in ts:
+        nearest = min(_distance(attacker, defender) for defender in cts)
+        ranked.append((nearest, attacker))
+    ranked.sort(key=lambda item: (item[0], item[1].id))
+    carrier_id = state.bomb.carrier_id
+    if carrier_id:
+        for _, player in ranked:
+            if player.id == carrier_id:
+                return player
+    return ranked[0][1]
+
+
+def _initiative_line(state: GameState) -> list[GeneratedCandidate]:
+    """P1 mid-round story: tip of the T push when no closer P0 contact exists.
+
+    Emits whenever bomb is still carried/dropped and both sides have placed
+    alive players. Rank 7 so clutch / anchor / approaching_contact / early_round
+    win first. Engines keep early_round ahead of this unit for the first ~20s.
+    """
+    focus = _initiative_tip(state)
+    if focus is None:
+        return []
+    ts = [p for p in state.alive_players("T") if _placed(p)]
+    cts = [p for p in state.alive_players("CT") if _placed(p)]
+    ranked: list[tuple[float, Player]] = []
+    for attacker in ts:
+        nearest = min(_distance(attacker, defender) for defender in cts)
+        ranked.append((nearest, attacker))
+    ranked.sort(key=lambda item: (item[0], item[1].id))
+    carrier_id = state.bomb.carrier_id
+
+    options: list[PovOption] = []
+    seen: set[str] = set()
+    ordered: list[tuple[float, Player]] = []
+    if carrier_id:
+        for dist, player in ranked:
+            if player.id == carrier_id:
+                ordered.append((dist, player))
+                seen.add(player.id)
+                break
+    for dist, player in ranked:
+        if player.id in seen:
+            continue
+        ordered.append((dist, player))
+        seen.add(player.id)
+        if len(ordered) >= 3:
+            break
+
+    for dist, player in ordered:
+        features = readability_features(player, cts[:3], teammates=max(0, len(ts) - 1))
+        # Advancement: closer to CT line reads as holding initiative.
+        advance = max(0.0, 1.0 - dist / 3000.0)
+        features = dict(features)
+        features["t_contact"] = max(float(features.get("t_contact", 0.0)), advance)
+        score = expression_score(features)
+        # Prefer carrier slightly when known.
+        if carrier_id and player.id == carrier_id:
+            score = min(1.0, score + 0.08)
+        options.append(
+            PovOption(
+                player_id=player.id,
+                expression=score,
+                features=features,
+                evidence=[
+                    f"advance={advance:.2f}",
+                    f"dist_ct={dist:.0f}",
+                    *(["bomb_carrier"] if carrier_id and player.id == carrier_id else []),
+                ],
+            )
+        )
+    options.sort(key=lambda opt: (-opt.expression, opt.player_id))
+    # Keep focus as event POV: tip of push (or carrier), not merely best aim.
+    focus_opt = next((opt for opt in options if opt.player_id == focus.id), None)
+    if focus_opt is None:
+        return []
+    tip_dist = next(dist for dist, player in ranked if player.id == focus.id)
+    return [
+        GeneratedCandidate(
+            type="initiative",
+            player_id=focus.id,
+            participants=[p.id for _, p in ordered],
+            area="mid_round",
+            evidence=[
+                f"tip={focus.id}",
+                f"dist_ct={tip_dist:.0f}",
+                f"t_alive={len(ts)}",
+                f"ct_alive={len(cts)}",
+            ],
+            valid_from_tick=state.tick,
+            valid_until_tick=state.tick + CANDIDATE_HOLD_TICKS,
+            # ~early_round (0.7): enough margin vs empty story to leave DEFAULT_KEEP,
+            # but clear_p0=False so Soft Guard still holds a live engagement story.
+            score=max(0.68, focus_opt.expression),
+            extra={"reason_codes": ["INITIATIVE", "MID_ROUND"]},
+            decision_unit="initiative",
+            priority="P1",
+            probability=0.55,
+            impact=0.4,
+            pov_options=options,
+            clear_p0=False,
         )
     ]
 

@@ -246,7 +246,8 @@ def test_min_dwell_keeps_even_when_noul_is_high():
 
 
 def test_low_score_suppresses_switch():
-    engine = JevEditorialEngine(client=FakeClient(_smoke_spec(score=0.4, noul=0.9)))
+    # Absolute junk floor (0.25): near-zero Score must not authorize a switch.
+    engine = JevEditorialEngine(client=FakeClient(_smoke_spec(score=0.1, noul=0.9)))
     decision = engine.decide(_r1_state(pov_started_tick=0))
     assert decision.action == "KEEP"
     assert "JEV_SCORE" in decision.reason_codes
