@@ -5,6 +5,26 @@ CS2 自动 POV Observer MVP（离线 Demo 路径，**无需本机 CS2 客户端*
 Stage 0：JSON fixtures → RuleBaseline → KEEP/SWITCH 决策。  
 Stage 1：HLTV GOTV `.dem` → demoparser2 → parquet → GameStateBuilder（因果 ≤T）→ timeline。
 
+## 本仓库的 demo（Liquid vs NRG · Mirage）
+
+样本是 iBUYPOWER Masters FML 2026，Liquid vs NRG，地图 2 `de_mirage`。文件 `liquid-vs-nrg-m2-mirage.dem` 为 316605633 字节（约 302 MiB），不进 git 历史。Release 已发布：
+
+- Tag：`demo-liquid-nrg-m2-mirage-v0`
+- 页面：https://github.com/dlxeva/agentob/releases/tag/demo-liquid-nrg-m2-mirage-v0
+- 下载：https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+- SHA256：`d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f`
+
+```bash
+mkdir -p data/demos
+curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
+  https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
+```
+
+校验、HLTV demo id `111966` 回退、比赛与 VOD：[`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)。  
+从解析到 Rule/Jev 对照、评测和双视角审片：[`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)。
+
 ## 安装
 
 ```bash
@@ -72,9 +92,9 @@ python -m agentob.jev_smoke
 
 ## Round-1 Rule vs Jev（同一世界输入）
 
-自动树 A 和双臂对照不读手填夹具。决策 tick 来自 `data/derived/liquid-vs-nrg-m2-mirage/` 里的 `ticks.parquet` / `events.parquet`（有这份目录才读；不要把 `.dem` 提交进仓库）。每个 tick 只把 ≤T 的 `GameState` 交给 `build_tree_a` 和 `generate_candidates`。Rule 与 Jev 共用这份世界、候选和守卫配置；镜头、story、watchlist 各自演化。
+自动树 A 和双臂对照不读手填夹具。决策 tick 来自本机 `data/derived/liquid-vs-nrg-m2-mirage/` 里的 `ticks.parquet` / `events.parquet`。这份目录由 Release 上的 `liquid-vs-nrg-m2-mirage.dem` 解析而来（下载见 [`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)）。`.dem`、parquet 和 derived 输出留在本机，不进 git。每个 tick 只把 ≤T 的 `GameState` 交给 `build_tree_a` 和 `generate_candidates`。Rule 与 Jev 共用这份世界、候选和守卫配置；镜头、story、watchlist 各自演化。
 
-没有密钥时 `pytest` 用 mock，不访问网络。实况效果报告要等本机 derived 数据和 `TYPESAFE_API_KEY` 都在。完整步骤见 `docs/r1-compare.md`。有数据时的效果命令是：
+没有密钥时 `pytest` 用 mock，不访问网络。实况效果报告要等本机 derived 数据和 `TYPESAFE_API_KEY` 都在。整条方法见 [`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)；对照口径见 `docs/r1-compare.md`。有数据时的效果命令是：
 
 ```bash
 TYPESAFE_API_KEY=... python -m agentob.r1_compare \
@@ -87,50 +107,59 @@ TYPESAFE_API_KEY=... python -m agentob.r1_compare \
 
 汇总脚本 `scripts/summarize_round_compares.py` 里的一致率、candidate 计数和 DEFAULT_KEEP 只是诊断。post-plant clutch 只认独立的全局 1vX 事实，不用最常见 POV。见 `docs/eval-metrics-v0.md`。
 
-同一回合要并排审 Rule 与 Jev 的镜头，而不只看 `compare.md` 的 tick 表。优先一个高一致回合（R1 或 R6）加高分歧的 R4。步骤见 `docs/watchable-dual-pov-v0.md`。本机已有 `r1-compare-v5` 时：
+同一回合要并排审 Rule 与 Jev 的镜头，而不只看 `compare.md` 的 tick 表。优先一个高一致回合（R1 或 R6）加高分歧的 R4。步骤见 `docs/watchable-dual-pov-v0.md`，命令汇总在 [`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)。本机已有 `r1-compare-v5` 时：
 
 ```bash
 python scripts/export_dual_pov_timeline.py \
   --compare-dir data/derived/liquid-vs-nrg-m2-mirage/r1-compare-v5
 ```
 
-## 有 .dem 时的下一步
+## 解析本仓库的 Mirage demo
 
-1. 从 HLTV 下载一场职业 GOTV `.dem`，放到 `data/demos/`。
+1. 把 Release 上的 `liquid-vs-nrg-m2-mirage.dem` 放到 `data/demos/`（地址、SHA256、HLTV 回退见 [`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)）。
 2. 解析（需 `demoparser2`）：
 
 ```bash
 pip install "agentob[demo]"   # 或 pip install demoparser2
-python -m agentob.parse_demo data/demos/your_match.dem -o data/derived/match1
-# 或: agentob-parse data/demos/your_match.dem -o data/derived/match1
+python -m agentob.parse_demo \
+  data/demos/liquid-vs-nrg-m2-mirage.dem \
+  -o data/derived/liquid-vs-nrg-m2-mirage \
+  --tick-stride 8
+# 或: agentob-parse data/demos/liquid-vs-nrg-m2-mirage.dem -o data/derived/liquid-vs-nrg-m2-mirage --tick-stride 8
 ```
 
-3. 对 derived 跑决策：
+3. 对 derived 跑整图 Rule 时间线：
 
 ```bash
 python -m agentob.harness \
-  --ticks data/derived/match1/ticks.parquet \
-  --events data/derived/match1/events.parquet \
+  --ticks data/derived/liquid-vs-nrg-m2-mirage/ticks.parquet \
+  --events data/derived/liquid-vs-nrg-m2-mirage/events.parquet \
   --every-n-ticks 32 \
   --engine rule \
-  -o data/derived/match1
+  -o data/derived/liquid-vs-nrg-m2-mirage
 ```
 
-无 `.dem` / 未安装 demoparser2 时，`parse_demo` 会给出清晰错误，不会崩溃。
+R1/R4 的 Rule vs Jev、评测和双视角导出见 [`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)。
+
+无 `.dem` / 未安装 demoparser2 时，`parse_demo` 会给出清晰错误，不会崩溃。换一场别的 GOTV 时，同样放到 `data/demos/`（该目录下的 `*.dem` 已被 gitignore），再把路径换进上面的命令。
 
 ## 仓库结构
 
 ```text
 src/agentob/          # models / parse_demo / state_builder / tree_a / engines / harness / r1_compare
 scripts/export_dual_pov_timeline.py
+scripts/summarize_round_compares.py
+docs/analysis-toolkit-v0.md   # 下载后的整条分析路径
 docs/question-sheet-v0.md
 docs/r1-compare.md
+docs/eval-metrics-v0.md
 docs/watchable-dual-pov-v0.md
+docs/ob-priority-ladder-v0.md
 schemas/              # GameState、Decision、Tree A snapshot
-tests/fixtures/       # Stage 0 DU JSON
+tests/fixtures/       # Stage 0 DU JSON；dual_pov 仅导出器单测
 data/fixtures/        # Tree A / Tree B 样例（Liquid–NRG Mirage R1）
-data/demos/           # 放置 .dem（gitkeep）
-data/derived/         # parquet / jsonl 输出（gitignore）
+data/demos/           # 本机 .dem（gitignore）。样本从 Release 下载，见 MANIFEST.md
+data/derived/         # parquet / jsonl / 对照输出（gitignore）
 ```
 
 详见 `SCAFFOLD_NOTES.md`。

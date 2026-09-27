@@ -37,14 +37,22 @@ Hard Guard（死亡、无效目标、时间倒退）始终执行。Soft Guard（
 
 ## 本机数据
 
-Demo 和 derived parquet 不在 git 里。目录在的时候，对照会读：
+Demo 和 derived parquet 不在 git 里。Liquid–NRG Mirage 的 `.dem` 从 GitHub Release `demo-liquid-nrg-m2-mirage-v0` 下到 `data/demos/`（校验和与 HLTV 回退见 [`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)）。整条路径见 [`analysis-toolkit-v0.md`](analysis-toolkit-v0.md)。
+
+目录在的时候，对照会读：
 
 `data/derived/liquid-vs-nrg-m2-mirage/ticks.parquet`  
 `data/derived/liquid-vs-nrg-m2-mirage/events.parquet`
 
-还没有的话，把 GOTV `.dem` 放在本机（不要提交），再解析：
+还没有 parquet 时，先下载再解析：
 
 ```bash
+mkdir -p data/demos
+curl -L -o data/demos/liquid-vs-nrg-m2-mirage.dem \
+  https://github.com/dlxeva/agentob/releases/download/demo-liquid-nrg-m2-mirage-v0/liquid-vs-nrg-m2-mirage.dem
+# optional verify:
+echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/demos/liquid-vs-nrg-m2-mirage.dem' | sha256sum -c -
+
 python -m agentob.parse_demo data/demos/liquid-vs-nrg-m2-mirage.dem \
   -o data/derived/liquid-vs-nrg-m2-mirage \
   --tick-stride 8

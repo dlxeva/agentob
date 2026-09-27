@@ -21,7 +21,7 @@ Use `r6-compare-v5` instead of R1 when you want the other high-agreement round. 
 
 ## Regenerate
 
-Demo and parquet stay off git. Parse first if `ticks.parquet` / `events.parquet` are missing ([`r1-compare.md`](r1-compare.md)).
+Demo and parquet stay off git. Download the Release asset into `data/demos/` first ([`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md); full command map in [`analysis-toolkit-v0.md`](analysis-toolkit-v0.md)). Parse if `ticks.parquet` / `events.parquet` are missing ([`r1-compare.md`](r1-compare.md)).
 
 Chain check, no API key (mock is not an effect report; it will not reproduce the live R1/R4 agreement notes):
 
@@ -114,7 +114,7 @@ Rule 和 Jev 已经有逐 tick 日志。`compare.md` 是分歧表。v0 要的是
 
 ## 再生
 
-`.dem` 和 parquet 不要提交。还没有 `ticks.parquet` / `events.parquet` 时，先按 [`r1-compare.md`](r1-compare.md) 解析。
+`.dem` 和 parquet 不要提交。Liquid–NRG Mirage 从 Release 下到 `data/demos/`（[`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)；命令汇总在 [`analysis-toolkit-v0.md`](analysis-toolkit-v0.md)）。还没有 `ticks.parquet` / `events.parquet` 时，先按 [`r1-compare.md`](r1-compare.md) 解析。
 
 没有密钥、只跑通链条（mock 不是效果报告，不会复现实况笔记里的 R1/R4 一致率）：
 

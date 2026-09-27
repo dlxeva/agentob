@@ -50,7 +50,7 @@ compare 目录、`compare.md` 或决策 jsonl 缺失时，一致率和分层计�
 
 ## 再生 clutch 事实
 
-本机有 derived、且不要把 demo / parquet 提交进 git 时：
+本机有 derived 时再跑。`.dem` 从 Release 下到 `data/demos/`（[`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)）。不要把 demo / parquet 提交进 git。R1/R4 的对应命令在 [`analysis-toolkit-v0.md`](analysis-toolkit-v0.md)。R1–R6：
 
 ```bash
 python scripts/summarize_round_compares.py \
