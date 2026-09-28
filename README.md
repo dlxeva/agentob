@@ -24,7 +24,8 @@ echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/dem
 
 校验、HLTV demo id `111966` 回退、比赛与 VOD：[`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)。  
 从解析到 Rule/Jev 对照、评测和双视角审片：[`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)。  
-硬预测指标 First Blood Pre-roll（R1–R6：−3s 0/6，−2s 3/6，−1s 3/6）与审计语料：[`docs/first-blood-preroll-v0.md`](docs/first-blood-preroll-v0.md)。不需要 `.dem` 即可跑 `python -m agentob.eval_preroll --check-golden`。
+硬预测指标 First Blood Pre-roll（R1–R6：−3s 0/6，−2s 3/6，−1s 3/6）与审计语料：[`docs/first-blood-preroll-v0.md`](docs/first-blood-preroll-v0.md)。不需要 `.dem` 即可跑 `python -m agentob.eval_preroll --check-golden`。  
+VOD 多模态评测（转播画面侧，离线评测用）：[`docs/vod-eval-r1r6/`](docs/vod-eval-r1r6/)。含 tick↔VOD 标定、事件级数据表、Case Book 与逐问汇总；管线脚本在 `tools/vod-eval/`。
 
 ## 安装
 
