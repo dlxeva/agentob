@@ -1,8 +1,8 @@
 # Eval metrics v0
 
-English: agreement rate, `candidate = 0`, and `DEFAULT_KEEP = 0` are diagnostics, not quality. Baseline is frozen at `1c0256c`. R1–R6 are development samples. The current Jev question, after P0 event rank is fixed, is POV and timing — not multi-story competition. Tree A ceilings: `t_contact_s` is a distance proxy, `enemies_in_view` has no occlusion, and nearest-pair contact over-prunes.
+English: agreement rate, `candidate = 0`, and `DEFAULT_KEEP = 0` are diagnostics, not quality. The hard predictive metric is First Blood Pre-roll ([`first-blood-preroll-v0.md`](first-blood-preroll-v0.md)): R1–R6 baseline **−3s 0/6, −2s 3/6, −1s 3/6**. Priority is the Tree A Candidate Event Set (Top-K spatially distinct contacts). Jev stays on one primary event; multi-event Choice is next. Do not retune `CLEAR_P0` or Jev thresholds against these development rounds. `t_contact_s` is the `distance_time_proxy` alias (distance/250), `enemies_in_view` has no occlusion, and a single global nearest pair is no longer the only contact candidate.
 
-中文要点同上，供对照 issue #7 的评测冻结。
+中文：一致率、`candidate = 0`、`DEFAULT_KEEP = 0` 是诊断，不是质量。硬指标是 First Blood Pre-roll，R1–R6 基线 **−3s 0/6、−2s 3/6、−1s 3/6**。优先做树 A 的 Candidate Event Set。Jev 仍看一个主事件；多事件 Choice 是下一步。不要为这些开发回合去拧 `CLEAR_P0` 或 Jev 阈值。
 
 ## 这些数字不是质量
 
@@ -16,17 +16,17 @@ English: agreement rate, `candidate = 0`, and `DEFAULT_KEEP = 0` are diagnostics
 
 issue #7 的顺序：先把这把尺子修好。不调 OB 阈值、`CLEAR_P0`、接触半径或 editorial 旋钮。
 
-## 当前 Jev 实验在问什么
+## 当前实验在问什么
 
-P0 事件秩已经固定之后，这一轮只看 POV 和时机：同一事件上镜头站谁、切得早还是晚。还不是多故事竞争（两条故事同时抢表达权、再比完播）。
+硬问题是 First Blood Pre-roll，不是 `agree(Rule↔Jev)`。树 A 先交出一组空间上分开的候选事件；Rule 在这组里选一个主接触。Jev 仍只对**一个**主事件做 Choice（POV 与时机）。多事件竞争（两条故事同时进 Choice）是下一步的树 B，这一轮不声称已经做到。
 
 ## Tree A 的天花板
 
-代码里的三个近似，评测时要当成上限，不要当成真实可见性：
+代码里的近似，评测时要当成上限，不要当成真实可见性：
 
-- `t_contact_s` 是距离代理：到最近敌人的距离除以跑速（`tree_a._contact_seconds`），不是视线接触，也不是交火开始。
-- `enemies_in_view` 没有遮挡：距离在接触半径内且朝向对齐就算「在画面里」（`readability_features`），墙和烟都不挡。
-- 最近一对接触会过度剪枝：`approaching_contact` 只留全场最近的一组 T–CT。更远但更该讲的接触不会进这个候选。
+- `distance_time_proxy`（别名 `t_contact_s`）是距离代理：到最近敌人的距离除以 250（`tree_a._contact_seconds`）。R1–R6 上它和时间到第一次受伤的相关大约 0.416，MAE 大约 4.73 秒。不是视线接触，也不是交火开始。
+- `enemies_in_view` 没有遮挡：距离在接触半径内且朝向对齐就算「在画面里」（`readability_features`），墙和烟都不挡。LOS / nav 字段先留空。
+- 接触候选是一组，不是全场最近的一对：`approaching_contact` 最多 K=3，且要求空间上不是同一场打斗。审计里 −1s 时最近一对等于真击杀对的比例大约 42.6%，真击杀对的中位名次大约 3。Jev 还不会在这三个事件之间做 Choice。
 
 ## post-plant clutch 怎么算
 
@@ -50,7 +50,7 @@ compare 目录、`compare.md` 或决策 jsonl 缺失时，一致率和分层计�
 
 ## 再生 clutch 事实
 
-本机有 derived、且不要把 demo / parquet 提交进 git 时：
+本机有 derived 时再跑。`.dem` 从 Release 下到 `data/demos/`（[`../data/demos/MANIFEST.md`](../data/demos/MANIFEST.md)）。不要把 demo / parquet 提交进 git。R1/R4 的对应命令在 [`analysis-toolkit-v0.md`](analysis-toolkit-v0.md)。R1–R6：
 
 ```bash
 python scripts/summarize_round_compares.py \

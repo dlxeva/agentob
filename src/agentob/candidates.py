@@ -1,14 +1,18 @@
-"""Candidate Event Generator v0.
+"""Candidate Event Generator.
 
 Turns a causal GameState (information at or before T only) into observer
 candidates. Callers must not pass future events.
 
 Editorial order (docs/ob-priority-ladder-v0.md):
 
-    Candidate Events → P0 event → POV that expresses that event → KEEP/SWITCH
+    Candidate Event Set → P0 event → POV that expresses that event → KEEP/SWITCH
 
-Each candidate is an event with bound POV options. ``player_id`` is the POV
-that currently expresses the event best, not a server-wide frag ranking.
+v1 emits up to K spatially distinct approaching-contact events (default K=3)
+instead of only the global nearest T–CT pair. ``player_id`` is the POV that
+currently expresses that event best, not a server-wide frag ranking.
+
+Jev still consumes one primary event (``select_primary_event``). Ranking
+inside the contact set is not Tree B multi-event Choice.
 """
 
 from __future__ import annotations
@@ -23,6 +27,10 @@ from agentob.models import CandidateEvent, GameState, Player
 
 # Proximity for approaching_contact. 1200 catches mid-round near-misses
 # (R4 voids sat just over 1000) without swallowing half the map.
+# R4 tick 21080: NAF/Grim ~1094u is inside this radius on purpose. Do not
+# lower it (or raise CLEAR_P0_EXPRESSION) to hide that early Grim cut.
+# Real first damage / first blood is tick 21977, ~14s later, EliGE→Grim.
+# See docs/first-blood-preroll-v0.md.
 CONTACT_DISTANCE = 1200.0
 # Drop near-threshold pairs that neither express nor close the gap —
 # they used to force Rule SWITCH while Jev Noul correctly refused.
@@ -36,6 +44,20 @@ CANDIDATE_HOLD_TICKS = 128
 CLEAR_P0_EXPRESSION = 0.40  # shared: slightly more approaching_contact/local_anchor clear_p0
 KILL_EVENT_TYPES = frozenset({"player_death", "kill", "player_killed"})
 FIRE_EVENT_TYPES = frozenset({"weapon_fire", "player_hurt"})
+
+# Top-K spatially distinct contact events. K is a set size, not a CLEAR_P0 knob.
+# Median rank of the true kill pair among cross-team distances is ~3 at 1–3s
+# before the kill (R1–R6 oracle), so Top-1 nearest-pair pruning drops the event.
+DEFAULT_CANDIDATE_K = 3
+# Units per second. distance / this value is ``distance_time_proxy``, a proximity
+# stand-in (oracle corr ~0.416, MAE ~4.73s). It is not calibrated contact time.
+# Same constant as ``tree_a.RUN_SPEED``.
+DISTANCE_TIME_DIVISOR = 250.0
+# Observed combat may outrank a slightly nearer silent pair inside the set.
+# These credits are structural priors, not fitted to First Blood Pre-roll.
+HURT_DISTANCE_CREDIT = 400.0
+FIRE_DISTANCE_CREDIT = 200.0
+CLOSING_CREDIT_SECONDS = 0.5
 
 # v0 ranks with nearest_facing, enemies_in_view, t_contact, hp, and flash.
 # weapon / crossfire / trade_exposed are computed and weighted 0 so a later
@@ -134,16 +156,35 @@ def select_primary_event(candidates: list[GeneratedCandidate]) -> GeneratedCandi
     pool = [item for item in candidates if item.decision_unit in P0_UNIT_RANK and item.player_id]
     if not pool:
         return None
-    pool.sort(
-        key=lambda item: (
-            P0_UNIT_RANK[item.decision_unit],
-            0 if item.clear_p0 else 1,
-            -item.impact,
-            -item.score,
-            item.player_id or "",
-        )
-    )
+    pool.sort(key=_primary_sort_key)
     return pool[0]
+
+
+def rank_contact_set(candidates: list[GeneratedCandidate]) -> list[GeneratedCandidate]:
+    """Order the approaching-contact set the way ``select_primary_event`` does.
+
+    The first item is the contact Rule will take when no higher-ranked unit
+    (clutch, defuse, anchor, …) wins. This is still one primary event. Tree B
+    multi-event Choice is not implemented here.
+    """
+    pool = [item for item in candidates if item.type == "approaching_contact" and item.player_id]
+    pool.sort(key=_primary_sort_key)
+    return pool
+
+
+def candidate_identity(candidate: GeneratedCandidate) -> tuple[Any, ...]:
+    """Identity for de-dupe. Contact events are pairs, not a single POV."""
+    if candidate.type == "approaching_contact" and candidate.participants:
+        return (candidate.type, tuple(sorted(candidate.participants)))
+    return (candidate.type, candidate.player_id)
+
+
+def distance_time_proxy(distance: float, *, speed: float = DISTANCE_TIME_DIVISOR) -> float:
+    """Proximity proxy in seconds: distance / run-speed approximation.
+
+    Backward-compatible name: ``t_contact_s``. Not a prediction of engagement time.
+    """
+    return float(distance) / float(speed)
 
 
 def global_clutch_player(state: GameState) -> Player | None:
@@ -271,10 +312,14 @@ def merge_candidate_events(
     seen = {(ev.type, ev.player_id) for ev in existing}
     merged = list(existing)
     for candidate in generated:
-        key = (candidate.type, candidate.player_id)
-        if key in seen:
+        key = candidate_identity(candidate)
+        # CandidateEvent has no participant list; fall back to POV identity
+        # when the event object cannot tell two pairs apart.
+        pov_key = (candidate.type, candidate.player_id)
+        if key in seen or pov_key in seen:
             continue
         seen.add(key)
+        seen.add(pov_key)
         merged.append(candidate.as_event())
     return merged
 
@@ -286,13 +331,14 @@ def merge_into_tree_a(
     """Return a shallow copy of Tree A with generated candidates appended."""
     copied = dict(tree_a)
     events = [dict(item) for item in (copied.get("candidate_events_for_tree_b") or []) if isinstance(item, dict)]
-    seen = {(str(item.get("type")), item.get("player_id")) for item in events}
+    seen = {_payload_identity(item) for item in events}
     for candidate in generated:
-        key = (candidate.type, candidate.player_id)
+        payload = _event_payload(candidate)
+        key = _payload_identity(payload)
         if key in seen:
             continue
         seen.add(key)
-        events.append(_event_payload(candidate))
+        events.append(payload)
     copied["candidate_events_for_tree_b"] = events
     return copied
 
@@ -302,7 +348,7 @@ def event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
 
 
 def _event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
-    return {
+    payload = {
         "type": candidate.type,
         "player_id": candidate.player_id,
         "score": candidate.score,
@@ -318,29 +364,82 @@ def _event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
         "clear_p0": candidate.clear_p0,
         "pov_options": [asdict(opt) for opt in candidate.pov_options],
     }
+    # Contact-set fields live in ``extra``; copy the ones Tree B can read
+    # without depending on dataclass internals.
+    for key in (
+        "area_id",
+        "distance",
+        "distance_time_proxy",
+        "t_contact_s",
+        "closing_speed",
+        "local_numerical_pressure",
+        "local_t",
+        "local_ct",
+        "los",
+        "nav_distance",
+        "recent_weapon_fire",
+        "recent_player_hurt",
+        "selection_distance",
+        "set_index",
+        "candidate_set_k",
+    ):
+        if key in candidate.extra:
+            payload[key] = candidate.extra[key]
+    return payload
 
 
 def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
-    """Nearest T–CT proximity pair as a Candidate Event, then best expressing POV.
+    """Up to K spatially distinct T–CT pairs, each with a best expressing POV.
 
-    Always picking the T attacker made pre-plant 1v1 windows fall through to
-    DEFAULT_KEEP (no decision_unit) or follow a player looking the wrong way.
-    Local multi-contact stays Local Anchor (higher rank); Global Clutch stays
-    above both.
+    v0 kept only the global nearest pair. That pair is the true kill pair only
+    ~42.6% of the time at -1s (median rank ~3), so the set keeps other fights
+    that are not the same cluster. Local multi-contact stays Local Anchor
+    (higher rank); Global Clutch stays above both.
+
+    Ranking inside the set can prefer a pair that is already shooting or
+    closing over a slightly nearer silent pair. It does not retune
+    ``CLEAR_P0_EXPRESSION``. Jev still receives whichever single event
+    ``select_primary_event`` picks.
     """
     ts = [p for p in state.alive_players("T") if _placed(p)]
     cts = [p for p in state.alive_players("CT") if _placed(p)]
-    best: tuple[float, Player, Player] | None = None
+    pairs: list[tuple[float, Player, Player]] = []
     for attacker in ts:
         for defender in cts:
             dist = _distance(attacker, defender)
             if dist > CONTACT_DISTANCE:
                 continue
-            if best is None or dist < best[0]:
-                best = (dist, attacker, defender)
-    if best is None:
-        return []
-    dist, attacker, defender = best
+            pairs.append((dist, attacker, defender))
+    pairs.sort(key=lambda item: (item[0], item[1].id, item[2].id))
+    chosen = _spatially_distinct_pairs(pairs, _candidate_k(state))
+    found: list[GeneratedCandidate] = []
+    for index, (dist, attacker, defender) in enumerate(chosen):
+        candidate = _contact_candidate(
+            state,
+            dist,
+            attacker,
+            defender,
+            ts=ts,
+            cts=cts,
+            set_index=index,
+            set_k=_candidate_k(state),
+        )
+        if candidate is not None:
+            found.append(candidate)
+    return found
+
+
+def _contact_candidate(
+    state: GameState,
+    dist: float,
+    attacker: Player,
+    defender: Player,
+    *,
+    ts: list[Player],
+    cts: list[Player],
+    set_index: int,
+    set_k: int,
+) -> GeneratedCandidate | None:
     proximity = max(0.0, 1.0 - dist / CONTACT_DISTANCE)
     options: list[PovOption] = []
     for player, threat in ((attacker, defender), (defender, attacker)):
@@ -358,31 +457,60 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
     options.sort(key=lambda opt: (-opt.expression, opt.player_id))
     focus = options[0]
     if focus.expression < MIN_CONTACT_EXPRESSION and proximity < MIN_CONTACT_PROXIMITY:
-        return []
+        return None
     clear = focus.expression >= CLEAR_P0_EXPRESSION
-    return [
-        GeneratedCandidate(
-            type="approaching_contact",
-            player_id=focus.player_id,
-            participants=[attacker.id, defender.id],
-            area="proximity",
-            evidence=[
-                f"distance={dist:.0f}",
-                f"threshold={CONTACT_DISTANCE:.0f}",
-                f"expression={focus.expression:.2f}",
-            ],
-            valid_from_tick=state.tick,
-            valid_until_tick=state.tick + CANDIDATE_HOLD_TICKS,
-            score=max(proximity, focus.expression),
-            extra={"reason_codes": ["APPROACHING_CONTACT"]},
-            decision_unit="approaching_contact",
-            priority="P0-2",
-            probability=proximity,
-            impact=0.55,
-            pov_options=options,
-            clear_p0=clear,
-        )
-    ]
+    cx = (attacker.x + defender.x) / 2.0
+    cy = (attacker.y + defender.y) / 2.0
+    cz = (attacker.z + defender.z) / 2.0
+    proxy = distance_time_proxy(dist)
+    closing = _closing_speed(state, attacker, defender)
+    local_t, local_ct, pressure = _local_numerical_pressure(state, cx, cy, cz)
+    fired, hurt = _pair_combat(state, attacker.id, defender.id)
+    area_id = f"cell:{math.floor(cx / LOCAL_ANCHOR_RADIUS)}:{math.floor(cy / LOCAL_ANCHOR_RADIUS)}"
+    selection = _selection_distance(dist, hurt=hurt, fire=fired, closing_speed=closing)
+    return GeneratedCandidate(
+        type="approaching_contact",
+        player_id=focus.player_id,
+        participants=[attacker.id, defender.id],
+        area="proximity",
+        evidence=[
+            f"distance={dist:.0f}",
+            f"threshold={CONTACT_DISTANCE:.0f}",
+            f"expression={focus.expression:.2f}",
+            f"distance_time_proxy={proxy:.2f}",
+            f"area_id={area_id}",
+            f"set_index={set_index}",
+        ],
+        valid_from_tick=state.tick,
+        valid_until_tick=state.tick + CANDIDATE_HOLD_TICKS,
+        score=max(proximity, focus.expression),
+        extra={
+            "reason_codes": ["APPROACHING_CONTACT"],
+            "area_id": area_id,
+            "distance": dist,
+            "distance_time_proxy": proxy,
+            # Alias kept so older readers of t_contact_s still see the proxy.
+            "t_contact_s": proxy,
+            "closing_speed": closing,
+            "local_numerical_pressure": pressure,
+            "local_t": local_t,
+            "local_ct": local_ct,
+            # Hooks for a later nav / LOS pass. Geometry-only v1 leaves them empty.
+            "los": None,
+            "nav_distance": None,
+            "recent_weapon_fire": fired,
+            "recent_player_hurt": hurt,
+            "selection_distance": selection,
+            "set_index": set_index,
+            "candidate_set_k": set_k,
+        },
+        decision_unit="approaching_contact",
+        priority="P0-2",
+        probability=proximity,
+        impact=0.55,
+        pov_options=options,
+        clear_p0=clear,
+    )
 
 
 def _site_pressure(state: GameState) -> list[GeneratedCandidate]:
@@ -949,15 +1077,206 @@ def _attacker_id(extra: dict[str, Any] | None) -> str | None:
 
 
 def _dedupe(found: list[GeneratedCandidate]) -> list[GeneratedCandidate]:
-    seen: set[tuple[str, str | None]] = set()
+    seen: set[tuple[Any, ...]] = set()
     out: list[GeneratedCandidate] = []
     for candidate in found:
-        key = (candidate.type, candidate.player_id)
+        key = candidate_identity(candidate)
         if key in seen:
             continue
         seen.add(key)
         out.append(candidate)
     return out
+
+
+def _primary_sort_key(item: GeneratedCandidate) -> tuple[Any, ...]:
+    """P0 rank, then clear_p0, then contact-set selection distance.
+
+    Non-contact units leave ``selection_distance`` unset, so they keep the
+    previous impact/score order among themselves. Contact units use it so a
+    slightly farther pair that is already fighting can beat the global nearest
+    silent pair. ``CLEAR_P0_EXPRESSION`` is not part of this key's tuning.
+    """
+    extra = item.extra or {}
+    if item.type == "approaching_contact" and extra.get("selection_distance") is not None:
+        distance_key = float(extra["selection_distance"])
+    else:
+        distance_key = 0.0
+    return (
+        P0_UNIT_RANK[item.decision_unit],
+        0 if item.clear_p0 else 1,
+        distance_key,
+        -item.impact,
+        -item.score,
+        item.player_id or "",
+    )
+
+
+def _payload_identity(item: dict[str, Any]) -> tuple[Any, ...]:
+    if str(item.get("type")) == "approaching_contact" and item.get("participants"):
+        parts = tuple(sorted(str(pid) for pid in item["participants"]))
+        return ("approaching_contact", parts)
+    return (str(item.get("type")), item.get("player_id"))
+
+
+def _candidate_k(state: GameState) -> int:
+    raw = state.meta.get("candidate_set_k", DEFAULT_CANDIDATE_K)
+    try:
+        k = int(raw)
+    except (TypeError, ValueError):
+        k = DEFAULT_CANDIDATE_K
+    return max(1, k)
+
+
+def _spatially_distinct_pairs(
+    pairs: list[tuple[float, Player, Player]],
+    k: int,
+    *,
+    separation: float = LOCAL_ANCHOR_RADIUS,
+) -> list[tuple[float, Player, Player]]:
+    """Greedy nearest-first pick of pairs that are not the same fight.
+
+    A later pair is dropped when it shares a participant or its centroid sits
+    inside ``separation`` of an already chosen fight. ``separation`` is the
+    local-anchor radius used as a same-fight dedup, not a contact-time knob.
+    """
+    chosen: list[tuple[float, Player, Player, tuple[float, float, float], set[str]]] = []
+    for dist, attacker, defender in pairs:
+        centroid = (
+            (attacker.x + defender.x) / 2.0,
+            (attacker.y + defender.y) / 2.0,
+            (attacker.z + defender.z) / 2.0,
+        )
+        parts = {attacker.id, defender.id}
+        same_fight = False
+        for _dist, _a, _b, prev_c, prev_parts in chosen:
+            if parts & prev_parts:
+                same_fight = True
+                break
+            if _xyz_distance(centroid, prev_c) < separation:
+                same_fight = True
+                break
+        if same_fight:
+            continue
+        chosen.append((dist, attacker, defender, centroid, parts))
+        if len(chosen) >= k:
+            break
+    return [(dist, attacker, defender) for dist, attacker, defender, _c, _parts in chosen]
+
+
+def _selection_distance(
+    dist: float,
+    *,
+    hurt: bool,
+    fire: bool,
+    closing_speed: float | None,
+) -> float:
+    """Lower is better inside the contact set. Not a CLEAR_P0 threshold."""
+    credit = 0.0
+    if hurt:
+        credit += HURT_DISTANCE_CREDIT
+    elif fire:
+        credit += FIRE_DISTANCE_CREDIT
+    if closing_speed is not None and closing_speed > 0:
+        credit += min(float(closing_speed), DISTANCE_TIME_DIVISOR) * CLOSING_CREDIT_SECONDS
+    return max(0.0, dist - credit)
+
+
+def _closing_speed(state: GameState, attacker: Player, defender: Player) -> float | None:
+    """Positive when the pair's separation is shrinking, units per second.
+
+    Uses ``state.meta['prev_positions']`` when StateBuilder (or a fixture)
+    stored the previous sample. Returns None when no tick delta is available.
+    """
+    prev = state.meta.get("prev_positions")
+    if not isinstance(prev, dict):
+        return None
+    pa = prev.get(attacker.id)
+    pb = prev.get(defender.id)
+    if not isinstance(pa, dict) or not isinstance(pb, dict):
+        return None
+    try:
+        prev_dist = math.sqrt(
+            (float(pa["x"]) - float(pb["x"])) ** 2
+            + (float(pa["y"]) - float(pb["y"])) ** 2
+            + (float(pa["z"]) - float(pb["z"])) ** 2
+        )
+        prev_tick = int(pa.get("tick", pb.get("tick")))
+    except (KeyError, TypeError, ValueError):
+        return None
+    dt_ticks = state.tick - prev_tick
+    if dt_ticks <= 0:
+        return None
+    rate = _tick_rate(state)
+    dt = dt_ticks / rate
+    if dt <= 0:
+        return None
+    return (prev_dist - _distance(attacker, defender)) / dt
+
+
+def _tick_rate(state: GameState) -> float:
+    raw = state.meta.get("tick_rate")
+    try:
+        rate = float(raw) if raw is not None else 0.0
+    except (TypeError, ValueError):
+        rate = 0.0
+    if rate > 0:
+        return rate
+    if state.t_sec:
+        return state.tick / state.t_sec
+    return 64.0
+
+
+def _local_numerical_pressure(
+    state: GameState, cx: float, cy: float, cz: float
+) -> tuple[int, int, float]:
+    """0 = locally even, 1 = one side holds every alive player in the radius."""
+    local_t = 0
+    local_ct = 0
+    for player in state.alive_players():
+        if not _placed(player):
+            continue
+        dist = math.sqrt((player.x - cx) ** 2 + (player.y - cy) ** 2 + (player.z - cz) ** 2)
+        if dist > LOCAL_ANCHOR_RADIUS:
+            continue
+        if player.team == "T":
+            local_t += 1
+        elif player.team == "CT":
+            local_ct += 1
+    total = local_t + local_ct
+    pressure = (abs(local_t - local_ct) / total) if total else 0.0
+    return local_t, local_ct, pressure
+
+
+def _pair_combat(state: GameState, attacker_id: str, defender_id: str) -> tuple[bool, bool]:
+    """Whether this pair, not some other fight, recently fired or took damage."""
+    pair = {attacker_id, defender_id}
+    fired = False
+    hurt = False
+    for ev in state.recent_events:
+        if ev.tick > state.tick:
+            continue
+        actors = _event_actors(ev)
+        if not actors & pair:
+            continue
+        if ev.type == "weapon_fire" and actors & pair:
+            fired = True
+        elif ev.type == "player_hurt" and actors and actors <= pair:
+            hurt = True
+    return fired, hurt
+
+
+def _event_actors(ev: Any) -> set[str]:
+    actors: set[str] = set()
+    if getattr(ev, "player_id", None):
+        actors.add(str(ev.player_id))
+    attacker = _attacker_id(getattr(ev, "extra", None))
+    if attacker:
+        actors.add(attacker)
+    return actors
+
+
+def _xyz_distance(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
+    return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
 
 
 def _placed(player: Player) -> bool:

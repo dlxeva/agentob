@@ -52,7 +52,7 @@ Jev 负责事件绑定后的 Choice / Score / Noul；规则负责同一套事件
 | ID | 问题 | 输入字段（Demo 可得优先） | 产出 |
 |----|------|---------------------------|------|
 | **A1** | 我接下来 3～5s 更可能在干什么？ | 位置、朝向、速度、最近道具、是否持 C4 | `intent`: peek / hold / rotate / plant / defuse / lurk / unknown |
-| **A2** | 我和最近敌人的「接触时钟」还有多久？ | 双方位置、掩体粗分、视线启发式（可先用距离+同区域） | `t_contact_s` 或分档 early/mid/late |
+| **A2** | 我和最近敌人的「接触时钟」还有多久？ | 双方位置、掩体粗分、视线启发式（可先用距离+同区域） | `distance_time_proxy`（别名 `t_contact_s`，距离/250，不是校准后的交火时间）或分档 early/mid/late |
 | **A3** | 我是不是本回合的信息源 / 尖刀 / 包点核心？ | 相对队友的位置簇、是否 entry 前方、是否 carrier | `role_hint`: entry / mid_info / lurker / anchor / carrier |
 
 ### 2.2 每条进攻–防守「线」（队伍）

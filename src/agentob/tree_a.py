@@ -21,13 +21,16 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from agentob.candidates import generate_candidates
+from agentob.candidates import DISTANCE_TIME_DIVISOR, event_payload, generate_candidates
 from agentob.models import Bomb, GameState, Player
 from agentob.state_builder import CausalLeakError
 
 
 TICK_RATE = 64.0
-RUN_SPEED = 250.0  # units per second, pistol-round approximation
+# Alias of ``candidates.DISTANCE_TIME_DIVISOR``. The quotient is
+# ``distance_time_proxy`` (exposed on players as that field, with
+# ``t_contact_s`` kept as a backward-compatible alias). Not contact time.
+RUN_SPEED = DISTANCE_TIME_DIVISOR
 
 # T-spawn cluster from the public CS2 spawn guide (X about 1136–1376, Y about -352–32).
 T_SPAWN = (1250.0, -150.0)
@@ -163,6 +166,8 @@ def build_tree_a(
                 "intent": _intent(player, state, contact),
                 "role_hint": _role_hint(player, state, line_id, contacts, assignments, carrier),
                 "line_id": line_id,
+                "distance_time_proxy": None if contact is None else round(contact, 1),
+                # Backward-compatible alias of distance_time_proxy. Same number.
                 "t_contact_s": None if contact is None else round(contact, 1),
                 "notes": _player_note(player, state, line_id, contact),
             }
@@ -208,10 +213,16 @@ def build_tree_a(
         evidence.append(f"event tick={ev.tick} type={ev.type} player={ev.player_id}")
 
     events: list[dict[str, Any]] = []
-    seen: set[tuple[str, str | None]] = set()
+    seen: set[tuple[Any, ...]] = set()
 
     def _add(item: dict[str, Any]) -> None:
-        key = (str(item.get("type")), item.get("player_id"))
+        if item.get("type") == "approaching_contact" and item.get("participants"):
+            key: tuple[Any, ...] = (
+                "approaching_contact",
+                tuple(sorted(str(pid) for pid in item["participants"])),
+            )
+        else:
+            key = (str(item.get("type")), item.get("player_id"))
         if key in seen:
             return
         seen.add(key)
@@ -245,23 +256,7 @@ def build_tree_a(
                 }
             )
     for candidate in generated:
-        _add(
-            {
-                "type": candidate.type,
-                "player_id": candidate.player_id,
-                "score": candidate.score,
-                "participants": list(candidate.participants),
-                "area": candidate.area,
-                "evidence": list(candidate.evidence),
-                "valid_from_tick": candidate.valid_from_tick,
-                "valid_until_tick": candidate.valid_until_tick,
-                "decision_unit": candidate.decision_unit,
-                "priority": candidate.priority,
-                "probability": candidate.probability,
-                "impact": candidate.impact,
-                "clear_p0": candidate.clear_p0,
-            }
-        )
+        _add(event_payload(candidate))
 
     return {
         "match_id": match_id,
@@ -358,6 +353,11 @@ def _line_probabilities(
 
 
 def _contact_seconds(state: GameState) -> dict[str, float | None]:
+    """Per-player ``distance_time_proxy``: nearest enemy distance / run speed.
+
+    The dict values are not calibrated time-to-contact. Callers that still
+    read ``t_contact_s`` are reading this same proxy.
+    """
     alive = [p for p in state.alive_players() if _placed(p)]
     out: dict[str, float | None] = {}
     for player in state.players:
@@ -441,8 +441,9 @@ def _player_note(
     else:
         bits.append(f"line={line_id}")
     if contact is None:
-        bits.append("t_contact=unknown")
+        bits.append("distance_time_proxy=unknown")
     else:
+        bits.append(f"distance_time_proxy={contact:.1f}")
         bits.append(f"t_contact_s={contact:.1f}")
     nearest = _nearest_enemy_id(player, state)
     if nearest:

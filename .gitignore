@@ -12,9 +12,12 @@
 .venv/
 __pycache__/
 build/
+# Canonical Liquid–NRG Mirage demo is a GitHub Release asset (~302 MiB),
+# not a git blob. Download into data/demos/; see data/demos/MANIFEST.md.
 data/demos/*.dem
 data/demos/*.rar
 data/demos/*.zip
+# Parsed parquet, decisions, compare dumps. Regenerate locally; do not commit.
 data/derived/
 data/derived/**
 dist/
