@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "note": "Synthetic multi-match tables for the Mirage adapter. Not a real demo and not watch-quality evidence. The shared geometry is intentional: three earlier matches and one later match, distinct ids and hashes.",
+  "entries": [
+    {
+      "match_id": "fixture-mirage-train-a",
+      "series_id": "fixture-series-a",
+      "demo_sha256": "7ea42c44f69e370977507a5652f71078f6fc0dbb205e40713ae210a46923b76b",
+      "map": "de_mirage",
+      "map_revision": "cs2-mirage-experimental-geometry-v0",
+      "zone_schema": "mirage-coarse-aabb-v0",
+      "played_at": "2026-01-01T00:00:00+00:00",
+      "split": "train",
+      "source_kind": "synthetic",
+      "tick_rate": 64,
+      "ticks_path": "pattern_ticks.json",
+      "events_path": "pattern_events.json",
+      "event_parse": {
+        "player_death": {"ok": true, "rows": 1},
+        "player_hurt": {"ok": true, "rows": 0}
+      }
+    },
+    {
+      "match_id": "fixture-mirage-train-b",
+      "series_id": "fixture-series-b",
+      "demo_sha256": "c5e21d9217646c386dc3d653aa30083521d42a32dcd05c38a6a773e514c34f64",
+      "map": "de_mirage",
+      "map_revision": "cs2-mirage-experimental-geometry-v0",
+      "zone_schema": "mirage-coarse-aabb-v0",
+      "played_at": "2026-01-02T00:00:00+00:00",
+      "split": "train",
+      "source_kind": "synthetic",
+      "tick_rate": 64,
+      "ticks_path": "pattern_ticks.json",
+      "events_path": "pattern_events.json",
+      "event_parse": {
+        "player_death": {"ok": true, "rows": 1},
+        "player_hurt": {"ok": true, "rows": 0}
+      }
+    },
+    {
+      "match_id": "fixture-mirage-train-c",
+      "series_id": "fixture-series-c",
+      "demo_sha256": "28205a5510ba659ec25f025d762c616043de020b54e84441d6daa064df09d817",
+      "map": "de_mirage",
+      "map_revision": "cs2-mirage-experimental-geometry-v0",
+      "zone_schema": "mirage-coarse-aabb-v0",
+      "played_at": "2026-01-03T00:00:00+00:00",
+      "split": "train",
+      "source_kind": "synthetic",
+      "tick_rate": 64,
+      "ticks_path": "pattern_ticks.json",
+      "events_path": "pattern_events.json",
+      "event_parse": {
+        "player_death": {"ok": true, "rows": 1},
+        "player_hurt": {"ok": true, "rows": 0}
+      }
+    },
+    {
+      "match_id": "fixture-mirage-val",
+      "series_id": "fixture-series-val",
+      "demo_sha256": "21865bb689df07915bdd7e7a5b1f265932b2fc318388ad0a826233b1a69739d9",
+      "map": "de_mirage",
+      "map_revision": "cs2-mirage-experimental-geometry-v0",
+      "zone_schema": "mirage-coarse-aabb-v0",
+      "played_at": "2026-02-01T00:00:00+00:00",
+      "split": "validation",
+      "source_kind": "synthetic",
+      "tick_rate": 64,
+      "ticks_path": "pattern_ticks.json",
+      "events_path": "pattern_events.json",
+      "event_parse": {
+        "player_death": {"ok": true, "rows": 1},
+        "player_hurt": {"ok": true, "rows": 0}
+      }
+    }
+  ]
+}

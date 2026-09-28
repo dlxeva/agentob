@@ -1,0 +1,52 @@
+[
+  {
+    "tick": 100,
+    "player_id": "T",
+    "team": "T",
+    "alive": true,
+    "x": 1250.0,
+    "y": -150.0,
+    "z": 0.0,
+    "active_weapon_name": "awp"
+  },
+  {
+    "tick": 100,
+    "player_id": "CT_near",
+    "team": "CT",
+    "alive": true,
+    "x": -769.15,
+    "y": -16.39,
+    "z": 0.0,
+    "active_weapon_name": "ak47"
+  },
+  {
+    "tick": 100,
+    "player_id": "CT_far",
+    "team": "CT",
+    "alive": true,
+    "x": -496.01,
+    "y": -1309.0,
+    "z": 0.0,
+    "active_weapon_name": "m4a1"
+  },
+  {
+    "tick": 100,
+    "player_id": "CT_dead",
+    "team": "CT",
+    "alive": false,
+    "x": -289.3,
+    "y": -2173.16,
+    "z": 0.0,
+    "active_weapon_name": "glock"
+  },
+  {
+    "tick": 292,
+    "player_id": "CT_far",
+    "team": "CT",
+    "alive": false,
+    "x": -496.01,
+    "y": -1309.0,
+    "z": 0.0,
+    "active_weapon_name": "m4a1"
+  }
+]

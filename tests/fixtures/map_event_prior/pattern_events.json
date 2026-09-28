@@ -1,0 +1,12 @@
+[
+  {"tick": 64, "round": 1, "type": "round_start"},
+  {"tick": 100, "round": 1, "type": "round_freeze_end"},
+  {
+    "tick": 292,
+    "round": 1,
+    "type": "player_death",
+    "attacker_id": "T",
+    "victim_id": "CT_far"
+  },
+  {"tick": 800, "round": 1, "type": "round_end", "winner": "T"}
+]

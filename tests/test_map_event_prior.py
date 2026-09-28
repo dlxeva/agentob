@@ -231,6 +231,28 @@ def test_cli_and_hash_receipt(tmp_path):
     assert main(["--samples", str(tmp_path / "absent"), "--out", str(tmp_path / "new")]) == 2
 
 
+def test_event_anchored_recall_is_a_separate_metric():
+    from agentob.map_event_prior import run_experiment as experiment
+
+    rows = corpus()
+    held = rows[-1]
+    missing = {"match_id": held["match_id"], "round": 1, "tick": 120, "type": "player_death",
+               "attacker_id": "T", "victim_id": "far"}
+    early = experiment(rows, events=[missing])
+    assert early["metric"] == "fixed_snapshot_pair_recall"
+    assert early["event_anchored"]["metric"] == "event_anchored_pair_recall"
+    assert early["event_anchored"]["results"][0]["unaligned_events"] == 1
+    assert early["event_anchored"]["results"][0]["anchored_events"] == 0
+    aligned = dict(missing, tick=100 + 3 * 64)
+    report = experiment(rows, events=[aligned])
+    assert report["results"][0]["recall_at_k"]["map_prior"]["1"] == 1
+    row = report["event_anchored"]["results"][0]
+    assert row["anchored_events"] == 1
+    assert row["recall_at_k"]["distance"]["1"] == 0
+    assert row["recall_at_k"]["map_prior"]["1"] == 1
+    assert "event_anchored" not in experiment(rows)
+
+
 def test_empty_dataset_and_censored_training_rejected():
     with pytest.raises(ValueError, match="empty"):
         validate_samples([])
