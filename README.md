@@ -160,6 +160,7 @@ docs/watchable-dual-pov-v0.md
 docs/ob-priority-ladder-v0.md
 docs/HANDOFF-real-mirage-v5.md   # real Mirage v0–v5 接手说明
 docs/real-mirage-corpus/      # 报告、预注册、manifest、结果 JSON（小文本）
+docs/proposals/               # 未验证的提案（如 weapon-economy-context-v0.md）
 tools/real-mirage-corpus/     # 语料下载/解析/评测脚本（研究用）
 schemas/              # GameState、Decision、Tree A snapshot
 tests/fixtures/       # Stage 0 DU JSON；dual_pov 仅导出器单测

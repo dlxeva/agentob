@@ -114,6 +114,7 @@
 2. **新的 holdout**：从另一个赛事取 patch 14185 及之后的 Mirage 地图，场次在实验前冻结。当前 test 已经用过两次。HLTV 被 Cloudflare 拦，可以考虑 HF 镜像的新快照、FACEIT（需要 Downloads API 授权）或者人工下载。
 3. **真实可见性检查**：用射线和地图几何（与 demo 同版本的 nav/BSP）替换 `los_proxy`，或者用 VOD/画面验证一个"屏幕上可见"的标签（见 `docs/vod-eval-r1r6/`）。
 4. 不建议继续在当前 val/test 上调 τ 或 A/B 的规则。
+5. 候选特征提案（未验证）：武器射程适配、护甲/头盔、弹匣/换弹、补枪支援、烟遮挡的 LOS、买枪状态，以及把经济类型作为 ladder 的候选先验。见 [`proposals/weapon-economy-context-v0.md`](proposals/weapon-economy-context-v0.md)；依据是用户提供的内部研究报告（2026-10-01），属定性材料。
 
 ## 7. 文件索引
 
