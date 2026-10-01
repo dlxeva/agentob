@@ -369,12 +369,14 @@ def test_round_bounds_and_duplicate_demo_fail_closed():
 
 
 def test_live_director_does_not_reference_map_event_prior():
-    allowed = {"map_event_prior.py", "map_event_prior_adapter.py"}
+    # Offline research modules only. pair_scorer is the combined-scorer experiment.
+    allowed = {"map_event_prior.py", "map_event_prior_adapter.py", "pair_scorer.py"}
     offenders = []
     for path in SRC.rglob("*.py"):
         if path.name in allowed:
             continue
-        if "map_event_prior" in path.read_text(encoding="utf-8"):
+        text = path.read_text(encoding="utf-8")
+        if "map_event_prior" in text or "pair_scorer" in text:
             offenders.append(str(path))
     assert offenders == []
 

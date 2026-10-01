@@ -22,13 +22,22 @@ from typing import Any, Iterable
 
 from agentob.map_event_prior import (
     DEVELOPMENT_DEMO,
+    EVENT_ANCHOR,
     HORIZONS,
     SPLITS,
     _date,
     make_sample,
     validate_samples,
 )
-from agentob.mirage_zones import MAP_NAME, MAP_REVISION, ZONE_SCHEMA, label_zone
+from agentob.mirage_zones import (
+    MAP_NAME,
+    MAP_REVISION,
+    ZONE_SCHEMA,
+    check_zone_fill,
+    fit_zone_fill,
+    label_zone,
+    label_zone_v1,
+)
 from agentob.state_builder import StateBuilder
 
 _REQUIRED_EVENTS = ("player_death", "player_hurt")
@@ -171,7 +180,7 @@ def _context_from_entry(entry: dict[str, Any]) -> dict[str, str]:
     if "events_complete" in entry:
         raise ValueError("events_complete is derived from event_parse, not a caller flag")
     context = dict(entry)
-    for key in ("ticks_path", "events_path", "parse_meta_path", "event_parse", "tick_rate"):
+    for key in ("ticks_path", "events_path", "parse_meta_path", "event_parse", "tick_rate", "anchor_ticks_path"):
         context.pop(key, None)
     if not context.get("map"):
         raise ValueError("map is required")
@@ -233,6 +242,7 @@ def load_manifest(path: Path) -> list[dict[str, Any]]:
             "ticks": load_table(_resolve(base, entry["ticks_path"])),
             "events": load_table(_resolve(base, entry["events_path"])),
             "event_parse": _receipt_from_entry(entry, base),
+            "anchor_ticks_path": str(_resolve(base, entry["anchor_ticks_path"])) if entry.get("anchor_ticks_path") else None,
         })
     return matches
 
@@ -262,12 +272,14 @@ def match_from_derived(derived: Path, context_path: Path) -> dict[str, Any]:
     # incomplete receipt. Samples can still be built; labels are then censored.
     if "event_parse" not in entry and meta_path.exists():
         entry["parse_meta_path"] = str(meta_path)
+    anchor_path = derived / "anchor_ticks.parquet"
     return {
         "context": _context_from_entry(entry),
         "tick_rate": _as_int(entry["tick_rate"], "tick_rate"),
         "ticks": load_table(ticks_path),
         "events": load_table(events_path),
         "event_parse": _receipt_from_entry(entry, derived),
+        "anchor_ticks_path": str(anchor_path) if anchor_path.exists() else None,
     }
 
 
@@ -418,19 +430,73 @@ def _observed_until(ticks: list[dict[str, Any]], events: list[dict[str, Any]]) -
     return max(values)
 
 
-def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
-                  targets: Iterable[str] = ("kill",), horizons: Iterable[int] = (3,),
-                  ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    """Return schema v1 samples, normalized duel events, and a count summary."""
-    target_list = tuple(targets)
-    horizon_list = tuple(horizons)
-    if not target_list or any(target not in {"damage", "kill"} for target in target_list):
-        raise ValueError("targets must be damage and/or kill")
-    if not horizon_list or any(type(horizon) is not int or horizon not in HORIZONS for horizon in horizon_list):
-        raise ValueError("horizons must be 1, 2, 3, or 5")
-    samples: list[dict[str, Any]] = []
-    sidecars: list[dict[str, Any]] = []
-    summaries: list[dict[str, Any]] = []
+def _zone_fn(zone_fill: dict[str, Any] | None):
+    if zone_fill is None:
+        return lambda x, y, z: label_zone(x, y, z)
+    check_zone_fill(zone_fill)
+    return lambda x, y, z: label_zone_v1(x, y, z, zone_fill)
+
+
+def _snapshot_at(builder: StateBuilder, tick: int, window: dict[str, int], tick_rate: int,
+                 match_id: str, zone_of: Any, zone_counts: dict[str, int] | None) -> dict[str, Any] | None:
+    """Causal snapshot at ``tick`` (StateBuilder.at). None when a side has 0 or >5 alive."""
+    state = builder.at(tick)
+    current, _prev = builder._current_and_prev(tick)
+    by_pid = {_row_pid(row): row for row in current.to_dicts()}
+    players = []
+    ids: set[str] = set()
+    alive = {"T": 0, "CT": 0}
+    counted: list[str] = []
+    for player in state.players:
+        row = by_pid.get(player.id)
+        sid = _stable_id(player, row)
+        if sid in ids:
+            raise ValueError(f"{match_id}: duplicate player id {sid}")
+        ids.add(sid)
+        x, y, z = _coords(row)
+        zone = zone_of(x, y, z) if None not in (x, y, z) else None
+        if player.alive:
+            alive[player.team] += 1
+            counted.append(zone or "unknown")
+        players.append({
+            "id": sid, "team": player.team, "alive": player.alive,
+            "x": x, "y": y, "z": z, "zone_id": zone,
+            "weapon_class": weapon_class(player.weapon),
+        })
+    if not all(1 <= alive[side] <= 5 for side in ("T", "CT")):
+        return None
+    if zone_counts is not None:
+        for zone in counted:
+            zone_counts[zone] = zone_counts.get(zone, 0) + 1
+    return {
+        "round": window["round"], "tick": tick, "as_of_tick": tick,
+        "round_elapsed_s": (tick - window["live_start"]) / tick_rate, "phase": state.phase or "live",
+        "players": players,
+    }
+
+
+def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None) -> dict[str, Any]:
+    context = dict(match["context"])
+    if zone_fill is not None:
+        context["zone_schema"] = zone_fill["zone_schema"]
+    tick_rate = match["tick_rate"]
+    ticks = match["ticks"]
+    events = match["events"]
+    receipt_ok = events_complete_from_receipt(match.get("event_parse"))
+    builder = StateBuilder.from_frames(ticks, events, map_name=MAP_NAME, tick_rate=float(tick_rate))
+    windows = _round_windows(events)
+    for window in windows:
+        window["round"] = builder.at(window["live_start"]).round
+    if len({window["round"] for window in windows}) != len(windows):
+        raise ValueError(f"{context['match_id']}: round numbers collided; add a round column")
+    dropped: dict[str, int] = {}
+    duels, attribution_ok = normalize_duels(events, windows, dropped)
+    return {"context": context, "tick_rate": tick_rate, "builder": builder, "windows": windows,
+            "duels": duels, "complete": receipt_ok and attribution_ok, "dropped": dropped,
+            "observed_until": _observed_until(ticks, events)}
+
+
+def _check_identity(matches: list[dict[str, Any]]) -> None:
     seen_matches: set[str] = set()
     seen_demos: dict[str, str] = {}
     for match in matches:
@@ -443,77 +509,53 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
         if sha in seen_demos and seen_demos[sha] != match_id:
             raise ValueError("one demo cannot masquerade as multiple matches")
         seen_demos[sha] = match_id
-        tick_rate = match["tick_rate"]
+
+
+def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
+                  targets: Iterable[str] = ("kill",), horizons: Iterable[int] = (3,),
+                  zone_fill: dict[str, Any] | None = None,
+                  ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Return schema v1 samples, normalized duel events, and a count summary."""
+    target_list, horizon_list = _check_targets(targets, horizons)
+    zone_of = _zone_fn(zone_fill)
+    samples: list[dict[str, Any]] = []
+    sidecars: list[dict[str, Any]] = []
+    summaries: list[dict[str, Any]] = []
+    _check_identity(matches)
+    for match in matches:
+        prep = _prepare(match, zone_fill)
+        context, tick_rate, builder = prep["context"], prep["tick_rate"], prep["builder"]
+        match_id = context["match_id"]
         step = cadence_step(cadence_s, tick_rate)
-        ticks = match["ticks"]
-        events = match["events"]
-        receipt_ok = events_complete_from_receipt(match.get("event_parse"))
-        builder = StateBuilder.from_frames(ticks, events, map_name=MAP_NAME, tick_rate=float(tick_rate))
-        windows = _round_windows(events)
-        for window in windows:
-            window["round"] = builder.at(window["live_start"]).round
-        if len({window["round"] for window in windows}) != len(windows):
-            raise ValueError(f"{match_id}: round numbers collided; add a round column")
-        dropped: dict[str, int] = {}
-        duels, attribution_ok = normalize_duels(events, windows, dropped)
-        complete = receipt_ok and attribution_ok
-        observed_until = _observed_until(ticks, events)
         skipped = emitted = censored = 0
         zone_counts: dict[str, int] = {}
-        for window in windows:
+        for window in prep["windows"]:
             tick = window["live_start"]
             while tick <= window["round_end"]:
-                state = builder.at(tick)
-                current, _prev = builder._current_and_prev(tick)
-                by_pid = {_row_pid(row): row for row in current.to_dicts()}
-                players = []
-                ids: set[str] = set()
-                alive = {"T": 0, "CT": 0}
-                for player in state.players:
-                    row = by_pid.get(player.id)
-                    sid = _stable_id(player, row)
-                    if sid in ids:
-                        raise ValueError(f"{match_id}: duplicate player id {sid}")
-                    ids.add(sid)
-                    x, y, z = _coords(row)
-                    zone = label_zone(x, y, z) if None not in (x, y, z) else None
-                    if player.alive:
-                        alive[player.team] += 1
-                        zone_counts[zone or "unknown"] = zone_counts.get(zone or "unknown", 0) + 1
-                    players.append({
-                        "id": sid, "team": player.team, "alive": player.alive,
-                        "x": x, "y": y, "z": z, "zone_id": zone,
-                        "weapon_class": weapon_class(player.weapon),
-                    })
-                if not all(1 <= alive[side] <= 5 for side in ("T", "CT")):
+                snapshot = _snapshot_at(builder, tick, window, tick_rate, match_id, zone_of, zone_counts)
+                if snapshot is None:
                     skipped += 1
                     tick += step
                     continue
-                elapsed = (tick - window["live_start"]) / tick_rate
-                snapshot = {
-                    "round": window["round"], "tick": tick, "as_of_tick": tick,
-                    "round_elapsed_s": elapsed, "phase": state.phase or "live",
-                    "players": players,
-                }
                 for target in target_list:
                     for horizon in horizon_list:
                         sample = make_sample(
-                            context, snapshot, duels, target=target, horizon_s=horizon,
-                            tick_rate=tick_rate, observed_until_tick=observed_until,
-                            round_end_tick=window["round_end"], events_complete=complete,
+                            context, snapshot, prep["duels"], target=target, horizon_s=horizon,
+                            tick_rate=tick_rate, observed_until_tick=prep["observed_until"],
+                            round_end_tick=window["round_end"], events_complete=prep["complete"],
                         )
                         samples.append(sample)
                         emitted += 1
                         if sample["pairs"][0]["label"] is None:
                             censored += 1
                 tick += step
-        for duel in duels:
+        for duel in prep["duels"]:
             sidecars.append({"match_id": match_id, **duel})
         summaries.append({
             "match_id": match_id, "split": context["split"], "source_kind": context["source_kind"],
-            "events_complete": complete, "step_ticks": step, "samples": emitted,
+            "events_complete": prep["complete"], "step_ticks": step, "samples": emitted,
             "censored_samples": censored, "skipped_snapshots": skipped,
-            "post_round_duels_dropped": dropped.get("post_round", 0),
+            "post_round_duels_dropped": prep["dropped"].get("post_round", 0),
             "zone_counts": zone_counts,
         })
     if not samples:
@@ -524,7 +566,7 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
         "schema_version": 1,
         "map": MAP_NAME,
         "map_revision": MAP_REVISION,
-        "zone_schema": ZONE_SCHEMA,
+        "zone_schema": zone_fill["zone_schema"] if zone_fill else ZONE_SCHEMA,
         "cadence_s": cadence_s,
         "samples": len(samples),
         "censored_samples": sum(row["censored_samples"] for row in summaries),
@@ -532,6 +574,113 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
         "evidence": "extraction chain only; not OB watch quality and not First Blood pre-roll",
     }
     return samples, sidecars, summary
+
+
+def _check_targets(targets: Iterable[str], horizons: Iterable[int]) -> tuple[tuple[str, ...], tuple[int, ...]]:
+    target_list = tuple(targets)
+    horizon_list = tuple(horizons)
+    if not target_list or any(target not in {"damage", "kill"} for target in target_list):
+        raise ValueError("targets must be damage and/or kill")
+    if not horizon_list or any(type(horizon) is not int or horizon not in HORIZONS for horizon in horizon_list):
+        raise ValueError("horizons must be 1, 2, 3, or 5")
+    return target_list, horizon_list
+
+
+def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str] = ("kill",),
+                         horizons: Iterable[int] = (3,), zone_fill: dict[str, Any] | None = None,
+                         ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Exact event-anchor query snapshots: one per distinct ``event_tick - H * tick_rate``.
+
+    Uses the match's fixed-cadence frames plus its ``anchor_ticks`` table (from
+    ``parse_demo --anchor-horizons``). The snapshot is ``StateBuilder.at(anchor)``,
+    so it is causal; it is emitted only when a frame exists at exactly the anchor
+    tick and the anchor lies in the same round's live window. Rows are flagged
+    ``sample_kind=event_anchor`` and must never be fitted or mixed into
+    fixed-snapshot Recall. Fixed-cadence samples are not affected.
+    """
+    target_list, horizon_list = _check_targets(targets, horizons)
+    zone_of = _zone_fn(zone_fill)
+    kinds = {"kill": "player_death", "damage": "player_hurt"}
+    _check_identity(matches)
+    samples: list[dict[str, Any]] = []
+    summaries: list[dict[str, Any]] = []
+    for match in matches:
+        anchor_rows = load_table(Path(match["anchor_ticks_path"])) if match.get("anchor_ticks_path") else []
+        merged = dict(match)
+        if anchor_rows:
+            grid = {_as_int(row["tick"], "tick") for row in match["ticks"]}
+            extra = [row for row in anchor_rows if _as_int(row["tick"], "tick") not in grid]
+            merged["ticks"] = sorted([*match["ticks"], *extra], key=lambda row: (row["tick"], _row_pid(row)))
+        prep = _prepare(merged, zone_fill)
+        context, tick_rate, builder = prep["context"], prep["tick_rate"], prep["builder"]
+        match_id = context["match_id"]
+        frame_ticks = {_as_int(row["tick"], "tick") for row in merged["ticks"]}
+        by_round = {window["round"]: window for window in prep["windows"]}
+        counts = {"events": 0, "anchors": 0, "emitted": 0, "no_exact_frame": 0,
+                  "outside_live_window": 0, "bad_roster": 0, "censored": 0}
+        for target in target_list:
+            for horizon in horizon_list:
+                wanted: dict[tuple[int, int], dict[str, Any]] = {}
+                for duel in prep["duels"]:
+                    if duel["type"] != kinds[target]:
+                        continue
+                    if target == "damage" and not (duel.get("damage") or 0) > 0:
+                        continue
+                    counts["events"] += 1
+                    anchor = duel["tick"] - horizon * tick_rate
+                    wanted.setdefault((duel["round"], anchor), duel)
+                for (rnd, anchor), duel in sorted(wanted.items()):
+                    counts["anchors"] += 1
+                    window = by_round.get(rnd)
+                    if window is None or not window["live_start"] <= anchor <= window["round_end"]:
+                        counts["outside_live_window"] += 1
+                        continue
+                    if anchor not in frame_ticks:
+                        counts["no_exact_frame"] += 1
+                        continue
+                    snapshot = _snapshot_at(builder, anchor, window, tick_rate, match_id, zone_of, None)
+                    if snapshot is None:
+                        counts["bad_roster"] += 1
+                        continue
+                    sample = make_sample(
+                        context, snapshot, prep["duels"], target=target, horizon_s=horizon,
+                        tick_rate=tick_rate, observed_until_tick=prep["observed_until"],
+                        round_end_tick=window["round_end"], events_complete=prep["complete"],
+                    )
+                    sample["sample_kind"] = EVENT_ANCHOR
+                    sample["anchor_frame_tick"] = anchor
+                    samples.append(sample)
+                    counts["emitted"] += 1
+                    if sample["pairs"][0]["label"] is None:
+                        counts["censored"] += 1
+        summaries.append({"match_id": match_id, "split": context["split"],
+                          "anchor_ticks_table": bool(anchor_rows), **counts})
+    if samples:
+        validate_samples(samples)
+    return samples, {"adapter": "map_event_prior_adapter", "sample_kind": EVENT_ANCHOR,
+                     "zone_schema": zone_fill["zone_schema"] if zone_fill else ZONE_SCHEMA,
+                     "samples": len(samples), "matches": summaries,
+                     "evidence": "event-anchored query set only; not fitted, not fixed-snapshot Recall"}
+
+
+def fit_fill_from_matches(matches: list[dict[str, Any]], *, k: int = 16, z_scale: float = 2.0,
+                          seed: int = 0) -> dict[str, Any]:
+    """Fit the v1 zone fill on TRAIN matches only (alive rows with x/y/z)."""
+    points: list[tuple[float, float, float]] = []
+    ids: list[str] = []
+    for match in matches:
+        if match["context"]["split"] != "train":
+            continue  # validation/test/development never shape the codebook
+        ids.append(match["context"]["match_id"])
+        for row in match["ticks"]:
+            if row.get("is_alive") is False or row.get("alive") is False:
+                continue
+            x, y, z = _coords(row)
+            if None not in (x, y, z):
+                points.append((x, y, z))
+    if not ids:
+        raise ValueError("no train matches to fit a zone fill")
+    return fit_zone_fill(points, k=k, z_scale=z_scale, seed=seed, train_match_ids=ids)
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -567,11 +716,19 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--manifest", type=Path, help="JSON manifest of tick/event tables")
     source.add_argument("--derived", type=Path, help="Directory with ticks + events tables")
     parser.add_argument("--context", type=Path, help="Labeling context JSON (required with --derived)")
-    parser.add_argument("--out", type=Path, required=True, help="Sample JSONL")
+    parser.add_argument("--out", type=Path, required=True,
+                        help="Sample JSONL (or the zone-fill JSON with --fit-zone-fill)")
+    parser.add_argument("--fit-zone-fill", action="store_true",
+                        help="Fit the v1 train-only zone fill from --manifest train entries, write --out, exit")
+    parser.add_argument("--fill-k", type=int, default=16)
     parser.add_argument("--events-out", type=Path, help="Normalized duel JSONL for event-anchored Recall")
     parser.add_argument("--cadence-s", type=float, default=0.5)
     parser.add_argument("--targets", default="kill")
     parser.add_argument("--horizons", default="3")
+    parser.add_argument("--anchor-out", type=Path,
+                        help="Also write exact event-anchor query snapshots (sample_kind=event_anchor)")
+    parser.add_argument("--zone-fill", type=Path,
+                        help="Train-fitted zone fill JSON (mirage_zones fit-fill); stamps its zone_schema")
     args = parser.parse_args(argv)
     try:
         if args.derived is not None and args.context is None:
@@ -580,15 +737,35 @@ def main(argv: list[str] | None = None) -> int:
             matches = load_manifest(args.manifest)
         else:
             matches = [match_from_derived(args.derived, args.context)]
+        if args.fit_zone_fill:
+            if args.out.exists():
+                raise ValueError("choose a new output path; inputs and old runs are never overwritten")
+            fill = fit_fill_from_matches(matches, k=args.fill_k)
+            args.out.write_text(json.dumps(fill, indent=2), encoding="utf-8")
+            print(json.dumps({key: fill[key] for key in ("zone_schema", "max_assign_units", "fit")}))
+            return 0
+        zone_fill = json.loads(args.zone_fill.read_text(encoding="utf-8")) if args.zone_fill else None
         samples, events, summary = build_samples(
             matches, cadence_s=args.cadence_s,
             targets=_parse_targets(args.targets), horizons=_parse_horizons(args.horizons),
+            zone_fill=zone_fill,
         )
+        anchors = None
+        if args.anchor_out is not None:
+            if args.anchor_out.resolve() in {args.out.resolve(), *( [args.events_out.resolve()] if args.events_out else [])}:
+                raise ValueError("choose a new output path; inputs and old runs are never overwritten")
+            anchors, anchor_summary = build_anchor_samples(
+                matches, targets=_parse_targets(args.targets), horizons=_parse_horizons(args.horizons),
+                zone_fill=zone_fill,
+            )
+            summary["anchor"] = anchor_summary
         _write_jsonl(args.out, samples)
         if args.events_out is not None:
             if args.events_out.resolve() == args.out.resolve():
                 raise ValueError("choose a new output path; inputs and old runs are never overwritten")
             _write_jsonl(args.events_out, events)
+        if anchors is not None:
+            _write_jsonl(args.anchor_out, anchors)
         print(json.dumps(summary, ensure_ascii=False, sort_keys=True))
         return 0
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:

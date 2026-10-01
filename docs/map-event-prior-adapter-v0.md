@@ -105,3 +105,12 @@ Liquid–NRG 若要抽发展样本：`split` 必须是 `development`，`source_k
 2. 用 nav / LOS 替换或并列这套 AABB，并升 `zone_schema`。静态射线仍不等于选手画面。
 3. 在那份真实语料上比较距离、几何/运动、历史先验。逐场看，不把夹具 Recall 写成结论。
 4. 导播接入仍然后置：先验先作为可解释信号，不进现场导演。
+
+## 本地 v1 补充（精确锚点、训练集补区、组合打分器）
+
+这一节是本地实验分支的补充，不改 Top-K、RuleBaseline、Jev、CLEAR_P0 或任何护栏。
+
+- **精确事件锚点**：`parse_demo --anchor-horizons 3 --anchor-tick-rate 64` 另写一份 `anchor_ticks.parquet`，内容是每个 death/hurt 的 `tick − H·tick_rate` 那一帧。`ticks.parquet` 不变。适配器加 `--anchor-out` 后，每个去重后的锚点 tick 输出一条 `sample_kind=event_anchor` 样本，用 `StateBuilder.at(anchor)` 取，是因果的；只有恰好有帧、且在同回合 live 窗口内才输出，其余计数。固定步长样本逐字节不变。kernel 用 `--anchor-samples` 把它们当 `event_anchored_pair_recall` 的查询集；训练时拒收，也不能混进 `--samples`。
+- **可选特征 `dz_units`**：`|z_T − z_CT|`，坐标缺失时为 null。没有它的旧样本仍然有效。FrequencyPrior 不使用它。
+- **区域 v1 `mirage-aabb-v0-trainfill-k16-v1`**：先用 v0 盒子；落在盒子外的点，用**只在 train 场次**上拟合的 k-means（xyz，z×2）找最近中心；在 99 分位半径以内记为 `fill_NN`，否则仍是 unknown。拟合命令：`python -m agentob.map_event_prior_adapter --manifest M --fit-zone-fill --out fill.json`。使用：`--zone-fill fill.json`，样本会盖上新的 `zone_schema`。仍然不是 navmesh，也不是 LOS。awpy 2.0.2 的 nav 产物是 2025-03-04 的 patch，与 demo 版本不一致，所以没有用。
+- **组合打分器**：`python -m agentob.pair_scorer --samples S --anchor-samples A --events E --out R`，需要 `.[research]`。只用 train 拟合 LR / GBDT，超参事先固定；把 distance、map_prior、lr_distance、lr_nozone、lr_full、gbdt_nozone、gbdt_full 和随机基线放在一起比，并按 (match, round) 做 bootstrap。不是观赛质量。

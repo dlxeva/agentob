@@ -25,6 +25,13 @@ SPLITS = {"train", "validation", "test", "development"}
 HORIZONS = {1, 2, 3, 5}
 # Only these current-state fields are available to the learner.
 FEATURES = {"t_zone", "ct_zone", "t_weapon", "ct_weapon", "time_bucket", "phase", "distance_units"}
+# Optional current-state geometry. Older samples without it stay valid.
+# ``dz_units`` = |z_T - z_CT| at the snapshot (null when either z is missing).
+OPTIONAL_FEATURES = {"dz_units"}
+# Fixed-cadence samples carry no ``sample_kind``. Exact event-anchor snapshots
+# (one per labelled duel at event_tick - H * tick_rate) carry this value and
+# are only an evaluation query set: never fitted, never mixed into fixed Recall.
+EVENT_ANCHOR = "event_anchor"
 META = ("match_id", "series_id", "demo_sha256", "map", "map_revision", "zone_schema", "played_at", "split", "source_kind")
 DOMAIN = ("map", "map_revision", "zone_schema", "target", "horizon_s")
 LEVELS = ((), ("time_bucket", "phase"), ("time_bucket", "phase", "t_zone", "ct_zone"),
@@ -93,7 +100,8 @@ def pair_features(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
             "features": {"t_zone": t.get("zone_id") or "unknown", "ct_zone": ct.get("zone_id") or "unknown",
                          "t_weapon": t.get("weapon_class") or "unknown", "ct_weapon": ct.get("weapon_class") or "unknown",
                          "time_bucket": str(int(elapsed // 10)), "phase": snapshot["phase"],
-                         "distance_units": None if a is None or b is None else math.dist(a, b)},
+                         "distance_units": None if a is None or b is None else math.dist(a, b),
+                         "dz_units": None if a is None or b is None else abs(a[2] - b[2])},
         })
     return sorted(output, key=lambda row: (row["t_id"], row["ct_id"]))
 
@@ -160,6 +168,8 @@ def validate_samples(samples: list[dict[str, Any]]) -> None:
         if sha in demo_matches and demo_matches[sha] != sample["match_id"]:
             raise ValueError("one demo cannot masquerade as multiple matches")
         demo_matches[sha] = sample["match_id"]
+        if "sample_kind" in sample and sample["sample_kind"] != EVENT_ANCHOR:
+            raise ValueError("sample_kind must be absent (fixed cadence) or event_anchor")
         split = sample["split"]
         if split not in SPLITS or sample["source_kind"] not in {"real", "synthetic"}:
             raise ValueError("invalid split or source_kind")
@@ -202,13 +212,14 @@ def validate_samples(samples: list[dict[str, Any]]) -> None:
         labels = []
         for pair in pairs:
             features = pair["features"]
-            if set(features) != FEATURES:
+            if not FEATURES <= set(features) <= FEATURES | OPTIONAL_FEATURES:
                 raise ValueError("feature allowlist mismatch; future or unknown fields refused")
             for field in FEATURES - {"distance_units"}:
                 _text(features[field], field)
-            distance = features["distance_units"]
-            if distance is not None and (isinstance(distance, bool) or not isinstance(distance, (int, float)) or not math.isfinite(distance) or distance < 0):
-                raise ValueError("distance_units must be nonnegative finite or null")
+            for field in ("distance_units", "dz_units"):
+                distance = features.get(field)
+                if distance is not None and (isinstance(distance, bool) or not isinstance(distance, (int, float)) or not math.isfinite(distance) or distance < 0):
+                    raise ValueError(f"{field} must be nonnegative finite or null")
             label = pair["label"]
             if label is not None and (type(label) is not int or label not in (0, 1)):
                 raise ValueError("label must be 0, 1 or null")
@@ -217,6 +228,31 @@ def validate_samples(samples: list[dict[str, Any]]) -> None:
             raise ValueError("partial label coverage within snapshot")
     if len(kinds) != 1:
         raise ValueError("do not mix real and synthetic evidence")
+
+
+def is_event_anchor(sample: dict[str, Any]) -> bool:
+    return sample.get("sample_kind") == EVENT_ANCHOR
+
+
+def validate_anchor_samples(samples: list[dict[str, Any]], anchors: list[dict[str, Any]]) -> None:
+    """Anchor snapshots: same contract, flagged, and the same match identities/splits.
+
+    Validated as their own set because an anchor tick may coincide with a
+    fixed-cadence tick (same key, different query role).
+    """
+    validate_samples(anchors)
+    if any(not is_event_anchor(row) for row in anchors):
+        raise ValueError("anchor samples must carry sample_kind=event_anchor")
+    if any(is_event_anchor(row) for row in samples):
+        raise ValueError("fixed-cadence samples must not contain event_anchor rows")
+    known = {row["match_id"]: tuple(row[field] for field in META) + (row["tick_rate"],) for row in samples}
+    kinds = {row["source_kind"] for row in samples}
+    for row in anchors:
+        meta = tuple(row[field] for field in META) + (row["tick_rate"],)
+        if row["match_id"] in known and known[row["match_id"]] != meta:
+            raise ValueError("anchor sample metadata differs from its fixed-cadence match")
+        if row["source_kind"] not in kinds:
+            raise ValueError("do not mix real and synthetic evidence")
 
 
 def _domain(sample: dict[str, Any]) -> tuple[Any, ...]:
@@ -242,6 +278,8 @@ class FrequencyPrior:
         validate_samples(samples)
         if any(sample["split"] != "train" for sample in samples):
             raise ValueError("fit accepts train only")
+        if any(is_event_anchor(sample) for sample in samples):
+            raise ValueError("event-anchor snapshots are a query set, not training exposures")
         self.table = {}
         for sample in samples:
             for pair in sample["pairs"]:
@@ -399,8 +437,15 @@ def evaluate_event_anchored(prior: FrequencyPrior, samples: list[dict[str, Any]]
 
 
 def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validation", min_matches: int = 3,
-                   events: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                   events: list[dict[str, Any]] | None = None,
+                   anchor_samples: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    if any(is_event_anchor(sample) for sample in samples):
+        raise ValueError("pass event_anchor snapshots via anchor_samples, not samples")
     validate_samples(samples)
+    if anchor_samples is not None:
+        if events is None:
+            raise ValueError("anchor_samples need events")
+        validate_anchor_samples(samples, anchor_samples)
     if eval_split not in {"validation", "test"}:
         raise ValueError("eval_split must be validation or test")
     train = [sample for sample in samples if sample["split"] == "train"]
@@ -412,7 +457,13 @@ def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validati
     prior = FrequencyPrior(min_matches).fit(train)
     report = evaluate(prior, held_out)
     if events is not None:
-        report["event_anchored"] = evaluate_event_anchored(prior, held_out, events)
+        if anchor_samples is not None:
+            queries = [sample for sample in anchor_samples if sample["split"] == eval_split]
+            report["event_anchored"] = evaluate_event_anchored(prior, queries, events)
+            report["event_anchored"]["query_set"] = "exact_event_anchor_snapshots"
+        else:
+            report["event_anchored"] = evaluate_event_anchored(prior, held_out, events)
+            report["event_anchored"]["query_set"] = "fixed_cadence_snapshots_exact_tick_only"
     report.update({"schema_version": 1, "eval_split": eval_split, "min_matches": min_matches,
                    "train_matches": sorted({sample["match_id"] for sample in train}),
                    "evaluation_matches": sorted({sample["match_id"] for sample in held_out}),
@@ -430,6 +481,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--eval-split", choices=("validation", "test"), default="validation")
     parser.add_argument("--min-matches", type=int, default=3)
+    parser.add_argument("--anchor-samples", type=Path,
+                        help="Optional exact event-anchor snapshot JSONL (adapter --anchor-out); needs --events")
     args = parser.parse_args(argv)
     try:
         if args.samples.resolve() == args.out.resolve() or args.out.exists():
@@ -443,7 +496,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.events is not None:
             raw_events = args.events.read_bytes()
             events = [json.loads(line) for line in raw_events.decode("utf-8").splitlines() if line.strip()]
-        report = run_experiment(samples, eval_split=args.eval_split, min_matches=args.min_matches, events=events)
+        anchors = None
+        raw_anchors = b""
+        if args.anchor_samples is not None:
+            if args.anchor_samples.resolve() == args.out.resolve():
+                raise ValueError("choose a new output path; inputs and old runs are never overwritten")
+            raw_anchors = args.anchor_samples.read_bytes()
+            anchors = [json.loads(line) for line in raw_anchors.decode("utf-8").splitlines() if line.strip()]
+        report = run_experiment(samples, eval_split=args.eval_split, min_matches=args.min_matches, events=events,
+                                anchor_samples=anchors)
+        if anchors is not None:
+            report["anchor_samples_sha256"] = hashlib.sha256(raw_anchors).hexdigest()
         report["input_sha256"] = hashlib.sha256(raw).hexdigest()
         if args.events is not None:
             report["events_sha256"] = hashlib.sha256(raw_events).hexdigest()
