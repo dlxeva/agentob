@@ -1,6 +1,7 @@
 # 提案：武器、经济与可见性上下文 v0（weapon / economy / smoke-LOS context）
 
 > **状态：proposal，未验证（not validated）。** 本文只用来挑选候选特征、设计实验，**不是结论**，也没有改任何代码或默认行为。
+> 相关提案：[`round-plan-recognition-v0.md`](round-plan-recognition-v0.md)，讲回合计划识别、教练视角和 plan carrier。
 > 参考来源：**用户提供的内部研究报告（2026-10-01）**《CS2 与 VALORANT 枪械定位和平衡研究》。该报告的视角是 PC 普通排位，属于定性分析。本文只取其中 CS2 的部分，VALORANT 不在范围内。原文是第三方报告，不进仓库。
 
 ## 1. 为什么和本项目有关
