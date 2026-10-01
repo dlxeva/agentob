@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393238-furia-vs-mouz-m1-mirage",
+   "series_id": "hltv-series-2393238",
+   "demo_sha256": "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+   "map": "de_mirage",
+   "played_at": "2026-04-15T23:16:26+00:00",
+   "split": "validation",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107159/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107159/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107159/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107159/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-89712e19/2393238/furia-vs-mouz-m1-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107159"
+  }
+ ]
+}

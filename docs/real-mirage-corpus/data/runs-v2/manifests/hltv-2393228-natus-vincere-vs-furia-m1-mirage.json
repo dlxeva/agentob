@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393228-natus-vincere-vs-furia-m1-mirage",
+   "series_id": "hltv-series-2393228",
+   "demo_sha256": "1bfb43118089c78331bd7b517e849fe12941a0ce9f1619b34b7b1c91c47dfa6d",
+   "map": "de_mirage",
+   "played_at": "2026-04-14T21:18:35+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107138/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107138/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107138/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107138/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-17bc5760/2393228/natus-vincere-vs-furia-m1-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107138"
+  }
+ ]
+}

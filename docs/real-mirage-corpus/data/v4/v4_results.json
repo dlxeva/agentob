@@ -1,0 +1,2168 @@
+{
+  "prereg_sha256": "37ce4469f3792f6bae9a3df10264b1974e48bcfe92e9b8fce0308544e453bc20",
+  "artifact_sha256": "da1b96bb8473723aee7a8b971368021b7b1b5f0605fd4c4d1d792dfde08aa158",
+  "off_equals_f94eb1e_all": true,
+  "splits": {
+    "test": {
+      "rounds": 111,
+      "fb": {
+        "3": {
+          "off": [
+            47,
+            111
+          ],
+          "on": [
+            46,
+            111
+          ],
+          "off_rate": 0.42342342342342343,
+          "on_rate": 0.4144144144144144,
+          "delta": -0.009009009009009009,
+          "ci95": [
+            -0.06306306306306306,
+            0.036036036036036036
+          ],
+          "on_only": 4,
+          "off_only": 5,
+          "sign_test_p": 1.0
+        },
+        "2": {
+          "off": [
+            47,
+            111
+          ],
+          "on": [
+            46,
+            111
+          ],
+          "off_rate": 0.42342342342342343,
+          "on_rate": 0.4144144144144144,
+          "delta": -0.009009009009009009,
+          "ci95": [
+            -0.05405405405405406,
+            0.036036036036036036
+          ],
+          "on_only": 3,
+          "off_only": 4,
+          "sign_test_p": 1.0
+        },
+        "1": {
+          "off": [
+            46,
+            111
+          ],
+          "on": [
+            52,
+            111
+          ],
+          "off_rate": 0.4144144144144144,
+          "on_rate": 0.46846846846846846,
+          "delta": 0.05405405405405406,
+          "ci95": [
+            -0.009009009009009009,
+            0.11711711711711711
+          ],
+          "on_only": 9,
+          "off_only": 3,
+          "sign_test_p": 0.14599609375
+        }
+      },
+      "kills": {
+        "3": {
+          "off": [
+            379,
+            747
+          ],
+          "on": [
+            375,
+            747
+          ],
+          "delta": -0.00535475234270415,
+          "ci95": [
+            -0.020805160656495608,
+            0.010914424589418437
+          ]
+        },
+        "2": {
+          "off": [
+            400,
+            747
+          ],
+          "on": [
+            405,
+            747
+          ],
+          "delta": 0.006693440428380187,
+          "ci95": [
+            -0.009642539153463312,
+            0.02356020942408377
+          ]
+        },
+        "1": {
+          "off": [
+            424,
+            747
+          ],
+          "on": [
+            440,
+            747
+          ],
+          "delta": 0.0214190093708166,
+          "ci95": [
+            0.006666444740346206,
+            0.03811003866887289
+          ]
+        }
+      },
+      "switches_per_round": {
+        "off": 21.89189189189189,
+        "on": 22.954954954954953,
+        "delta": 1.063063063063063,
+        "ci95": [
+          0.6036036036036037,
+          1.4774774774774775
+        ]
+      },
+      "totals": {
+        "off": {
+          "decisions": 27722,
+          "switches": 2430,
+          "ping_pong_pairs": 114,
+          "dwell_violations": 951,
+          "soft_overrides": 550,
+          "dead_pov": 228,
+          "dead_target": 0,
+          "default_keep": 619,
+          "clutch_keep": 1577,
+          "clutch_total": 1577
+        },
+        "on": {
+          "decisions": 27722,
+          "switches": 2548,
+          "ping_pong_pairs": 122,
+          "dwell_violations": 1011,
+          "soft_overrides": 604,
+          "dead_pov": 234,
+          "dead_target": 0,
+          "default_keep": 619,
+          "clutch_keep": 1577,
+          "clutch_total": 1577
+        }
+      }
+    },
+    "validation": {
+      "rounds": 208,
+      "fb": {
+        "3": {
+          "off": [
+            96,
+            208
+          ],
+          "on": [
+            98,
+            208
+          ],
+          "off_rate": 0.46153846153846156,
+          "on_rate": 0.47115384615384615,
+          "delta": 0.009615384615384616,
+          "ci95": [
+            -0.028846153846153848,
+            0.04807692307692308
+          ],
+          "on_only": 10,
+          "off_only": 8,
+          "sign_test_p": 0.8145294189453125
+        },
+        "2": {
+          "off": [
+            102,
+            208
+          ],
+          "on": [
+            102,
+            208
+          ],
+          "off_rate": 0.49038461538461536,
+          "on_rate": 0.49038461538461536,
+          "delta": 0.0,
+          "ci95": [
+            -0.038461538461538464,
+            0.038461538461538464
+          ],
+          "on_only": 8,
+          "off_only": 8,
+          "sign_test_p": 1.0
+        },
+        "1": {
+          "off": [
+            107,
+            208
+          ],
+          "on": [
+            112,
+            208
+          ],
+          "off_rate": 0.5144230769230769,
+          "on_rate": 0.5384615384615384,
+          "delta": 0.02403846153846154,
+          "ci95": [
+            -0.014423076923076924,
+            0.0673076923076923
+          ],
+          "on_only": 12,
+          "off_only": 7,
+          "sign_test_p": 0.359283447265625
+        }
+      },
+      "kills": {
+        "3": {
+          "off": [
+            702,
+            1398
+          ],
+          "on": [
+            706,
+            1398
+          ],
+          "delta": 0.002861230329041488,
+          "ci95": [
+            -0.007994622728196616,
+            0.013829248079558851
+          ]
+        },
+        "2": {
+          "off": [
+            767,
+            1398
+          ],
+          "on": [
+            764,
+            1398
+          ],
+          "delta": -0.002145922746781116,
+          "ci95": [
+            -0.012354651162790697,
+            0.00798272838135953
+          ]
+        },
+        "1": {
+          "off": [
+            830,
+            1398
+          ],
+          "on": [
+            845,
+            1398
+          ],
+          "delta": 0.01072961373390558,
+          "ci95": [
+            -0.0007102905502818635,
+            0.02225452746078504
+          ]
+        }
+      },
+      "switches_per_round": {
+        "off": 24.3125,
+        "on": 25.552884615384617,
+        "delta": 1.2403846153846154,
+        "ci95": [
+          0.8700721153846154,
+          1.658774038461538
+        ]
+      },
+      "totals": {
+        "off": {
+          "decisions": 55755,
+          "switches": 5102,
+          "ping_pong_pairs": 253,
+          "dwell_violations": 2079,
+          "soft_overrides": 1284,
+          "dead_pov": 485,
+          "dead_target": 44,
+          "default_keep": 1221,
+          "clutch_keep": 1780,
+          "clutch_total": 1780
+        },
+        "on": {
+          "decisions": 55755,
+          "switches": 5366,
+          "ping_pong_pairs": 268,
+          "dwell_violations": 2155,
+          "soft_overrides": 1359,
+          "dead_pov": 505,
+          "dead_target": 44,
+          "default_keep": 1221,
+          "clutch_keep": 1780,
+          "clutch_total": 1780
+        }
+      }
+    },
+    "dev_liquid_nrg": {
+      "rounds": 23,
+      "fb": {
+        "3": {
+          "off": [
+            8,
+            23
+          ],
+          "on": [
+            9,
+            23
+          ],
+          "off_rate": 0.34782608695652173,
+          "on_rate": 0.391304347826087,
+          "delta": 0.043478260869565216,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ],
+          "on_only": 1,
+          "off_only": 0,
+          "sign_test_p": 1.0
+        },
+        "2": {
+          "off": [
+            10,
+            23
+          ],
+          "on": [
+            11,
+            23
+          ],
+          "off_rate": 0.43478260869565216,
+          "on_rate": 0.4782608695652174,
+          "delta": 0.043478260869565216,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ],
+          "on_only": 1,
+          "off_only": 0,
+          "sign_test_p": 1.0
+        },
+        "1": {
+          "off": [
+            12,
+            23
+          ],
+          "on": [
+            14,
+            23
+          ],
+          "off_rate": 0.5217391304347826,
+          "on_rate": 0.6086956521739131,
+          "delta": 0.08695652173913043,
+          "ci95": [
+            0.0,
+            0.21739130434782608
+          ],
+          "on_only": 2,
+          "off_only": 0,
+          "sign_test_p": 0.5
+        }
+      },
+      "kills": {
+        "3": {
+          "off": [
+            62,
+            146
+          ],
+          "on": [
+            69,
+            146
+          ],
+          "delta": 0.04794520547945205,
+          "ci95": [
+            -0.006578947368421052,
+            0.1038961038961039
+          ]
+        },
+        "2": {
+          "off": [
+            70,
+            146
+          ],
+          "on": [
+            75,
+            146
+          ],
+          "delta": 0.03424657534246575,
+          "ci95": [
+            -0.007093465045592705,
+            0.07741935483870968
+          ]
+        },
+        "1": {
+          "off": [
+            83,
+            146
+          ],
+          "on": [
+            87,
+            146
+          ],
+          "delta": 0.0273972602739726,
+          "ci95": [
+            -0.020003355704697988,
+            0.07433696451553588
+          ]
+        }
+      },
+      "switches_per_round": {
+        "off": 20.043478260869566,
+        "on": 20.82608695652174,
+        "delta": 0.782608695652174,
+        "ci95": [
+          0.21739130434782608,
+          1.434782608695652
+        ]
+      },
+      "totals": {
+        "off": {
+          "decisions": 5445,
+          "switches": 461,
+          "ping_pong_pairs": 22,
+          "dwell_violations": 185,
+          "soft_overrides": 114,
+          "dead_pov": 42,
+          "dead_target": 0,
+          "default_keep": 140,
+          "clutch_keep": 357,
+          "clutch_total": 357
+        },
+        "on": {
+          "decisions": 5445,
+          "switches": 479,
+          "ping_pong_pairs": 20,
+          "dwell_violations": 192,
+          "soft_overrides": 110,
+          "dead_pov": 46,
+          "dead_target": 0,
+          "default_keep": 140,
+          "clutch_keep": 357,
+          "clutch_total": 357
+        }
+      }
+    },
+    "validation+test": {
+      "rounds": 319,
+      "fb": {
+        "3": {
+          "off": [
+            143,
+            319
+          ],
+          "on": [
+            144,
+            319
+          ],
+          "off_rate": 0.4482758620689655,
+          "on_rate": 0.45141065830721006,
+          "delta": 0.003134796238244514,
+          "ci95": [
+            -0.02821316614420063,
+            0.03761755485893417
+          ],
+          "on_only": 14,
+          "off_only": 13,
+          "sign_test_p": 1.0
+        },
+        "2": {
+          "off": [
+            149,
+            319
+          ],
+          "on": [
+            148,
+            319
+          ],
+          "off_rate": 0.4670846394984326,
+          "on_rate": 0.46394984326018807,
+          "delta": -0.003134796238244514,
+          "ci95": [
+            -0.03134796238244514,
+            0.025078369905956112
+          ],
+          "on_only": 11,
+          "off_only": 12,
+          "sign_test_p": 1.0
+        },
+        "1": {
+          "off": [
+            153,
+            319
+          ],
+          "on": [
+            164,
+            319
+          ],
+          "off_rate": 0.47962382445141066,
+          "on_rate": 0.5141065830721003,
+          "delta": 0.034482758620689655,
+          "ci95": [
+            0.003134796238244514,
+            0.06904388714733499
+          ],
+          "on_only": 21,
+          "off_only": 10,
+          "sign_test_p": 0.07075554598122835
+        }
+      },
+      "kills": {
+        "3": {
+          "off": [
+            1081,
+            2145
+          ],
+          "on": [
+            1081,
+            2145
+          ],
+          "delta": 0.0,
+          "ci95": [
+            -0.009082961911099051,
+            0.008920397384305834
+          ]
+        },
+        "2": {
+          "off": [
+            1167,
+            2145
+          ],
+          "on": [
+            1169,
+            2145
+          ],
+          "delta": 0.0009324009324009324,
+          "ci95": [
+            -0.008295794531035086,
+            0.009763355699204687
+          ]
+        },
+        "1": {
+          "off": [
+            1254,
+            2145
+          ],
+          "on": [
+            1285,
+            2145
+          ],
+          "delta": 0.014452214452214453,
+          "ci95": [
+            0.005092592592592593,
+            0.024041366043569865
+          ]
+        }
+      },
+      "switches_per_round": {
+        "off": 23.470219435736677,
+        "on": 24.648902821316614,
+        "delta": 1.1786833855799372,
+        "ci95": [
+          0.8996081504702195,
+          1.4796238244514106
+        ]
+      },
+      "totals": {
+        "off": {
+          "decisions": 83477,
+          "switches": 7532,
+          "ping_pong_pairs": 367,
+          "dwell_violations": 3030,
+          "soft_overrides": 1834,
+          "dead_pov": 713,
+          "dead_target": 44,
+          "default_keep": 1840,
+          "clutch_keep": 3357,
+          "clutch_total": 3357
+        },
+        "on": {
+          "decisions": 83477,
+          "switches": 7914,
+          "ping_pong_pairs": 390,
+          "dwell_violations": 3166,
+          "soft_overrides": 1963,
+          "dead_pov": 739,
+          "dead_target": 44,
+          "default_keep": 1840,
+          "clutch_keep": 3357,
+          "clutch_total": 3357
+        }
+      }
+    },
+    "dev_liquid_nrg_r1_r6": {
+      "rounds": 6,
+      "fb": {
+        "3": {
+          "off": [
+            1,
+            6
+          ],
+          "on": [
+            1,
+            6
+          ],
+          "off_rate": 0.16666666666666666,
+          "on_rate": 0.16666666666666666,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "on_only": 0,
+          "off_only": 0,
+          "sign_test_p": 1.0
+        },
+        "2": {
+          "off": [
+            3,
+            6
+          ],
+          "on": [
+            3,
+            6
+          ],
+          "off_rate": 0.5,
+          "on_rate": 0.5,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "on_only": 0,
+          "off_only": 0,
+          "sign_test_p": 1.0
+        },
+        "1": {
+          "off": [
+            3,
+            6
+          ],
+          "on": [
+            4,
+            6
+          ],
+          "off_rate": 0.5,
+          "on_rate": 0.6666666666666666,
+          "delta": 0.16666666666666666,
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "on_only": 1,
+          "off_only": 0,
+          "sign_test_p": 1.0
+        }
+      },
+      "kills": {
+        "3": {
+          "off": [
+            19,
+            47
+          ],
+          "on": [
+            20,
+            47
+          ],
+          "delta": 0.02127659574468085,
+          "ci95": [
+            -0.0425531914893617,
+            0.09090909090909091
+          ]
+        },
+        "2": {
+          "off": [
+            23,
+            47
+          ],
+          "on": [
+            24,
+            47
+          ],
+          "delta": 0.02127659574468085,
+          "ci95": [
+            0.0,
+            0.06666666666666667
+          ]
+        },
+        "1": {
+          "off": [
+            24,
+            47
+          ],
+          "on": [
+            28,
+            47
+          ],
+          "delta": 0.0851063829787234,
+          "ci95": [
+            0.02040816326530612,
+            0.17777777777777778
+          ]
+        }
+      },
+      "switches_per_round": {
+        "off": 15.0,
+        "on": 16.0,
+        "delta": 1.0,
+        "ci95": [
+          0.3333333333333333,
+          1.8333333333333333
+        ]
+      },
+      "totals": {
+        "off": {
+          "decisions": 5445,
+          "switches": 461,
+          "ping_pong_pairs": 22,
+          "dwell_violations": 185,
+          "soft_overrides": 114,
+          "dead_pov": 42,
+          "dead_target": 0,
+          "default_keep": 140,
+          "clutch_keep": 357,
+          "clutch_total": 357
+        },
+        "on": {
+          "decisions": 5445,
+          "switches": 479,
+          "ping_pong_pairs": 20,
+          "dwell_violations": 192,
+          "soft_overrides": 110,
+          "dead_pov": 46,
+          "dead_target": 0,
+          "default_keep": 140,
+          "clutch_keep": 357,
+          "clutch_total": 357
+        }
+      }
+    }
+  },
+  "per_map": {
+    "sept-m80-vs-bestia-m1-mirage": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "0028199dfa72200710d618de4e1ee7fa9de07edf9f3e9b50f44c4d36445f32fc",
+        "decisions": 4736,
+        "switches": 366,
+        "ping_pong_pairs": 13,
+        "dwell_violations": 134,
+        "soft_overrides": 61,
+        "dead_pov": 41,
+        "dead_target": 0,
+        "default_keep": 133,
+        "clutch_keep": 322,
+        "clutch_total": 322,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              8,
+              19
+            ],
+            "2": [
+              10,
+              19
+            ],
+            "1": [
+              9,
+              19
+            ]
+          },
+          "kills": {
+            "3": [
+              79,
+              136
+            ],
+            "2": [
+              82,
+              136
+            ],
+            "1": [
+              84,
+              136
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "50f7adf9149a03dbc1cdac79641ae1ca189100ff972bf2c6a144a19deb51f773",
+        "decisions": 4736,
+        "switches": 369,
+        "ping_pong_pairs": 15,
+        "dwell_violations": 132,
+        "soft_overrides": 63,
+        "dead_pov": 44,
+        "dead_target": 0,
+        "default_keep": 133,
+        "clutch_keep": 322,
+        "clutch_total": 322,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              8,
+              19
+            ],
+            "2": [
+              10,
+              19
+            ],
+            "1": [
+              10,
+              19
+            ]
+          },
+          "kills": {
+            "3": [
+              78,
+              136
+            ],
+            "2": [
+              85,
+              136
+            ],
+            "1": [
+              89,
+              136
+            ]
+          }
+        }
+      }
+    },
+    "sept-bestia-vs-voca-m2-mirage": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "fa3f91ebe38d2e0c0c0ce0c436782f9025fccc0b93aede238c8d5b4c298fa773",
+        "decisions": 5903,
+        "switches": 595,
+        "ping_pong_pairs": 40,
+        "dwell_violations": 256,
+        "soft_overrides": 164,
+        "dead_pov": 46,
+        "dead_target": 0,
+        "default_keep": 108,
+        "clutch_keep": 310,
+        "clutch_total": 310,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              23
+            ],
+            "2": [
+              6,
+              23
+            ],
+            "1": [
+              7,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              76,
+              158
+            ],
+            "2": [
+              80,
+              158
+            ],
+            "1": [
+              89,
+              158
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "6496feece1e432f6cf8ab96ee0413282c40d0746536d0adb871d26f3c6b57b79",
+        "decisions": 5903,
+        "switches": 639,
+        "ping_pong_pairs": 37,
+        "dwell_violations": 275,
+        "soft_overrides": 175,
+        "dead_pov": 48,
+        "dead_target": 0,
+        "default_keep": 108,
+        "clutch_keep": 310,
+        "clutch_total": 310,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              23
+            ],
+            "2": [
+              6,
+              23
+            ],
+            "1": [
+              9,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              73,
+              158
+            ],
+            "2": [
+              81,
+              158
+            ],
+            "1": [
+              94,
+              158
+            ]
+          }
+        }
+      }
+    },
+    "sept-m80-vs-dendele-m1-mirage": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "68221275eca1cabd0d22cc697ac82cf5ea0c49f2b0cb8c121c096e9c2e604b79",
+        "decisions": 5757,
+        "switches": 509,
+        "ping_pong_pairs": 24,
+        "dwell_violations": 207,
+        "soft_overrides": 126,
+        "dead_pov": 42,
+        "dead_target": 0,
+        "default_keep": 100,
+        "clutch_keep": 242,
+        "clutch_total": 242,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              22
+            ],
+            "2": [
+              11,
+              22
+            ],
+            "1": [
+              11,
+              22
+            ]
+          },
+          "kills": {
+            "3": [
+              73,
+              145
+            ],
+            "2": [
+              75,
+              145
+            ],
+            "1": [
+              80,
+              145
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "52fa3fd34578953aac819d5ae7a07af90787326ffb1f4ba55948cf38d212ff85",
+        "decisions": 5757,
+        "switches": 531,
+        "ping_pong_pairs": 27,
+        "dwell_violations": 220,
+        "soft_overrides": 134,
+        "dead_pov": 41,
+        "dead_target": 0,
+        "default_keep": 100,
+        "clutch_keep": 242,
+        "clutch_total": 242,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              8,
+              22
+            ],
+            "2": [
+              11,
+              22
+            ],
+            "1": [
+              12,
+              22
+            ]
+          },
+          "kills": {
+            "3": [
+              72,
+              145
+            ],
+            "2": [
+              78,
+              145
+            ],
+            "1": [
+              84,
+              145
+            ]
+          }
+        }
+      }
+    },
+    "sept-wildcard-vs-nrg-m1-mirage": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "031f27587f8930051619969f2d21c064a962f6cafd5a361c1848b86f8c5c80c8",
+        "decisions": 5258,
+        "switches": 421,
+        "ping_pong_pairs": 16,
+        "dwell_violations": 147,
+        "soft_overrides": 81,
+        "dead_pov": 47,
+        "dead_target": 0,
+        "default_keep": 136,
+        "clutch_keep": 304,
+        "clutch_total": 304,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              23
+            ],
+            "2": [
+              12,
+              23
+            ],
+            "1": [
+              11,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              79,
+              150
+            ],
+            "2": [
+              85,
+              150
+            ],
+            "1": [
+              87,
+              150
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "e452de9d92da45f54852db75be485c5be2ed35d1fd4999fefe7356efc3f92d19",
+        "decisions": 5258,
+        "switches": 448,
+        "ping_pong_pairs": 20,
+        "dwell_violations": 162,
+        "soft_overrides": 98,
+        "dead_pov": 49,
+        "dead_target": 0,
+        "default_keep": 136,
+        "clutch_keep": 304,
+        "clutch_total": 304,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              23
+            ],
+            "2": [
+              11,
+              23
+            ],
+            "1": [
+              12,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              82,
+              150
+            ],
+            "2": [
+              85,
+              150
+            ],
+            "1": [
+              90,
+              150
+            ]
+          }
+        }
+      }
+    },
+    "sept-dendele-vs-wildcard-m1-mirage": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "8e9b8f9e670c11269bbb62bbfe593f4df83bda12e264b1e95dc413729444e7c7",
+        "decisions": 6068,
+        "switches": 539,
+        "ping_pong_pairs": 21,
+        "dwell_violations": 207,
+        "soft_overrides": 118,
+        "dead_pov": 52,
+        "dead_target": 0,
+        "default_keep": 142,
+        "clutch_keep": 399,
+        "clutch_total": 399,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              10,
+              24
+            ],
+            "2": [
+              8,
+              24
+            ],
+            "1": [
+              8,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              72,
+              158
+            ],
+            "2": [
+              78,
+              158
+            ],
+            "1": [
+              84,
+              158
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "29385f9dd86f73319aad9e5b4bb5c7fecfc5a2afe4f9a59902ea26f2070ce94c",
+        "decisions": 6068,
+        "switches": 561,
+        "ping_pong_pairs": 23,
+        "dwell_violations": 222,
+        "soft_overrides": 134,
+        "dead_pov": 52,
+        "dead_target": 0,
+        "default_keep": 142,
+        "clutch_keep": 399,
+        "clutch_total": 399,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              10,
+              24
+            ],
+            "2": [
+              8,
+              24
+            ],
+            "1": [
+              9,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              70,
+              158
+            ],
+            "2": [
+              76,
+              158
+            ],
+            "1": [
+              83,
+              158
+            ]
+          }
+        }
+      }
+    },
+    "hltv107140": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "3b8d7f0ed15c7b914a5094826ea56ae90f0da67bd8f76c80d0974f23553271a4",
+        "decisions": 5601,
+        "switches": 463,
+        "ping_pong_pairs": 27,
+        "dwell_violations": 189,
+        "soft_overrides": 117,
+        "dead_pov": 51,
+        "dead_target": 8,
+        "default_keep": 123,
+        "clutch_keep": 236,
+        "clutch_total": 236,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              7,
+              21
+            ],
+            "2": [
+              8,
+              21
+            ],
+            "1": [
+              11,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              66,
+              128
+            ],
+            "2": [
+              71,
+              128
+            ],
+            "1": [
+              81,
+              128
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "ba2cd2b41d7f5778ea6b0886118543455c0e589ace4c9a5b773af65865b307dd",
+        "decisions": 5601,
+        "switches": 478,
+        "ping_pong_pairs": 23,
+        "dwell_violations": 186,
+        "soft_overrides": 113,
+        "dead_pov": 54,
+        "dead_target": 8,
+        "default_keep": 123,
+        "clutch_keep": 236,
+        "clutch_total": 236,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              8,
+              21
+            ],
+            "2": [
+              9,
+              21
+            ],
+            "1": [
+              11,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              65,
+              128
+            ],
+            "2": [
+              73,
+              128
+            ],
+            "1": [
+              81,
+              128
+            ]
+          }
+        }
+      }
+    },
+    "hltv107149": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "a7b6c746e321558ef3625da7bfe7a093196df6d82f90541230faba12c61ad8fb",
+        "decisions": 6394,
+        "switches": 594,
+        "ping_pong_pairs": 28,
+        "dwell_violations": 242,
+        "soft_overrides": 154,
+        "dead_pov": 40,
+        "dead_target": 0,
+        "default_keep": 63,
+        "clutch_keep": 314,
+        "clutch_total": 314,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              21
+            ],
+            "2": [
+              12,
+              21
+            ],
+            "1": [
+              9,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              88,
+              150
+            ],
+            "2": [
+              89,
+              150
+            ],
+            "1": [
+              87,
+              150
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "62fafc08952b8be2419527d2f2379013217e8892e0c7901ab5fba11bcf19e13c",
+        "decisions": 6394,
+        "switches": 623,
+        "ping_pong_pairs": 29,
+        "dwell_violations": 254,
+        "soft_overrides": 161,
+        "dead_pov": 43,
+        "dead_target": 0,
+        "default_keep": 63,
+        "clutch_keep": 314,
+        "clutch_total": 314,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              10,
+              21
+            ],
+            "2": [
+              13,
+              21
+            ],
+            "1": [
+              10,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              84,
+              150
+            ],
+            "2": [
+              86,
+              150
+            ],
+            "1": [
+              84,
+              150
+            ]
+          }
+        }
+      }
+    },
+    "hltv107153": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "7aea586f08390ce5e8958efcc822a2145141bcf06583ce35879b045343307a96",
+        "decisions": 5311,
+        "switches": 506,
+        "ping_pong_pairs": 30,
+        "dwell_violations": 218,
+        "soft_overrides": 143,
+        "dead_pov": 42,
+        "dead_target": 0,
+        "default_keep": 102,
+        "clutch_keep": 115,
+        "clutch_total": 115,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              20
+            ],
+            "2": [
+              8,
+              20
+            ],
+            "1": [
+              9,
+              20
+            ]
+          },
+          "kills": {
+            "3": [
+              69,
+              141
+            ],
+            "2": [
+              72,
+              141
+            ],
+            "1": [
+              76,
+              141
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "e5d965322e8dbf75878f7a0f6ab86443c6e3e121a447a6773d7082f60856ab72",
+        "decisions": 5311,
+        "switches": 537,
+        "ping_pong_pairs": 25,
+        "dwell_violations": 225,
+        "soft_overrides": 149,
+        "dead_pov": 44,
+        "dead_target": 0,
+        "default_keep": 102,
+        "clutch_keep": 115,
+        "clutch_total": 115,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              20
+            ],
+            "2": [
+              7,
+              20
+            ],
+            "1": [
+              9,
+              20
+            ]
+          },
+          "kills": {
+            "3": [
+              72,
+              141
+            ],
+            "2": [
+              73,
+              141
+            ],
+            "1": [
+              79,
+              141
+            ]
+          }
+        }
+      }
+    },
+    "hltv107157": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "f8137435656ec25d0601d75efb0bbbd4a957dbd43efd18cabbece0c6635cb80d",
+        "decisions": 5196,
+        "switches": 501,
+        "ping_pong_pairs": 17,
+        "dwell_violations": 211,
+        "soft_overrides": 115,
+        "dead_pov": 52,
+        "dead_target": 10,
+        "default_keep": 148,
+        "clutch_keep": 55,
+        "clutch_total": 55,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              20
+            ],
+            "2": [
+              12,
+              20
+            ],
+            "1": [
+              10,
+              20
+            ]
+          },
+          "kills": {
+            "3": [
+              71,
+              136
+            ],
+            "2": [
+              77,
+              136
+            ],
+            "1": [
+              85,
+              136
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "68caf8f8abe02c161ddc9e066f3718db8552694d0f1cb104865d7106bb3fa3ec",
+        "decisions": 5196,
+        "switches": 523,
+        "ping_pong_pairs": 21,
+        "dwell_violations": 216,
+        "soft_overrides": 119,
+        "dead_pov": 54,
+        "dead_target": 10,
+        "default_keep": 148,
+        "clutch_keep": 55,
+        "clutch_total": 55,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              7,
+              20
+            ],
+            "2": [
+              9,
+              20
+            ],
+            "1": [
+              11,
+              20
+            ]
+          },
+          "kills": {
+            "3": [
+              73,
+              136
+            ],
+            "2": [
+              75,
+              136
+            ],
+            "1": [
+              88,
+              136
+            ]
+          }
+        }
+      }
+    },
+    "hltv107158": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "4f46173ea70f5e54819cb2017d7ded72ddd73819e9f7e4390c440ecc09f31551",
+        "decisions": 5647,
+        "switches": 535,
+        "ping_pong_pairs": 25,
+        "dwell_violations": 179,
+        "soft_overrides": 99,
+        "dead_pov": 57,
+        "dead_target": 0,
+        "default_keep": 170,
+        "clutch_keep": 125,
+        "clutch_total": 125,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              10,
+              23
+            ],
+            "2": [
+              9,
+              23
+            ],
+            "1": [
+              13,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              72,
+              157
+            ],
+            "2": [
+              79,
+              157
+            ],
+            "1": [
+              92,
+              157
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "1e53137d195bd8c4b27a7daadd688892095ddb817d6815f71764b56dcc47944b",
+        "decisions": 5647,
+        "switches": 556,
+        "ping_pong_pairs": 24,
+        "dwell_violations": 179,
+        "soft_overrides": 103,
+        "dead_pov": 60,
+        "dead_target": 0,
+        "default_keep": 170,
+        "clutch_keep": 125,
+        "clutch_total": 125,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              13,
+              23
+            ],
+            "2": [
+              10,
+              23
+            ],
+            "1": [
+              13,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              77,
+              157
+            ],
+            "2": [
+              81,
+              157
+            ],
+            "1": [
+              97,
+              157
+            ]
+          }
+        }
+      }
+    },
+    "hltv107160": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "ef4c59e2bdb1910d65127404bd2866e4eaf46735066cd613d3ee5ed6c1a77d0c",
+        "decisions": 6198,
+        "switches": 555,
+        "ping_pong_pairs": 29,
+        "dwell_violations": 225,
+        "soft_overrides": 143,
+        "dead_pov": 50,
+        "dead_target": 0,
+        "default_keep": 174,
+        "clutch_keep": 134,
+        "clutch_total": 134,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              24
+            ],
+            "2": [
+              12,
+              24
+            ],
+            "1": [
+              11,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              79,
+              164
+            ],
+            "2": [
+              93,
+              164
+            ],
+            "1": [
+              97,
+              164
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "9e94ed6edc1ce15a3b604d15a88b4f1ad4970044d8dc648fa7aeb0268898fe06",
+        "decisions": 6198,
+        "switches": 565,
+        "ping_pong_pairs": 27,
+        "dwell_violations": 225,
+        "soft_overrides": 145,
+        "dead_pov": 52,
+        "dead_target": 0,
+        "default_keep": 174,
+        "clutch_keep": 134,
+        "clutch_total": 134,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              13,
+              24
+            ],
+            "2": [
+              15,
+              24
+            ],
+            "1": [
+              14,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              77,
+              164
+            ],
+            "2": [
+              94,
+              164
+            ],
+            "1": [
+              99,
+              164
+            ]
+          }
+        }
+      }
+    },
+    "hltv107159": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "815d4ec948f3c079eb74578857edd88ddf89f5ae931cd55258a31aaad9881fc7",
+        "decisions": 5161,
+        "switches": 468,
+        "ping_pong_pairs": 18,
+        "dwell_violations": 210,
+        "soft_overrides": 133,
+        "dead_pov": 39,
+        "dead_target": 10,
+        "default_keep": 104,
+        "clutch_keep": 191,
+        "clutch_total": 191,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              6,
+              17
+            ],
+            "2": [
+              7,
+              17
+            ],
+            "1": [
+              9,
+              17
+            ]
+          },
+          "kills": {
+            "3": [
+              49,
+              102
+            ],
+            "2": [
+              53,
+              102
+            ],
+            "1": [
+              56,
+              102
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "351f2fa7e6db3cdc00576a8822979be08cb3ac68604d3988c3f73b9e60308a05",
+        "decisions": 5161,
+        "switches": 509,
+        "ping_pong_pairs": 25,
+        "dwell_violations": 230,
+        "soft_overrides": 157,
+        "dead_pov": 39,
+        "dead_target": 10,
+        "default_keep": 104,
+        "clutch_keep": 191,
+        "clutch_total": 191,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              6,
+              17
+            ],
+            "2": [
+              7,
+              17
+            ],
+            "1": [
+              10,
+              17
+            ]
+          },
+          "kills": {
+            "3": [
+              49,
+              102
+            ],
+            "2": [
+              53,
+              102
+            ],
+            "1": [
+              57,
+              102
+            ]
+          }
+        }
+      }
+    },
+    "hltv107175": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "606c24c7b151c17ad790eb1229232f2a8fa9d296168c9cdc48cce40ed5c8d018",
+        "decisions": 5454,
+        "switches": 466,
+        "ping_pong_pairs": 32,
+        "dwell_violations": 185,
+        "soft_overrides": 120,
+        "dead_pov": 44,
+        "dead_target": 0,
+        "default_keep": 116,
+        "clutch_keep": 132,
+        "clutch_total": 132,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              10,
+              21
+            ],
+            "2": [
+              10,
+              21
+            ],
+            "1": [
+              11,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              69,
+              137
+            ],
+            "2": [
+              78,
+              137
+            ],
+            "1": [
+              83,
+              137
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "e3c715280355d3f8d5ec3bbb1548876e68b111bee9eae8b5a0e95c5be13a135d",
+        "decisions": 5454,
+        "switches": 502,
+        "ping_pong_pairs": 32,
+        "dwell_violations": 195,
+        "soft_overrides": 128,
+        "dead_pov": 44,
+        "dead_target": 0,
+        "default_keep": 116,
+        "clutch_keep": 132,
+        "clutch_total": 132,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              12,
+              21
+            ],
+            "2": [
+              11,
+              21
+            ],
+            "1": [
+              12,
+              21
+            ]
+          },
+          "kills": {
+            "3": [
+              67,
+              137
+            ],
+            "2": [
+              75,
+              137
+            ],
+            "1": [
+              82,
+              137
+            ]
+          }
+        }
+      }
+    },
+    "hltv107195": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "6246ba7f2bda703a00782c73f19df2d34bae4284a94cb6f7e0555a38d622a69c",
+        "decisions": 4475,
+        "switches": 449,
+        "ping_pong_pairs": 18,
+        "dwell_violations": 208,
+        "soft_overrides": 135,
+        "dead_pov": 40,
+        "dead_target": 0,
+        "default_keep": 85,
+        "clutch_keep": 184,
+        "clutch_total": 184,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              17
+            ],
+            "2": [
+              9,
+              17
+            ],
+            "1": [
+              10,
+              17
+            ]
+          },
+          "kills": {
+            "3": [
+              60,
+              110
+            ],
+            "2": [
+              64,
+              110
+            ],
+            "1": [
+              69,
+              110
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "69c4d9842cb4736413c9a6951b31b9914ecfbdd39f9c1e5a73525d35d4f4c33d",
+        "decisions": 4475,
+        "switches": 483,
+        "ping_pong_pairs": 24,
+        "dwell_violations": 221,
+        "soft_overrides": 145,
+        "dead_pov": 41,
+        "dead_target": 0,
+        "default_keep": 85,
+        "clutch_keep": 184,
+        "clutch_total": 184,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              17
+            ],
+            "2": [
+              9,
+              17
+            ],
+            "1": [
+              9,
+              17
+            ]
+          },
+          "kills": {
+            "3": [
+              60,
+              110
+            ],
+            "2": [
+              64,
+              110
+            ],
+            "1": [
+              71,
+              110
+            ]
+          }
+        }
+      }
+    },
+    "hltv107215": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "649048d33dccf513e3ec5b03a8a4575a40227233468c415df4af2ca57fef3603",
+        "decisions": 6318,
+        "switches": 565,
+        "ping_pong_pairs": 29,
+        "dwell_violations": 212,
+        "soft_overrides": 125,
+        "dead_pov": 70,
+        "dead_target": 16,
+        "default_keep": 136,
+        "clutch_keep": 294,
+        "clutch_total": 294,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              12,
+              24
+            ],
+            "2": [
+              15,
+              24
+            ],
+            "1": [
+              14,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              79,
+              173
+            ],
+            "2": [
+              91,
+              173
+            ],
+            "1": [
+              104,
+              173
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "18129bf6ca89b8171b488c212d552db244e93997f330e4794db95f8f31d20da3",
+        "decisions": 6318,
+        "switches": 590,
+        "ping_pong_pairs": 38,
+        "dwell_violations": 224,
+        "soft_overrides": 139,
+        "dead_pov": 74,
+        "dead_target": 16,
+        "default_keep": 136,
+        "clutch_keep": 294,
+        "clutch_total": 294,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              11,
+              24
+            ],
+            "2": [
+              12,
+              24
+            ],
+            "1": [
+              13,
+              24
+            ]
+          },
+          "kills": {
+            "3": [
+              82,
+              173
+            ],
+            "2": [
+              90,
+              173
+            ],
+            "1": [
+              107,
+              173
+            ]
+          }
+        }
+      }
+    },
+    "liquid-vs-nrg-m2-mirage-s8": {
+      "off_equals_f94eb1e": true,
+      "off": {
+        "decisions_sha256": "a618910c4598d460bed5c071959d305d0b73dbeb2acd1624fede161cfa46e27f",
+        "decisions": 5445,
+        "switches": 461,
+        "ping_pong_pairs": 22,
+        "dwell_violations": 185,
+        "soft_overrides": 114,
+        "dead_pov": 42,
+        "dead_target": 0,
+        "default_keep": 140,
+        "clutch_keep": 357,
+        "clutch_total": 357,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              8,
+              23
+            ],
+            "2": [
+              10,
+              23
+            ],
+            "1": [
+              12,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              62,
+              146
+            ],
+            "2": [
+              70,
+              146
+            ],
+            "1": [
+              83,
+              146
+            ]
+          }
+        }
+      },
+      "on": {
+        "decisions_sha256": "f43ec81e35019de182eef0c97751ede990489c97b68715c9037671290aca480e",
+        "decisions": 5445,
+        "switches": 479,
+        "ping_pong_pairs": 20,
+        "dwell_violations": 192,
+        "soft_overrides": 110,
+        "dead_pov": 46,
+        "dead_target": 0,
+        "default_keep": 140,
+        "clutch_keep": 357,
+        "clutch_total": 357,
+        "stock_cli": {
+          "fb": {
+            "3": [
+              9,
+              23
+            ],
+            "2": [
+              11,
+              23
+            ],
+            "1": [
+              14,
+              23
+            ]
+          },
+          "kills": {
+            "3": [
+              69,
+              146
+            ],
+            "2": [
+              75,
+              146
+            ],
+            "1": [
+              87,
+              146
+            ]
+          }
+        }
+      }
+    }
+  }
+}

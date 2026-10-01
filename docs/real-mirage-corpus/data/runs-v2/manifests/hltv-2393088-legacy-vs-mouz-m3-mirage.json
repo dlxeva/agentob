@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393088-legacy-vs-mouz-m3-mirage",
+   "series_id": "hltv-series-2393088",
+   "demo_sha256": "1176a135d631ef202d09f3cba4992441cffd25fce5b90b396537e8d9fe121b0c",
+   "map": "de_mirage",
+   "played_at": "2026-04-13T21:08:03+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107115/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107115/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107115/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107115/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-1574a6a2/2393088/legacy-vs-mouz-m3-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107115"
+  }
+ ]
+}

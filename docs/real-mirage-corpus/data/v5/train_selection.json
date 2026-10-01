@@ -1,0 +1,385 @@
+{
+ "grid": {
+  "p50": 0.04551122194513716,
+  "p75": 0.18445121951219512,
+  "p90": 0.3567708333333333
+ },
+ "configs": {
+  "A_p50": {
+   "tau": 0.04551122194513716,
+   "fb3_off": 154,
+   "fb3": 168,
+   "rounds": 362,
+   "fb3_delta": 0.03867403314917127,
+   "fb3_ci95": [
+    -0.0055248618784530384,
+    0.0856353591160221
+   ],
+   "kill3": 1158,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.0997317727383565,
+     "ping_pong_pairs": 0.4856396866840731,
+     "dwell_violations": 0.14532975231274248,
+     "dead_pov": 0.07266009852216748,
+     "soft_overrides": 0.14299900695134063
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": false,
+     "dwell_violations_le_20pct": true,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": false
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 9020,
+    "ping_pong_pairs": 569,
+    "dwell_violations": 3838,
+    "soft_overrides": 2302,
+    "dead_pov": 871,
+    "dead_target": 24,
+    "default_keep": 3515,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 6492,
+    "margin_overrides": 0
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  },
+  "A_p75": {
+   "tau": 0.18445121951219512,
+   "fb3_off": 154,
+   "fb3": 159,
+   "rounds": 362,
+   "fb3_delta": 0.013812154696132596,
+   "fb3_ci95": [
+    -0.022099447513812154,
+    0.052486187845303865
+   ],
+   "kill3": 1155,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.09400146305779078,
+     "ping_pong_pairs": 0.3785900783289817,
+     "dwell_violations": 0.14264398686959118,
+     "dead_pov": 0.06896551724137931,
+     "soft_overrides": 0.1643495531281033
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": false,
+     "dwell_violations_le_20pct": true,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": false
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 8973,
+    "ping_pong_pairs": 528,
+    "dwell_violations": 3829,
+    "soft_overrides": 2345,
+    "dead_pov": 868,
+    "dead_target": 24,
+    "default_keep": 3515,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 3167,
+    "margin_overrides": 0
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  },
+  "A_p90": {
+   "tau": 0.3567708333333333,
+   "fb3_off": 154,
+   "fb3": 163,
+   "rounds": 362,
+   "fb3_delta": 0.024861878453038673,
+   "fb3_ci95": [
+    -0.0055248618784530384,
+    0.058011049723756904
+   ],
+   "kill3": 1167,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.08034625701048524,
+     "ping_pong_pairs": 0.3185378590078329,
+     "dwell_violations": 0.11727842435094002,
+     "dead_pov": 0.04926108374384237,
+     "soft_overrides": 0.15342601787487586
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": false,
+     "dwell_violations_le_20pct": true,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": false
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 8861,
+    "ping_pong_pairs": 505,
+    "dwell_violations": 3744,
+    "soft_overrides": 2323,
+    "dead_pov": 852,
+    "dead_target": 24,
+    "default_keep": 3515,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 1338,
+    "margin_overrides": 0
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  },
+  "B_p50": {
+   "tau": 0.04551122194513716,
+   "fb3_off": 154,
+   "fb3": 162,
+   "rounds": 362,
+   "fb3_delta": 0.022099447513812154,
+   "fb3_ci95": [
+    -0.011049723756906077,
+    0.058011049723756904
+   ],
+   "kill3": 1201,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.12228724701292368,
+     "ping_pong_pairs": 0.5509138381201044,
+     "dwell_violations": 0.3067740972843927,
+     "dead_pov": 0.059113300492610835,
+     "soft_overrides": 0.5084409136047666
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": false,
+     "dwell_violations_le_20pct": false,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": false
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 9205,
+    "ping_pong_pairs": 594,
+    "dwell_violations": 4379,
+    "soft_overrides": 3038,
+    "dead_pov": 860,
+    "dead_target": 24,
+    "default_keep": 3519,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 890
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  },
+  "B_p75": {
+   "tau": 0.18445121951219512,
+   "fb3_off": 154,
+   "fb3": 162,
+   "rounds": 362,
+   "fb3_delta": 0.022099447513812154,
+   "fb3_ci95": [
+    -0.0055248618784530384,
+    0.052486187845303865
+   ],
+   "kill3": 1200,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.07485979029505,
+     "ping_pong_pairs": 0.19843342036553524,
+     "dwell_violations": 0.13727245598328858,
+     "dead_pov": 0.05665024630541872,
+     "soft_overrides": 0.2234359483614697
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": true,
+     "dwell_violations_le_20pct": true,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": true
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 8816,
+    "ping_pong_pairs": 459,
+    "dwell_violations": 3811,
+    "soft_overrides": 2464,
+    "dead_pov": 858,
+    "dead_target": 24,
+    "default_keep": 3519,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 306
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  },
+  "B_p90": {
+   "tau": 0.3567708333333333,
+   "fb3_off": 154,
+   "fb3": 162,
+   "rounds": 362,
+   "fb3_delta": 0.022099447513812154,
+   "fb3_ci95": [
+    -0.0055939226519336974,
+    0.052486187845303865
+   ],
+   "kill3": 1205,
+   "kill3_off": 1174,
+   "kills": 2413,
+   "limits": {
+    "rel": {
+     "switches": 0.05352353084613509,
+     "ping_pong_pairs": 0.07049608355091384,
+     "dwell_violations": 0.06177260519247986,
+     "dead_pov": 0.05295566502463054,
+     "soft_overrides": 0.10228401191658391
+    },
+    "checks": {
+     "switches_le_20pct": true,
+     "ping_pong_pairs_le_20pct": true,
+     "dwell_violations_le_20pct": true,
+     "dead_pov_le_20pct": true,
+     "dead_target_not_up": true,
+     "default_keep_not_up": true,
+     "clutch_not_down": true
+    },
+    "all_ok": true
+   },
+   "totals": {
+    "decisions": 89040,
+    "switches": 8641,
+    "ping_pong_pairs": 410,
+    "dwell_violations": 3558,
+    "soft_overrides": 2220,
+    "dead_pov": 855,
+    "dead_target": 24,
+    "default_keep": 3519,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 46
+   },
+   "totals_off": {
+    "decisions": 89040,
+    "switches": 8202,
+    "ping_pong_pairs": 383,
+    "dwell_violations": 3351,
+    "soft_overrides": 2014,
+    "dead_pov": 812,
+    "dead_target": 24,
+    "default_keep": 3520,
+    "clutch_keep": 3223,
+    "clutch_total": 3223,
+    "ladder_lifts": 0,
+    "margin_overrides": 0
+   }
+  }
+ },
+ "selected_A": {
+  "tau": 0.3567708333333333,
+  "grid_point": "p90",
+  "flag": "no feasible threshold; highest tau used"
+ },
+ "selected_B": {
+  "tau": 0.3567708333333333,
+  "grid_point": "p90",
+  "flag": null
+ }
+}

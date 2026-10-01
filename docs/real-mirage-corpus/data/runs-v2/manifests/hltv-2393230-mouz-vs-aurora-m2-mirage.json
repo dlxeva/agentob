@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393230-mouz-vs-aurora-m2-mirage",
+   "series_id": "hltv-series-2393230",
+   "demo_sha256": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+   "map": "de_mirage",
+   "played_at": "2026-04-14T23:15:00+00:00",
+   "split": "validation",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107140/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107140/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107140/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107140/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-54251ae7/2393230/mouz-vs-aurora-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107140"
+  }
+ ]
+}

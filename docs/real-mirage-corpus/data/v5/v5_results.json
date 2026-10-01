@@ -1,0 +1,5370 @@
+{
+ "prereg_sha256": "1072f2cb49ca48d1e1571ea9cde09f58c8c7f460919b759493d145872b3fa796",
+ "calibration_sha256": "dd770652692a44ee0ca0d1d4377334781904be2121a9367bff84eaba33bab86b",
+ "identity": {
+  "sept-m80-vs-bestia-m1-mirage": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "sept-bestia-vs-voca-m2-mirage": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "sept-m80-vs-dendele-m1-mirage": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "sept-wildcard-vs-nrg-m1-mirage": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "sept-dendele-vs-wildcard-m1-mirage": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107140": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107149": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107153": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107157": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107158": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107160": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107159": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107175": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107195": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "hltv107215": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  },
+  "liquid-vs-nrg-m2-mirage-s8": {
+   "v5_off_eq_v4_off": true,
+   "v5_off_eq_f94eb1e": true
+  }
+ },
+ "splits": {
+  "test": {
+   "R-off": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.06306306306306306,
+       0.036036036036036036
+      ],
+      "b_only": 4,
+      "a_only": 5,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.05405405405405406,
+       0.036036036036036036
+      ],
+      "b_only": 3,
+      "a_only": 4,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 46,
+      "b": 52,
+      "n": 111,
+      "delta": 0.05405405405405406,
+      "ci95": [
+       -0.009009009009009009,
+       0.11711711711711711
+      ],
+      "b_only": 9,
+      "a_only": 3,
+      "sign_p": 0.14599609375
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 379,
+      "b": 375,
+      "n": 747,
+      "delta": -0.00535475234270415,
+      "ci95": [
+       -0.020805160656495608,
+       0.010914424589418437
+      ]
+     },
+     "2": {
+      "a": 400,
+      "b": 405,
+      "n": 747,
+      "delta": 0.006693440428380187,
+      "ci95": [
+       -0.009642539153463312,
+       0.02356020942408377
+      ]
+     },
+     "1": {
+      "a": 424,
+      "b": 440,
+      "n": 747,
+      "delta": 0.0214190093708166,
+      "ci95": [
+       0.006666444740346206,
+       0.03811003866887289
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 21.89189189189189,
+     "b": 22.954954954954953,
+     "delta": 1.063063063063063,
+     "ci95": [
+      0.6036036036036037,
+      1.4774774774774775
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 27722,
+      "switches": 2430,
+      "ping_pong_pairs": 114,
+      "dwell_violations": 951,
+      "soft_overrides": 550,
+      "dead_pov": 228,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "R": {
+      "decisions": 27722,
+      "switches": 2548,
+      "ping_pong_pairs": 122,
+      "dwell_violations": 1011,
+      "soft_overrides": 604,
+      "dead_pov": 234,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 19,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "initiative": 1,
+      "plant": 1
+     },
+     "R": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 8914,
+      "early_round": 2259,
+      "approaching_contact": 4437,
+      "local_anchor": 4500,
+      "engagement_lock": 2753,
+      "plant": 1267,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "R": {
+      "initiative": 8932,
+      "early_round": 2252,
+      "approaching_contact": 4371,
+      "local_anchor": 4468,
+      "engagement_lock": 2843,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.048559670781893,
+      "ping_pong_pairs": 0.07017543859649122,
+      "dwell_violations": 0.06309148264984227,
+      "dead_pov": 0.02631578947368421,
+      "soft_overrides": 0.09818181818181818
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-off": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.06306306306306306,
+       0.04504504504504504
+      ],
+      "b_only": 5,
+      "a_only": 6,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 47,
+      "b": 45,
+      "n": 111,
+      "delta": -0.018018018018018018,
+      "ci95": [
+       -0.07207207207207207,
+       0.036036036036036036
+      ],
+      "b_only": 3,
+      "a_only": 5,
+      "sign_p": 0.7265625
+     },
+     "1": {
+      "a": 46,
+      "b": 52,
+      "n": 111,
+      "delta": 0.05405405405405406,
+      "ci95": [
+       -0.018018018018018018,
+       0.12612612612612611
+      ],
+      "b_only": 11,
+      "a_only": 5,
+      "sign_p": 0.210113525390625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 379,
+      "b": 363,
+      "n": 747,
+      "delta": -0.0214190093708166,
+      "ci95": [
+       -0.04086993565518287,
+       -0.0013366764670373775
+      ]
+     },
+     "2": {
+      "a": 400,
+      "b": 404,
+      "n": 747,
+      "delta": 0.00535475234270415,
+      "ci95": [
+       -0.01701850912953804,
+       0.02822866331461406
+      ]
+     },
+     "1": {
+      "a": 424,
+      "b": 444,
+      "n": 747,
+      "delta": 0.02677376171352075,
+      "ci95": [
+       0.005194468743691541,
+       0.04940084997465426
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 21.89189189189189,
+     "b": 23.405405405405407,
+     "delta": 1.5135135135135136,
+     "ci95": [
+      0.9459459459459459,
+      2.063063063063063
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 27722,
+      "switches": 2430,
+      "ping_pong_pairs": 114,
+      "dwell_violations": 951,
+      "soft_overrides": 550,
+      "dead_pov": 228,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 27722,
+      "switches": 2598,
+      "ping_pong_pairs": 131,
+      "dwell_violations": 1041,
+      "soft_overrides": 617,
+      "dead_pov": 239,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 380,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 19,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "initiative": 1,
+      "plant": 1
+     },
+     "A": {
+      "engagement_lock": 21,
+      "approaching_contact": 34,
+      "local_anchor": 45,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 8914,
+      "early_round": 2259,
+      "approaching_contact": 4437,
+      "local_anchor": 4500,
+      "engagement_lock": 2753,
+      "plant": 1267,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "A": {
+      "initiative": 8926,
+      "early_round": 2252,
+      "approaching_contact": 4724,
+      "local_anchor": 4063,
+      "engagement_lock": 2902,
+      "plant": 1263,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.0691358024691358,
+      "ping_pong_pairs": 0.14912280701754385,
+      "dwell_violations": 0.0946372239747634,
+      "dead_pov": 0.04824561403508772,
+      "soft_overrides": 0.12181818181818181
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-R": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 46,
+      "b": 46,
+      "n": 111,
+      "delta": 0.0,
+      "ci95": [
+       -0.02702702702702703,
+       0.02702702702702703
+      ],
+      "b_only": 1,
+      "a_only": 1,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 46,
+      "b": 45,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.02702702702702703,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 1,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 52,
+      "b": 52,
+      "n": 111,
+      "delta": 0.0,
+      "ci95": [
+       -0.036036036036036036,
+       0.036036036036036036
+      ],
+      "b_only": 2,
+      "a_only": 2,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 375,
+      "b": 363,
+      "n": 747,
+      "delta": -0.01606425702811245,
+      "ci95": [
+       -0.027778697571743928,
+       -0.005383580080753701
+      ]
+     },
+     "2": {
+      "a": 405,
+      "b": 404,
+      "n": 747,
+      "delta": -0.0013386880856760374,
+      "ci95": [
+       -0.016439485172361882,
+       0.01368035905027828
+      ]
+     },
+     "1": {
+      "a": 440,
+      "b": 444,
+      "n": 747,
+      "delta": 0.00535475234270415,
+      "ci95": [
+       -0.009634027668955323,
+       0.018894025604551917
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 22.954954954954953,
+     "b": 23.405405405405407,
+     "delta": 0.45045045045045046,
+     "ci95": [
+      0.15315315315315314,
+      0.7567567567567568
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 27722,
+      "switches": 2548,
+      "ping_pong_pairs": 122,
+      "dwell_violations": 1011,
+      "soft_overrides": 604,
+      "dead_pov": 234,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 27722,
+      "switches": 2598,
+      "ping_pong_pairs": 131,
+      "dwell_violations": 1041,
+      "soft_overrides": 617,
+      "dead_pov": 239,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 380,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     },
+     "A": {
+      "engagement_lock": 21,
+      "approaching_contact": 34,
+      "local_anchor": 45,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 8932,
+      "early_round": 2252,
+      "approaching_contact": 4371,
+      "local_anchor": 4468,
+      "engagement_lock": 2843,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "A": {
+      "initiative": 8926,
+      "early_round": 2252,
+      "approaching_contact": 4724,
+      "local_anchor": 4063,
+      "engagement_lock": 2902,
+      "plant": 1263,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    }
+   },
+   "B-off": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.06306306306306306,
+       0.036036036036036036
+      ],
+      "b_only": 4,
+      "a_only": 5,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.05405405405405406,
+       0.036036036036036036
+      ],
+      "b_only": 3,
+      "a_only": 4,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 46,
+      "b": 53,
+      "n": 111,
+      "delta": 0.06306306306306306,
+      "ci95": [
+       0.0,
+       0.12612612612612611
+      ],
+      "b_only": 10,
+      "a_only": 3,
+      "sign_p": 0.09228515625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 379,
+      "b": 374,
+      "n": 747,
+      "delta": -0.006693440428380187,
+      "ci95": [
+       -0.022727272727272728,
+       0.009602524533080088
+      ]
+     },
+     "2": {
+      "a": 400,
+      "b": 403,
+      "n": 747,
+      "delta": 0.004016064257028112,
+      "ci95": [
+       -0.012149902800777594,
+       0.021535045872890915
+      ]
+     },
+     "1": {
+      "a": 424,
+      "b": 440,
+      "n": 747,
+      "delta": 0.0214190093708166,
+      "ci95": [
+       0.0054926442121564075,
+       0.03851389654149359
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 21.89189189189189,
+     "b": 23.054054054054053,
+     "delta": 1.162162162162162,
+     "ci95": [
+      0.6936936936936937,
+      1.6036036036036037
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 27722,
+      "switches": 2430,
+      "ping_pong_pairs": 114,
+      "dwell_violations": 951,
+      "soft_overrides": 550,
+      "dead_pov": 228,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 27722,
+      "switches": 2559,
+      "ping_pong_pairs": 121,
+      "dwell_violations": 1025,
+      "soft_overrides": 616,
+      "dead_pov": 236,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 15
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 19,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "initiative": 1,
+      "plant": 1
+     },
+     "B": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 8914,
+      "early_round": 2259,
+      "approaching_contact": 4437,
+      "local_anchor": 4500,
+      "engagement_lock": 2753,
+      "plant": 1267,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "B": {
+      "initiative": 8932,
+      "early_round": 2254,
+      "approaching_contact": 4364,
+      "local_anchor": 4462,
+      "engagement_lock": 2854,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.05308641975308642,
+      "ping_pong_pairs": 0.06140350877192982,
+      "dwell_violations": 0.07781282860147214,
+      "dead_pov": 0.03508771929824561,
+      "soft_overrides": 0.12
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "B-R": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 46,
+      "b": 46,
+      "n": 111,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 46,
+      "b": 46,
+      "n": 111,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 52,
+      "b": 53,
+      "n": 111,
+      "delta": 0.009009009009009009,
+      "ci95": [
+       0.0,
+       0.02702702702702703
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 375,
+      "b": 374,
+      "n": 747,
+      "delta": -0.0013386880856760374,
+      "ci95": [
+       -0.004172607033135623,
+       0.0
+      ]
+     },
+     "2": {
+      "a": 405,
+      "b": 403,
+      "n": 747,
+      "delta": -0.002677376171352075,
+      "ci95": [
+       -0.006830601092896175,
+       0.0
+      ]
+     },
+     "1": {
+      "a": 440,
+      "b": 440,
+      "n": 747,
+      "delta": 0.0,
+      "ci95": [
+       -0.005398659249750392,
+       0.005355111722056007
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 22.954954954954953,
+     "b": 23.054054054054053,
+     "delta": 0.0990990990990991,
+     "ci95": [
+      0.018018018018018018,
+      0.1981981981981982
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 27722,
+      "switches": 2548,
+      "ping_pong_pairs": 122,
+      "dwell_violations": 1011,
+      "soft_overrides": 604,
+      "dead_pov": 234,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 27722,
+      "switches": 2559,
+      "ping_pong_pairs": 121,
+      "dwell_violations": 1025,
+      "soft_overrides": 616,
+      "dead_pov": 236,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 15
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     },
+     "B": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 8932,
+      "early_round": 2252,
+      "approaching_contact": 4371,
+      "local_anchor": 4468,
+      "engagement_lock": 2843,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "B": {
+      "initiative": 8932,
+      "early_round": 2254,
+      "approaching_contact": 4364,
+      "local_anchor": 4462,
+      "engagement_lock": 2854,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    }
+   },
+   "C-off": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 47,
+      "b": 46,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.06306306306306306,
+       0.04504504504504504
+      ],
+      "b_only": 5,
+      "a_only": 6,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 47,
+      "b": 45,
+      "n": 111,
+      "delta": -0.018018018018018018,
+      "ci95": [
+       -0.07207207207207207,
+       0.036036036036036036
+      ],
+      "b_only": 3,
+      "a_only": 5,
+      "sign_p": 0.7265625
+     },
+     "1": {
+      "a": 46,
+      "b": 53,
+      "n": 111,
+      "delta": 0.06306306306306306,
+      "ci95": [
+       -0.009009009009009009,
+       0.13513513513513514
+      ],
+      "b_only": 12,
+      "a_only": 5,
+      "sign_p": 0.143463134765625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 379,
+      "b": 362,
+      "n": 747,
+      "delta": -0.022757697456492636,
+      "ci95": [
+       -0.04223721728384032,
+       -0.002641833880705859
+      ]
+     },
+     "2": {
+      "a": 400,
+      "b": 402,
+      "n": 747,
+      "delta": 0.002677376171352075,
+      "ci95": [
+       -0.01981571470508062,
+       0.02550352691412135
+      ]
+     },
+     "1": {
+      "a": 424,
+      "b": 444,
+      "n": 747,
+      "delta": 0.02677376171352075,
+      "ci95": [
+       0.004048039561992229,
+       0.05007121248923529
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 21.89189189189189,
+     "b": 23.504504504504503,
+     "delta": 1.6126126126126126,
+     "ci95": [
+      1.0360360360360361,
+      2.1621621621621623
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 27722,
+      "switches": 2430,
+      "ping_pong_pairs": 114,
+      "dwell_violations": 951,
+      "soft_overrides": 550,
+      "dead_pov": 228,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 27722,
+      "switches": 2609,
+      "ping_pong_pairs": 130,
+      "dwell_violations": 1055,
+      "soft_overrides": 629,
+      "dead_pov": 241,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 377,
+      "margin_overrides": 15
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 19,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "initiative": 1,
+      "plant": 1
+     },
+     "C": {
+      "engagement_lock": 21,
+      "approaching_contact": 34,
+      "local_anchor": 45,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 8914,
+      "early_round": 2259,
+      "approaching_contact": 4437,
+      "local_anchor": 4500,
+      "engagement_lock": 2753,
+      "plant": 1267,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "C": {
+      "initiative": 8926,
+      "early_round": 2254,
+      "approaching_contact": 4711,
+      "local_anchor": 4060,
+      "engagement_lock": 2916,
+      "plant": 1263,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.07366255144032922,
+      "ping_pong_pairs": 0.14035087719298245,
+      "dwell_violations": 0.10935856992639327,
+      "dead_pov": 0.05701754385964912,
+      "soft_overrides": 0.14363636363636365
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "C-R": {
+    "rounds": 111,
+    "fb": {
+     "3": {
+      "a": 46,
+      "b": 46,
+      "n": 111,
+      "delta": 0.0,
+      "ci95": [
+       -0.02702702702702703,
+       0.02702702702702703
+      ],
+      "b_only": 1,
+      "a_only": 1,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 46,
+      "b": 45,
+      "n": 111,
+      "delta": -0.009009009009009009,
+      "ci95": [
+       -0.02702702702702703,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 1,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 52,
+      "b": 53,
+      "n": 111,
+      "delta": 0.009009009009009009,
+      "ci95": [
+       -0.02702702702702703,
+       0.04504504504504504
+      ],
+      "b_only": 3,
+      "a_only": 2,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 375,
+      "b": 362,
+      "n": 747,
+      "delta": -0.01740294511378849,
+      "ci95": [
+       -0.02896985613153688,
+       -0.006829673022095514
+      ]
+     },
+     "2": {
+      "a": 405,
+      "b": 402,
+      "n": 747,
+      "delta": -0.004016064257028112,
+      "ci95": [
+       -0.01989455969226542,
+       0.01182693305207829
+      ]
+     },
+     "1": {
+      "a": 440,
+      "b": 444,
+      "n": 747,
+      "delta": 0.00535475234270415,
+      "ci95": [
+       -0.010738615862019196,
+       0.020441597045510813
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 22.954954954954953,
+     "b": 23.504504504504503,
+     "delta": 0.5495495495495496,
+     "ci95": [
+      0.23423423423423423,
+      0.8648648648648649
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 27722,
+      "switches": 2548,
+      "ping_pong_pairs": 122,
+      "dwell_violations": 1011,
+      "soft_overrides": 604,
+      "dead_pov": 234,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 27722,
+      "switches": 2609,
+      "ping_pong_pairs": 130,
+      "dwell_violations": 1055,
+      "soft_overrides": 629,
+      "dead_pov": 241,
+      "dead_target": 0,
+      "default_keep": 619,
+      "clutch_keep": 1577,
+      "clutch_total": 1577,
+      "ladder_lifts": 377,
+      "margin_overrides": 15
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 20,
+      "approaching_contact": 33,
+      "local_anchor": 47,
+      "early_round": 10,
+      "plant": 1
+     },
+     "C": {
+      "engagement_lock": 21,
+      "approaching_contact": 34,
+      "local_anchor": 45,
+      "early_round": 10,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 8932,
+      "early_round": 2252,
+      "approaching_contact": 4371,
+      "local_anchor": 4468,
+      "engagement_lock": 2843,
+      "plant": 1264,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     },
+     "C": {
+      "initiative": 8926,
+      "early_round": 2254,
+      "approaching_contact": 4711,
+      "local_anchor": 4060,
+      "engagement_lock": 2916,
+      "plant": 1263,
+      "global_clutch": 2782,
+      "defuse": 191,
+      "none": 619
+     }
+    }
+   }
+  },
+  "validation": {
+   "R-off": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 96,
+      "b": 98,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.028846153846153848,
+       0.04807692307692308
+      ],
+      "b_only": 10,
+      "a_only": 8,
+      "sign_p": 0.8145294189453125
+     },
+     "2": {
+      "a": 102,
+      "b": 102,
+      "n": 208,
+      "delta": 0.0,
+      "ci95": [
+       -0.038461538461538464,
+       0.038461538461538464
+      ],
+      "b_only": 8,
+      "a_only": 8,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 107,
+      "b": 112,
+      "n": 208,
+      "delta": 0.02403846153846154,
+      "ci95": [
+       -0.014423076923076924,
+       0.0673076923076923
+      ],
+      "b_only": 12,
+      "a_only": 7,
+      "sign_p": 0.359283447265625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 702,
+      "b": 706,
+      "n": 1398,
+      "delta": 0.002861230329041488,
+      "ci95": [
+       -0.007994622728196616,
+       0.013829248079558851
+      ]
+     },
+     "2": {
+      "a": 767,
+      "b": 764,
+      "n": 1398,
+      "delta": -0.002145922746781116,
+      "ci95": [
+       -0.012354651162790697,
+       0.00798272838135953
+      ]
+     },
+     "1": {
+      "a": 830,
+      "b": 845,
+      "n": 1398,
+      "delta": 0.01072961373390558,
+      "ci95": [
+       -0.0007102905502818635,
+       0.02225452746078504
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.3125,
+     "b": 25.552884615384617,
+     "delta": 1.2403846153846154,
+     "ci95": [
+      0.8700721153846154,
+      1.658774038461538
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 55755,
+      "switches": 5102,
+      "ping_pong_pairs": 253,
+      "dwell_violations": 2079,
+      "soft_overrides": 1284,
+      "dead_pov": 485,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "R": {
+      "decisions": 55755,
+      "switches": 5366,
+      "ping_pong_pairs": 268,
+      "dwell_violations": 2155,
+      "soft_overrides": 1359,
+      "dead_pov": 505,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 42,
+      "local_anchor": 99,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "R": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 17507,
+      "early_round": 4192,
+      "approaching_contact": 10001,
+      "local_anchor": 9580,
+      "engagement_lock": 5282,
+      "global_clutch": 4490,
+      "plant": 3124,
+      "defuse": 332,
+      "none": 1247
+     },
+     "R": {
+      "initiative": 17499,
+      "early_round": 4176,
+      "approaching_contact": 9957,
+      "local_anchor": 9542,
+      "engagement_lock": 5392,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.051744413955311645,
+      "ping_pong_pairs": 0.05928853754940711,
+      "dwell_violations": 0.03655603655603656,
+      "dead_pov": 0.041237113402061855,
+      "soft_overrides": 0.05841121495327103
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-off": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 96,
+      "b": 101,
+      "n": 208,
+      "delta": 0.02403846153846154,
+      "ci95": [
+       -0.019230769230769232,
+       0.0673076923076923
+      ],
+      "b_only": 13,
+      "a_only": 8,
+      "sign_p": 0.38331031799316406
+     },
+     "2": {
+      "a": 102,
+      "b": 104,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.038461538461538464,
+       0.052884615384615384
+      ],
+      "b_only": 13,
+      "a_only": 11,
+      "sign_p": 0.8388197422027588
+     },
+     "1": {
+      "a": 107,
+      "b": 114,
+      "n": 208,
+      "delta": 0.03365384615384615,
+      "ci95": [
+       -0.014423076923076924,
+       0.08173076923076923
+      ],
+      "b_only": 17,
+      "a_only": 10,
+      "sign_p": 0.24778856337070465
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 702,
+      "b": 693,
+      "n": 1398,
+      "delta": -0.006437768240343348,
+      "ci95": [
+       -0.021884242348728777,
+       0.008090319154847788
+      ]
+     },
+     "2": {
+      "a": 767,
+      "b": 759,
+      "n": 1398,
+      "delta": -0.005722460658082976,
+      "ci95": [
+       -0.01916316824630276,
+       0.007230919780535653
+      ]
+     },
+     "1": {
+      "a": 830,
+      "b": 845,
+      "n": 1398,
+      "delta": 0.01072961373390558,
+      "ci95": [
+       -0.0057646291741290205,
+       0.027417255740040548
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.3125,
+     "b": 26.110576923076923,
+     "delta": 1.7980769230769231,
+     "ci95": [
+      1.3365384615384615,
+      2.2788461538461537
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 55755,
+      "switches": 5102,
+      "ping_pong_pairs": 253,
+      "dwell_violations": 2079,
+      "soft_overrides": 1284,
+      "dead_pov": 485,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 55755,
+      "switches": 5484,
+      "ping_pong_pairs": 298,
+      "dwell_violations": 2263,
+      "soft_overrides": 1422,
+      "dead_pov": 500,
+      "dead_target": 44,
+      "default_keep": 1220,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 807,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 42,
+      "local_anchor": 99,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "A": {
+      "engagement_lock": 44,
+      "local_anchor": 90,
+      "approaching_contact": 63,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 17507,
+      "early_round": 4192,
+      "approaching_contact": 10001,
+      "local_anchor": 9580,
+      "engagement_lock": 5282,
+      "global_clutch": 4490,
+      "plant": 3124,
+      "defuse": 332,
+      "none": 1247
+     },
+     "A": {
+      "initiative": 17486,
+      "early_round": 4172,
+      "approaching_contact": 10730,
+      "local_anchor": 8674,
+      "engagement_lock": 5507,
+      "global_clutch": 4490,
+      "plant": 3118,
+      "defuse": 332,
+      "none": 1246
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.07487259898079185,
+      "ping_pong_pairs": 0.17786561264822134,
+      "dwell_violations": 0.0885040885040885,
+      "dead_pov": 0.030927835051546393,
+      "soft_overrides": 0.10747663551401869
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-R": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 98,
+      "b": 101,
+      "n": 208,
+      "delta": 0.014423076923076924,
+      "ci95": [
+       0.0,
+       0.03365384615384615
+      ],
+      "b_only": 3,
+      "a_only": 0,
+      "sign_p": 0.25
+     },
+     "2": {
+      "a": 102,
+      "b": 104,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.019230769230769232,
+       0.038461538461538464
+      ],
+      "b_only": 5,
+      "a_only": 3,
+      "sign_p": 0.7265625
+     },
+     "1": {
+      "a": 112,
+      "b": 114,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.019230769230769232,
+       0.038461538461538464
+      ],
+      "b_only": 6,
+      "a_only": 4,
+      "sign_p": 0.75390625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 706,
+      "b": 693,
+      "n": 1398,
+      "delta": -0.009298998569384835,
+      "ci95": [
+       -0.020509556642652436,
+       1.769285208766e-05
+      ]
+     },
+     "2": {
+      "a": 764,
+      "b": 759,
+      "n": 1398,
+      "delta": -0.00357653791130186,
+      "ci95": [
+       -0.013119583863537523,
+       0.005807978834505313
+      ]
+     },
+     "1": {
+      "a": 845,
+      "b": 845,
+      "n": 1398,
+      "delta": 0.0,
+      "ci95": [
+       -0.011570524138626847,
+       0.012529959587040488
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 25.552884615384617,
+     "b": 26.110576923076923,
+     "delta": 0.5576923076923077,
+     "ci95": [
+      0.30288461538461536,
+      0.8076923076923077
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 55755,
+      "switches": 5366,
+      "ping_pong_pairs": 268,
+      "dwell_violations": 2155,
+      "soft_overrides": 1359,
+      "dead_pov": 505,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 55755,
+      "switches": 5484,
+      "ping_pong_pairs": 298,
+      "dwell_violations": 2263,
+      "soft_overrides": 1422,
+      "dead_pov": 500,
+      "dead_target": 44,
+      "default_keep": 1220,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 807,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "A": {
+      "engagement_lock": 44,
+      "local_anchor": 90,
+      "approaching_contact": 63,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 17499,
+      "early_round": 4176,
+      "approaching_contact": 9957,
+      "local_anchor": 9542,
+      "engagement_lock": 5392,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     },
+     "A": {
+      "initiative": 17486,
+      "early_round": 4172,
+      "approaching_contact": 10730,
+      "local_anchor": 8674,
+      "engagement_lock": 5507,
+      "global_clutch": 4490,
+      "plant": 3118,
+      "defuse": 332,
+      "none": 1246
+     }
+    }
+   },
+   "B-off": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 96,
+      "b": 98,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.028846153846153848,
+       0.04807692307692308
+      ],
+      "b_only": 10,
+      "a_only": 8,
+      "sign_p": 0.8145294189453125
+     },
+     "2": {
+      "a": 102,
+      "b": 102,
+      "n": 208,
+      "delta": 0.0,
+      "ci95": [
+       -0.038461538461538464,
+       0.038461538461538464
+      ],
+      "b_only": 8,
+      "a_only": 8,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 107,
+      "b": 115,
+      "n": 208,
+      "delta": 0.038461538461538464,
+      "ci95": [
+       -0.004807692307692308,
+       0.08185096153846089
+      ],
+      "b_only": 15,
+      "a_only": 7,
+      "sign_p": 0.13380050659179688
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 702,
+      "b": 708,
+      "n": 1398,
+      "delta": 0.004291845493562232,
+      "ci95": [
+       -0.00655522813370074,
+       0.015353212732835896
+      ]
+     },
+     "2": {
+      "a": 767,
+      "b": 768,
+      "n": 1398,
+      "delta": 0.000715307582260372,
+      "ci95": [
+       -0.009529107887939599,
+       0.010899311469205319
+      ]
+     },
+     "1": {
+      "a": 830,
+      "b": 848,
+      "n": 1398,
+      "delta": 0.012875536480686695,
+      "ci95": [
+       0.0013624467521631462,
+       0.02463140975570807
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.3125,
+     "b": 25.677884615384617,
+     "delta": 1.3653846153846154,
+     "ci95": [
+      0.9902644230769231,
+      1.7980769230769231
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 55755,
+      "switches": 5102,
+      "ping_pong_pairs": 253,
+      "dwell_violations": 2079,
+      "soft_overrides": 1284,
+      "dead_pov": 485,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 55755,
+      "switches": 5392,
+      "ping_pong_pairs": 270,
+      "dwell_violations": 2193,
+      "soft_overrides": 1393,
+      "dead_pov": 508,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 36
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 42,
+      "local_anchor": 99,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "B": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 17507,
+      "early_round": 4192,
+      "approaching_contact": 10001,
+      "local_anchor": 9580,
+      "engagement_lock": 5282,
+      "global_clutch": 4490,
+      "plant": 3124,
+      "defuse": 332,
+      "none": 1247
+     },
+     "B": {
+      "initiative": 17498,
+      "early_round": 4176,
+      "approaching_contact": 9943,
+      "local_anchor": 9542,
+      "engagement_lock": 5407,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.05684045472363779,
+      "ping_pong_pairs": 0.06719367588932806,
+      "dwell_violations": 0.05483405483405483,
+      "dead_pov": 0.04742268041237113,
+      "soft_overrides": 0.08489096573208722
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "B-R": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 98,
+      "b": 98,
+      "n": 208,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 102,
+      "b": 102,
+      "n": 208,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 112,
+      "b": 115,
+      "n": 208,
+      "delta": 0.014423076923076924,
+      "ci95": [
+       0.0,
+       0.03365384615384615
+      ],
+      "b_only": 3,
+      "a_only": 0,
+      "sign_p": 0.25
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 706,
+      "b": 708,
+      "n": 1398,
+      "delta": 0.001430615164520744,
+      "ci95": [
+       0.0,
+       0.0036231884057971015
+      ]
+     },
+     "2": {
+      "a": 764,
+      "b": 768,
+      "n": 1398,
+      "delta": 0.002861230329041488,
+      "ci95": [
+       0.0007037297677691766,
+       0.005878030859662013
+      ]
+     },
+     "1": {
+      "a": 845,
+      "b": 848,
+      "n": 1398,
+      "delta": 0.002145922746781116,
+      "ci95": [
+       -0.0014255421691647104,
+       0.006307269808587197
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 25.552884615384617,
+     "b": 25.677884615384617,
+     "delta": 0.125,
+     "ci95": [
+      0.057692307692307696,
+      0.20192307692307693
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 55755,
+      "switches": 5366,
+      "ping_pong_pairs": 268,
+      "dwell_violations": 2155,
+      "soft_overrides": 1359,
+      "dead_pov": 505,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 55755,
+      "switches": 5392,
+      "ping_pong_pairs": 270,
+      "dwell_violations": 2193,
+      "soft_overrides": 1393,
+      "dead_pov": 508,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 36
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "B": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 17499,
+      "early_round": 4176,
+      "approaching_contact": 9957,
+      "local_anchor": 9542,
+      "engagement_lock": 5392,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     },
+     "B": {
+      "initiative": 17498,
+      "early_round": 4176,
+      "approaching_contact": 9943,
+      "local_anchor": 9542,
+      "engagement_lock": 5407,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     }
+    }
+   },
+   "C-off": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 96,
+      "b": 101,
+      "n": 208,
+      "delta": 0.02403846153846154,
+      "ci95": [
+       -0.019230769230769232,
+       0.0673076923076923
+      ],
+      "b_only": 13,
+      "a_only": 8,
+      "sign_p": 0.38331031799316406
+     },
+     "2": {
+      "a": 102,
+      "b": 104,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.038461538461538464,
+       0.052884615384615384
+      ],
+      "b_only": 13,
+      "a_only": 11,
+      "sign_p": 0.8388197422027588
+     },
+     "1": {
+      "a": 107,
+      "b": 118,
+      "n": 208,
+      "delta": 0.052884615384615384,
+      "ci95": [
+       0.0,
+       0.10576923076923077
+      ],
+      "b_only": 21,
+      "a_only": 10,
+      "sign_p": 0.07075554598122835
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 702,
+      "b": 697,
+      "n": 1398,
+      "delta": -0.00357653791130186,
+      "ci95": [
+       -0.018389840050103093,
+       0.010754238667814026
+      ]
+     },
+     "2": {
+      "a": 767,
+      "b": 766,
+      "n": 1398,
+      "delta": -0.000715307582260372,
+      "ci95": [
+       -0.014276027691850863,
+       0.012738853503184714
+      ]
+     },
+     "1": {
+      "a": 830,
+      "b": 848,
+      "n": 1398,
+      "delta": 0.012875536480686695,
+      "ci95": [
+       -0.0035743018942614264,
+       0.029540221977618762
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.3125,
+     "b": 26.264423076923077,
+     "delta": 1.9519230769230769,
+     "ci95": [
+      1.5048076923076923,
+      2.447235576923076
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 55755,
+      "switches": 5102,
+      "ping_pong_pairs": 253,
+      "dwell_violations": 2079,
+      "soft_overrides": 1284,
+      "dead_pov": 485,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 55755,
+      "switches": 5516,
+      "ping_pong_pairs": 299,
+      "dwell_violations": 2311,
+      "soft_overrides": 1463,
+      "dead_pov": 503,
+      "dead_target": 44,
+      "default_keep": 1220,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 804,
+      "margin_overrides": 53
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 42,
+      "local_anchor": 99,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "C": {
+      "engagement_lock": 44,
+      "local_anchor": 90,
+      "approaching_contact": 63,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 17507,
+      "early_round": 4192,
+      "approaching_contact": 10001,
+      "local_anchor": 9580,
+      "engagement_lock": 5282,
+      "global_clutch": 4490,
+      "plant": 3124,
+      "defuse": 332,
+      "none": 1247
+     },
+     "C": {
+      "initiative": 17482,
+      "early_round": 4174,
+      "approaching_contact": 10708,
+      "local_anchor": 8665,
+      "engagement_lock": 5540,
+      "global_clutch": 4490,
+      "plant": 3118,
+      "defuse": 332,
+      "none": 1246
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.08114464915719326,
+      "ping_pong_pairs": 0.18181818181818182,
+      "dwell_violations": 0.11159211159211159,
+      "dead_pov": 0.03711340206185567,
+      "soft_overrides": 0.1394080996884735
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "C-R": {
+    "rounds": 208,
+    "fb": {
+     "3": {
+      "a": 98,
+      "b": 101,
+      "n": 208,
+      "delta": 0.014423076923076924,
+      "ci95": [
+       0.0,
+       0.03365384615384615
+      ],
+      "b_only": 3,
+      "a_only": 0,
+      "sign_p": 0.25
+     },
+     "2": {
+      "a": 102,
+      "b": 104,
+      "n": 208,
+      "delta": 0.009615384615384616,
+      "ci95": [
+       -0.019230769230769232,
+       0.038461538461538464
+      ],
+      "b_only": 5,
+      "a_only": 3,
+      "sign_p": 0.7265625
+     },
+     "1": {
+      "a": 112,
+      "b": 118,
+      "n": 208,
+      "delta": 0.028846153846153848,
+      "ci95": [
+       -0.004807692307692308,
+       0.0625
+      ],
+      "b_only": 10,
+      "a_only": 4,
+      "sign_p": 0.1795654296875
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 706,
+      "b": 697,
+      "n": 1398,
+      "delta": -0.006437768240343348,
+      "ci95": [
+       -0.017442813225156253,
+       0.00356652499900581
+      ]
+     },
+     "2": {
+      "a": 764,
+      "b": 766,
+      "n": 1398,
+      "delta": 0.001430615164520744,
+      "ci95": [
+       -0.008510789302810202,
+       0.011569471648857046
+      ]
+     },
+     "1": {
+      "a": 845,
+      "b": 848,
+      "n": 1398,
+      "delta": 0.002145922746781116,
+      "ci95": [
+       -0.010125136267050193,
+       0.01596691237141756
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 25.552884615384617,
+     "b": 26.264423076923077,
+     "delta": 0.7115384615384616,
+     "ci95": [
+      0.44711538461538464,
+      0.9759615384615384
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 55755,
+      "switches": 5366,
+      "ping_pong_pairs": 268,
+      "dwell_violations": 2155,
+      "soft_overrides": 1359,
+      "dead_pov": 505,
+      "dead_target": 44,
+      "default_keep": 1221,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 55755,
+      "switches": 5516,
+      "ping_pong_pairs": 299,
+      "dwell_violations": 2311,
+      "soft_overrides": 1463,
+      "dead_pov": 503,
+      "dead_target": 44,
+      "default_keep": 1220,
+      "clutch_keep": 1780,
+      "clutch_total": 1780,
+      "ladder_lifts": 804,
+      "margin_overrides": 53
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 43,
+      "local_anchor": 98,
+      "approaching_contact": 56,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     },
+     "C": {
+      "engagement_lock": 44,
+      "local_anchor": 90,
+      "approaching_contact": 63,
+      "early_round": 8,
+      "initiative": 2,
+      "plant": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 17499,
+      "early_round": 4176,
+      "approaching_contact": 9957,
+      "local_anchor": 9542,
+      "engagement_lock": 5392,
+      "global_clutch": 4490,
+      "plant": 3120,
+      "defuse": 332,
+      "none": 1247
+     },
+     "C": {
+      "initiative": 17482,
+      "early_round": 4174,
+      "approaching_contact": 10708,
+      "local_anchor": 8665,
+      "engagement_lock": 5540,
+      "global_clutch": 4490,
+      "plant": 3118,
+      "defuse": 332,
+      "none": 1246
+     }
+    }
+   }
+  },
+  "dev_liquid_nrg": {
+   "R-off": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 8,
+      "b": 9,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 10,
+      "b": 11,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 12,
+      "b": 14,
+      "n": 23,
+      "delta": 0.08695652173913043,
+      "ci95": [
+       0.0,
+       0.21739130434782608
+      ],
+      "b_only": 2,
+      "a_only": 0,
+      "sign_p": 0.5
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 62,
+      "b": 69,
+      "n": 146,
+      "delta": 0.04794520547945205,
+      "ci95": [
+       -0.006578947368421052,
+       0.1038961038961039
+      ]
+     },
+     "2": {
+      "a": 70,
+      "b": 75,
+      "n": 146,
+      "delta": 0.03424657534246575,
+      "ci95": [
+       -0.007093465045592705,
+       0.07741935483870968
+      ]
+     },
+     "1": {
+      "a": 83,
+      "b": 87,
+      "n": 146,
+      "delta": 0.0273972602739726,
+      "ci95": [
+       -0.020003355704697988,
+       0.07433696451553588
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.043478260869566,
+     "b": 20.82608695652174,
+     "delta": 0.782608695652174,
+     "ci95": [
+      0.21739130434782608,
+      1.434782608695652
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "R": {
+      "decisions": 5445,
+      "switches": 479,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 192,
+      "soft_overrides": 110,
+      "dead_pov": 46,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "R": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "R": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 446,
+      "local_anchor": 792,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.039045553145336226,
+      "ping_pong_pairs": -0.09090909090909091,
+      "dwell_violations": 0.03783783783783784,
+      "dead_pov": 0.09523809523809523,
+      "soft_overrides": -0.03508771929824561
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-off": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 8,
+      "b": 9,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 10,
+      "b": 11,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 12,
+      "b": 14,
+      "n": 23,
+      "delta": 0.08695652173913043,
+      "ci95": [
+       -0.08695652173913043,
+       0.2608695652173913
+      ],
+      "b_only": 3,
+      "a_only": 1,
+      "sign_p": 0.625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 62,
+      "b": 69,
+      "n": 146,
+      "delta": 0.04794520547945205,
+      "ci95": [
+       -0.012279645880251612,
+       0.10688303704083194
+      ]
+     },
+     "2": {
+      "a": 70,
+      "b": 75,
+      "n": 146,
+      "delta": 0.03424657534246575,
+      "ci95": [
+       -0.013986013986013986,
+       0.08441558441558442
+      ]
+     },
+     "1": {
+      "a": 83,
+      "b": 87,
+      "n": 146,
+      "delta": 0.0273972602739726,
+      "ci95": [
+       -0.03546099290780142,
+       0.08843967966933607
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.043478260869566,
+     "b": 21.565217391304348,
+     "delta": 1.5217391304347827,
+     "ci95": [
+      0.6521739130434783,
+      2.347826086956522
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 207,
+      "soft_overrides": 121,
+      "dead_pov": 47,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 80,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "A": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "A": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 866,
+      "engagement_lock": 456,
+      "local_anchor": 703,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.07592190889370933,
+      "ping_pong_pairs": 0.09090909090909091,
+      "dwell_violations": 0.11891891891891893,
+      "dead_pov": 0.11904761904761904,
+      "soft_overrides": 0.06140350877192982
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-R": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 9,
+      "b": 9,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 11,
+      "b": 11,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 14,
+      "b": 14,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       -0.13043478260869565,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 1,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 69,
+      "b": 69,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       -0.0196078431372549,
+       0.02127659574468085
+      ]
+     },
+     "2": {
+      "a": 75,
+      "b": 75,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       -0.027210884353741496,
+       0.027210884353741496
+      ]
+     },
+     "1": {
+      "a": 87,
+      "b": 87,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       -0.03704394693200663,
+       0.04027525847995643
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.82608695652174,
+     "b": 21.565217391304348,
+     "delta": 0.7391304347826086,
+     "ci95": [
+      0.08695652173913043,
+      1.4782608695652173
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 5445,
+      "switches": 479,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 192,
+      "soft_overrides": 110,
+      "dead_pov": 46,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 207,
+      "soft_overrides": 121,
+      "dead_pov": 47,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 80,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "A": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 446,
+      "local_anchor": 792,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "A": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 866,
+      "engagement_lock": 456,
+      "local_anchor": 703,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   },
+   "B-off": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 8,
+      "b": 9,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 10,
+      "b": 11,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 12,
+      "b": 14,
+      "n": 23,
+      "delta": 0.08695652173913043,
+      "ci95": [
+       0.0,
+       0.21739130434782608
+      ],
+      "b_only": 2,
+      "a_only": 0,
+      "sign_p": 0.5
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 62,
+      "b": 69,
+      "n": 146,
+      "delta": 0.04794520547945205,
+      "ci95": [
+       -0.006578947368421052,
+       0.1038961038961039
+      ]
+     },
+     "2": {
+      "a": 70,
+      "b": 75,
+      "n": 146,
+      "delta": 0.03424657534246575,
+      "ci95": [
+       -0.007093465045592705,
+       0.07741935483870968
+      ]
+     },
+     "1": {
+      "a": 83,
+      "b": 86,
+      "n": 146,
+      "delta": 0.02054794520547945,
+      "ci95": [
+       -0.02722026741731175,
+       0.070979262672811
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.043478260869566,
+     "b": 20.782608695652176,
+     "delta": 0.7391304347826086,
+     "ci95": [
+      0.13043478260869565,
+      1.391304347826087
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 5445,
+      "switches": 478,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 195,
+      "soft_overrides": 112,
+      "dead_pov": 44,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 4
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "B": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "B": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 452,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.0368763557483731,
+      "ping_pong_pairs": -0.09090909090909091,
+      "dwell_violations": 0.05405405405405406,
+      "dead_pov": 0.047619047619047616,
+      "soft_overrides": -0.017543859649122806
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "B-R": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 9,
+      "b": 9,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 11,
+      "b": 11,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 14,
+      "b": 14,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 69,
+      "b": 69,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "2": {
+      "a": 75,
+      "b": 75,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "1": {
+      "a": 87,
+      "b": 86,
+      "n": 146,
+      "delta": -0.00684931506849315,
+      "ci95": [
+       -0.022062908496732026,
+       0.0
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.82608695652174,
+     "b": 20.782608695652176,
+     "delta": -0.043478260869565216,
+     "ci95": [
+      -0.2608695652173913,
+      0.13043478260869565
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 5445,
+      "switches": 479,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 192,
+      "soft_overrides": 110,
+      "dead_pov": 46,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 5445,
+      "switches": 478,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 195,
+      "soft_overrides": 112,
+      "dead_pov": 44,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 4
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "B": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 446,
+      "local_anchor": 792,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "B": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 452,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   },
+   "C-off": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 8,
+      "b": 9,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 10,
+      "b": 11,
+      "n": 23,
+      "delta": 0.043478260869565216,
+      "ci95": [
+       0.0,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 12,
+      "b": 14,
+      "n": 23,
+      "delta": 0.08695652173913043,
+      "ci95": [
+       -0.08695652173913043,
+       0.2608695652173913
+      ],
+      "b_only": 3,
+      "a_only": 1,
+      "sign_p": 0.625
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 62,
+      "b": 69,
+      "n": 146,
+      "delta": 0.04794520547945205,
+      "ci95": [
+       -0.012279645880251612,
+       0.10688303704083194
+      ]
+     },
+     "2": {
+      "a": 70,
+      "b": 75,
+      "n": 146,
+      "delta": 0.03424657534246575,
+      "ci95": [
+       -0.013986013986013986,
+       0.08441558441558442
+      ]
+     },
+     "1": {
+      "a": 83,
+      "b": 86,
+      "n": 146,
+      "delta": 0.02054794520547945,
+      "ci95": [
+       -0.04929577464788732,
+       0.08572374645222322
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.043478260869566,
+     "b": 21.565217391304348,
+     "delta": 1.5217391304347827,
+     "ci95": [
+      0.6521739130434783,
+      2.347826086956522
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 211,
+      "soft_overrides": 125,
+      "dead_pov": 45,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 79,
+      "margin_overrides": 6
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "C": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "C": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 865,
+      "engagement_lock": 467,
+      "local_anchor": 694,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.07592190889370933,
+      "ping_pong_pairs": 0.09090909090909091,
+      "dwell_violations": 0.14054054054054055,
+      "dead_pov": 0.07142857142857142,
+      "soft_overrides": 0.09649122807017543
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "C-R": {
+    "rounds": 23,
+    "fb": {
+     "3": {
+      "a": 9,
+      "b": 9,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 11,
+      "b": 11,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 14,
+      "b": 14,
+      "n": 23,
+      "delta": 0.0,
+      "ci95": [
+       -0.13043478260869565,
+       0.13043478260869565
+      ],
+      "b_only": 1,
+      "a_only": 1,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 69,
+      "b": 69,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       -0.0196078431372549,
+       0.02127659574468085
+      ]
+     },
+     "2": {
+      "a": 75,
+      "b": 75,
+      "n": 146,
+      "delta": 0.0,
+      "ci95": [
+       -0.027210884353741496,
+       0.027210884353741496
+      ]
+     },
+     "1": {
+      "a": 87,
+      "b": 86,
+      "n": 146,
+      "delta": -0.00684931506849315,
+      "ci95": [
+       -0.05229618163054696,
+       0.037597531564760936
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 20.82608695652174,
+     "b": 21.565217391304348,
+     "delta": 0.7391304347826086,
+     "ci95": [
+      0.08695652173913043,
+      1.5217391304347827
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 5445,
+      "switches": 479,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 192,
+      "soft_overrides": 110,
+      "dead_pov": 46,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 211,
+      "soft_overrides": 125,
+      "dead_pov": 45,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 79,
+      "margin_overrides": 6
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "C": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 446,
+      "local_anchor": 792,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "C": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 865,
+      "engagement_lock": 467,
+      "local_anchor": 694,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   }
+  },
+  "validation+test": {
+   "R-off": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 143,
+      "b": 144,
+      "n": 319,
+      "delta": 0.003134796238244514,
+      "ci95": [
+       -0.02821316614420063,
+       0.03761755485893417
+      ],
+      "b_only": 14,
+      "a_only": 13,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 149,
+      "b": 148,
+      "n": 319,
+      "delta": -0.003134796238244514,
+      "ci95": [
+       -0.03134796238244514,
+       0.025078369905956112
+      ],
+      "b_only": 11,
+      "a_only": 12,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 153,
+      "b": 164,
+      "n": 319,
+      "delta": 0.034482758620689655,
+      "ci95": [
+       0.003134796238244514,
+       0.06904388714733499
+      ],
+      "b_only": 21,
+      "a_only": 10,
+      "sign_p": 0.07075554598122835
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1081,
+      "n": 2145,
+      "delta": 0.0,
+      "ci95": [
+       -0.009082961911099051,
+       0.008920397384305834
+      ]
+     },
+     "2": {
+      "a": 1167,
+      "b": 1169,
+      "n": 2145,
+      "delta": 0.0009324009324009324,
+      "ci95": [
+       -0.008295794531035086,
+       0.009763355699204687
+      ]
+     },
+     "1": {
+      "a": 1254,
+      "b": 1285,
+      "n": 2145,
+      "delta": 0.014452214452214453,
+      "ci95": [
+       0.005092592592592593,
+       0.024041366043569865
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 23.470219435736677,
+     "b": 24.648902821316614,
+     "delta": 1.1786833855799372,
+     "ci95": [
+      0.8996081504702195,
+      1.4796238244514106
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 83477,
+      "switches": 7532,
+      "ping_pong_pairs": 367,
+      "dwell_violations": 3030,
+      "soft_overrides": 1834,
+      "dead_pov": 713,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "R": {
+      "decisions": 83477,
+      "switches": 7914,
+      "ping_pong_pairs": 390,
+      "dwell_violations": 3166,
+      "soft_overrides": 1963,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 61,
+      "local_anchor": 146,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 3,
+      "plant": 2
+     },
+     "R": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 26421,
+      "early_round": 6451,
+      "approaching_contact": 14438,
+      "local_anchor": 14080,
+      "engagement_lock": 8035,
+      "global_clutch": 7272,
+      "plant": 4391,
+      "defuse": 523,
+      "none": 1866
+     },
+     "R": {
+      "initiative": 26431,
+      "early_round": 6428,
+      "approaching_contact": 14328,
+      "local_anchor": 14010,
+      "engagement_lock": 8235,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.050716941051513545,
+      "ping_pong_pairs": 0.06267029972752043,
+      "dwell_violations": 0.044884488448844885,
+      "dead_pov": 0.0364656381486676,
+      "soft_overrides": 0.0703380588876772
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-off": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 143,
+      "b": 147,
+      "n": 319,
+      "delta": 0.012539184952978056,
+      "ci95": [
+       -0.0219435736677116,
+       0.047021943573667714
+      ],
+      "b_only": 18,
+      "a_only": 14,
+      "sign_p": 0.5966148958541453
+     },
+     "2": {
+      "a": 149,
+      "b": 149,
+      "n": 319,
+      "delta": 0.0,
+      "ci95": [
+       -0.034482758620689655,
+       0.034482758620689655
+      ],
+      "b_only": 16,
+      "a_only": 16,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 153,
+      "b": 166,
+      "n": 319,
+      "delta": 0.04075235109717868,
+      "ci95": [
+       0.0030564263322884057,
+       0.08150470219435736
+      ],
+      "b_only": 28,
+      "a_only": 15,
+      "sign_p": 0.0659940344557981
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1056,
+      "n": 2145,
+      "delta": -0.011655011655011656,
+      "ci95": [
+       -0.023452330199474947,
+       -0.000461538412955855
+      ]
+     },
+     "2": {
+      "a": 1167,
+      "b": 1163,
+      "n": 2145,
+      "delta": -0.0018648018648018648,
+      "ci95": [
+       -0.014405875094321336,
+       0.010536992178841706
+      ]
+     },
+     "1": {
+      "a": 1254,
+      "b": 1289,
+      "n": 2145,
+      "delta": 0.016317016317016316,
+      "ci95": [
+       0.004082472186135123,
+       0.029651039872989365
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 23.470219435736677,
+     "b": 25.169278996865202,
+     "delta": 1.6990595611285266,
+     "ci95": [
+      1.3573667711598747,
+      2.0564263322884013
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 83477,
+      "switches": 7532,
+      "ping_pong_pairs": 367,
+      "dwell_violations": 3030,
+      "soft_overrides": 1834,
+      "dead_pov": 713,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 83477,
+      "switches": 8082,
+      "ping_pong_pairs": 429,
+      "dwell_violations": 3304,
+      "soft_overrides": 2039,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1839,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 1187,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 61,
+      "local_anchor": 146,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 3,
+      "plant": 2
+     },
+     "A": {
+      "engagement_lock": 65,
+      "local_anchor": 135,
+      "approaching_contact": 97,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 26421,
+      "early_round": 6451,
+      "approaching_contact": 14438,
+      "local_anchor": 14080,
+      "engagement_lock": 8035,
+      "global_clutch": 7272,
+      "plant": 4391,
+      "defuse": 523,
+      "none": 1866
+     },
+     "A": {
+      "initiative": 26412,
+      "early_round": 6424,
+      "approaching_contact": 15454,
+      "local_anchor": 12737,
+      "engagement_lock": 8409,
+      "global_clutch": 7272,
+      "plant": 4381,
+      "defuse": 523,
+      "none": 1865
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.0730217737652682,
+      "ping_pong_pairs": 0.16893732970027248,
+      "dwell_violations": 0.09042904290429044,
+      "dead_pov": 0.0364656381486676,
+      "soft_overrides": 0.11177753544165758
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "A-R": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 144,
+      "b": 147,
+      "n": 319,
+      "delta": 0.009404388714733543,
+      "ci95": [
+       -0.003134796238244514,
+       0.025078369905956112
+      ],
+      "b_only": 4,
+      "a_only": 1,
+      "sign_p": 0.375
+     },
+     "2": {
+      "a": 148,
+      "b": 149,
+      "n": 319,
+      "delta": 0.003134796238244514,
+      "ci95": [
+       -0.01567398119122257,
+       0.0219435736677116
+      ],
+      "b_only": 5,
+      "a_only": 4,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 164,
+      "b": 166,
+      "n": 319,
+      "delta": 0.006269592476489028,
+      "ci95": [
+       -0.01567398119122257,
+       0.02821316614420063
+      ],
+      "b_only": 8,
+      "a_only": 6,
+      "sign_p": 0.79052734375
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1056,
+      "n": 2145,
+      "delta": -0.011655011655011656,
+      "ci95": [
+       -0.01931274918757605,
+       -0.004164690388567666
+      ]
+     },
+     "2": {
+      "a": 1169,
+      "b": 1163,
+      "n": 2145,
+      "delta": -0.002797202797202797,
+      "ci95": [
+       -0.011167985109353188,
+       0.0055152146190579525
+      ]
+     },
+     "1": {
+      "a": 1285,
+      "b": 1289,
+      "n": 2145,
+      "delta": 0.0018648018648018648,
+      "ci95": [
+       -0.00749618550848059,
+       0.011787728924868165
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.648902821316614,
+     "b": 25.169278996865202,
+     "delta": 0.5203761755485894,
+     "ci95": [
+      0.329153605015674,
+      0.7084639498432602
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 83477,
+      "switches": 7914,
+      "ping_pong_pairs": 390,
+      "dwell_violations": 3166,
+      "soft_overrides": 1963,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 83477,
+      "switches": 8082,
+      "ping_pong_pairs": 429,
+      "dwell_violations": 3304,
+      "soft_overrides": 2039,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1839,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 1187,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     },
+     "A": {
+      "engagement_lock": 65,
+      "local_anchor": 135,
+      "approaching_contact": 97,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 26431,
+      "early_round": 6428,
+      "approaching_contact": 14328,
+      "local_anchor": 14010,
+      "engagement_lock": 8235,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     },
+     "A": {
+      "initiative": 26412,
+      "early_round": 6424,
+      "approaching_contact": 15454,
+      "local_anchor": 12737,
+      "engagement_lock": 8409,
+      "global_clutch": 7272,
+      "plant": 4381,
+      "defuse": 523,
+      "none": 1865
+     }
+    }
+   },
+   "B-off": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 143,
+      "b": 144,
+      "n": 319,
+      "delta": 0.003134796238244514,
+      "ci95": [
+       -0.02821316614420063,
+       0.03761755485893417
+      ],
+      "b_only": 14,
+      "a_only": 13,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 149,
+      "b": 148,
+      "n": 319,
+      "delta": -0.003134796238244514,
+      "ci95": [
+       -0.03134796238244514,
+       0.025078369905956112
+      ],
+      "b_only": 11,
+      "a_only": 12,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 153,
+      "b": 168,
+      "n": 319,
+      "delta": 0.047021943573667714,
+      "ci95": [
+       0.012539184952978056,
+       0.08463949843260188
+      ],
+      "b_only": 25,
+      "a_only": 10,
+      "sign_p": 0.01667384780012071
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1082,
+      "n": 2145,
+      "delta": 0.0004662004662004662,
+      "ci95": [
+       -0.008810591323284106,
+       0.009394967544798493
+      ]
+     },
+     "2": {
+      "a": 1167,
+      "b": 1171,
+      "n": 2145,
+      "delta": 0.0018648018648018648,
+      "ci95": [
+       -0.006971237362331932,
+       0.01078837253262152
+      ]
+     },
+     "1": {
+      "a": 1254,
+      "b": 1288,
+      "n": 2145,
+      "delta": 0.015850815850815853,
+      "ci95": [
+       0.006558927006619623,
+       0.025883573231272702
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 23.470219435736677,
+     "b": 24.764890282131663,
+     "delta": 1.2946708463949843,
+     "ci95": [
+      1.0094043887147335,
+      1.6050940438871468
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 83477,
+      "switches": 7532,
+      "ping_pong_pairs": 367,
+      "dwell_violations": 3030,
+      "soft_overrides": 1834,
+      "dead_pov": 713,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 83477,
+      "switches": 7951,
+      "ping_pong_pairs": 391,
+      "dwell_violations": 3218,
+      "soft_overrides": 2009,
+      "dead_pov": 744,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 51
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 61,
+      "local_anchor": 146,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 3,
+      "plant": 2
+     },
+     "B": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 26421,
+      "early_round": 6451,
+      "approaching_contact": 14438,
+      "local_anchor": 14080,
+      "engagement_lock": 8035,
+      "global_clutch": 7272,
+      "plant": 4391,
+      "defuse": 523,
+      "none": 1866
+     },
+     "B": {
+      "initiative": 26430,
+      "early_round": 6430,
+      "approaching_contact": 14307,
+      "local_anchor": 14004,
+      "engagement_lock": 8261,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.05562931492299522,
+      "ping_pong_pairs": 0.0653950953678474,
+      "dwell_violations": 0.062046204620462043,
+      "dead_pov": 0.043478260869565216,
+      "soft_overrides": 0.09541984732824428
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "B-R": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 144,
+      "b": 144,
+      "n": 319,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 148,
+      "b": 148,
+      "n": 319,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 164,
+      "b": 168,
+      "n": 319,
+      "delta": 0.012539184952978056,
+      "ci95": [
+       0.003134796238244514,
+       0.025078369905956112
+      ],
+      "b_only": 4,
+      "a_only": 0,
+      "sign_p": 0.125
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1082,
+      "n": 2145,
+      "delta": 0.0004662004662004662,
+      "ci95": [
+       -0.0009487891287385279,
+       0.0019111780449189216
+      ]
+     },
+     "2": {
+      "a": 1169,
+      "b": 1171,
+      "n": 2145,
+      "delta": 0.0009324009324009324,
+      "ci95": [
+       -0.001375547381438301,
+       0.003291020216267043
+      ]
+     },
+     "1": {
+      "a": 1285,
+      "b": 1288,
+      "n": 2145,
+      "delta": 0.0013986013986013986,
+      "ci95": [
+       -0.0014299503171492434,
+       0.004268240881513188
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.648902821316614,
+     "b": 24.764890282131663,
+     "delta": 0.11598746081504702,
+     "ci95": [
+      0.06269592476489028,
+      0.1755485893416928
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 83477,
+      "switches": 7914,
+      "ping_pong_pairs": 390,
+      "dwell_violations": 3166,
+      "soft_overrides": 1963,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 83477,
+      "switches": 7951,
+      "ping_pong_pairs": 391,
+      "dwell_violations": 3218,
+      "soft_overrides": 2009,
+      "dead_pov": 744,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 51
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     },
+     "B": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 26431,
+      "early_round": 6428,
+      "approaching_contact": 14328,
+      "local_anchor": 14010,
+      "engagement_lock": 8235,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     },
+     "B": {
+      "initiative": 26430,
+      "early_round": 6430,
+      "approaching_contact": 14307,
+      "local_anchor": 14004,
+      "engagement_lock": 8261,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     }
+    }
+   },
+   "C-off": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 143,
+      "b": 147,
+      "n": 319,
+      "delta": 0.012539184952978056,
+      "ci95": [
+       -0.0219435736677116,
+       0.047021943573667714
+      ],
+      "b_only": 18,
+      "a_only": 14,
+      "sign_p": 0.5966148958541453
+     },
+     "2": {
+      "a": 149,
+      "b": 149,
+      "n": 319,
+      "delta": 0.0,
+      "ci95": [
+       -0.034482758620689655,
+       0.034482758620689655
+      ],
+      "b_only": 16,
+      "a_only": 16,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 153,
+      "b": 171,
+      "n": 319,
+      "delta": 0.05642633228840126,
+      "ci95": [
+       0.01567398119122257,
+       0.09725705329153561
+      ],
+      "b_only": 33,
+      "a_only": 15,
+      "sign_p": 0.013283281562245008
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1059,
+      "n": 2145,
+      "delta": -0.010256410256410256,
+      "ci95": [
+       -0.021488384952782835,
+       0.0013813431235383618
+      ]
+     },
+     "2": {
+      "a": 1167,
+      "b": 1168,
+      "n": 2145,
+      "delta": 0.0004662004662004662,
+      "ci95": [
+       -0.011954022988505748,
+       0.012359825950921093
+      ]
+     },
+     "1": {
+      "a": 1254,
+      "b": 1292,
+      "n": 2145,
+      "delta": 0.017715617715617717,
+      "ci95": [
+       0.004778815164377184,
+       0.031109890611184094
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 23.470219435736677,
+     "b": 25.304075235109718,
+     "delta": 1.8338557993730407,
+     "ci95": [
+      1.4920846394984326,
+      2.1849529780564265
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 83477,
+      "switches": 7532,
+      "ping_pong_pairs": 367,
+      "dwell_violations": 3030,
+      "soft_overrides": 1834,
+      "dead_pov": 713,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 83477,
+      "switches": 8125,
+      "ping_pong_pairs": 429,
+      "dwell_violations": 3366,
+      "soft_overrides": 2092,
+      "dead_pov": 744,
+      "dead_target": 44,
+      "default_keep": 1839,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 1181,
+      "margin_overrides": 68
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "engagement_lock": 61,
+      "local_anchor": 146,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 3,
+      "plant": 2
+     },
+     "C": {
+      "engagement_lock": 65,
+      "local_anchor": 135,
+      "approaching_contact": 97,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 26421,
+      "early_round": 6451,
+      "approaching_contact": 14438,
+      "local_anchor": 14080,
+      "engagement_lock": 8035,
+      "global_clutch": 7272,
+      "plant": 4391,
+      "defuse": 523,
+      "none": 1866
+     },
+     "C": {
+      "initiative": 26408,
+      "early_round": 6428,
+      "approaching_contact": 15419,
+      "local_anchor": 12725,
+      "engagement_lock": 8456,
+      "global_clutch": 7272,
+      "plant": 4381,
+      "defuse": 523,
+      "none": 1865
+     }
+    },
+    "limits": {
+     "rel": {
+      "switches": 0.07873074880509824,
+      "ping_pong_pairs": 0.16893732970027248,
+      "dwell_violations": 0.11089108910891089,
+      "dead_pov": 0.043478260869565216,
+      "soft_overrides": 0.1406761177753544
+     },
+     "checks": {
+      "switches_le_20pct": true,
+      "ping_pong_pairs_le_20pct": true,
+      "dwell_violations_le_20pct": true,
+      "dead_pov_le_20pct": true,
+      "dead_target_not_up": true,
+      "default_keep_not_up": true,
+      "clutch_not_down": true
+     },
+     "all_ok": true
+    }
+   },
+   "C-R": {
+    "rounds": 319,
+    "fb": {
+     "3": {
+      "a": 144,
+      "b": 147,
+      "n": 319,
+      "delta": 0.009404388714733543,
+      "ci95": [
+       -0.003134796238244514,
+       0.025078369905956112
+      ],
+      "b_only": 4,
+      "a_only": 1,
+      "sign_p": 0.375
+     },
+     "2": {
+      "a": 148,
+      "b": 149,
+      "n": 319,
+      "delta": 0.003134796238244514,
+      "ci95": [
+       -0.01567398119122257,
+       0.0219435736677116
+      ],
+      "b_only": 5,
+      "a_only": 4,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 164,
+      "b": 171,
+      "n": 319,
+      "delta": 0.0219435736677116,
+      "ci95": [
+       -0.003134796238244514,
+       0.050156739811912224
+      ],
+      "b_only": 13,
+      "a_only": 6,
+      "sign_p": 0.1670684814453125
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 1081,
+      "b": 1059,
+      "n": 2145,
+      "delta": -0.010256410256410256,
+      "ci95": [
+       -0.01793103448275862,
+       -0.0027842227378190253
+      ]
+     },
+     "2": {
+      "a": 1169,
+      "b": 1168,
+      "n": 2145,
+      "delta": -0.0004662004662004662,
+      "ci95": [
+       -0.009453596183274822,
+       0.008012163158545029
+      ]
+     },
+     "1": {
+      "a": 1285,
+      "b": 1292,
+      "n": 2145,
+      "delta": 0.0032634032634032634,
+      "ci95": [
+       -0.007016066942748132,
+       0.013384431568001214
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 24.648902821316614,
+     "b": 25.304075235109718,
+     "delta": 0.6551724137931034,
+     "ci95": [
+      0.4544670846394984,
+      0.855877742946708
+     ]
+    },
+    "totals": {
+     "R": {
+      "decisions": 83477,
+      "switches": 7914,
+      "ping_pong_pairs": 390,
+      "dwell_violations": 3166,
+      "soft_overrides": 1963,
+      "dead_pov": 739,
+      "dead_target": 44,
+      "default_keep": 1840,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 83477,
+      "switches": 8125,
+      "ping_pong_pairs": 429,
+      "dwell_violations": 3366,
+      "soft_overrides": 2092,
+      "dead_pov": 744,
+      "dead_target": 44,
+      "default_keep": 1839,
+      "clutch_keep": 3357,
+      "clutch_total": 3357,
+      "ladder_lifts": 1181,
+      "margin_overrides": 68
+     }
+    },
+    "fb3_units": {
+     "R": {
+      "engagement_lock": 63,
+      "local_anchor": 145,
+      "approaching_contact": 89,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     },
+     "C": {
+      "engagement_lock": 65,
+      "local_anchor": 135,
+      "approaching_contact": 97,
+      "early_round": 18,
+      "initiative": 2,
+      "plant": 2
+     }
+    },
+    "units": {
+     "R": {
+      "initiative": 26431,
+      "early_round": 6428,
+      "approaching_contact": 14328,
+      "local_anchor": 14010,
+      "engagement_lock": 8235,
+      "global_clutch": 7272,
+      "plant": 4384,
+      "defuse": 523,
+      "none": 1866
+     },
+     "C": {
+      "initiative": 26408,
+      "early_round": 6428,
+      "approaching_contact": 15419,
+      "local_anchor": 12725,
+      "engagement_lock": 8456,
+      "global_clutch": 7272,
+      "plant": 4381,
+      "defuse": 523,
+      "none": 1865
+     }
+    }
+   }
+  },
+  "dev_liquid_nrg_r1_r6": {
+   "R-off": {
+    "rounds": 6,
+    "fb": {
+     "3": {
+      "a": 1,
+      "b": 1,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 3,
+      "b": 3,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 3,
+      "b": 4,
+      "n": 6,
+      "delta": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 19,
+      "b": 20,
+      "n": 47,
+      "delta": 0.02127659574468085,
+      "ci95": [
+       -0.0425531914893617,
+       0.09090909090909091
+      ]
+     },
+     "2": {
+      "a": 23,
+      "b": 24,
+      "n": 47,
+      "delta": 0.02127659574468085,
+      "ci95": [
+       0.0,
+       0.06666666666666667
+      ]
+     },
+     "1": {
+      "a": 24,
+      "b": 28,
+      "n": 47,
+      "delta": 0.0851063829787234,
+      "ci95": [
+       0.02040816326530612,
+       0.17777777777777778
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 15.0,
+     "b": 16.0,
+     "delta": 1.0,
+     "ci95": [
+      0.3333333333333333,
+      1.8333333333333333
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "R": {
+      "decisions": 5445,
+      "switches": 479,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 192,
+      "soft_overrides": 110,
+      "dead_pov": 46,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "R": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "R": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 446,
+      "local_anchor": 792,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   },
+   "A-off": {
+    "rounds": 6,
+    "fb": {
+     "3": {
+      "a": 1,
+      "b": 1,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 3,
+      "b": 3,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 3,
+      "b": 4,
+      "n": 6,
+      "delta": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 19,
+      "b": 19,
+      "n": 47,
+      "delta": 0.0,
+      "ci95": [
+       -0.08,
+       0.09090909090909091
+      ]
+     },
+     "2": {
+      "a": 23,
+      "b": 23,
+      "n": 47,
+      "delta": 0.0,
+      "ci95": [
+       -0.0625,
+       0.06521739130434782
+      ]
+     },
+     "1": {
+      "a": 24,
+      "b": 29,
+      "n": 47,
+      "delta": 0.10638297872340426,
+      "ci95": [
+       0.0,
+       0.20835755813953477
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 15.0,
+     "b": 16.833333333333332,
+     "delta": 1.8333333333333333,
+     "ci95": [
+      0.5,
+      3.3333333333333335
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "A": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 207,
+      "soft_overrides": 121,
+      "dead_pov": 47,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 80,
+      "margin_overrides": 0
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "A": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "A": {
+      "initiative": 1649,
+      "early_round": 462,
+      "approaching_contact": 866,
+      "engagement_lock": 456,
+      "local_anchor": 703,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   },
+   "B-off": {
+    "rounds": 6,
+    "fb": {
+     "3": {
+      "a": 1,
+      "b": 1,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 3,
+      "b": 3,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 3,
+      "b": 4,
+      "n": 6,
+      "delta": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 19,
+      "b": 20,
+      "n": 47,
+      "delta": 0.02127659574468085,
+      "ci95": [
+       -0.0425531914893617,
+       0.09090909090909091
+      ]
+     },
+     "2": {
+      "a": 23,
+      "b": 24,
+      "n": 47,
+      "delta": 0.02127659574468085,
+      "ci95": [
+       0.0,
+       0.06666666666666667
+      ]
+     },
+     "1": {
+      "a": 24,
+      "b": 28,
+      "n": 47,
+      "delta": 0.0851063829787234,
+      "ci95": [
+       0.02040816326530612,
+       0.17777777777777778
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 15.0,
+     "b": 16.0,
+     "delta": 1.0,
+     "ci95": [
+      0.3333333333333333,
+      1.8333333333333333
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "B": {
+      "decisions": 5445,
+      "switches": 478,
+      "ping_pong_pairs": 20,
+      "dwell_violations": 195,
+      "soft_overrides": 112,
+      "dead_pov": 44,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 4
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "B": {
+      "local_anchor": 11,
+      "approaching_contact": 7,
+      "initiative": 1,
+      "engagement_lock": 3,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "B": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 787,
+      "engagement_lock": 452,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   },
+   "C-off": {
+    "rounds": 6,
+    "fb": {
+     "3": {
+      "a": 1,
+      "b": 1,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "2": {
+      "a": 3,
+      "b": 3,
+      "n": 6,
+      "delta": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "b_only": 0,
+      "a_only": 0,
+      "sign_p": 1.0
+     },
+     "1": {
+      "a": 3,
+      "b": 4,
+      "n": 6,
+      "delta": 0.16666666666666666,
+      "ci95": [
+       0.0,
+       0.5
+      ],
+      "b_only": 1,
+      "a_only": 0,
+      "sign_p": 1.0
+     }
+    },
+    "kills": {
+     "3": {
+      "a": 19,
+      "b": 19,
+      "n": 47,
+      "delta": 0.0,
+      "ci95": [
+       -0.08,
+       0.09090909090909091
+      ]
+     },
+     "2": {
+      "a": 23,
+      "b": 23,
+      "n": 47,
+      "delta": 0.0,
+      "ci95": [
+       -0.0625,
+       0.06521739130434782
+      ]
+     },
+     "1": {
+      "a": 24,
+      "b": 29,
+      "n": 47,
+      "delta": 0.10638297872340426,
+      "ci95": [
+       0.0,
+       0.20835755813953477
+      ]
+     }
+    },
+    "switches_per_round": {
+     "a": 15.0,
+     "b": 16.833333333333332,
+     "delta": 1.8333333333333333,
+     "ci95": [
+      0.5,
+      3.3333333333333335
+     ]
+    },
+    "totals": {
+     "off": {
+      "decisions": 5445,
+      "switches": 461,
+      "ping_pong_pairs": 22,
+      "dwell_violations": 185,
+      "soft_overrides": 114,
+      "dead_pov": 42,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 0,
+      "margin_overrides": 0
+     },
+     "C": {
+      "decisions": 5445,
+      "switches": 496,
+      "ping_pong_pairs": 24,
+      "dwell_violations": 211,
+      "soft_overrides": 125,
+      "dead_pov": 45,
+      "dead_target": 0,
+      "default_keep": 140,
+      "clutch_keep": 357,
+      "clutch_total": 357,
+      "ladder_lifts": 79,
+      "margin_overrides": 6
+     }
+    },
+    "fb3_units": {
+     "off": {
+      "local_anchor": 11,
+      "approaching_contact": 8,
+      "engagement_lock": 3,
+      "early_round": 1
+     },
+     "C": {
+      "local_anchor": 9,
+      "approaching_contact": 8,
+      "initiative": 1,
+      "engagement_lock": 4,
+      "early_round": 1
+     }
+    },
+    "units": {
+     "off": {
+      "initiative": 1646,
+      "early_round": 457,
+      "approaching_contact": 810,
+      "engagement_lock": 436,
+      "local_anchor": 787,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     },
+     "C": {
+      "initiative": 1648,
+      "early_round": 462,
+      "approaching_contact": 865,
+      "engagement_lock": 467,
+      "local_anchor": 694,
+      "global_clutch": 726,
+      "none": 140,
+      "plant": 400,
+      "defuse": 43
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1200 @@
+{
+ "anchor_notes": {
+  "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+   "anchors": 150,
+   "no_frame": 0,
+   "outside_live": 0,
+   "bad_roster": 0
+  },
+  "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+   "anchors": 157,
+   "no_frame": 0,
+   "outside_live": 0,
+   "bad_roster": 0
+  }
+ },
+ "first_blood_minus3s": {
+  "3": {
+   "rounds": 47,
+   "anchored": 47,
+   "no_anchor_sample": 0,
+   "censored": 0,
+   "pair_absent": 0,
+   "snapshots_fully_fallback_to_distance": 0,
+   "top1": {
+    "distance": 13,
+    "map_prior": 7
+   },
+   "top3": {
+    "distance": 23,
+    "map_prior": 13
+   },
+   "per_round": [
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 1,
+     "kill_tick": 3009,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 11
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 2,
+     "kill_tick": 9475,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 18
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 3,
+     "kill_tick": 14190,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 4,
+     "kill_tick": 20732,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 5,
+     "kill_tick": 30685,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 6,
+     "kill_tick": 35374,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 7,
+     "kill_tick": 42099,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 8,
+     "kill_tick": 48847,
+     "n_pairs": 25,
+     "distance_rank": 8,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 9,
+     "kill_tick": 63014,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 10,
+     "kill_tick": 70366,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 3
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 11,
+     "kill_tick": 74764,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 12,
+     "kill_tick": 78529,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 13,
+     "kill_tick": 95118,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 14,
+     "kill_tick": 100762,
+     "n_pairs": 25,
+     "distance_rank": 21,
+     "map_prior_rank": 13
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 15,
+     "kill_tick": 107843,
+     "n_pairs": 25,
+     "distance_rank": 13,
+     "map_prior_rank": 23
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 16,
+     "kill_tick": 110829,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 17,
+     "kill_tick": 115553,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 18,
+     "kill_tick": 122133,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 13
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 19,
+     "kill_tick": 133853,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 20,
+     "kill_tick": 142580,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 21,
+     "kill_tick": 152826,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 18
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 22,
+     "kill_tick": 157138,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 23,
+     "kill_tick": 162876,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 1,
+     "kill_tick": 2282,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 2,
+     "kill_tick": 11752,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 3,
+     "kill_tick": 17512,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 4,
+     "kill_tick": 21513,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 5,
+     "kill_tick": 34123,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 6,
+     "kill_tick": 44034,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 12
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 7,
+     "kill_tick": 50648,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 8,
+     "kill_tick": 60046,
+     "n_pairs": 25,
+     "distance_rank": 15,
+     "map_prior_rank": 24
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 9,
+     "kill_tick": 69542,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 15
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 10,
+     "kill_tick": 78148,
+     "n_pairs": 25,
+     "distance_rank": 12,
+     "map_prior_rank": 21
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 11,
+     "kill_tick": 85699,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 11
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 12,
+     "kill_tick": 92137,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 13,
+     "kill_tick": 107995,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 14,
+     "kill_tick": 113581,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 15,
+     "kill_tick": 119161,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 16,
+     "kill_tick": 127791,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 21
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 17,
+     "kill_tick": 137741,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 18,
+     "kill_tick": 141755,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 19,
+     "kill_tick": 153622,
+     "n_pairs": 25,
+     "distance_rank": 17,
+     "map_prior_rank": 22
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 20,
+     "kill_tick": 160953,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 15
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 21,
+     "kill_tick": 165626,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 22,
+     "kill_tick": 173975,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 23,
+     "kill_tick": 182297,
+     "n_pairs": 25,
+     "distance_rank": 7,
+     "map_prior_rank": 3
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 24,
+     "kill_tick": 192061,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 5
+    }
+   ]
+  },
+  "2": {
+   "rounds": 47,
+   "anchored": 47,
+   "no_anchor_sample": 0,
+   "censored": 0,
+   "pair_absent": 0,
+   "snapshots_fully_fallback_to_distance": 0,
+   "top1": {
+    "distance": 13,
+    "map_prior": 5
+   },
+   "top3": {
+    "distance": 23,
+    "map_prior": 11
+   },
+   "per_round": [
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 1,
+     "kill_tick": 3009,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 15
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 2,
+     "kill_tick": 9475,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 21
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 3,
+     "kill_tick": 14190,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 3
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 4,
+     "kill_tick": 20732,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 15
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 5,
+     "kill_tick": 30685,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 6,
+     "kill_tick": 35374,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 7,
+     "kill_tick": 42099,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 8,
+     "kill_tick": 48847,
+     "n_pairs": 25,
+     "distance_rank": 8,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 9,
+     "kill_tick": 63014,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 10,
+     "kill_tick": 70366,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 11,
+     "kill_tick": 74764,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 12,
+     "kill_tick": 78529,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 13,
+     "kill_tick": 95118,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 14,
+     "kill_tick": 100762,
+     "n_pairs": 25,
+     "distance_rank": 21,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 15,
+     "kill_tick": 107843,
+     "n_pairs": 25,
+     "distance_rank": 13,
+     "map_prior_rank": 23
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 16,
+     "kill_tick": 110829,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 17,
+     "kill_tick": 115553,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 18,
+     "kill_tick": 122133,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 19,
+     "kill_tick": 133853,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 20,
+     "kill_tick": 142580,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 21,
+     "kill_tick": 152826,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 20
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 22,
+     "kill_tick": 157138,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 23,
+     "kill_tick": 162876,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 1,
+     "kill_tick": 2282,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 2,
+     "kill_tick": 11752,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 3,
+     "kill_tick": 17512,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 4,
+     "kill_tick": 21513,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 5,
+     "kill_tick": 34123,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 6,
+     "kill_tick": 44034,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 17
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 7,
+     "kill_tick": 50648,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 11
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 8,
+     "kill_tick": 60046,
+     "n_pairs": 25,
+     "distance_rank": 15,
+     "map_prior_rank": 24
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 9,
+     "kill_tick": 69542,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 10,
+     "kill_tick": 78148,
+     "n_pairs": 25,
+     "distance_rank": 12,
+     "map_prior_rank": 24
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 11,
+     "kill_tick": 85699,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 12,
+     "kill_tick": 92137,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 17
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 13,
+     "kill_tick": 107995,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 12
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 14,
+     "kill_tick": 113581,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 15,
+     "kill_tick": 119161,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 5
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 16,
+     "kill_tick": 127791,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 23
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 17,
+     "kill_tick": 137741,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 11
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 18,
+     "kill_tick": 141755,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 19,
+     "kill_tick": 153622,
+     "n_pairs": 25,
+     "distance_rank": 17,
+     "map_prior_rank": 24
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 20,
+     "kill_tick": 160953,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 21,
+     "kill_tick": 165626,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 18
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 22,
+     "kill_tick": 173975,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 2
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 23,
+     "kill_tick": 182297,
+     "n_pairs": 25,
+     "distance_rank": 7,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 24,
+     "kill_tick": 192061,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 2
+    }
+   ]
+  },
+  "1": {
+   "rounds": 47,
+   "anchored": 47,
+   "no_anchor_sample": 0,
+   "censored": 0,
+   "pair_absent": 0,
+   "snapshots_fully_fallback_to_distance": 0,
+   "top1": {
+    "distance": 13,
+    "map_prior": 8
+   },
+   "top3": {
+    "distance": 23,
+    "map_prior": 8
+   },
+   "per_round": [
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 1,
+     "kill_tick": 3009,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 20
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 2,
+     "kill_tick": 9475,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 23
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 3,
+     "kill_tick": 14190,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 4,
+     "kill_tick": 20732,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 19
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 5,
+     "kill_tick": 30685,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 17
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 6,
+     "kill_tick": 35374,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 7,
+     "kill_tick": 42099,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 13
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 8,
+     "kill_tick": 48847,
+     "n_pairs": 25,
+     "distance_rank": 8,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 9,
+     "kill_tick": 63014,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 10,
+     "kill_tick": 70366,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 11,
+     "kill_tick": 74764,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 12,
+     "kill_tick": 78529,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 13,
+     "kill_tick": 95118,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 14,
+     "kill_tick": 100762,
+     "n_pairs": 25,
+     "distance_rank": 21,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 15,
+     "kill_tick": 107843,
+     "n_pairs": 25,
+     "distance_rank": 13,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 16,
+     "kill_tick": 110829,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 17,
+     "kill_tick": 115553,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 10
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 18,
+     "kill_tick": 122133,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 19,
+     "kill_tick": 133853,
+     "n_pairs": 25,
+     "distance_rank": 2,
+     "map_prior_rank": 8
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 20,
+     "kill_tick": 142580,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 11
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 21,
+     "kill_tick": 152826,
+     "n_pairs": 25,
+     "distance_rank": 9,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 22,
+     "kill_tick": 157138,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+     "round": 23,
+     "kill_tick": 162876,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 1,
+     "kill_tick": 2282,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 2,
+     "kill_tick": 11752,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 3,
+     "kill_tick": 17512,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 4,
+     "kill_tick": 21513,
+     "n_pairs": 25,
+     "distance_rank": 10,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 5,
+     "kill_tick": 34123,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 6,
+     "kill_tick": 44034,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 7,
+     "kill_tick": 50648,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 14
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 8,
+     "kill_tick": 60046,
+     "n_pairs": 25,
+     "distance_rank": 15,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 9,
+     "kill_tick": 69542,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 16
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 10,
+     "kill_tick": 78148,
+     "n_pairs": 25,
+     "distance_rank": 12,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 11,
+     "kill_tick": 85699,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 12,
+     "kill_tick": 92137,
+     "n_pairs": 25,
+     "distance_rank": 5,
+     "map_prior_rank": 19
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 13,
+     "kill_tick": 107995,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 12
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 14,
+     "kill_tick": 113581,
+     "n_pairs": 25,
+     "distance_rank": 1,
+     "map_prior_rank": 1
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 15,
+     "kill_tick": 119161,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 4
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 16,
+     "kill_tick": 127791,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 23
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 17,
+     "kill_tick": 137741,
+     "n_pairs": 25,
+     "distance_rank": 6,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 18,
+     "kill_tick": 141755,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 9
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 19,
+     "kill_tick": 153622,
+     "n_pairs": 25,
+     "distance_rank": 17,
+     "map_prior_rank": 24
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 20,
+     "kill_tick": 160953,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 21
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 21,
+     "kill_tick": 165626,
+     "n_pairs": 25,
+     "distance_rank": 4,
+     "map_prior_rank": 20
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 22,
+     "kill_tick": 173975,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 7
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 23,
+     "kill_tick": 182297,
+     "n_pairs": 25,
+     "distance_rank": 7,
+     "map_prior_rank": 6
+    },
+    {
+     "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+     "round": 24,
+     "kill_tick": 192061,
+     "n_pairs": 25,
+     "distance_rank": 3,
+     "map_prior_rank": 5
+    }
+   ]
+  }
+ }
+}

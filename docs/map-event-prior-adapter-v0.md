@@ -140,3 +140,20 @@ Liquid–NRG 若要抽发展样本：`split` 必须是 `development`，`source_k
 - 报告新增 `strata`：按真实击杀 pair 在锚点 T 时的"热度"分层。热度只看 tick ≤ T 的伤害：hot 指 5s 内有过，cold 指 10s 内都没有，warm 在两者之间；另有 pair_hot5，指这两人在 5s 内互相伤害过。
 - 报告新增 `pov_preroll_proxy`：在每回合首杀的 −3s 锚点上，看排序器的 Top-1 pair、Top-3 并集，以及按固定规则选出的单个 POV，是否包含最终的首杀击杀者或受害者。这只是**代理**，不是 Tree B / Rule 导播的指标。
 - `--eval-split validation+test` 可以把两个 split 合并评估，用的是同一个只在 train 上拟合的模型。
+
+## 本地 v4 / v5 补充与索引
+
+- **v4**：把 v3 variant (a) 的排序器接进导播，flag 是 `--contact-ranker pair_gbdt_v3a`，默认关。test 上 FB −3s 没有变化：Δ −0.009，CI [−0.063, +0.036]。见 [`contact-ranker-v0.md`](contact-ranker-v0.md)。
+- **v5**：`--contact-policy ladder|margin|ladder_margin`，默认 `off`。三个变体都没有超过 OFF。
+- 总结、复现步骤和下一步见 [`HANDOFF-real-mirage-v5.md`](HANDOFF-real-mirage-v5.md)。
+- 报告和预注册：[`real-mirage-corpus/`](real-mirage-corpus/README.md)。
+- 语料脚本：[`../tools/real-mirage-corpus/`](../tools/real-mirage-corpus/README.md)。
+
+| 轮次 | 报告 |
+| --- | --- |
+| v0 distance vs map_prior | [`report-real-mirage-v0.md`](real-mirage-corpus/reports/report-real-mirage-v0.md) |
+| v1 锚点 / 补区 / 组合打分器 | [`report-real-mirage-v1.md`](real-mirage-corpus/reports/report-real-mirage-v1.md) |
+| v2 motion/view，预注册 | [`report-real-mirage-v2.md`](real-mirage-corpus/reports/report-real-mirage-v2.md) |
+| v3 消融 / 分层 / POV 代理 | [`report-real-mirage-v3.md`](real-mirage-corpus/reports/report-real-mirage-v3.md) |
+| v4 导播内排序器 | [`report-real-mirage-v4.md`](real-mirage-corpus/reports/report-real-mirage-v4.md) |
+| v5 ladder / margin 策略 | [`report-real-mirage-v5.md`](real-mirage-corpus/reports/report-real-mirage-v5.md) |

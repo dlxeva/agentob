@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393237-g2-vs-spirit-m1-mirage",
+   "series_id": "hltv-series-2393237",
+   "demo_sha256": "c4c177360014ece917df19f7e3543d29ed510e575ec97e71bdfd6f3245f4c096",
+   "map": "de_mirage",
+   "played_at": "2026-04-15T19:55:37+00:00",
+   "split": "validation",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107157/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107157/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107157/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107157/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-5457b143/2393237/g2-vs-spirit-m1-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107157"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "metric": "fixed_snapshot_pair_recall",
+  "calibrated": false,
+  "results": [
+    {
+      "target": "kill",
+      "horizon_s": 3,
+      "snapshots": 7678,
+      "censored_snapshots": 252,
+      "pair_exposures": 123805,
+      "positive_pair_windows": 1625,
+      "recall_at_k": {
+        "distance": {
+          "1": 0.30523076923076925,
+          "3": 0.6436923076923077,
+          "5": 0.8141538461538461
+        },
+        "map_prior": {
+          "1": 0.1513846153846154,
+          "3": 0.34523076923076923,
+          "5": 0.49353846153846154
+        }
+      },
+      "brier_on_supported_pairs": 0.021247264984895174,
+      "supported_pairs": 123805,
+      "backoff_counts": {
+        "3": 83399,
+        "2": 32766,
+        "1": 7630,
+        "0": 10
+      },
+      "per_match_recall_at_3": {
+        "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+          "positive_pair_windows": 768,
+          "distance": 0.6484375,
+          "map_prior": 0.3385416666666667
+        },
+        "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+          "positive_pair_windows": 857,
+          "distance": 0.6394399066511085,
+          "map_prior": 0.35122520420070014
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "eval_split": "validation",
+  "min_matches": 1,
+  "train_matches": [
+    "hltv-2398294-m80-vs-dendele-m1-mirage"
+  ],
+  "evaluation_matches": [
+    "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+    "hltv-2398298-dendele-vs-wildcard-m1-mirage"
+  ],
+  "evidence_level": "offline_experiment_not_ob_quality",
+  "limitations": [
+    "No LOS, navigation, utility visibility or multi-event Jev integration.",
+    "Exposures and overlapping windows are correlated; no significance claim.",
+    "Recall is pair-set retrieval, not camera quality or the 47-kill pre-roll metric."
+  ],
+  "input_sha256": "5ae6edef70ed6408102675cabb9a6fe5ecac1f231d63561f8c9093bd6b3cbd32",
+  "implementation_sha256": "2741a1b3f9b871e9f07e616fc8801bf0f334638c8ce0353f6f73c11b3f9c6659"
+}

@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393035-parivision-vs-wildcard-m1-mirage",
+   "series_id": "hltv-series-2393035",
+   "demo_sha256": "c6d2d439b0f597927e3f412105cdad79157867e0a7e14ca7724a899ffd044357",
+   "map": "de_mirage",
+   "played_at": "2026-04-08T15:37:08+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106990/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv106990/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv106990/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106990/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-dee5f7a1/2393035/parivision-vs-wildcard-m1-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "106990"
+  }
+ ]
+}

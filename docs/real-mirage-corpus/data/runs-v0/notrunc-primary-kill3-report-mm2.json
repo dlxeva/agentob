@@ -1,0 +1,65 @@
+{
+  "metric": "fixed_snapshot_pair_recall",
+  "calibrated": false,
+  "results": [
+    {
+      "target": "kill",
+      "horizon_s": 3,
+      "snapshots": 7678,
+      "censored_snapshots": 252,
+      "pair_exposures": 123805,
+      "positive_pair_windows": 1625,
+      "recall_at_k": {
+        "distance": {
+          "1": 0.30523076923076925,
+          "3": 0.6436923076923077,
+          "5": 0.8141538461538461
+        },
+        "map_prior": {
+          "1": 0.1686153846153846,
+          "3": 0.36430769230769233,
+          "5": 0.5255384615384615
+        }
+      },
+      "brier_on_supported_pairs": 0.014098667323700164,
+      "supported_pairs": 123805,
+      "backoff_counts": {
+        "3": 68117,
+        "2": 41066,
+        "1": 14572,
+        "0": 50
+      },
+      "per_match_recall_at_3": {
+        "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+          "positive_pair_windows": 768,
+          "distance": 0.6484375,
+          "map_prior": 0.3502604166666667
+        },
+        "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+          "positive_pair_windows": 857,
+          "distance": 0.6394399066511085,
+          "map_prior": 0.37689614935822635
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "eval_split": "validation",
+  "min_matches": 2,
+  "train_matches": [
+    "hltv-2398292-m80-vs-bestia-m1-mirage",
+    "hltv-2398294-m80-vs-dendele-m1-mirage"
+  ],
+  "evaluation_matches": [
+    "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+    "hltv-2398298-dendele-vs-wildcard-m1-mirage"
+  ],
+  "evidence_level": "offline_experiment_not_ob_quality",
+  "limitations": [
+    "No LOS, navigation, utility visibility or multi-event Jev integration.",
+    "Exposures and overlapping windows are correlated; no significance claim.",
+    "Recall is pair-set retrieval, not camera quality or the 47-kill pre-roll metric."
+  ],
+  "input_sha256": "652f248ac563379392578535c782e34013cd9002f7885ecdb9d79b51630fe0d0",
+  "implementation_sha256": "2741a1b3f9b871e9f07e616fc8801bf0f334638c8ce0353f6f73c11b3f9c6659"
+}

@@ -16,7 +16,7 @@ python -m agentob.harness --ticks …/ticks.parquet --events …/events.parquet 
 
 ## Artifact
 
-Not committed (pickle, ~450 KB). Rebuild from the v2 pair table with `scripts/export_contact_ranker_v3a.py`.
+Not committed (pickle, 459,794 bytes, sha256 `da1b96bb…a158`). Rebuild from the v2 pair table with `scripts/export_contact_ranker_v3a.py` using **scikit-learn 1.9.1** (steps: `HANDOFF-real-mirage-v5.md` §4), or download the release asset linked from the handoff PR.
 `load_contact_ranker` refuses to unpickle unless the file's sha256 equals `models/contact_ranker_pair_gbdt_v3a.card.json`.
 A rebuild with a different scikit-learn may change bytes; then update the card deliberately.
 
@@ -33,7 +33,7 @@ Features are copies of the offline definitions (the live module may not import t
 `tests/test_contact_ranker.py` checks parity against the adapter + kernel + scorer matrix and the weapon buckets.
 Not plumbed into `r1_compare` (Rule vs Jev) in v0.
 
-Evidence: see the local report `report-real-mirage-v4.md` (offline director metric, not watch quality).
+Evidence: [`real-mirage-corpus/reports/report-real-mirage-v4.md`](real-mirage-corpus/reports/report-real-mirage-v4.md) (offline director metric, not watch quality).
 
 ## v5 research policies (opt-in, OFF by default): `--contact-policy`
 
@@ -51,4 +51,4 @@ val/test/dev inputs byte-identical to f94eb1e). The model score is mapped throug
 
 `--contact-ladder-tau` / `--contact-margin-tau` / `--contact-calibration` / `--contact-ranker-sha256` are research overrides
 (the last one pins a non-card artifact, e.g. a train out-of-fold model). Tests: `tests/test_contact_policy.py`.
-Evidence: local report `report-real-mirage-v5.md` (no variant beat OFF on the pre-registered primary; offline metric only).
+Evidence: [`real-mirage-corpus/reports/report-real-mirage-v5.md`](real-mirage-corpus/reports/report-real-mirage-v5.md) (no variant beat OFF on the pre-registered primary; offline metric only). Handoff: [`HANDOFF-real-mirage-v5.md`](HANDOFF-real-mirage-v5.md).

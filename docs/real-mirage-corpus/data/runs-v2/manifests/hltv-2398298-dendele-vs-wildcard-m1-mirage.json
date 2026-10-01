@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+   "series_id": "hltv-series-2398298",
+   "demo_sha256": "8e42a54f4a677e43dd71ccdffe1a74710d7c42c5b574f77e210a98b733b3c0f6",
+   "map": "de_mirage",
+   "played_at": "2026-09-26T23:00:00+00:00",
+   "split": "test",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/sept-dendele-vs-wildcard-m1-mirage/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/sept-dendele-vs-wildcard-m1-mirage/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/sept-dendele-vs-wildcard-m1-mirage/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/sept-dendele-vs-wildcard-m1-mirage/anchor_ticks.parquet"
+  }
+ ]
+}

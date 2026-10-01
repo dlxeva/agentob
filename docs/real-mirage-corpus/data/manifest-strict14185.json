@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "note": "Sensitivity: only intact patch-14185 demos; 1 train + 2 validation",
+  "entries": [
+    {
+      "match_id": "hltv-2398294-m80-vs-dendele-m1-mirage",
+      "series_id": "hltv-series-2398294",
+      "demo_sha256": "81835ca9758faaeba3df8df05c9abbe652d00406b6c0564fe57a929958bc3d7e",
+      "map": "de_mirage",
+      "played_at": "2026-09-26T01:30:00+00:00",
+      "split": "train",
+      "source_kind": "real",
+      "tick_rate": 64,
+      "ticks_path": "/workspace/agentob-corpus/derived/m80-vs-dendele-m1-mirage/ticks.parquet",
+      "events_path": "/workspace/agentob-corpus/derived/m80-vs-dendele-m1-mirage/events.parquet",
+      "parse_meta_path": "/workspace/agentob-corpus/derived/m80-vs-dendele-m1-mirage/parse_meta.json"
+    },
+    {
+      "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+      "series_id": "hltv-series-2398291",
+      "demo_sha256": "bb7c2939ea9047c7f4ad1d2ac812ae2eeb59e50f34c3993b5c73280575f35a78",
+      "map": "de_mirage",
+      "played_at": "2026-09-26T17:00:00+00:00",
+      "split": "validation",
+      "source_kind": "real",
+      "tick_rate": 64,
+      "ticks_path": "/workspace/agentob-corpus/derived/wildcard-vs-nrg-m1-mirage/ticks.parquet",
+      "events_path": "/workspace/agentob-corpus/derived/wildcard-vs-nrg-m1-mirage/events.parquet",
+      "parse_meta_path": "/workspace/agentob-corpus/derived/wildcard-vs-nrg-m1-mirage/parse_meta.json"
+    },
+    {
+      "match_id": "hltv-2398298-dendele-vs-wildcard-m1-mirage",
+      "series_id": "hltv-series-2398298",
+      "demo_sha256": "8e42a54f4a677e43dd71ccdffe1a74710d7c42c5b574f77e210a98b733b3c0f6",
+      "map": "de_mirage",
+      "played_at": "2026-09-26T23:00:00+00:00",
+      "split": "validation",
+      "source_kind": "real",
+      "tick_rate": 64,
+      "ticks_path": "/workspace/agentob-corpus/derived/dendele-vs-wildcard-m1-mirage/ticks.parquet",
+      "events_path": "/workspace/agentob-corpus/derived/dendele-vs-wildcard-m1-mirage/events.parquet",
+      "parse_meta_path": "/workspace/agentob-corpus/derived/dendele-vs-wildcard-m1-mirage/parse_meta.json"
+    },
+    {
+      "match_id": "hltv-2398289-liquid-vs-nrg-m2-mirage",
+      "series_id": "hltv-series-2398289",
+      "demo_sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+      "map": "de_mirage",
+      "played_at": "2026-09-26T00:00:00+00:00",
+      "split": "development",
+      "source_kind": "real",
+      "tick_rate": 64,
+      "ticks_path": "/workspace/agentob-corpus/derived/liquid-vs-nrg-m2-mirage/ticks.parquet",
+      "events_path": "/workspace/agentob-corpus/derived/liquid-vs-nrg-m2-mirage/events.parquet",
+      "parse_meta_path": "/workspace/agentob-corpus/derived/liquid-vs-nrg-m2-mirage/parse_meta.json"
+    }
+  ]
+}

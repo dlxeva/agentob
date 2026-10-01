@@ -1,0 +1,64 @@
+@CORPUS@/v5/eval/off/liquid-vs-nrg-m2-mirage-s8 @CORPUS@/derived-v4/liquid-vs-nrg-m2-mirage-s8
+@CORPUS@/v5/eval/A/liquid-vs-nrg-m2-mirage-s8 @CORPUS@/derived-v4/liquid-vs-nrg-m2-mirage-s8 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/liquid-vs-nrg-m2-mirage-s8 @CORPUS@/derived-v4/liquid-vs-nrg-m2-mirage-s8 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/liquid-vs-nrg-m2-mirage-s8 @CORPUS@/derived-v4/liquid-vs-nrg-m2-mirage-s8 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/sept-m80-vs-bestia-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-bestia-m1-mirage
+@CORPUS@/v5/eval/A/sept-m80-vs-bestia-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-bestia-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/sept-m80-vs-bestia-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-bestia-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/sept-m80-vs-bestia-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-bestia-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/sept-bestia-vs-voca-m2-mirage @CORPUS@/derived-v2/sept-bestia-vs-voca-m2-mirage
+@CORPUS@/v5/eval/A/sept-bestia-vs-voca-m2-mirage @CORPUS@/derived-v2/sept-bestia-vs-voca-m2-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/sept-bestia-vs-voca-m2-mirage @CORPUS@/derived-v2/sept-bestia-vs-voca-m2-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/sept-bestia-vs-voca-m2-mirage @CORPUS@/derived-v2/sept-bestia-vs-voca-m2-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/sept-m80-vs-dendele-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-dendele-m1-mirage
+@CORPUS@/v5/eval/A/sept-m80-vs-dendele-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-dendele-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/sept-m80-vs-dendele-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-dendele-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/sept-m80-vs-dendele-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-dendele-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/sept-wildcard-vs-nrg-m1-mirage @CORPUS@/derived-v2/sept-wildcard-vs-nrg-m1-mirage
+@CORPUS@/v5/eval/A/sept-wildcard-vs-nrg-m1-mirage @CORPUS@/derived-v2/sept-wildcard-vs-nrg-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/sept-wildcard-vs-nrg-m1-mirage @CORPUS@/derived-v2/sept-wildcard-vs-nrg-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/sept-wildcard-vs-nrg-m1-mirage @CORPUS@/derived-v2/sept-wildcard-vs-nrg-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/sept-dendele-vs-wildcard-m1-mirage @CORPUS@/derived-v2/sept-dendele-vs-wildcard-m1-mirage
+@CORPUS@/v5/eval/A/sept-dendele-vs-wildcard-m1-mirage @CORPUS@/derived-v2/sept-dendele-vs-wildcard-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/sept-dendele-vs-wildcard-m1-mirage @CORPUS@/derived-v2/sept-dendele-vs-wildcard-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/sept-dendele-vs-wildcard-m1-mirage @CORPUS@/derived-v2/sept-dendele-vs-wildcard-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107140 @CORPUS@/derived-v2/hltv107140
+@CORPUS@/v5/eval/A/hltv107140 @CORPUS@/derived-v2/hltv107140 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107140 @CORPUS@/derived-v2/hltv107140 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107140 @CORPUS@/derived-v2/hltv107140 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107149 @CORPUS@/derived-v2/hltv107149
+@CORPUS@/v5/eval/A/hltv107149 @CORPUS@/derived-v2/hltv107149 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107149 @CORPUS@/derived-v2/hltv107149 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107149 @CORPUS@/derived-v2/hltv107149 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107153 @CORPUS@/derived-v2/hltv107153
+@CORPUS@/v5/eval/A/hltv107153 @CORPUS@/derived-v2/hltv107153 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107153 @CORPUS@/derived-v2/hltv107153 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107153 @CORPUS@/derived-v2/hltv107153 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107157 @CORPUS@/derived-v2/hltv107157
+@CORPUS@/v5/eval/A/hltv107157 @CORPUS@/derived-v2/hltv107157 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107157 @CORPUS@/derived-v2/hltv107157 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107157 @CORPUS@/derived-v2/hltv107157 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107158 @CORPUS@/derived-v2/hltv107158
+@CORPUS@/v5/eval/A/hltv107158 @CORPUS@/derived-v2/hltv107158 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107158 @CORPUS@/derived-v2/hltv107158 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107158 @CORPUS@/derived-v2/hltv107158 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107160 @CORPUS@/derived-v2/hltv107160
+@CORPUS@/v5/eval/A/hltv107160 @CORPUS@/derived-v2/hltv107160 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107160 @CORPUS@/derived-v2/hltv107160 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107160 @CORPUS@/derived-v2/hltv107160 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107159 @CORPUS@/derived-v2/hltv107159
+@CORPUS@/v5/eval/A/hltv107159 @CORPUS@/derived-v2/hltv107159 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107159 @CORPUS@/derived-v2/hltv107159 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107159 @CORPUS@/derived-v2/hltv107159 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107175 @CORPUS@/derived-v2/hltv107175
+@CORPUS@/v5/eval/A/hltv107175 @CORPUS@/derived-v2/hltv107175 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107175 @CORPUS@/derived-v2/hltv107175 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107175 @CORPUS@/derived-v2/hltv107175 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107195 @CORPUS@/derived-v2/hltv107195
+@CORPUS@/v5/eval/A/hltv107195 @CORPUS@/derived-v2/hltv107195 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107195 @CORPUS@/derived-v2/hltv107195 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107195 @CORPUS@/derived-v2/hltv107195 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin
+@CORPUS@/v5/eval/off/hltv107215 @CORPUS@/derived-v2/hltv107215
+@CORPUS@/v5/eval/A/hltv107215 @CORPUS@/derived-v2/hltv107215 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder
+@CORPUS@/v5/eval/B/hltv107215 @CORPUS@/derived-v2/hltv107215 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy margin
+@CORPUS@/v5/eval/C/hltv107215 @CORPUS@/derived-v2/hltv107215 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl --contact-policy ladder_margin

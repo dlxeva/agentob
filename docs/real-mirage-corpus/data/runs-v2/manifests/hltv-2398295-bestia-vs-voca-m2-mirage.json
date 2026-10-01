@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2398295-bestia-vs-voca-m2-mirage",
+   "series_id": "hltv-series-2398295",
+   "demo_sha256": "04f5d1075dc99987f38ae23e2834770e8bc65b35641a7fc034f79756c5d88de0",
+   "map": "de_mirage",
+   "played_at": "2026-09-26T01:15:00+00:00",
+   "split": "test",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/sept-bestia-vs-voca-m2-mirage/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/sept-bestia-vs-voca-m2-mirage/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/sept-bestia-vs-voca-m2-mirage/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/sept-bestia-vs-voca-m2-mirage/anchor_ticks.parquet"
+  }
+ ]
+}
