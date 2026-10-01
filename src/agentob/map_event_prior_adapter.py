@@ -377,12 +377,18 @@ def _in_post_round_gap(tick: int, windows: list[dict[str, int]]) -> bool:
 
 
 def normalize_duels(events: list[dict[str, Any]], windows: list[dict[str, int]],
-                    dropped: dict[str, int] | None = None) -> tuple[list[dict[str, Any]], bool]:
+                    dropped: dict[str, int] | None = None,
+                    drop_pre_live: bool = False) -> tuple[list[dict[str, Any]], bool]:
     """Pair-label events. World/suicide rows are dropped. Broken attribution fails closed.
 
     Duels in the post-round gap are dropped and counted in ``dropped``
     (key ``post_round``); they cannot fall inside any uncensored window.
+    Duels before the first live window (warmup) fail closed by default; with
+    ``drop_pre_live`` they are dropped and counted (key ``pre_live``) instead.
+    Every label window starts at or after round 1's live start, so they can
+    never be a label either way.
     """
+    first_live = min((window["live_start"] for window in windows), default=None)
     ok = True
     output: list[dict[str, Any]] = []
     for row in events:
@@ -409,6 +415,10 @@ def normalize_duels(events: list[dict[str, Any]], windows: list[dict[str, int]],
         if rnd is None and _in_post_round_gap(tick, windows):
             if dropped is not None:
                 dropped["post_round"] = dropped.get("post_round", 0) + 1
+            continue
+        if drop_pre_live and first_live is not None and tick < first_live and (rnd is None or rnd < 1):
+            if dropped is not None:
+                dropped["pre_live"] = dropped.get("pre_live", 0) + 1
             continue
         if rnd is None or rnd < 1:
             ok = False
@@ -437,12 +447,71 @@ def _zone_fn(zone_fill: dict[str, Any] | None):
     return lambda x, y, z: label_zone_v1(x, y, z, zone_fill)
 
 
+MOTION_LOOKBACK_TICKS = 32
+DAMAGE_CAP_S = 30.0
+
+
+def _motion_index(ticks: list[dict[str, Any]], duels: list[dict[str, Any]]) -> dict[str, Any]:
+    """Causal lookup tables: alive positions per frame tick, player_hurt per round."""
+    positions: dict[int, dict[str, tuple[float, float, float]]] = {}
+    for row in ticks:
+        if row.get("is_alive") is False or row.get("alive") is False:
+            continue
+        x, y, z = _coords(row)
+        if None in (x, y, z):
+            continue
+        positions.setdefault(_as_int(row["tick"], "tick"), {})[_row_pid(row)] = (x, y, z)  # type: ignore[assignment]
+    hurts: dict[int, list[tuple[int, str, str]]] = {}
+    for duel in duels:
+        if duel["type"] == "player_hurt" and (duel.get("damage") or 0) > 0:
+            hurts.setdefault(duel["round"], []).append((duel["tick"], duel["attacker_id"], duel["victim_id"]))
+    for rows in hurts.values():
+        rows.sort()
+    return {"positions": positions, "hurts": hurts}
+
+
+def _motion_fields(motion: dict[str, Any], row: dict[str, Any] | None, sid: str, frame_tick: int | None,
+                   tick: int, rnd: int, tick_rate: int) -> dict[str, Any]:
+    """Velocity over [frame - 32, frame], view angles at frame, last damage <= tick."""
+    out: dict[str, Any] = {"vx": None, "vy": None, "vz": None, "yaw": None, "pitch": None,
+                           "since_damage_s": None, "damage_peers": {}}
+    if row is not None:
+        for key in ("yaw", "pitch"):
+            value = _number(row.get(key))
+            out[key] = None if value is None or not math.isfinite(value) else float(value)
+        x, y, z = _coords(row)
+        if frame_tick is not None and None not in (x, y, z):
+            prev = motion["positions"].get(frame_tick - MOTION_LOOKBACK_TICKS, {}).get(_row_pid(row))
+            if prev is not None:
+                dt = MOTION_LOOKBACK_TICKS / tick_rate
+                out["vx"], out["vy"], out["vz"] = ((x - prev[0]) / dt, (y - prev[1]) / dt, (z - prev[2]) / dt)
+    for event_tick, attacker, victim in motion["hurts"].get(rnd, []):
+        if event_tick > tick:
+            break
+        if sid not in (attacker, victim):
+            continue
+        since = min((tick - event_tick) / tick_rate, DAMAGE_CAP_S)
+        out["since_damage_s"] = since
+        out["damage_peers"][victim if attacker == sid else attacker] = since
+    return out
+
+
 def _snapshot_at(builder: StateBuilder, tick: int, window: dict[str, int], tick_rate: int,
-                 match_id: str, zone_of: Any, zone_counts: dict[str, int] | None) -> dict[str, Any] | None:
-    """Causal snapshot at ``tick`` (StateBuilder.at). None when a side has 0 or >5 alive."""
+                 match_id: str, zone_of: Any, zone_counts: dict[str, int] | None,
+                 motion: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """Causal snapshot at ``tick`` (StateBuilder.at). None when a side has 0 or >5 alive.
+
+    With ``motion`` (from ``_motion_index``) each player also carries vx/vy/vz,
+    yaw/pitch and last-damage fields, all from data at or before ``tick``.
+    """
     state = builder.at(tick)
     current, _prev = builder._current_and_prev(tick)
-    by_pid = {_row_pid(row): row for row in current.to_dicts()}
+    current_rows = current.to_dicts()
+    by_pid = {_row_pid(row): row for row in current_rows}
+    frame_ticks = {_as_int(row["tick"], "tick") for row in current_rows if row.get("tick") is not None}
+    frame_tick = next(iter(frame_ticks)) if len(frame_ticks) == 1 else None
+    if frame_tick is not None and frame_tick > tick:
+        raise ValueError(f"{match_id}: frame after snapshot tick")
     players = []
     ids: set[str] = set()
     alive = {"T": 0, "CT": 0}
@@ -458,24 +527,30 @@ def _snapshot_at(builder: StateBuilder, tick: int, window: dict[str, int], tick_
         if player.alive:
             alive[player.team] += 1
             counted.append(zone or "unknown")
-        players.append({
+        entry = {
             "id": sid, "team": player.team, "alive": player.alive,
             "x": x, "y": y, "z": z, "zone_id": zone,
             "weapon_class": weapon_class(player.weapon),
-        })
+        }
+        if motion is not None:
+            entry.update(_motion_fields(motion, row, sid, frame_tick, tick, window["round"], tick_rate))
+        players.append(entry)
     if not all(1 <= alive[side] <= 5 for side in ("T", "CT")):
         return None
     if zone_counts is not None:
         for zone in counted:
             zone_counts[zone] = zone_counts.get(zone, 0) + 1
-    return {
+    snapshot = {
         "round": window["round"], "tick": tick, "as_of_tick": tick,
         "round_elapsed_s": (tick - window["live_start"]) / tick_rate, "phase": state.phase or "live",
         "players": players,
     }
+    if motion is not None:
+        snapshot["motion"] = True
+    return snapshot
 
 
-def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None) -> dict[str, Any]:
+def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None, drop_pre_live: bool = False) -> dict[str, Any]:
     context = dict(match["context"])
     if zone_fill is not None:
         context["zone_schema"] = zone_fill["zone_schema"]
@@ -490,7 +565,7 @@ def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None) -> dict[st
     if len({window["round"] for window in windows}) != len(windows):
         raise ValueError(f"{context['match_id']}: round numbers collided; add a round column")
     dropped: dict[str, int] = {}
-    duels, attribution_ok = normalize_duels(events, windows, dropped)
+    duels, attribution_ok = normalize_duels(events, windows, dropped, drop_pre_live)
     return {"context": context, "tick_rate": tick_rate, "builder": builder, "windows": windows,
             "duels": duels, "complete": receipt_ok and attribution_ok, "dropped": dropped,
             "observed_until": _observed_until(ticks, events)}
@@ -513,7 +588,8 @@ def _check_identity(matches: list[dict[str, Any]]) -> None:
 
 def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
                   targets: Iterable[str] = ("kill",), horizons: Iterable[int] = (3,),
-                  zone_fill: dict[str, Any] | None = None,
+                  zone_fill: dict[str, Any] | None = None, motion_features: bool = False,
+                  drop_pre_live_duels: bool = False,
                   ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Return schema v1 samples, normalized duel events, and a count summary."""
     target_list, horizon_list = _check_targets(targets, horizons)
@@ -523,16 +599,17 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
     summaries: list[dict[str, Any]] = []
     _check_identity(matches)
     for match in matches:
-        prep = _prepare(match, zone_fill)
+        prep = _prepare(match, zone_fill, drop_pre_live_duels)
         context, tick_rate, builder = prep["context"], prep["tick_rate"], prep["builder"]
         match_id = context["match_id"]
+        motion = _motion_index(match["ticks"], prep["duels"]) if motion_features else None
         step = cadence_step(cadence_s, tick_rate)
         skipped = emitted = censored = 0
         zone_counts: dict[str, int] = {}
         for window in prep["windows"]:
             tick = window["live_start"]
             while tick <= window["round_end"]:
-                snapshot = _snapshot_at(builder, tick, window, tick_rate, match_id, zone_of, zone_counts)
+                snapshot = _snapshot_at(builder, tick, window, tick_rate, match_id, zone_of, zone_counts, motion)
                 if snapshot is None:
                     skipped += 1
                     tick += step
@@ -556,6 +633,7 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
             "events_complete": prep["complete"], "step_ticks": step, "samples": emitted,
             "censored_samples": censored, "skipped_snapshots": skipped,
             "post_round_duels_dropped": prep["dropped"].get("post_round", 0),
+            **({"pre_live_duels_dropped": prep["dropped"].get("pre_live", 0)} if drop_pre_live_duels else {}),
             "zone_counts": zone_counts,
         })
     if not samples:
@@ -568,6 +646,7 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
         "map_revision": MAP_REVISION,
         "zone_schema": zone_fill["zone_schema"] if zone_fill else ZONE_SCHEMA,
         "cadence_s": cadence_s,
+        "motion_features": motion_features,
         "samples": len(samples),
         "censored_samples": sum(row["censored_samples"] for row in summaries),
         "matches": summaries,
@@ -588,6 +667,7 @@ def _check_targets(targets: Iterable[str], horizons: Iterable[int]) -> tuple[tup
 
 def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str] = ("kill",),
                          horizons: Iterable[int] = (3,), zone_fill: dict[str, Any] | None = None,
+                         motion_features: bool = False, drop_pre_live_duels: bool = False,
                          ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Exact event-anchor query snapshots: one per distinct ``event_tick - H * tick_rate``.
 
@@ -611,10 +691,11 @@ def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str
             grid = {_as_int(row["tick"], "tick") for row in match["ticks"]}
             extra = [row for row in anchor_rows if _as_int(row["tick"], "tick") not in grid]
             merged["ticks"] = sorted([*match["ticks"], *extra], key=lambda row: (row["tick"], _row_pid(row)))
-        prep = _prepare(merged, zone_fill)
+        prep = _prepare(merged, zone_fill, drop_pre_live_duels)
         context, tick_rate, builder = prep["context"], prep["tick_rate"], prep["builder"]
         match_id = context["match_id"]
         frame_ticks = {_as_int(row["tick"], "tick") for row in merged["ticks"]}
+        motion = _motion_index(merged["ticks"], prep["duels"]) if motion_features else None
         by_round = {window["round"]: window for window in prep["windows"]}
         counts = {"events": 0, "anchors": 0, "emitted": 0, "no_exact_frame": 0,
                   "outside_live_window": 0, "bad_roster": 0, "censored": 0}
@@ -638,7 +719,7 @@ def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str
                     if anchor not in frame_ticks:
                         counts["no_exact_frame"] += 1
                         continue
-                    snapshot = _snapshot_at(builder, anchor, window, tick_rate, match_id, zone_of, None)
+                    snapshot = _snapshot_at(builder, anchor, window, tick_rate, match_id, zone_of, None, motion)
                     if snapshot is None:
                         counts["bad_roster"] += 1
                         continue
@@ -664,7 +745,7 @@ def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str
 
 
 def fit_fill_from_matches(matches: list[dict[str, Any]], *, k: int = 16, z_scale: float = 2.0,
-                          seed: int = 0) -> dict[str, Any]:
+                          seed: int = 0, tag: str | None = None) -> dict[str, Any]:
     """Fit the v1 zone fill on TRAIN matches only (alive rows with x/y/z)."""
     points: list[tuple[float, float, float]] = []
     ids: list[str] = []
@@ -680,7 +761,7 @@ def fit_fill_from_matches(matches: list[dict[str, Any]], *, k: int = 16, z_scale
                 points.append((x, y, z))
     if not ids:
         raise ValueError("no train matches to fit a zone fill")
-    return fit_zone_fill(points, k=k, z_scale=z_scale, seed=seed, train_match_ids=ids)
+    return fit_zone_fill(points, k=k, z_scale=z_scale, seed=seed, train_match_ids=ids, tag=tag)
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -721,6 +802,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fit-zone-fill", action="store_true",
                         help="Fit the v1 train-only zone fill from --manifest train entries, write --out, exit")
     parser.add_argument("--fill-k", type=int, default=16)
+    parser.add_argument("--fill-tag", help="Suffix for the fitted zone_schema (e.g. the train corpus id)")
     parser.add_argument("--events-out", type=Path, help="Normalized duel JSONL for event-anchored Recall")
     parser.add_argument("--cadence-s", type=float, default=0.5)
     parser.add_argument("--targets", default="kill")
@@ -729,6 +811,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="Also write exact event-anchor query snapshots (sample_kind=event_anchor)")
     parser.add_argument("--zone-fill", type=Path,
                         help="Train-fitted zone fill JSON (mirage_zones fit-fill); stamps its zone_schema")
+    parser.add_argument("--motion-features", action="store_true",
+                        help="Add causal motion/view pair features (velocity over 32 ticks, yaw/pitch offsets, "
+                             "LOS proxy, time since damage); anchors need parse_demo --anchor-lookback-ticks 32")
+    parser.add_argument("--drop-pre-live-duels", action="store_true",
+                        help="Drop and count warmup duels before round 1's live start instead of failing closed")
     args = parser.parse_args(argv)
     try:
         if args.derived is not None and args.context is None:
@@ -740,7 +827,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.fit_zone_fill:
             if args.out.exists():
                 raise ValueError("choose a new output path; inputs and old runs are never overwritten")
-            fill = fit_fill_from_matches(matches, k=args.fill_k)
+            fill = fit_fill_from_matches(matches, k=args.fill_k, tag=args.fill_tag)
             args.out.write_text(json.dumps(fill, indent=2), encoding="utf-8")
             print(json.dumps({key: fill[key] for key in ("zone_schema", "max_assign_units", "fit")}))
             return 0
@@ -748,7 +835,8 @@ def main(argv: list[str] | None = None) -> int:
         samples, events, summary = build_samples(
             matches, cadence_s=args.cadence_s,
             targets=_parse_targets(args.targets), horizons=_parse_horizons(args.horizons),
-            zone_fill=zone_fill,
+            zone_fill=zone_fill, motion_features=args.motion_features,
+            drop_pre_live_duels=args.drop_pre_live_duels,
         )
         anchors = None
         if args.anchor_out is not None:
@@ -756,7 +844,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("choose a new output path; inputs and old runs are never overwritten")
             anchors, anchor_summary = build_anchor_samples(
                 matches, targets=_parse_targets(args.targets), horizons=_parse_horizons(args.horizons),
-                zone_fill=zone_fill,
+                zone_fill=zone_fill, motion_features=args.motion_features,
+                drop_pre_live_duels=args.drop_pre_live_duels,
             )
             summary["anchor"] = anchor_summary
         _write_jsonl(args.out, samples)

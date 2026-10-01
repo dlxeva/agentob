@@ -27,7 +27,16 @@ HORIZONS = {1, 2, 3, 5}
 FEATURES = {"t_zone", "ct_zone", "t_weapon", "ct_weapon", "time_bucket", "phase", "distance_units"}
 # Optional current-state geometry. Older samples without it stay valid.
 # ``dz_units`` = |z_T - z_CT| at the snapshot (null when either z is missing).
-OPTIONAL_FEATURES = {"dz_units"}
+# Optional causal motion/view features (adapter ``--motion-features``); each is
+# computed only from state at or before the snapshot tick (see MOTION_FEATURES).
+MOTION_FEATURES = {"closing_speed", "t_speed", "ct_speed", "t_yaw_off", "ct_yaw_off", "t_pitch_off",
+                   "ct_pitch_off", "mutual_facing_30", "los_proxy", "since_pair_damage_s",
+                   "since_t_damage_s", "since_ct_damage_s"}
+MOTION_SIGNED = {"closing_speed"}
+MOTION_BINARY = {"mutual_facing_30", "los_proxy"}
+LOS_PROXY_MAX_UNITS = 1500.0
+FACING_DEG = 30.0
+OPTIONAL_FEATURES = {"dz_units"} | MOTION_FEATURES
 # Fixed-cadence samples carry no ``sample_kind``. Exact event-anchor snapshots
 # (one per labelled duel at event_tick - H * tick_rate) carry this value and
 # are only an evaluation query set: never fitted, never mixed into fixed Recall.
@@ -66,6 +75,71 @@ def _position(player: dict[str, Any]) -> tuple[float, ...] | None:
     return tuple(float(value) for value in values)
 
 
+def _finite(value: Any) -> float | None:
+    if value is None or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return float(value)
+
+
+def _velocity(player: dict[str, Any]) -> tuple[float, float, float] | None:
+    values = [_finite(player.get(axis)) for axis in ("vx", "vy", "vz")]
+    if any(value is None for value in values):
+        return None
+    return (values[0], values[1], values[2])  # type: ignore[return-value]
+
+
+def _view_offsets(viewer: dict[str, Any], a: tuple[float, ...] | None,
+                  b: tuple[float, ...] | None) -> tuple[float | None, float | None]:
+    """Yaw offset (0..180 deg, 0 = facing the other) and |pitch offset| from viewer at a to b.
+
+    Source convention: yaw is the heading in degrees (atan2(dy, dx)); positive
+    pitch looks down. Foot positions are used for both players (no eye height).
+    """
+    yaw, pitch = _finite(viewer.get("yaw")), _finite(viewer.get("pitch"))
+    if a is None or b is None or (a[0] == b[0] and a[1] == b[1]):
+        return None, None
+    bearing = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+    yaw_off = None if yaw is None else abs(((yaw - bearing + 180.0) % 360.0) - 180.0)
+    need = -math.degrees(math.atan2(b[2] - a[2], math.hypot(b[0] - a[0], b[1] - a[1])))
+    pitch_off = None if pitch is None else abs(pitch - need)
+    return yaw_off, pitch_off
+
+
+def motion_features(t: dict[str, Any], ct: dict[str, Any], a: tuple[float, ...] | None,
+                    b: tuple[float, ...] | None) -> dict[str, Any]:
+    """Causal motion/view pair features from snapshot player fields only.
+
+    Player fields (all optional, set by the adapter from frames <= T):
+    vx/vy/vz (u/s over the lookback window), yaw/pitch (deg), since_damage_s and
+    damage_peers {peer_id: seconds} (last player_hurt involving the player in
+    this round, capped by the adapter). Nothing here reads future events.
+    """
+    va, vb = _velocity(t), _velocity(ct)
+    closing = None
+    if a is not None and b is not None and va is not None and vb is not None:
+        r = [b[i] - a[i] for i in range(3)]
+        norm = math.sqrt(sum(x * x for x in r))
+        if norm > 0:
+            closing = -sum(r[i] * (vb[i] - va[i]) for i in range(3)) / norm
+    t_yaw, t_pitch = _view_offsets(t, a, b)
+    ct_yaw, ct_pitch = _view_offsets(ct, b, a)
+    mutual = None if t_yaw is None or ct_yaw is None else int(t_yaw < FACING_DEG and ct_yaw < FACING_DEG)
+    los = None
+    if mutual is not None and a is not None and b is not None:
+        los = int(bool(mutual) and math.dist(a, b) < LOS_PROXY_MAX_UNITS)
+    peers = t.get("damage_peers") or {}
+    return {
+        "closing_speed": closing,
+        "t_speed": None if va is None else math.hypot(va[0], va[1]),
+        "ct_speed": None if vb is None else math.hypot(vb[0], vb[1]),
+        "t_yaw_off": t_yaw, "ct_yaw_off": ct_yaw, "t_pitch_off": t_pitch, "ct_pitch_off": ct_pitch,
+        "mutual_facing_30": mutual, "los_proxy": los,
+        "since_pair_damage_s": _finite(peers.get(ct["id"])),
+        "since_t_damage_s": _finite(t.get("since_damage_s")),
+        "since_ct_damage_s": _finite(ct.get("since_damage_s")),
+    }
+
+
 def pair_features(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     """All opposing pairs, including distant AWP lines and shared participants.
 
@@ -95,14 +169,14 @@ def pair_features(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     output = []
     for t, ct in itertools.product(sides["T"], sides["CT"]):
         a, b = _position(t), _position(ct)
-        output.append({
-            "t_id": t["id"], "ct_id": ct["id"],
-            "features": {"t_zone": t.get("zone_id") or "unknown", "ct_zone": ct.get("zone_id") or "unknown",
-                         "t_weapon": t.get("weapon_class") or "unknown", "ct_weapon": ct.get("weapon_class") or "unknown",
-                         "time_bucket": str(int(elapsed // 10)), "phase": snapshot["phase"],
-                         "distance_units": None if a is None or b is None else math.dist(a, b),
-                         "dz_units": None if a is None or b is None else abs(a[2] - b[2])},
-        })
+        features = {"t_zone": t.get("zone_id") or "unknown", "ct_zone": ct.get("zone_id") or "unknown",
+                    "t_weapon": t.get("weapon_class") or "unknown", "ct_weapon": ct.get("weapon_class") or "unknown",
+                    "time_bucket": str(int(elapsed // 10)), "phase": snapshot["phase"],
+                    "distance_units": None if a is None or b is None else math.dist(a, b),
+                    "dz_units": None if a is None or b is None else abs(a[2] - b[2])}
+        if snapshot.get("motion"):
+            features.update(motion_features(t, ct, a, b))
+        output.append({"t_id": t["id"], "ct_id": ct["id"], "features": features})
     return sorted(output, key=lambda row: (row["t_id"], row["ct_id"]))
 
 
@@ -220,6 +294,16 @@ def validate_samples(samples: list[dict[str, Any]]) -> None:
                 distance = features.get(field)
                 if distance is not None and (isinstance(distance, bool) or not isinstance(distance, (int, float)) or not math.isfinite(distance) or distance < 0):
                     raise ValueError(f"{field} must be nonnegative finite or null")
+            for field in MOTION_FEATURES & set(features):
+                value = features[field]
+                if value is None:
+                    continue
+                if field in MOTION_BINARY:
+                    if type(value) is not int or value not in (0, 1):
+                        raise ValueError(f"{field} must be 0, 1 or null")
+                elif isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
+                        or (field not in MOTION_SIGNED and value < 0):
+                    raise ValueError(f"{field} must be finite (nonnegative unless signed) or null")
             label = pair["label"]
             if label is not None and (type(label) is not int or label not in (0, 1)):
                 raise ValueError("label must be 0, 1 or null")

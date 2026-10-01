@@ -18,7 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 demo = ["demoparser2"]
 dev = ["pytest>=7.0", "demoparser2", "scikit-learn"]
-# Offline pair scorer / zone-fill fitting (agentob.pair_scorer, mirage_zones fit-fill).
+# Offline pair scorers / zone-fill fitting (agentob.pair_scorer, agentob.pair_scorer_v2, mirage_zones fit-fill).
 research = ["scikit-learn", "numpy", "scipy"]
 jev = ["typesafe-sdk"]
 

@@ -114,3 +114,20 @@ Liquid–NRG 若要抽发展样本：`split` 必须是 `development`，`source_k
 - **可选特征 `dz_units`**：`|z_T − z_CT|`，坐标缺失时为 null。没有它的旧样本仍然有效。FrequencyPrior 不使用它。
 - **区域 v1 `mirage-aabb-v0-trainfill-k16-v1`**：先用 v0 盒子；落在盒子外的点，用**只在 train 场次**上拟合的 k-means（xyz，z×2）找最近中心；在 99 分位半径以内记为 `fill_NN`，否则仍是 unknown。拟合命令：`python -m agentob.map_event_prior_adapter --manifest M --fit-zone-fill --out fill.json`。使用：`--zone-fill fill.json`，样本会盖上新的 `zone_schema`。仍然不是 navmesh，也不是 LOS。awpy 2.0.2 的 nav 产物是 2025-03-04 的 patch，与 demo 版本不一致，所以没有用。
 - **组合打分器**：`python -m agentob.pair_scorer --samples S --anchor-samples A --events E --out R`，需要 `.[research]`。只用 train 拟合 LR / GBDT，超参事先固定；把 distance、map_prior、lr_distance、lr_nozone、lr_full、gbdt_nozone、gbdt_full 和随机基线放在一起比，并按 (match, round) 做 bootstrap。不是观赛质量。
+
+## 本地 v2 补充（运动/视角特征、列式打分器）
+
+仍是本地实验分支，不改 Top-K、RuleBaseline、Jev、CLEAR_P0 或任何护栏；现场导演不 import 这些模块（隔离测试已覆盖 `pair_scorer_v2.py`）。
+
+- **锚点回看帧**：`parse_demo ... --anchor-lookback-ticks 32` 会在 `anchor_ticks.parquet` 里同时导出 `anchor − 32` 那一帧，用来算锚点时刻的速度。这一帧只会更早，不会更晚。
+- **运动/视角特征**（适配器 `--motion-features` 开启，默认关；不开时旧样本逐字节不变）。全部只用 T 时刻及之前的数据：
+  - 速度：当前帧和 32 tick 前那一帧的位移之差。
+  - 视角：当前帧的 yaw / pitch。
+  - 伤害时间：本回合内 tick ≤ T 的 `player_hurt`。
+  - 由此得到的 pair 特征：`closing_speed`（u/s，正数表示在靠近）、`t_speed` / `ct_speed`（水平速度）、`t_yaw_off` / `ct_yaw_off`（0–180°，0 表示正对对方）、`t_pitch_off` / `ct_pitch_off`（绝对差；Source 约定 pitch 为正是往下看）、`mutual_facing_30`、`los_proxy`（双方 yaw 偏差都小于 30° 且距离 < 1500）、`since_pair_damage_s` / `since_t_damage_s` / `since_ct_damage_s`（上限 30 s；本回合没有过伤害时为 null）。
+  - 输入缺失时一律记为 null，不会编造。`los_proxy` 只是"朝向加距离"的代理，**不是**射线 LOS，也不是选手画面。
+- **区域补区 tag**：`--fit-zone-fill --fill-tag X` 生成的 `zone_schema` 名为 `...-k16-v1-X`。在不同 train 语料上重新拟合的码本，不会和旧码本同名。
+- **列式打分器**：
+  - `python -m agentob.pair_scorer_v2 table --samples S1 S2 ... --anchors A1 A2 ... --out pairs.parquet`：每个文件用 kernel 自带的校验器逐个检查，再跨文件检查 split 泄漏。
+  - `python -m agentob.pair_scorer_v2 score --table pairs.parquet --events E.jsonl --out R.json --eval-split validation|test`：变体为 distance、lr_distance、lr/gbdt_move、lr/gbdt_zone、lr/gbdt_nozone、lr/gbdt_full。超参与 v1 相同。报告里有按 (match, round) 的 bootstrap 对比；第一个对比 `primary_gbdt_full_vs_distance` 是预注册的主指标。
+  - 不含 map_prior（v1 的 FrequencyPrior 需要整份 JSONL 进内存）。

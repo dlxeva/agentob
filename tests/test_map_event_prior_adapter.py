@@ -370,7 +370,7 @@ def test_round_bounds_and_duplicate_demo_fail_closed():
 
 def test_live_director_does_not_reference_map_event_prior():
     # Offline research modules only. pair_scorer is the combined-scorer experiment.
-    allowed = {"map_event_prior.py", "map_event_prior_adapter.py", "pair_scorer.py"}
+    allowed = {"map_event_prior.py", "map_event_prior_adapter.py", "pair_scorer.py", "pair_scorer_v2.py"}
     offenders = []
     for path in SRC.rglob("*.py"):
         if path.name in allowed:
@@ -404,3 +404,16 @@ def test_from_frames_infers_schema_past_first_hundred_rows():
     events.append({"tick": 500, "type": "round_end", "reason": "ct_killed"})
     builder = StateBuilder.from_frames([{"tick": 1, "player_id": "a"}], events, map_name="de_mirage")
     assert builder.events["reason"].to_list()[-1] == "ct_killed"
+
+
+def test_duel_before_first_live_window_can_be_dropped_when_opted_in():
+    match = _pattern_match("pre-live-opt-in")
+    start = min(row["tick"] for row in match["events"] if row["type"] in ("round_freeze_end", "round_start"))
+    match["events"] = [
+        {"tick": max(start - 10, 0), "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
+    ] + list(match["events"])
+    samples, events, summary = build_samples([match], drop_pre_live_duels=True)
+    assert summary["matches"][0]["events_complete"] is True
+    assert summary["matches"][0]["pre_live_duels_dropped"] == 1
+    assert all(event["tick"] >= start for event in events)
+    assert any(pair["label"] is not None for row in samples for pair in row["pairs"])

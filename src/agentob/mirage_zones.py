@@ -131,8 +131,12 @@ def _kmeans(points: Any, k: int, seed: int, iters: int = 50) -> Any:
 
 def fit_zone_fill(points: list[tuple[float, float, float]], *, k: int = 16, z_scale: float = 2.0,
                   seed: int = 0, assign_quantile: float = 0.99,
-                  train_match_ids: list[str] | None = None) -> dict[str, Any]:
-    """Fit the v1 fill codebook on TRAIN positions. Points inside v0 boxes are ignored."""
+                  train_match_ids: list[str] | None = None, tag: str | None = None) -> dict[str, Any]:
+    """Fit the v1 fill codebook on TRAIN positions. Points inside v0 boxes are ignored.
+
+    ``tag`` distinguishes codebooks refitted on a different train corpus so two
+    different centroid sets never share one ``zone_schema`` name.
+    """
     import numpy as np
 
     if k < 1 or z_scale <= 0 or not 0 < assign_quantile <= 1:
@@ -142,7 +146,9 @@ def fit_zone_fill(points: list[tuple[float, float, float]], *, k: int = 16, z_sc
     centers = _kmeans(arr, k, seed)
     dist = np.sqrt(((arr[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)).min(axis=1)
     radius = float(np.quantile(dist, assign_quantile))
-    schema = f"{FILL_SCHEMA_PREFIX}-k{k}-v1"
+    if tag is not None and (not tag or not all(c.isalnum() or c in "-_" for c in tag)):
+        raise ValueError("fill tag must be [A-Za-z0-9_-]+")
+    schema = f"{FILL_SCHEMA_PREFIX}-k{k}-v1" + (f"-{tag}" if tag else "")
     return {
         "zone_schema": schema,
         "base_zone_schema": ZONE_SCHEMA,
