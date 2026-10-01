@@ -3,6 +3,10 @@
 Input: complete T x CT pair sets at regularly sampled, causal snapshots.
 Labels are attached separately from future events. No demo download or Jev call.
 See docs/map-event-prior-v0.md for extraction and evaluation contracts.
+
+The Mirage table adapter lives in ``map_event_prior_adapter`` and is also
+outside the live director. ``--events`` adds a separate event-anchored
+Recall@K; it does not replace fixed-snapshot Recall and it is not watch quality.
 """
 from __future__ import annotations
 
@@ -266,6 +270,22 @@ class FrequencyPrior:
                 "backoff_level": None, "calibrated": False}
 
 
+def _orders(pairs: list[dict[str, Any]], predictions: list[dict[str, Any]]) -> tuple[list[int], list[int]]:
+    """Distance order, then map-prior order.
+
+    A single unknown probability falls the whole snapshot back to distance so
+    known and unknown scores are never mixed in one ranking.
+    """
+    distance = sorted(range(len(pairs)), key=lambda i: _distance_key(pairs[i]))
+    if any(prediction["probability_estimate"] is None for prediction in predictions):
+        return distance, distance
+    ranked = sorted(
+        range(len(pairs)),
+        key=lambda i: (-predictions[i]["probability_estimate"], *_distance_key(pairs[i])),
+    )
+    return distance, ranked
+
+
 def evaluate(prior: FrequencyPrior, samples: list[dict[str, Any]]) -> dict[str, Any]:
     """Fixed-snapshot pair Recall@K; NOT event-anchored killer/victim pre-roll."""
     groups: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
@@ -291,12 +311,7 @@ def evaluate(prior: FrequencyPrior, samples: list[dict[str, Any]]) -> dict[str, 
                 if p is not None:
                     known += 1
                     brier += (p - pair["label"]) ** 2
-            distance = sorted(range(len(pairs)), key=lambda i: _distance_key(pairs[i]))
-            # Complete-snapshot fallback avoids comparing known and unknown p.
-            if any(prediction["probability_estimate"] is None for prediction in predictions):
-                ranked = distance
-            else:
-                ranked = sorted(range(len(pairs)), key=lambda i: (-predictions[i]["probability_estimate"], *_distance_key(pairs[i])))
+            distance, ranked = _orders(pairs, predictions)
             n_pos = sum(pair["label"] for pair in pairs)
             positives += n_pos
             record = per_match[sample["match_id"]]
@@ -318,7 +333,73 @@ def evaluate(prior: FrequencyPrior, samples: list[dict[str, Any]]) -> dict[str, 
     return {"metric": "fixed_snapshot_pair_recall", "calibrated": False, "results": reports}
 
 
-def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validation", min_matches: int = 3) -> dict[str, Any]:
+def evaluate_event_anchored(prior: FrequencyPrior, samples: list[dict[str, Any]],
+                            events: list[dict[str, Any]]) -> dict[str, Any]:
+    """One query per duel at tick K, ranked on the snapshot at K − H·tick_rate.
+
+    Metric name: ``event_anchored_pair_recall``. The snapshot tick must match
+    exactly. Missing or censored anchors are excluded from the denominator and
+    counted aside. This is not fixed-snapshot Recall@K and not First Blood
+    pre-roll watch quality.
+    """
+    if not events:
+        raise ValueError("event-anchored recall needs events")
+    index = {
+        (sample["match_id"], sample["round"], sample["tick"], sample["target"], sample["horizon_s"]): sample
+        for sample in samples
+    }
+    rates = {sample["match_id"]: sample["tick_rate"] for sample in samples}
+    kinds = {"kill": "player_death", "damage": "player_hurt"}
+    results = []
+    for target, horizon in sorted({(sample["target"], sample["horizon_s"]) for sample in samples}):
+        anchored = unaligned = censored = pair_absent = 0
+        hits = {name: {k: 0 for k in (1, 3, 5)} for name in ("distance", "map_prior")}
+        for event in events:
+            if event.get("type") != kinds[target] or event.get("match_id") not in rates:
+                continue
+            if target == "damage":
+                damage = event.get("damage", 0)
+                if isinstance(damage, bool) or not isinstance(damage, (int, float)) or damage <= 0:
+                    continue
+            anchor = _integer(event["tick"], "tick") - horizon * rates[event["match_id"]]
+            sample = index.get((event["match_id"], _integer(event["round"], "round", 1), anchor, target, horizon))
+            if sample is None:
+                unaligned += 1
+                continue
+            if sample["pairs"][0]["label"] is None:
+                censored += 1
+                continue
+            wanted = frozenset((_text(event["attacker_id"], "attacker_id"), _text(event["victim_id"], "victim_id")))
+            found = [i for i, pair in enumerate(sample["pairs"]) if frozenset((pair["t_id"], pair["ct_id"])) == wanted]
+            if len(found) != 1:
+                pair_absent += 1
+                continue
+            predictions = [prior.predict(sample, pair) for pair in sample["pairs"]]
+            distance, ranked = _orders(sample["pairs"], predictions)
+            anchored += 1
+            for name, order in (("distance", distance), ("map_prior", ranked)):
+                for k in (1, 3, 5):
+                    hits[name][k] += int(found[0] in order[:k])
+        results.append({
+            "target": target, "horizon_s": horizon,
+            "anchored_events": anchored, "unaligned_events": unaligned,
+            "censored_anchors": censored, "pair_absent": pair_absent,
+            "recall_at_k": {name: {str(k): count / anchored if anchored else None for k, count in values.items()}
+                            for name, values in hits.items()},
+        })
+    return {
+        "metric": "event_anchored_pair_recall",
+        "definition": "Rank the snapshot at event_tick - horizon_s * tick_rate. Exact tick only.",
+        "not_proven": [
+            "Not fixed_snapshot_pair_recall (overlapping windows can repeat one kill).",
+            "Not First Blood pre-roll and not OB watch quality.",
+        ],
+        "results": results,
+    }
+
+
+def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validation", min_matches: int = 3,
+                   events: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     validate_samples(samples)
     if eval_split not in {"validation", "test"}:
         raise ValueError("eval_split must be validation or test")
@@ -330,6 +411,8 @@ def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validati
         raise ValueError("training matches must precede held-out matches")
     prior = FrequencyPrior(min_matches).fit(train)
     report = evaluate(prior, held_out)
+    if events is not None:
+        report["event_anchored"] = evaluate_event_anchored(prior, held_out, events)
     report.update({"schema_version": 1, "eval_split": eval_split, "min_matches": min_matches,
                    "train_matches": sorted({sample["match_id"] for sample in train}),
                    "evaluation_matches": sorted({sample["match_id"] for sample in held_out}),
@@ -343,6 +426,7 @@ def run_experiment(samples: list[dict[str, Any]], *, eval_split: str = "validati
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=Path, required=True, help="Normalized complete-snapshot JSONL")
+    parser.add_argument("--events", type=Path, help="Optional duel JSONL for event-anchored Recall@K")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--eval-split", choices=("validation", "test"), default="validation")
     parser.add_argument("--min-matches", type=int, default=3)
@@ -350,10 +434,19 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.samples.resolve() == args.out.resolve() or args.out.exists():
             raise ValueError("choose a new output path; inputs and old runs are never overwritten")
+        if args.events is not None and args.events.resolve() == args.out.resolve():
+            raise ValueError("choose a new output path; inputs and old runs are never overwritten")
         raw = args.samples.read_bytes()
         samples = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
-        report = run_experiment(samples, eval_split=args.eval_split, min_matches=args.min_matches)
+        events = None
+        raw_events = b""
+        if args.events is not None:
+            raw_events = args.events.read_bytes()
+            events = [json.loads(line) for line in raw_events.decode("utf-8").splitlines() if line.strip()]
+        report = run_experiment(samples, eval_split=args.eval_split, min_matches=args.min_matches, events=events)
         report["input_sha256"] = hashlib.sha256(raw).hexdigest()
+        if args.events is not None:
+            report["events_sha256"] = hashlib.sha256(raw_events).hexdigest()
         report["implementation_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf-8") as handle:

@@ -3,8 +3,16 @@ on:
   pull_request:
     paths:
       - 'src/agentob/map_event_prior.py'
+      - 'src/agentob/map_event_prior_adapter.py'
+      - 'src/agentob/mirage_zones.py'
+      - 'src/agentob/parse_demo.py'
       - 'tests/test_map_event_prior.py'
+      - 'tests/test_map_event_prior_adapter.py'
+      - 'tests/fixtures/map_event_prior/**'
       - 'scripts/smoke_map_event_prior.py'
+      - 'scripts/smoke_map_event_prior_adapter.py'
+      - 'docs/map-event-prior-v0.md'
+      - 'docs/map-event-prior-adapter-v0.md'
       - '.github/workflows/map-prior-tests.yml'
 permissions:
   contents: read
@@ -25,3 +33,5 @@ jobs:
       - run: python -m pytest -q
       - name: Synthetic end-to-end smoke
         run: python scripts/smoke_map_event_prior.py --out-dir "${RUNNER_TEMP}/map-prior-smoke"
+      - name: Mirage adapter fixture smoke
+        run: python scripts/smoke_map_event_prior_adapter.py --out-dir "${RUNNER_TEMP}/map-prior-adapter-smoke"

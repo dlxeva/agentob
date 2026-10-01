@@ -19,8 +19,9 @@ PR #13 已提供运行时 Top-K 候选。这一 PR 新增隔离的离线学习�
 | 分层条件频率先验、低样本回退 | 所有层都要求独立比赛支持数；估计概率尚未校准 |
 | 时间与比赛分组隔离、版本隔离、Recall@K 对照 | 不将样本行数当独立比赛数，不报告显著性 |
 | CLI、合成冒烟、回归测试 | 合成例子只证明链路，真实效果仍待真实语料验证 |
+| Mirage 粗区域适配器 v0（夹具表 / 本地已解析表） | 证明抽取→样本→distance vs map_prior Recall@K 能在 CI 跑通。不证明观赛质量 |
 
-**尚未实现**：批量下载器、真实 Demo→规范样本适配器、经过检查的 Mirage 区域包、地图热区可视化、LOS/烟雾/导航距离、持久化模型部署、跨事件 Jev Choice、真实千场训练与 VOD 审片。此 PR 提供可运行的学习/评测内核和这些后续任务的接口，不声称上述工作已完成。
+**尚未实现**：批量下载器、多场真实同版本 Mirage 的效果结论、地图热区可视化、LOS/烟雾/导航距离、持久化模型部署、跨事件 Jev Choice、真实千场训练与 VOD 审片。适配器与区域包的用法、已证明事项和下一道门槛见 [`map-event-prior-adapter-v0.md`](map-event-prior-adapter-v0.md)。
 
 ## 为什么热区图不能直接等于概率
 
@@ -98,6 +99,8 @@ CLI 目前输出：同样完整 pair 集合上的 distance vs map prior Recall@1
 
 所以前面讨论的 55.3% 不能直接填成本 CLI 的历史基线。后续需要独立 event-anchored 评测，重跑两个排序器并使用完全相同的时间点、pair 池、排除条件和分母。快照聚合与独立事件聚合分别报告。
 
+适配器路径里的 `event_anchored_pair_recall` 只在「事件 tick − H」正好有一帧样本时计一次。它仍不是 First Blood −3s，也不是那 47 次击杀的历史基线。没有 `--events` 时，报告仍只有固定快照 Recall。
+
 学习概率和导播价值继续分离。候选召回变好只证明事件预测改善；专业 OB 质量仍需要后续 POV 回放与盲评。官方 VOD 仅显示主镜实际播出的画面，未播 POV 要通过 Demo 重渲染取得，缺少画面时写 unknown。
 
 ## 直接运行
@@ -112,13 +115,22 @@ python -m agentob.map_event_prior \
   --samples /path/to/samples.jsonl \
   --eval-split validation --min-matches 3 \
   --out /path/to/new-experiment.json
+
+# 可选：同一份报告里另附 event-anchored Recall（不替换上面的固定快照指标）
+python -m agentob.map_event_prior \
+  --samples /path/to/samples.jsonl \
+  --events /path/to/events.jsonl \
+  --eval-split validation --min-matches 3 \
+  --out /path/to/new-experiment.json
 ```
+
+Mirage 夹具与本地 demo 表的命令见 [`map-event-prior-adapter-v0.md`](map-event-prior-adapter-v0.md)。
 
 合成冒烟用三个独立训练场景和一个验证场景，说明“远处 crossing 可凭历史模式排到近处 shelter 前”。它是构造出来的管线测试，没有真实战绩意义。CLI 记录输入与实验模块 SHA-256，拒绝覆盖源数据或已有结果。
 
 ## 下一批工作与阶段门槛
 
-- **语料与地图适配**：先用少量同版本 Mirage 比赛验证解析和区域资产，再按支持覆盖扩量。200/1000 场属于预算候选，实际数量由独立场次数、区域曝光与长枪/经济局覆盖决定。
+- **语料与地图适配**：适配器 v0 已能吃夹具或本地 tick/event 表，并标实验性 Mirage 粗区域。下一门槛是多场真实同版本 Mirage（Liquid–NRG 仍只能是 development），以及 nav/LOS。本轮 Recall 不是观赛提升。200/1000 场属于预算候选，实际数量由独立场次数、区域曝光与长枪/经济局覆盖决定。
 - **学习与证伪**：比较距离、几何/运动、历史先验、混合四个分支；改动一次只改变一个来源。报告逐场增益、校准、罕见条件和无事件窗口，不用仅六回合下结论。
 - **导播接入**：先把先验输出挂为可解释辅助信号，在完整候选集上研究 event→POV；Jev 单独实验跨事件排序，再评估连续控镜。概率变准与看起来更好分别验收。
 - **视觉评测**：R4/R1/R5 优先，其他回合做共同错误抽检。专家/多模态评价须附画面与不同意见，禁止单凭规则符合度自证。

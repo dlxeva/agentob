@@ -212,17 +212,23 @@ def parse_demo(
 
         event_frames = []
         round_start_df = pl.DataFrame()
+        # event_names is only the request list. event_parse records whether
+        # each parse_event call succeeded. An empty frame is still ok=true.
+        # Do not treat the request list as proof of a complete export.
+        event_parse: dict[str, dict[str, Any]] = {}
         for ename in default_events:
             try:
                 edf = _to_polars(parser.parse_event(ename))
-                if edf.is_empty():
-                    continue
-                edf = edf.with_columns(pl.lit(ename).alias("event_name"))
-                if ename == "round_start":
-                    round_start_df = edf
-                event_frames.append(edf)
-            except Exception:
+            except Exception as exc:
+                event_parse[ename] = {"ok": False, "rows": 0, "error": type(exc).__name__}
                 continue
+            event_parse[ename] = {"ok": True, "rows": 0 if edf.is_empty() else int(edf.height)}
+            if edf.is_empty():
+                continue
+            edf = edf.with_columns(pl.lit(ename).alias("event_name"))
+            if ename == "round_start":
+                round_start_df = edf
+            event_frames.append(edf)
 
         events_df = (
             pl.concat(event_frames, how="diagonal_relaxed") if event_frames else pl.DataFrame()
@@ -250,6 +256,7 @@ def parse_demo(
             "tick_list_len": len(tick_list) if tick_list is not None else None,
             "tick_props": default_props,
             "event_names": default_events,
+            "event_parse": event_parse,
             "ticks_rows": int(ticks_df.height),
             "events_rows": int(events_df.height),
             "tick_min": int(ticks_df["tick"].min()) if not ticks_df.is_empty() and "tick" in ticks_df.columns else None,
