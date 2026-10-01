@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import logging
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
 from agentob.models import CandidateEvent, GameState, Player
@@ -158,7 +158,34 @@ def select_primary_event(candidates: list[GeneratedCandidate]) -> GeneratedCandi
     if not pool:
         return None
     pool.sort(key=_primary_sort_key)
+    if pool[0].decision_unit == "local_anchor":
+        lifted = _contact_ladder_lift(pool)
+        if lifted is not None:
+            return lifted
     return pool[0]
+
+
+def _contact_ladder_lift(pool: list[GeneratedCandidate]) -> GeneratedCandidate | None:
+    """v5 policy A (opt-in): the top contact may outrank Local Anchor only.
+
+    Fires only when the contact carries ``contact_ladder_tau`` (flag on), its
+    train-calibrated probability is at least that threshold, and every unit
+    sorted ahead of it is a local_anchor (never clutch, defuse, execute or
+    plant). Engagement Lock is applied later by the engines and still wins.
+    """
+    contacts = [item for item in pool if item.decision_unit == "approaching_contact"]
+    if not contacts:
+        return None
+    top = contacts[0]
+    tau = top.extra.get("contact_ladder_tau")
+    p_cal = top.extra.get("contact_rank_p_cal")
+    if tau is None or p_cal is None or float(p_cal) < float(tau):
+        return None
+    ahead = pool[: pool.index(top)]
+    if not ahead or any(item.decision_unit != "local_anchor" for item in ahead):
+        return None
+    reasons = [*(top.extra.get("reason_codes") or ["APPROACHING_CONTACT"]), "CONTACT_LADDER_OVER_ANCHOR"]
+    return replace(top, extra={**top.extra, "reason_codes": reasons, "contact_ladder_lift": True})
 
 
 def rank_contact_set(candidates: list[GeneratedCandidate]) -> list[GeneratedCandidate]:
@@ -440,6 +467,14 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
             if ranker is not None:
                 candidate.extra["contact_rank_score"] = rank_scores[(attacker.id, defender.id)]
                 candidate.extra["contact_ranker"] = ranker.name
+                policy = state.meta.get("contact_policy")
+                if isinstance(policy, dict):
+                    # v5 opt-in policies read a train-OOF calibrated probability.
+                    candidate.extra["contact_rank_p_cal"] = ranker.calibrate(rank_scores[(attacker.id, defender.id)])
+                    if policy.get("ladder_tau") is not None:
+                        candidate.extra["contact_ladder_tau"] = float(policy["ladder_tau"])
+                    if policy.get("margin_tau") is not None:
+                        candidate.extra["contact_margin_tau"] = float(policy["margin_tau"])
             found.append(candidate)
     return found
 

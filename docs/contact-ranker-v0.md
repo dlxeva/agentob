@@ -34,3 +34,21 @@ Features are copies of the offline definitions (the live module may not import t
 Not plumbed into `r1_compare` (Rule vs Jev) in v0.
 
 Evidence: see the local report `report-real-mirage-v4.md` (offline director metric, not watch quality).
+
+## v5 research policies (opt-in, OFF by default): `--contact-policy`
+
+Require `--contact-ranker pair_gbdt_v3a` (else exit 2). Without the flag nothing changes (golden test, and 16/16 local
+val/test/dev inputs byte-identical to f94eb1e). The model score is mapped through a **train-only** isotonic calibration
+(`models/contact_ranker_pair_gbdt_v3a.calibration.json`, fit on out-of-fold train scores by
+`scripts/fit_contact_calibration_v5.py`; its `selected` field holds the train-selected thresholds).
+
+| Value | Semantics change (what a reviewer must accept) |
+| --- | --- |
+| `off` (default) | none |
+| `ladder` (A) | **Ladder order.** In `select_primary_event`, if the top item is `local_anchor` and every item sorted ahead of the best approaching-contact candidate is `local_anchor`, that contact is picked when calibrated p ≥ τ_A (reason `CONTACT_LADDER_OVER_ANCHOR`). It never outranks global clutch, defuse, execute handoff or plant, and Engagement Lock still wins later in the engine. |
+| `margin` (B) | **Guard semantics.** When the chosen unit is approaching_contact with calibrated p ≥ τ_B, the soft guards (MIN_DWELL incl. its margin test, PING_PONG) are overridable like a clear P0 (`CONTACT_P0_OVERRIDE`, logged `overridden`). Hard guards (DEAD_POV, INVALID_POV, INVALID_TARGET, TIME_TRAVEL/stale) are evaluated first and are never overridable. |
+| `ladder_margin` (C) | A + B. |
+
+`--contact-ladder-tau` / `--contact-margin-tau` / `--contact-calibration` / `--contact-ranker-sha256` are research overrides
+(the last one pins a non-card artifact, e.g. a train out-of-fold model). Tests: `tests/test_contact_policy.py`.
+Evidence: local report `report-real-mirage-v5.md` (no variant beat OFF on the pre-registered primary; offline metric only).

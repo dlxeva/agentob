@@ -39,6 +39,9 @@ FACING_DEG = 30.0
 LOS_PROXY_MAX_UNITS = 1500.0
 TIME_BUCKET_S = 10.0
 MODEL_CARD = Path(__file__).resolve().parents[2] / "models" / "contact_ranker_pair_gbdt_v3a.card.json"
+CALIBRATION = Path(__file__).resolve().parents[2] / "models" / "contact_ranker_pair_gbdt_v3a.calibration.json"
+# v5 policies (each OFF unless named): A ladder, B margin, C both.
+CONTACT_POLICIES = ("off", "ladder", "margin", "ladder_margin")
 
 # Copy of the offline weapon bucket (parity-tested in tests/test_contact_ranker.py).
 _WEAPON_NAMES: dict[str, set[str]] = {
@@ -176,6 +179,23 @@ class ContactRanker:
     model: Any
     spec: dict[str, Any]
     sha256: str
+    calibration_x: list[float] | None = None
+    calibration_y: list[float] | None = None
+
+    def calibrate(self, p: float) -> float:
+        """Train-OOF isotonic map (linear between knots, clipped), as sklearn's predict."""
+        if self.calibration_x is None or self.calibration_y is None:
+            raise RuntimeError("contact policy needs a calibration (load_calibration)")
+        xs, ys = self.calibration_x, self.calibration_y
+        if p <= xs[0]:
+            return float(ys[0])
+        if p >= xs[-1]:
+            return float(ys[-1])
+        import bisect
+
+        i = bisect.bisect_right(xs, p)
+        x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+        return float(y0 if x1 == x0 else y0 + (y1 - y0) * (p - x0) / (x1 - x0))
 
     def score_pairs(self, state: GameState, pairs: Sequence[tuple[Player, Player]]) -> list[float]:
         if not pairs:
@@ -230,3 +250,29 @@ def load_contact_ranker(path: str | Path, *, expected_sha256: str | None = None)
     ranker = ContactRanker(name=PAIR_GBDT_V3A, model=payload["model"], spec=spec, sha256=sha)
     register(ranker)
     return ranker
+
+
+def load_calibration(path: str | Path | None = None, *, ranker: ContactRanker | None = None) -> dict[str, Any]:
+    """Attach the train-OOF isotonic calibration to the loaded ranker; return the calibration doc."""
+    doc = json.loads(Path(path or CALIBRATION).read_text(encoding="utf-8"))
+    target = ranker or _REGISTRY.get(PAIR_GBDT_V3A)
+    if target is None:
+        raise RuntimeError("load the contact ranker before its calibration")
+    target.calibration_x = [float(v) for v in doc["isotonic_x"]]
+    target.calibration_y = [float(v) for v in doc["isotonic_y"]]
+    return doc
+
+
+def policy_taus(policy: str, doc: dict[str, Any], *, ladder_tau: float | None = None,
+                margin_tau: float | None = None) -> dict[str, float | None]:
+    """Thresholds for a policy: explicit overrides (research runs) else the train-selected values."""
+    if policy not in CONTACT_POLICIES:
+        raise ValueError(f"unknown contact policy {policy!r}")
+    selected = doc.get("selected") or {}
+    use_ladder = policy in ("ladder", "ladder_margin")
+    use_margin = policy in ("margin", "ladder_margin")
+    lt = ladder_tau if ladder_tau is not None else selected.get("ladder_tau")
+    mt = margin_tau if margin_tau is not None else selected.get("margin_tau")
+    if (use_ladder and lt is None) or (use_margin and mt is None):
+        raise ValueError("policy threshold missing: no train-selected value and no override")
+    return {"ladder_tau": float(lt) if use_ladder else None, "margin_tau": float(mt) if use_margin else None}
