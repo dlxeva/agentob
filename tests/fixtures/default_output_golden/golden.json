@@ -1,0 +1,30 @@
+{
+  "du_candidates": {
+    "bytes": 12795,
+    "sha256": "08d9f2a98fbee347d73362b2d879eee363f451eb4bc3baa0b32248be40792a96"
+  },
+  "du_passthrough": {
+    "bytes": 1141,
+    "sha256": "4e0770d2852345b06d1db2bf5b017c957ece4399daaa4ef1f8112cf81f0a6c54"
+  },
+  "du_rule": {
+    "bytes": 21107,
+    "sha256": "83062fd7cb29d91cf16e18509339db3a8750d0e26b5c5453c251b5bfb806494b"
+  },
+  "jev_fake_r1": {
+    "bytes": 3060,
+    "sha256": "5e3b0bab2b54343c7b0a8af5974228aadb934ff8fc7a8578e3345c24bd4a9cb7"
+  },
+  "synthetic_candidates": {
+    "bytes": 1036660,
+    "sha256": "a4f11a4ffb8c492029eae4148a616ec81d8163586f38fb0a8f7fe572f89f3778"
+  },
+  "synthetic_rule": {
+    "bytes": 1641265,
+    "sha256": "43fd60a2e52a5e8f008fe1d14c8ab595d550fcde73842244fb4a88039023b127"
+  },
+  "synthetic_tree_a": {
+    "bytes": 263537,
+    "sha256": "f273725a22ab1cdd5669775d665121c09dfe95acf7a1203169e1f562c08c8352"
+  }
+}

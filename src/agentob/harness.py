@@ -13,6 +13,7 @@ import sys
 import time
 from pathlib import Path
 
+from agentob.contact_ranker import CONTACT_RANKERS, DISTANCE_RANKER, LOOKBACK_TICKS, load_contact_ranker
 from agentob.engines.jev_editorial import JevEditorialEngine
 from agentob.engines.passthrough import PassthroughEngine
 from agentob.engines.rule_baseline import RuleBaselineEngine
@@ -137,7 +138,26 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Do not print full timeline to stdout (still write files)",
     )
+    parser.add_argument(
+        "--contact-ranker",
+        choices=list(CONTACT_RANKERS),
+        default=DISTANCE_RANKER,
+        help="Top-K approaching-contact ranking (default distance = unchanged). "
+        "pair_gbdt_v3a needs --contact-ranker-model and parquet --ticks.",
+    )
+    parser.add_argument(
+        "--contact-ranker-model",
+        type=Path,
+        default=None,
+        help="Local pair_gbdt_v3a artifact (sha256-checked against models/*.card.json)",
+    )
     args = parser.parse_args(argv)
+    ranker_on = args.contact_ranker != DISTANCE_RANKER
+    if ranker_on:
+        if args.contact_ranker_model is None or args.ticks is None:
+            print("ERROR: --contact-ranker pair_gbdt_v3a needs --contact-ranker-model and --ticks", file=sys.stderr)
+            return 2
+        load_contact_ranker(args.contact_ranker_model)
 
     decisions: list[Decision] = []
     t0 = time.perf_counter()
@@ -147,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         kwargs = {}
         if args.map_name:
             kwargs["map_name"] = args.map_name
+        if ranker_on:
+            kwargs["lookback_ticks"] = LOOKBACK_TICKS
         builder = StateBuilder.from_parquet(args.ticks, events, **kwargs)
         if builder.ticks.is_empty() or "tick" not in builder.ticks.columns:
             print("ERROR: ticks.parquet empty or missing tick column", file=sys.stderr)
@@ -173,6 +195,8 @@ def main(argv: list[str] | None = None) -> int:
         engine.reset()
         for t in decision_ticks:
             state = builder.at(t)
+            if ranker_on:
+                state.meta["contact_ranker"] = args.contact_ranker
             # seed pov from previous decision
             if decisions:
                 state.current_pov = decisions[-1].target_player_id

@@ -1,0 +1,41 @@
+{
+  "name": "pair_gbdt_v3a",
+  "format_version": 1,
+  "artifact_filename": "pair_gbdt_v3a.pkl",
+  "artifact_sha256": "da1b96bb8473723aee7a8b971368021b7b1b5f0605fd4c4d1d792dfde08aa158",
+  "artifact_bytes": 459794,
+  "artifact_committed": false,
+  "artifact_local_path_used": "/workspace/agentob-corpus/models/pair_gbdt_v3a.pkl",
+  "export_script": "scripts/export_contact_ranker_v3a.py",
+  "variant": "gbdt_full_nodmg (v3 variant (a): GBDT, no since_* damage features)",
+  "target": "kill within (T, T+3s], same round, T-CT pair",
+  "training": {
+    "split": "train (chronological; 18 Mirage maps, PGL Bucharest x10, IEM Rio x6, HLC Belgrade x2, patch 14141)",
+    "rows": "fixed 0.5s snapshots, labelled pairs only",
+    "train_pair_rows": 1006521,
+    "pairs_table_sha256": "0a1db10168d02f0a93d1af8cd84dc527c3334e37ec9c442d717986e377887158",
+    "zone_schema": "mirage-aabb-v0-trainfill-k16-v1-c14141tr18",
+    "dist_fill": 4463.410038424685,
+    "hyperparameters": {"estimator": "sklearn HistGradientBoostingClassifier", "max_iter": 200, "learning_rate": 0.05,
+                        "max_leaf_nodes": 15, "min_samples_leaf": 200, "l2_regularization": 1.0,
+                        "early_stopping": false, "random_state": 0, "categorical_features": "mask over categorical block"},
+    "sklearn_version": "1.9.1"
+  },
+  "features": {
+    "numeric": ["distance_k", "log_distance", "distance_missing",
+                "closing_speed", "closing_speed_missing", "t_speed", "t_speed_missing", "ct_speed", "ct_speed_missing",
+                "t_yaw_off", "t_yaw_off_missing", "ct_yaw_off", "ct_yaw_off_missing",
+                "t_pitch_off", "t_pitch_off_missing", "ct_pitch_off", "ct_pitch_off_missing",
+                "mutual_facing_30", "mutual_facing_30_missing", "los_proxy", "los_proxy_missing",
+                "dz", "dz_missing", "alive_t", "alive_ct", "time_bucket"],
+    "categorical": ["t_weapon", "ct_weapon", "phase", "t_zone", "ct_zone"],
+    "lookback_ticks": 32,
+    "causal_sources": "GameState at T: positions, yaw/pitch, weapon, alive, since_freeze_end, phase; positions at frame-32 (StateBuilder lookback_ticks=32). No events, no damage history, no future rows."
+  },
+  "parity": {
+    "validation_fixed_recall_at_3_export": 0.7992341356673961,
+    "validation_fixed_recall_at_3_v3_report": 0.7992341356673961
+  },
+  "evidence_level": "offline experiment; not OB watch quality; not calibrated",
+  "default": "OFF (--contact-ranker distance)"
+}

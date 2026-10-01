@@ -23,6 +23,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from agentob.models import CandidateEvent, GameState, Player
+from agentob.contact_ranker import ranker_for
 
 
 # Proximity for approaching_contact. 1200 catches mid-round near-misses
@@ -382,6 +383,8 @@ def _event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
         "selection_distance",
         "set_index",
         "candidate_set_k",
+        "contact_rank_score",
+        "contact_ranker",
     ):
         if key in candidate.extra:
             payload[key] = candidate.extra[key]
@@ -411,6 +414,15 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
                 continue
             pairs.append((dist, attacker, defender))
     pairs.sort(key=lambda item: (item[0], item[1].id, item[2].id))
+    ranker = ranker_for(state)
+    rank_scores: dict[tuple[str, str], float] = {}
+    if ranker is not None:
+        # Opt-in (--contact-ranker): learned score first, then the old
+        # (distance, ids) order. The CONTACT_DISTANCE gate above, the
+        # expression filter and CLEAR_P0 below are unchanged.
+        scores = ranker.score_pairs(state, [(a, d) for _dist, a, d in pairs])
+        rank_scores = {(a.id, d.id): p for (_dist, a, d), p in zip(pairs, scores)}
+        pairs.sort(key=lambda item: (-rank_scores[(item[1].id, item[2].id)], item[0], item[1].id, item[2].id))
     chosen = _spatially_distinct_pairs(pairs, _candidate_k(state))
     found: list[GeneratedCandidate] = []
     for index, (dist, attacker, defender) in enumerate(chosen):
@@ -425,6 +437,9 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
             set_k=_candidate_k(state),
         )
         if candidate is not None:
+            if ranker is not None:
+                candidate.extra["contact_rank_score"] = rank_scores[(attacker.id, defender.id)]
+                candidate.extra["contact_ranker"] = ranker.name
             found.append(candidate)
     return found
 
@@ -1097,7 +1112,10 @@ def _primary_sort_key(item: GeneratedCandidate) -> tuple[Any, ...]:
     silent pair. ``CLEAR_P0_EXPRESSION`` is not part of this key's tuning.
     """
     extra = item.extra or {}
-    if item.type == "approaching_contact" and extra.get("selection_distance") is not None:
+    if item.type == "approaching_contact" and extra.get("contact_rank_score") is not None:
+        # Only with the opt-in contact ranker: higher learned score first.
+        distance_key = -float(extra["contact_rank_score"])
+    elif item.type == "approaching_contact" and extra.get("selection_distance") is not None:
         distance_key = float(extra["selection_distance"])
     else:
         distance_key = 0.0
