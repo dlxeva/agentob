@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>AgentOB · 树 A（预测层）结构图</title>
+<style>
+  :root{--a:#2563eb;--a2:#dbeafe;--b:#c2410c;--b2:#ffedd5;--in:#475569;--in2:#f1f5f9;--ok:#15803d;--ok2:#dcfce7;--line:#94a3b8}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 36px;font:14px/1.5 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#0f172a;background:#fff;width:1500px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:#475569;margin:0 0 22px}
+  .flow{display:grid;grid-template-columns:250px 40px 1fr 40px 300px;align-items:stretch}
+  .arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--line)}
+  .col{border-radius:12px;padding:14px 16px;border:2px solid}
+  .in{border-color:var(--in);background:var(--in2)}
+  .tree{border-color:var(--a);background:#f8fbff}
+  .out{border-color:var(--ok);background:#f7fdf9}
+  .col h2{font-size:16px;margin:0 0 10px}
+  .in h2{color:var(--in)} .tree h2{color:var(--a)} .out h2{color:var(--ok)}
+  ul{margin:0;padding-left:18px} li{margin:2px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .group{background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px}
+  .group h3{font-size:14px;margin:0 0 8px;color:var(--a)}
+  .q{border-left:4px solid var(--a);background:var(--a2);border-radius:6px;padding:7px 10px;margin:0 0 8px}
+  .q b{color:#1e3a8a}
+  .q .f{display:block;font-size:12px;color:#334155;margin-top:2px}
+  code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#e2e8f0;border-radius:4px;padding:0 4px}
+  .note{font-size:12px;color:#64748b}
+  .cand{margin-top:14px;background:#fff;border:1px dashed var(--a);border-radius:10px;padding:10px 12px}
+  .cand h3{font-size:14px;margin:0 0 6px;color:var(--a)}
+  .chips span{display:inline-block;border:1px solid #93c5fd;border-radius:999px;padding:1px 8px;margin:2px 3px 2px 0;font-size:12px;background:#eff6ff}
+  .down{text-align:center;font-size:26px;color:var(--line);margin:10px 0 6px}
+  .treeb{border:2px solid var(--b);background:#fffaf5;border-radius:12px;padding:14px 16px}
+  .treeb h2{font-size:16px;margin:0 0 10px;color:var(--b)}
+  .bq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .bq div{background:var(--b2);border-left:4px solid var(--b);border-radius:6px;padding:8px 10px}
+  .rules{margin-top:10px;font-size:13px}
+  .final{display:inline-block;margin-top:10px;background:#0f172a;color:#fff;border-radius:8px;padding:6px 12px;font-weight:600}
+  .wall{margin:6px 0 0;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:600}
+  .legend{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+  .legend div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px}
+</style>
+</head>
+<body>
+<h1>AgentOB · 树 A（选手 / 队伍世界 · 预测层）</h1>
+<p class="sub">树 A 回答「接下来世界会怎样」；树 B（导播）回答「现在该给谁看、值不值得看、要不要切」。树 A <b>不选镜头</b>，只产出概率与标签。来源：<code>docs/question-sheet-v0.md</code> §0–§4、<code>src/agentob/tree_a.py</code> <code>build_tree_a()</code>、<code>src/agentob/candidates.py</code>。</p>
+
+<div class="flow">
+  <div class="col in">
+    <h2>① 输入：≤T 的比赛状态</h2>
+    <p class="note" style="margin-top:0">Demo → demoparser2 → parquet → <code>StateBuilder.at(T)</code>。只用 T 之前的数据，未来事件进来直接报错（<code>CausalLeakError</code>）。</p>
+    <ul>
+      <li>位置 X/Y/Z</li>
+      <li>朝向 yaw / pitch</li>
+      <li>速度（相邻 tick 推导）</li>
+      <li>血量、护甲、存活</li>
+      <li>当前武器、道具（烟/火/闪）</li>
+      <li>C4 状态与携带者</li>
+      <li>事件：开火、受伤、击杀、下包…</li>
+      <li>回合阶段、冻结结束后秒数、经济</li>
+    </ul>
+  </div>
+  <div class="arrow">➜</div>
+
+  <div class="col tree">
+    <h2>② 树 A：两组问题（预测，不选镜头）</h2>
+    <div class="grid2">
+      <div class="group">
+        <h3>每个存活选手（个人）</h3>
+        <div class="q"><b>A1 我接下来 3～5 秒在干什么？</b>
+          <span class="f">→ <code>intent</code>：peek / hold / rotate / plant / defuse / lurk / unknown</span></div>
+        <div class="q"><b>A2 离最近敌人的「接触时钟」还有多久？</b>
+          <span class="f">→ <code>distance_time_proxy</code>（= 距离 / 250，别名 <code>t_contact_s</code>）<br>⚠ 只是几何代理，不是校准后的交火时间（R4 tick 21080：代理 4.4s，实际 14s）</span></div>
+        <div class="q"><b>A3 我是信息源 / 尖刀 / 包点核心？</b>
+          <span class="f">→ <code>role_hint</code>：entry / mid_info / lurker / anchor / carrier</span></div>
+      </div>
+      <div class="group">
+        <h3>每条进攻–防守「线」（队伍）</h3>
+        <p class="note" style="margin:0 0 6px">代码里的线：<code>B_apps</code> · <code>mid</code> · <code>A_palace_ramp</code></p>
+        <div class="q"><b>A4 这条线会不会先打响？</b>
+          <span class="f">→ 每条线的 <code>p_first_contact</code></span></div>
+        <div class="q"><b>A5 主攻更像哪边？</b>
+          <span class="f">→ <code>split</code>（分路）、<code>dual_story</code>（两条线概率接近）</span></div>
+        <div class="q"><b>A6 经济 / 枪型会不会改变节奏？</b>
+          <span class="f">→ <code>economy_class</code>、<code>pace_prior</code>：rushish / defaultish / late_execute</span></div>
+      </div>
+    </div>
+    <div class="cand">
+      <h3>候选事件生成（树 A → 树 B 的交接口）</h3>
+      <div class="note">把预测落成「可能马上发生、值得看的事件」，每条带参与者、能表达它的 POV 选项、证据、有效期。按 P0 单元排序：</div>
+      <div class="chips">
+        <span>global_clutch</span><span>defuse</span><span>execute_handoff</span><span>local_anchor</span><span>plant</span><span>approaching_contact</span><span>early_round</span><span>initiative</span>
+        <span>first_contact_line</span><span>mid_info_cluster</span>
+      </div>
+      <div class="note">实验中：<code>--contact-ranker</code>（学习式接近交火排序，默认关）。瓶颈就在这里：真实 Mirage 语料 v4/v5 显示排序变好了，但导播首杀 −3s 没变。</div>
+    </div>
+  </div>
+  <div class="arrow">➜</div>
+
+  <div class="col out">
+    <h2>③ 输出：证据包</h2>
+    <p class="note" style="margin-top:0">写进 <code>GameState.meta["tree_a"]</code></p>
+    <ul>
+      <li><code>players[]</code>：intent、role_hint、line_id、distance_time_proxy、has_smoke、is_c4_carrier</li>
+      <li><code>lines[]</code>：p_first_contact、两边人数</li>
+      <li><code>economy_class</code>、<code>pace_prior</code></li>
+      <li><code>split</code>、<code>dual_story</code></li>
+      <li><code>priors</code>（地图常量）</li>
+      <li><code>evidence[]</code>（≤T 的事实）</li>
+      <li><b><code>candidate_events_for_tree_b</code></b></li>
+    </ul>
+    <div class="wall">树 A 到此为止：只有概率与标签，没有 KEEP / SWITCH。</div>
+  </div>
+</div>
+
+<div class="down">⬇ 证据包交给树 B（Rule 或 Jev，同一份输入）</div>
+
+<div class="treeb">
+  <h2>④ 树 B：导播（编辑判断）— 先选事件，再选表达它的 POV，最后 KEEP / SWITCH</h2>
+  <div class="bq">
+    <div><b>B1 Choice</b><br>当前主事件里，哪个 POV 最能把这件事讲清楚？</div>
+    <div><b>B2 Score(X)</b><br>未来 H 秒跟住 X，观众的预期观看价值多少？</div>
+    <div><b>B3 Noul(Current→X)</b><br>从当前 POV 切到 X，收益够不够付打断当前故事的成本？</div>
+  </div>
+  <div class="rules">优先级阶梯：<b>P0</b> 高价值事件（Global Clutch / Local Anchor / Engagement Lock）→ <b>P1</b> 主动权一方 → <b>P2</b> 守卫：Hard Guard 不可破（已死 / 无效 / 过期），Soft Guard 可被 P0 覆盖（最短停留、乒乓、故事延续）。</div>
+  <span class="final">KEEP 或 SWITCH → 决策时间轴</span>
+</div>
+
+<div class="legend">
+  <div><b>A→B 对接示例</b>（question-sheet §3）：某线 p_first_contact 最高 → B1 偏向该线选手；当前 POV 所在线接触概率低 → B3 倾向切；B1 前两名接近 → 记 dual_story，跟接触时钟更短的一条，另一条进 watchlist。</div>
+  <div><b>排错口径</b>：树 A 错 → 跟错战场（预测问题）；树 B 错 → 战场对了但镜头丑（编辑问题）。两棵树分开问、分开记，才能排错。</div>
+</div>
+</body>
+</html>
