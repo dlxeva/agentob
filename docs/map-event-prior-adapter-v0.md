@@ -131,3 +131,12 @@ Liquid–NRG 若要抽发展样本：`split` 必须是 `development`，`source_k
   - `python -m agentob.pair_scorer_v2 table --samples S1 S2 ... --anchors A1 A2 ... --out pairs.parquet`：每个文件用 kernel 自带的校验器逐个检查，再跨文件检查 split 泄漏。
   - `python -m agentob.pair_scorer_v2 score --table pairs.parquet --events E.jsonl --out R.json --eval-split validation|test`：变体为 distance、lr_distance、lr/gbdt_move、lr/gbdt_zone、lr/gbdt_nozone、lr/gbdt_full。超参与 v1 相同。报告里有按 (match, round) 的 bootstrap 对比；第一个对比 `primary_gbdt_full_vs_distance` 是预注册的主指标。
   - 不含 map_prior（v1 的 FrequencyPrior 需要整份 JSONL 进内存）。
+
+## 本地 v3 补充（消融、冷热分层、POV 预滚代理）
+
+- `pair_scorer_v2` 增加两个冻结的消融变体：
+  - `gbdt_full_nodmg`：去掉 3 个 `since_*` 伤害特征。
+  - `gbdt_full_kin`：再去掉 mutual_facing_30、los_proxy 和 yaw 偏差，只保留接近速度、速度、pitch 偏差。
+- 报告新增 `strata`：按真实击杀 pair 在锚点 T 时的"热度"分层。热度只看 tick ≤ T 的伤害：hot 指 5s 内有过，cold 指 10s 内都没有，warm 在两者之间；另有 pair_hot5，指这两人在 5s 内互相伤害过。
+- 报告新增 `pov_preroll_proxy`：在每回合首杀的 −3s 锚点上，看排序器的 Top-1 pair、Top-3 并集，以及按固定规则选出的单个 POV，是否包含最终的首杀击杀者或受害者。这只是**代理**，不是 Tree B / Rule 导播的指标。
+- `--eval-split validation+test` 可以把两个 split 合并评估，用的是同一个只在 train 上拟合的模型。

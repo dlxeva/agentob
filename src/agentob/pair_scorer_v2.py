@@ -70,7 +70,17 @@ VARIANTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "lr_full": ("lr", DIST + MOVE + CONTEXT, NOZONE_CATS + ("t_zone", "ct_zone", "zone_pair")),
     "gbdt_full": ("gbdt", DIST + MOVE + CONTEXT, NOZONE_CATS + ("t_zone", "ct_zone")),
 }
+# v3 ablations: does the gain survive without "already fighting" signals?
+DAMAGE_COLUMNS = ("since_pair_damage_s", "since_t_damage_s", "since_ct_damage_s")
+FACING_COLUMNS = ("mutual_facing_30", "los_proxy", "t_yaw_off", "ct_yaw_off")
+MOVE_NODMG = tuple(n for c in MOVE_COLUMNS if c not in DAMAGE_COLUMNS for n in (c, c + "_missing"))
+MOVE_KIN = tuple(n for c in MOVE_COLUMNS if c not in DAMAGE_COLUMNS + FACING_COLUMNS for n in (c, c + "_missing"))
+VARIANTS["gbdt_full_nodmg"] = ("gbdt", DIST + MOVE_NODMG + CONTEXT, NOZONE_CATS + ("t_zone", "ct_zone"))
+VARIANTS["gbdt_full_kin"] = ("gbdt", DIST + MOVE_KIN + CONTEXT, NOZONE_CATS + ("t_zone", "ct_zone"))
 RANKERS = ("distance", *VARIANTS)
+HOT_S, COLD_S = 5.0, 10.0
+STRATA = ("cold", "warm", "hot", "pair_hot5")
+POV_RANKERS = ("distance", "gbdt_full", "gbdt_full_nodmg", "gbdt_full_kin")
 # (name, minuend, subtrahend); the first is the single pre-registered primary contrast
 CONTRASTS = (
     ("primary_gbdt_full_vs_distance", "gbdt_full", "distance"),
@@ -79,7 +89,55 @@ CONTRASTS = (
     ("zones_lr_full_vs_lr_nozone", "lr_full", "lr_nozone"),
     ("move_gbdt_move_vs_lr_distance", "gbdt_move", "lr_distance"),
     ("move_lr_move_vs_lr_distance", "lr_move", "lr_distance"),
+    ("ablation_gbdt_full_vs_nodmg", "gbdt_full", "gbdt_full_nodmg"),
+    ("ablation_nodmg_vs_kin", "gbdt_full_nodmg", "gbdt_full_kin"),
 )
+
+
+def stratum_of(since_t: float | None, since_ct: float | None) -> str:
+    """Kill pair heat at the anchor from causal last-damage times (seconds, <= T).
+
+    hot: either player in any damage within HOT_S; cold: neither within COLD_S
+    (including no damage this round); warm: in between.
+    """
+    recent = [v for v in (since_t, since_ct) if v is not None]
+    if not recent or min(recent) > COLD_S:
+        return "cold"
+    return "hot" if min(recent) <= HOT_S else "warm"
+
+
+def _single_pov(order: list[tuple[str, str]], t_side: set[str]) -> str:
+    """One POV from a ranking: most frequent player in the top-3 pairs; ties ->
+    in top-1 pair, then T side, then id."""
+    top3 = order[:3]
+    counts: dict[str, int] = defaultdict(int)
+    for t, ct in top3:
+        counts[t] += 1
+        counts[ct] += 1
+    first = set(order[0])
+    return sorted(counts, key=lambda p: (-counts[p], p not in first, p not in t_side, p))[0]
+
+
+def pov_proxy(snapshot_pairs: list[tuple[str, str]], ranks: list[int], killer: str, victim: str) -> dict[str, Any]:
+    """POV pre-roll PROXY for one first-kill anchor snapshot under one ranking."""
+    order = [pair for _, pair in sorted(zip(ranks, snapshot_pairs))]
+    want = {killer, victim}
+    union = {p for pair in order[:3] for p in pair}
+    single = _single_pov(order, {t for t, _ in snapshot_pairs})
+    return {"top1pair": float(bool(want & set(order[0]))), "top3union": float(bool(want & union)),
+            "top3union_size": float(len(union)), "single": float(single in want), "single_killer": float(single == killer)}
+
+
+def pov_random(snapshot_pairs: list[tuple[str, str]], killer: str, victim: str) -> dict[str, float]:
+    import itertools as it
+
+    n_t = len({t for t, _ in snapshot_pairs})
+    n_ct = len({c for _, c in snapshot_pairs})
+    want = {killer, victim}
+    combos = list(it.combinations(snapshot_pairs, min(3, len(snapshot_pairs))))
+    union = sum(bool(want & {p for pair in combo for p in pair}) for combo in combos) / len(combos)
+    return {"top1pair": (n_t + n_ct - 1) / (n_t * n_ct), "top3union": union, "single": 2 / (n_t + n_ct),
+            "single_killer": 1 / (n_t + n_ct)}
 
 
 # --------------------------------------------------------------------------- table
@@ -308,11 +366,15 @@ def evaluate(df_eval: Any, ranks: dict[str, Any], probs: dict[str, Any], events:
     an_ranks = {n: ranks[n][anchor] for n in names}
     key_to_rows: dict[tuple, dict[frozenset, int]] = defaultdict(dict)
     meta: dict[tuple, tuple[bool, int]] = {}
+    has_heat = all(c in an.columns for c in DAMAGE_COLUMNS)
+    heat = {c: an[c].to_list() for c in DAMAGE_COLUMNS} if has_heat else {}
+    snap_pairs: dict[tuple, list[tuple[int, str, str]]] = defaultdict(list)
     for i, (m, r, t, a, c, lb, nt, nc) in enumerate(zip(an["match_id"].to_list(), an["round"].to_list(),
                                                        an["tick"].to_list(), an["t_id"].to_list(),
                                                        an["ct_id"].to_list(), an["label"].to_list(),
                                                        an["n_t"].to_list(), an["n_ct"].to_list())):
         key_to_rows[(m, r, t)][frozenset((a, c))] = i
+        snap_pairs[(m, r, t)].append((i, a, c))
         meta[(m, r, t)] = (lb is None, nt * nc)
     rates = dict(zip(an["match_id"].to_list(), an["tick_rate"].to_list()))
     kind = "player_death" if target == "kill" else "player_hurt"
@@ -332,8 +394,14 @@ def evaluate(df_eval: Any, ranks: dict[str, Any], probs: dict[str, Any], events:
         if i is None:
             counts["pair_absent"] += 1
             continue
-        rows.append({"match_id": e["match_id"], "round": e["round"], "tick": e["tick"], "n_pairs": meta[key][1],
-                     "ranks": {n: int(an_ranks[n][i]) for n in names}})
+        row = {"match_id": e["match_id"], "round": e["round"], "tick": e["tick"], "n_pairs": meta[key][1],
+               "ranks": {n: int(an_ranks[n][i]) for n in names}, "key": key,
+               "killer": e["attacker_id"], "victim": e["victim_id"]}
+        if has_heat:
+            row["stratum"] = stratum_of(heat["since_t_damage_s"][i], heat["since_ct_damage_s"][i])
+            sp = heat["since_pair_damage_s"][i]
+            row["pair_hot5"] = sp is not None and sp <= HOT_S
+        rows.append(row)
 
     def an_recall(sel: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
         out = {n: {str(k): (sum(r["ranks"][n] <= k for r in sel) / len(sel)) if sel else float("nan") for k in KS}
@@ -400,6 +468,68 @@ def evaluate(df_eval: Any, ranks: dict[str, Any], probs: dict[str, Any], events:
         }
     report["bootstrap"] = {"unit": "(match_id, round) clusters resampled with replacement", "reps": bootstrap,
                            "seed": seed, "clusters": nc, "contrasts": ci}
+
+    def contrast(sel_rows: list[dict[str, Any]], value: Any, a: str, b: str, *, rate: bool) -> dict[str, Any]:
+        """Cluster-bootstrap difference of a per-row value between rankers a and b, same resamples."""
+        if not sel_rows:
+            return {"point": None, "ci95": None}
+        idx = np.array([index[(r["match_id"], r["round"])] for r in sel_rows], dtype=np.int64)
+        da = np.bincount(idx, weights=np.array([value(r, a) - value(r, b) for r in sel_rows]), minlength=nc)
+        cnt = np.bincount(idx, minlength=nc).astype(float)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            boot = weights @ da / (weights @ cnt) if rate else weights @ da
+        point = da.sum() / cnt.sum() if rate else da.sum()
+        return {"point": float(point), "ci95": _ci(boot)}
+
+    hit3 = lambda r, n: float(r["ranks"][n] <= 3)  # noqa: E731
+    if rows and "stratum" in rows[0]:
+        fb_keys = {(r["match_id"], r["round"], r["tick"]) for r in fb_rows}
+        strata: dict[str, Any] = {}
+        for name in STRATA:
+            sel = [r for r in rows if (r["pair_hot5"] if name == "pair_hot5" else r["stratum"] == name)]
+            fb_sel = [r for r in sel if (r["match_id"], r["round"], r["tick"]) in fb_keys]
+            strata[name] = {
+                "anchored_events": len(sel), "first_death_rounds": len(fb_sel),
+                "recall_at_3": {n: (sum(hit3(r, n) for r in sel) / len(sel) if sel else None) for n in names}
+                | {"random": (sum(min(3, r["n_pairs"]) / r["n_pairs"] for r in sel) / len(sel) if sel else None)},
+                "anchored_r3_vs_distance": {n: contrast(sel, hit3, n, "distance", rate=True) for n in names if n != "distance"},
+                "first_death_top3": {n: sum(hit3(r, n) for r in fb_sel) for n in names},
+                "first_death_top3_vs_distance": {n: contrast(fb_sel, hit3, n, "distance", rate=False)
+                                                 for n in names if n != "distance"},
+            }
+            for a, b in (("gbdt_full", "gbdt_full_nodmg"), ("gbdt_full_nodmg", "gbdt_full_kin")):
+                if a in names and b in names:
+                    strata[name][f"anchored_r3_{a}_minus_{b}"] = contrast(sel, hit3, a, b, rate=True)
+        report["strata"] = {
+            "definition": f"kill pair at anchor T: hot = either player in any player_hurt within {HOT_S:g}s <= T; "
+                          f"cold = neither within {COLD_S:g}s (incl. none this round); warm = between; "
+                          f"pair_hot5 = these two damaged each other within {HOT_S:g}s (subset of hot)",
+            "first_death_composition": {k: sum(1 for r in fb_rows if r["stratum"] == k) for k in ("cold", "warm", "hot")},
+            **strata,
+        }
+    # ---- POV pre-roll proxy on first-death anchors
+    pov_names = [n for n in POV_RANKERS if n in names]
+    if fb_rows and pov_names:
+        per: dict[str, list[dict[str, float]]] = {n: [] for n in pov_names}
+        rand: list[dict[str, float]] = []
+        for r in fb_rows:
+            pairs = snap_pairs[r["key"]]
+            ids = [(a, c) for _, a, c in pairs]
+            for n in pov_names:
+                r.setdefault("pov", {})[n] = pov_proxy(ids, [int(an_ranks[n][i]) for i, _, _ in pairs], r["killer"], r["victim"])
+                per[n].append(r["pov"][n])
+            rand.append(pov_random(ids, r["killer"], r["victim"]))
+        keys = ("top1pair", "top3union", "single", "single_killer")
+        pov_value = lambda metric: (lambda r, n: r["pov"][n][metric])  # noqa: E731
+        report["pov_preroll_proxy"] = {
+            "label": "PROXY ONLY: at the first kill's -H s anchor, would the ranker's chosen player(s) include the "
+                     "eventual first killer or victim? Not Tree B / Rule director metric, not watch quality.",
+            "rounds": len(fb_rows),
+            "rate": {n: {k: float(np.mean([x[k] for x in per[n]])) for k in (*keys, "top3union_size")} for n in pov_names}
+            | {"random": {k: float(np.mean([x[k] for x in rand])) for k in keys}},
+            "vs_distance": {n: {k: contrast(fb_rows, pov_value(k), n, "distance", rate=True) for k in keys}
+                            for n in pov_names if n != "distance"},
+        }
     return report
 
 
@@ -412,7 +542,10 @@ def score(table: Path, events_path: Path, *, eval_split: str, horizon_s: int = 3
     train = df.filter((pl.col("split") == "train") & (pl.col("sample_kind") == "fixed") & pl.col("label").is_not_null())
     if df.filter((pl.col("split") == "train") & (pl.col("sample_kind") == EVENT_ANCHOR)).height:
         pass  # train anchors may exist in the table; they are never fitted
-    held = df.filter(pl.col("split") == eval_split)
+    eval_splits = eval_split.split("+")
+    if any(sp not in ("validation", "test") for sp in eval_splits):
+        raise ValueError("eval split must be validation, test or validation+test")
+    held = df.filter(pl.col("split").is_in(eval_splits))
     if train.is_empty() or held.is_empty():
         raise ValueError("both train and held-out rows are required")
     if max(_date(v) for v in train["played_at"].unique().to_list()) >= min(_date(v) for v in held["played_at"].unique().to_list()):
@@ -458,7 +591,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--table", type=Path, required=True)
     s.add_argument("--events", type=Path, required=True, help="Duel JSONL (adapter --events-out, concatenated)")
     s.add_argument("--out", type=Path, required=True)
-    s.add_argument("--eval-split", choices=("validation", "test"), default="validation")
+    s.add_argument("--eval-split", choices=("validation", "test", "validation+test"), default="validation")
     s.add_argument("--horizon", type=int, default=3)
     s.add_argument("--target", choices=("kill", "damage"), default="kill")
     s.add_argument("--bootstrap", type=int, default=2000)

@@ -188,3 +188,52 @@ def test_scorer_v2_refuses_leaks_and_mixed_anchor_files(tmp_path):
     assert main(["table", "--samples", *map(str, samples), "--anchors", *map(str, anchors), "--out", str(table)]) == 0
     with pytest.raises(ValueError, match="held-out"):
         score(table, events, eval_split="test", bootstrap=0)
+
+
+def test_heat_strata_boundaries():
+    from agentob.pair_scorer_v2 import stratum_of
+
+    assert stratum_of(None, None) == "cold"
+    assert stratum_of(10.5, 30.0) == "cold"
+    assert stratum_of(None, 10.0) == "warm"
+    assert stratum_of(7.0, None) == "warm"
+    assert stratum_of(5.0, 20.0) == "hot"
+    assert stratum_of(30.0, 0.0) == "hot"
+
+
+def test_pov_proxy_and_random_baseline():
+    from agentob.pair_scorer_v2 import pov_proxy, pov_random
+
+    pairs = [(t, c) for t in ("t1", "t2") for c in ("c1", "c2")]
+    # ranking puts (t2, c1) first, then (t1, c1), then (t2, c2)
+    ranks = [2, 4, 1, 3]
+    out = pov_proxy(pairs, ranks, killer="c1", victim="t1")
+    # t2 and c1 each appear in 2 of the top-3 pairs and both are in the top-1 pair: T side wins the tie
+    assert out["top1pair"] == 1.0 and out["single"] == 0.0 and out["single_killer"] == 0.0
+    ct_first = pov_proxy(pairs, [1, 4, 2, 3], killer="c1", victim="t1")  # (t1,c1), (t2,c1), (t2,c2)
+    assert ct_first["single_killer"] == 1.0  # c1 is in 2 pairs, t2 in 2, only c1 is in the top-1 pair
+    assert out["top3union"] == 1.0 and out["top3union_size"] == 4.0
+    miss = pov_proxy(pairs, [4, 3, 2, 1], killer="t1", victim="c1")  # top-1 is (t2, c2)
+    assert miss["top1pair"] == 0.0
+    rnd = pov_random(pairs, "t1", "c1")
+    assert rnd["top1pair"] == pytest.approx(3 / 4)
+    assert rnd["single"] == pytest.approx(0.5)
+    assert rnd["top3union"] == 1.0  # any 3 of 4 pairs touch t1 or c1
+
+
+def test_scorer_v2_reports_strata_ablations_and_pov(tmp_path):
+    from agentob.pair_scorer_v2 import build_table, score
+
+    samples, anchors, events = _corpus(tmp_path)
+    table = tmp_path / "pairs.parquet"
+    build_table(samples, anchors, table)
+    report = score(table, events, eval_split="validation", bootstrap=20,
+                   include=("gbdt_full", "gbdt_full_nodmg", "gbdt_full_kin"))
+    strata = report["strata"]
+    assert strata["cold"]["anchored_events"] == 40 and strata["hot"]["anchored_events"] == 0
+    assert strata["first_death_composition"] == {"cold": 1, "warm": 0, "hot": 0}
+    pov = report["pov_preroll_proxy"]
+    assert pov["rounds"] == 1 and set(pov["rate"]) == {"distance", "gbdt_full", "gbdt_full_nodmg", "gbdt_full_kin", "random"}
+    assert pov["rate"]["gbdt_full_nodmg"]["single_killer"] == 1.0  # T looks at far: T is the killer
+    with pytest.raises(ValueError, match="eval split"):
+        score(table, events, eval_split="train", bootstrap=0)
