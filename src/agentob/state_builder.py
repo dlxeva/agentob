@@ -71,11 +71,14 @@ class StateBuilder:
         events: list[dict[str, Any]] | pl.DataFrame | None = None,
         **kwargs: Any,
     ) -> StateBuilder:
-        tdf = ticks if isinstance(ticks, pl.DataFrame) else pl.DataFrame(ticks)
+        # Scan every row for the schema. Real demo event tables mix many event
+        # types; the first 100 rows can be all-null for a column (e.g. round_end
+        # ``reason``), and polars' default inference then rejects later strings.
+        tdf = ticks if isinstance(ticks, pl.DataFrame) else pl.DataFrame(ticks, infer_schema_length=None)
         edf = (
             events
             if isinstance(events, pl.DataFrame)
-            else pl.DataFrame(events or [])
+            else pl.DataFrame(events or [], infer_schema_length=None)
         )
         return cls(ticks=tdf, events=edf, **kwargs)
 

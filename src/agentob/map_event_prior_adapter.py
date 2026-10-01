@@ -70,8 +70,12 @@ def weapon_class(name: str | None) -> str | None:
     if key.startswith("weapon_"):
         key = key[len("weapon_"):]
     key = key.replace("-", "").replace(" ", "").replace("_", "")
-    if key.startswith("knife"):
+    # demoparser2 reports knife skins by display name (Karambit, Butterfly
+    # Knife, M9 Bayonet, Shadow Daggers ...), not weapon_knife.
+    if "knife" in key or "bayonet" in key or key in {"karambit", "shadowdaggers"} or key.endswith("daggers"):
         return "knife"
+    if key in {"c4explosive"}:
+        return "c4"
     key = _WEAPON_ALIASES.get(key, key)
     for label, names in _WEAPON_NAMES.items():
         if key in names:
@@ -345,8 +349,28 @@ def _row_pid(row: dict[str, Any]) -> str:
     return str(row.get("player_id") or row.get("name") or row.get("steamid") or "P?")
 
 
-def normalize_duels(events: list[dict[str, Any]], windows: list[dict[str, int]]) -> tuple[list[dict[str, Any]], bool]:
-    """Pair-label events. World/suicide rows are dropped. Broken attribution fails closed."""
+def _in_post_round_gap(tick: int, windows: list[dict[str, int]]) -> bool:
+    """True after a round_end and before the next live_start (or after the last round).
+
+    Exit/hunting frags in the round-restart delay are real, attributed duels.
+    No label window may cross round_end, so they can never be a label; they
+    are dropped instead of failing the whole match closed. Events before the
+    first live window still fail closed.
+    """
+    ordered = sorted(windows, key=lambda w: w["live_start"])
+    for current, nxt in zip(ordered, [*ordered[1:], None]):
+        if tick > current["round_end"] and (nxt is None or tick < nxt["live_start"]):
+            return True
+    return False
+
+
+def normalize_duels(events: list[dict[str, Any]], windows: list[dict[str, int]],
+                    dropped: dict[str, int] | None = None) -> tuple[list[dict[str, Any]], bool]:
+    """Pair-label events. World/suicide rows are dropped. Broken attribution fails closed.
+
+    Duels in the post-round gap are dropped and counted in ``dropped``
+    (key ``post_round``); they cannot fall inside any uncensored window.
+    """
     ok = True
     output: list[dict[str, Any]] = []
     for row in events:
@@ -370,6 +394,10 @@ def normalize_duels(events: list[dict[str, Any]], windows: list[dict[str, int]])
             rnd: int | None = _as_int(row["round"], "round")
         else:
             rnd = _round_of(tick, windows)
+        if rnd is None and _in_post_round_gap(tick, windows):
+            if dropped is not None:
+                dropped["post_round"] = dropped.get("post_round", 0) + 1
+            continue
         if rnd is None or rnd < 1:
             ok = False
             continue
@@ -426,7 +454,8 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
             window["round"] = builder.at(window["live_start"]).round
         if len({window["round"] for window in windows}) != len(windows):
             raise ValueError(f"{match_id}: round numbers collided; add a round column")
-        duels, attribution_ok = normalize_duels(events, windows)
+        dropped: dict[str, int] = {}
+        duels, attribution_ok = normalize_duels(events, windows, dropped)
         complete = receipt_ok and attribution_ok
         observed_until = _observed_until(ticks, events)
         skipped = emitted = censored = 0
@@ -484,6 +513,7 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
             "match_id": match_id, "split": context["split"], "source_kind": context["source_kind"],
             "events_complete": complete, "step_ticks": step, "samples": emitted,
             "censored_samples": censored, "skipped_snapshots": skipped,
+            "post_round_duels_dropped": dropped.get("post_round", 0),
             "zone_counts": zone_counts,
         })
     if not samples:

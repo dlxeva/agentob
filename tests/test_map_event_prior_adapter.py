@@ -268,6 +268,31 @@ def test_world_kill_does_not_fail_attribution():
     assert all(event["attacker_id"] and event["victim_id"] for event in events)
 
 
+def test_post_round_exit_frag_is_dropped_not_fail_closed():
+    match = _pattern_match("exit-frag")
+    end = max(row["tick"] for row in match["events"] if row["type"] == "round_end")
+    match["events"] = list(match["events"]) + [
+        {"tick": end + 40, "type": "player_hurt", "attacker_id": "T", "victim_id": "CT_near", "dmg_health": 30},
+        {"tick": end + 41, "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
+    ]
+    match["events"].sort(key=lambda row: row["tick"])
+    samples, events, summary = build_samples([match])
+    assert summary["matches"][0]["events_complete"] is True
+    assert summary["matches"][0]["post_round_duels_dropped"] == 2
+    assert all(event["tick"] <= end for event in events)
+    assert any(pair["label"] is not None for row in samples for pair in row["pairs"])
+
+
+def test_duel_before_first_live_window_still_fails_closed():
+    match = _pattern_match("pre-live")
+    start = min(row["tick"] for row in match["events"] if row["type"] in ("round_freeze_end", "round_start"))
+    match["events"] = [
+        {"tick": max(start - 10, 0), "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
+    ] + list(match["events"])
+    _samples, _events, summary = build_samples([match])
+    assert summary["matches"][0]["events_complete"] is False
+
+
 @pytest.mark.parametrize("split", ["train", "validation", "test"])
 def test_liquid_nrg_hash_cannot_enter_learned_splits(split):
     match = _pattern_match("liquid", split=split)
@@ -358,3 +383,22 @@ def test_parse_demo_records_event_parse_receipt():
     source = (SRC / "parse_demo.py").read_text(encoding="utf-8")
     assert "event_parse" in source
     assert "Do not treat the request list as proof of a complete export." in source
+
+
+@pytest.mark.parametrize("name", ["Karambit", "Butterfly Knife", "M9 Bayonet", "Falchion Knife", "Shadow Daggers", "weapon_knife_t"])
+def test_knife_skin_display_names_are_knife(name):
+    from agentob.map_event_prior_adapter import weapon_class
+    assert weapon_class(name) == "knife"
+
+
+def test_c4_display_name_is_c4():
+    from agentob.map_event_prior_adapter import weapon_class
+    assert weapon_class("C4 Explosive") == "c4"
+
+
+def test_from_frames_infers_schema_past_first_hundred_rows():
+    from agentob.state_builder import StateBuilder
+    events = [{"tick": 10 + i, "type": "player_hurt", "reason": None} for i in range(150)]
+    events.append({"tick": 500, "type": "round_end", "reason": "ct_killed"})
+    builder = StateBuilder.from_frames([{"tick": 1, "player_id": "a"}], events, map_name="de_mirage")
+    assert builder.events["reason"].to_list()[-1] == "ct_killed"
