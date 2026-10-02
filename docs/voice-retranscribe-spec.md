@@ -18,9 +18,9 @@
 | `~/.hermes/cache/scratch/faceit/sample.bin` | BPSC 容器（12.6 MB） | 源数据 |
 | `~/.hermes/cache/scratch/faceit/tl/*.timeline.wav` | **10 条时间轴 wav** | **每条 1663 秒 / 53 MB / 16 kHz 单声道，已按 tick 插静音** |
 | `~/.hermes/cache/scratch/faceit/tl/segments.json` | **852 段客观元数据** | 每段 `{player, startTick, endTick, sec, dur, pkts}`，**不依赖 whisper** |
-| `~/Projects/agentob/tools/bpsc_voice.py` | BPSC → 逐玩家 wav | 参考实现（偏移公式） |
-| `~/Projects/agentob/tools/voice_timeline.py` | BPSC → 时间轴 wav | **已完成，不必重跑**（除非要改采样率） |
-| `~/Projects/agentob/tools/voice_align.py` | SRT → 回合/击杀对齐 + 幻觉过滤 | **重跑后直接复用** |
+| `/Volumes/ORICO/Projects/agentob/tools/bpsc_voice.py` | BPSC → 逐玩家 wav | 参考实现（偏移公式） |
+| `/Volumes/ORICO/Projects/agentob/tools/voice_timeline.py` | BPSC → 时间轴 wav | **已完成，不必重跑**（除非要改采样率） |
+| `/Volumes/ORICO/Projects/agentob/tools/voice_align.py` | SRT → 回合/击杀对齐 + 幻觉过滤 | **重跑后直接复用** |
 
 **关键**：`*.timeline.wav` 的时间轴**就是比赛时间轴**（按 startTick 插的静音），
 所以 whisper 吐出的时间戳可以直接换算成 tick，不需要额外对时。
@@ -65,7 +65,7 @@ ls tl/*.srt | wc -l          # 期望 10
 ### 3.3 重新对齐
 
 ```bash
-cd ~/Projects/agentob
+cd /Volumes/ORICO/Projects/agentob
 .venv/bin/python tools/voice_align.py \
   ~/.hermes/cache/scratch/faceit/sample.bin \
   ~/.hermes/cache/scratch/faceit/tl \
