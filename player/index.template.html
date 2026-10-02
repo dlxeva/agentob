@@ -328,7 +328,11 @@
   const DEMO_IDS = Object.keys(DEMOS);
   // 默认 demo：可由 build.py --default 指定；未指定则取列表第一个
   const DEFAULT_DEMO = __DEFAULT__ || DEMO_IDS[0];
-  let curDemo = (location.hash || '').replace(/^#/, '') || DEFAULT_DEMO;
+  // 深链支持： #<demoId>  或  #<demoId>?r=<回合号>   例：#liquid-nrg?r=2
+  const _hash = (location.hash || '').replace(/^#/, '');
+  const _hp = _hash.split('?');
+  let curDemo = _hp[0] || DEFAULT_DEMO;
+  const _startRound = parseInt(new URLSearchParams(_hp[1] || '').get('r') || '', 10);
   if(!DEMOS[curDemo]) curDemo = DEMO_IDS[0];
   const D = DEMOS[curDemo];
   const SUM = SUMS[curDemo] || null;          // 回合摘要（可选；没有就不显示这张卡）
@@ -1328,7 +1332,12 @@
   document.getElementById('pThrows').textContent = D.grenades.throws.length;
   document.getElementById('pC4').textContent = D.grenades.c4_events.length;
   buildRounds(); buildSummary(); buildLoadout();
-  drawFrame();
+  // 深链指定了回合 → 直接跳过去（selectRound 内部会重绘）
+  if(Number.isFinite(_startRound) && D.meta.rounds.indexOf(_startRound) >= 0){
+    selectRound(_startRound);
+  } else {
+    drawFrame();
+  }
 })();
 </script>
 </body>
