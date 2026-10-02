@@ -187,7 +187,8 @@ def main() -> int:
     payload = {
         "meta": {
             "match": "team_b1t vs team_Magnojezzz (FACEIT)",
-            "demoSha": src.name, "map": meta["mapName"],
+            "demoSha": src.name,
+            "map": ("de_" + meta["mapName"]) if not str(meta["mapName"]).startswith("de_") else meta["mapName"],
             "rounds": [r["round"] for r in rounds],       # 播放器要的是数组
             "stride": stride, "tickRate": tr, "mode": "player",
             "hasVoice": bool(voice),

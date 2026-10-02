@@ -310,7 +310,17 @@
   // ---- world / map ---------------------------------------------------------
   const ZONES = __ZONES__;
   const RADARS = __RADARS__;                     // 各图官方雷达 + Valve 标定（pos_x/pos_y/scale）
-  const RADAR = RADARS[(D.meta && D.meta.map) || 'de_mirage'] || RADARS[Object.keys(RADARS)[0]];
+  // 地图名归一化：BPSC 里存的是 "mirage"，而雷达底图的 key 是 "de_mirage"
+  // （之前直接查表导致查不到 → fallback 到字母序第一张 de_ancient，这就是"地图不对"）
+  function radarKey(m){
+    const s = String(m || '').toLowerCase();
+    if(RADARS[s]) return s;
+    if(RADARS['de_' + s]) return 'de_' + s;
+    const bare = s.replace(/^de_/, '');
+    for(const k of Object.keys(RADARS)) if(k.replace(/^de_/, '') === bare) return k;
+    return RADARS['de_mirage'] ? 'de_mirage' : Object.keys(RADARS)[0];
+  }
+  const RADAR = RADARS[radarKey(D.meta && D.meta.map)];
   const W = RADAR.size, H = RADAR.size;
   const map = document.getElementById('map'), mctx = map.getContext('2d');
   map.width = W; map.height = H;
