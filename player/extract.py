@@ -1,0 +1,226 @@
+"""播放器（工作1）全场数据抽取：整场 demo 的纯事件回放数据，不含导播引擎决策。
+
+与 viz/extract_viz_data.py（导播研究台：R1–R6 + r1_compare 决策 + 硬指标）的区别：
+  - 全场 23 回合；
+  - 无 POV 决策（镜头由用户在页面上手动跟随，或自由视角）；
+  - 无评测指标。
+
+Reads (read-only): derived/*.parquet + loadout.json
+Writes: player/data.json
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import polars as pl
+
+ROOT = Path(__file__).resolve().parents[1]
+DERIVED = ROOT / "data" / "derived" / "liquid-vs-nrg-m2-mirage"
+OUT = Path(__file__).resolve().parent / "data.json"
+STRIDE = 16
+TICK_RATE = 64.0
+
+
+def grenade_kind(gt: str) -> str:
+    if "Smoke" in gt:
+        return "smoke"
+    if "Flash" in gt:
+        return "flash"
+    if "HE" in gt:
+        return "he"
+    if "Molotov" in gt or "Incendiary" in gt:
+        return "fire"
+    return "other"
+
+
+def main() -> int:
+    ticks = pl.read_parquet(DERIVED / "ticks.parquet")
+    events = pl.read_parquet(DERIVED / "events.parquet")
+
+    bounds = ticks.group_by("round").agg(pl.col("tick").min().alias("t0"), pl.col("tick").max().alias("t1")).sort("round")
+    round_bounds = {int(r): (int(a), int(b)) for r, a, b in bounds.iter_rows()}
+    rounds = sorted(round_bounds)
+
+    def round_of(tick: int) -> int | None:
+        for r, (a, b) in round_bounds.items():
+            if a <= tick <= b:
+                return r
+        return None
+
+    players = sorted(ticks["name"].unique().to_list())
+    pidx = {name: i for i, name in enumerate(players)}
+    team_code = {"CT": 0, "TERRORIST": 1}
+    teams_by_round = {
+        (int(row["round"]), row["name"]): team_code.get(row["team_name"], 0)
+        for row in ticks.select(["round", "name", "team_name"]).unique().iter_rows(named=True)
+    }
+    teams = {
+        row["name"]: ("T" if row["team_name"] == "TERRORIST" else "CT")
+        for row in ticks.filter(pl.col("round") == rounds[0])
+        .select(["name", "team_name"]).unique().iter_rows(named=True)
+    }
+
+    # ---- frames（stride 16，全场）----------------------------------------------------------
+    weapons: list[str] = []
+    sel = ticks.filter(pl.col("tick") % STRIDE == 0)
+    frames_map: dict[int, dict] = {}
+    for row in sel.iter_rows(named=True):
+        fr = frames_map.setdefault(int(row["tick"]), {"r": int(row["round"]), "p": {}})
+        weapon = str(row["active_weapon_name"] or "")
+        if weapon not in weapons:
+            weapons.append(weapon)
+        fr["p"][row["name"]] = (
+            round(float(row["X"])), round(float(row["Y"])), int(row["health"]),
+            1 if row["is_alive"] else 0, round(float(row["yaw"] or 0.0)),
+            weapons.index(weapon), teams_by_round.get((int(row["round"]), row["name"]), 0),
+        )
+
+    # ---- kills ---------------------------------------------------------------------------
+    kills = []
+    for row in events.filter(pl.col("type") == "player_death").sort("tick").iter_rows(named=True):
+        atk, vic = row["attacker_name"], row["user_name"]
+        rnd = round_of(int(row["tick"]))
+        if rnd is None:
+            continue
+        kills.append({
+            "tick": int(row["tick"]), "r": rnd,
+            "a": atk if atk in pidx else None, "v": vic if vic in pidx else None,
+            "w": str(row["weapon"] or ""), "hs": bool(row["headshot"]),
+            "pen": bool(row["penetrated"]), "smoke": bool(row["thrusmoke"]),
+            "blind": bool(row["attackerblind"]), "noscope": bool(row["noscope"]),
+            "dist": round(float(row["distance"]), 1) if row["distance"] is not None else None,
+            "dmg": int(row["dmg_health"]) if row["dmg_health"] is not None else None,
+            "assist": row["assister_name"],
+            "aTeam": teams.get(atk), "vTeam": teams.get(vic),
+        })
+
+    # ---- grenades ------------------------------------------------------------------------
+    def in_all(df: pl.DataFrame) -> pl.DataFrame:
+        return df
+
+    throws: list[dict] = []
+    trajs: list[dict] = []
+    effects: list[dict] = []
+    gr = pl.read_parquet(DERIVED / "grenades.parquet")
+    proj = gr.filter(pl.col("grenade_type").str.contains("Projectile"))
+    for (_eid,), grp in proj.group_by("grenade_entity_id"):
+        grp = grp.sort("tick")
+        kind = grenade_kind(grp["grenade_type"][0])
+        if kind == "other":
+            continue
+        t0, t1 = int(grp["tick"].min()), int(grp["tick"].max())
+        names = grp["name"].drop_nulls()
+        owner = names[0] if names.len() else None
+        pts = [[int(r["tick"]), round(float(r["x"])), round(float(r["y"]))]
+               for r in grp.gather_every(8).iter_rows(named=True)]
+        last = grp.tail(1).to_dicts()[0]
+        if not pts or pts[-1][0] != int(last["tick"]):
+            pts.append([int(last["tick"]), round(float(last["x"])), round(float(last["y"]))])
+        throws.append({"tick": t0, "kind": kind, "owner": owner})
+        trajs.append({"t0": t0, "t1": t1, "kind": kind, "owner": owner, "pts": pts})
+
+    ge = pl.read_parquet(DERIVED / "grenade_events.parquet")
+    for row in ge.sort("tick").iter_rows(named=True):
+        ev = row["event_name"]
+        kind = ("flash" if "flashbang" in ev else "he" if "hegrenade" in ev else
+                "fire_start" if "startburn" in ev else "fire_end" if "expire" in ev else
+                "smoke" if "smoke" in ev else "other")
+        if kind == "other":
+            continue
+        effects.append({"tick": int(row["tick"]), "kind": kind,
+                        "x": round(float(row["x"])), "y": round(float(row["y"]))})
+
+    # ---- C4 ------------------------------------------------------------------------------
+    def player_xy(name, tick):
+        if name is None or name not in pidx:
+            return None, None
+        fr = frames_map.get(_nearest_frame(frames_map, tick), {})
+        val = fr.get("p", {}).get(name)
+        if val is None:
+            return None, None
+        return val[0], val[1]
+
+    c4_events: list[dict] = []
+    bc = pl.read_parquet(DERIVED / "bomb_carrier_events.parquet")
+    for row in bc.sort("tick").iter_rows(named=True):
+        kind = "pickup" if row["event_name"] == "bomb_pickup" else "dropped"
+        player = row["user_name"]
+        x, y = player_xy(player, int(row["tick"]))
+        c4_events.append({"tick": int(row["tick"]), "type": kind, "player": player, "x": x, "y": y})
+    for row in events.filter(pl.col("type").is_in(["bomb_planted", "bomb_defused", "bomb_exploded"])).sort("tick").iter_rows(named=True):
+        kind = {"bomb_planted": "planted", "bomb_defused": "defused", "bomb_exploded": "exploded"}[row["type"]]
+        player = row["user_name"]
+        x, y = player_xy(player, int(row["tick"]))
+        c4_events.append({"tick": int(row["tick"]), "type": kind, "player": player, "x": x, "y": y})
+    c4_events.sort(key=lambda e: e["tick"])
+
+    # ---- freeze + loadout -----------------------------------------------------------------
+    freeze_end: dict[str, int] = {}
+    for row in events.filter(pl.col("type") == "round_freeze_end").sort("tick").iter_rows(named=True):
+        r = round_of(int(row["tick"]))
+        if r is not None:
+            freeze_end[str(r)] = int(row["tick"])
+    loadout: dict = {}
+    lo_path = DERIVED / "loadout.json"
+    if lo_path.is_file():
+        loadout = json.loads(lo_path.read_text(encoding="utf-8"))
+    economy: dict = {}
+    econ_path = Path(__file__).resolve().parent / "economy.json"
+    if econ_path.is_file():
+        economy = json.loads(econ_path.read_text(encoding="utf-8"))
+
+    # ---- frames payload ------------------------------------------------------------------
+    out_frames = []
+    for tick in sorted(frames_map):
+        fr = frames_map[tick]
+        row = [tick]
+        for name in players:
+            x, y, hp, al, yaw, wi, tc = fr["p"].get(name, (0, 0, 0, 0, 0, 0, 0))
+            row += [x, y, hp, al, yaw, wi, tc]
+        out_frames.append([fr["r"], row])
+
+    payload = {
+        "meta": {
+            "match": "Liquid vs NRG · iBUYPOWER Masters FML 2026 · de_mirage (13–10)",
+            "demoSha": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+            "rounds": rounds, "stride": STRIDE, "tickRate": TICK_RATE,
+            "mode": "player",  # 纯回放，无导播引擎
+        },
+        "players": [{"name": n, "team": teams.get(n)} for n in players],
+        "teamNames": {"0": "CT", "1": "T"},
+        "weapons": weapons,
+        "frames": out_frames,
+        "kills": kills,
+        "grenades": {
+            "colors": {"smoke": "#B8C0C8", "flash": "#F4E9D2", "he": "#E86D4A", "fire": "#E8A24A"},
+            "throws": throws, "trajs": trajs, "effects": effects, "c4_events": c4_events,
+            "freeze": {"end_tick": freeze_end, "loadout": loadout},
+            "economy": economy,
+        },
+        "roundBounds": {str(r): list(v) for r, v in round_bounds.items()},
+    }
+    OUT.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    size = OUT.stat().st_size
+    print(f"wrote {OUT} ({size/1024:.0f} KB)")
+    print(f"rounds={rounds[0]}..{rounds[-1]}  frames={len(out_frames)}  kills={len(kills)}  "
+          f"throws={len(throws)}  effects={len(effects)}  c4={len(c4_events)}")
+    return 0
+
+
+def _nearest_frame(frames_map: dict, tick: int) -> int:
+    keys = sorted(frames_map)
+    lo, hi = 0, len(keys) - 1
+    best = keys[0]
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if keys[mid] <= tick:
+            best = keys[mid]
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return best
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

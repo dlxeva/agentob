@@ -21,3 +21,18 @@ data/demos/*.zip
 data/derived/
 data/derived/**
 dist/
+
+# --- AgentOB local artifacts (regenerate locally; do not commit) ---
+# Player / viz generated bundles: rebuild with player/build.py / viz/build_viz.py
+player/index.html
+player/data.json
+player/economy.json
+viz/ob-director.html
+viz/data.json
+# Screenshots (regenerable)
+player/stills/
+viz/stills/
+# Valve radar assets — local only, not redistributable
+viz/assets/
+# macOS
+.DS_Store
