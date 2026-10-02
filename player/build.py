@@ -22,7 +22,9 @@ DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "data.json"
 ASSETS = ROOT / "viz" / "assets"          # 复用雷达底图（Valve 资产，本地）
 RADAR_PNG = ASSETS / "de_mirage.png"
 RADAR_TXT = ASSETS / "de_mirage.txt"
-OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "index.html"
+OUT = HERE / "index.html"
+LABELS = {"liquid-nrg": "Liquid vs NRG（HLTV·无语音）",
+          "faceit": "FACEIT 职业局（含语音）"}
 
 CHECKS = (
     ("t_spawn", (1250.0, -150.0), ("TSpawn_x", "TSpawn_y")),
@@ -55,9 +57,27 @@ def parse_overview(path: Path) -> dict[str, float]:
 
 
 def main() -> int:
-    payload = DATA.read_text(encoding="utf-8")
-    if "</script" in payload:
-        raise SystemExit("data.json contains a script terminator")
+    # 支持多 demo：--demo <名字>=<json路径> 可重复；不给就退回单 demo（player/data.json）
+    specs, out_path = [], OUT
+    a = sys.argv[1:]
+    k = 0
+    while k < len(a):
+        if a[k] == "--demo" and k + 1 < len(a):
+            nm, _, pth = a[k + 1].partition("=")
+            specs.append((nm, Path(pth))); k += 2
+        elif a[k] == "-o" and k + 1 < len(a):
+            out_path = Path(a[k + 1]); k += 2
+        else:
+            k += 1
+    if not specs:
+        specs = [("liquid-nrg", DATA)]
+
+    blobs = {}
+    for nm, pth in specs:
+        txt = pth.read_text(encoding="utf-8")
+        if "</script" in txt:
+            raise SystemExit(f"{pth} 含 script 终止符")
+        blobs[nm] = txt          # 直接塞原文，避免二次序列化
     overview = parse_overview(RADAR_TXT)
     size = png_size(RADAR_PNG)
     for name, (x, y), (hx, hy) in CHECKS:
@@ -72,12 +92,14 @@ def main() -> int:
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("__ZONES__", json.dumps([list(b) for b in ZONE_BOXES], separators=(",", ":")))
     html = html.replace("__RADAR__", json.dumps(radar, separators=(",", ":")))
-    html = html.replace("__DATA__", payload)
-    for token in ("__DATA__", "__ZONES__", "__RADAR__"):
+    html = html.replace("__DEMOS__", "{" + ",".join(f'"{k}":{v}' for k, v in blobs.items()) + "}")
+    html = html.replace("__DEMO_LIST__", json.dumps([{"id": k, "label": LABELS.get(k, k)} for k, _ in specs],
+                                                    ensure_ascii=False, separators=(",", ":")))
+    for token in ("__DEMOS__", "__DEMO_LIST__", "__ZONES__", "__RADAR__"):
         if token in html:
             raise SystemExit(f"placeholder {token} left")
-    OUT.write_text(html, encoding="utf-8")
-    print(f"wrote {OUT} ({OUT.stat().st_size/1024:.0f} KB)")
+    out_path.write_text(html, encoding="utf-8")
+    print(f"wrote {out_path} ({out_path.stat().st_size/1024:.0f} KB)")
     return 0
 
 

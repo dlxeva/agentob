@@ -87,6 +87,11 @@
     gap:6px;padding:8px;background:rgba(11,11,10,.93);border:1px solid var(--line);border-radius:10px;
     transform:translateY(116%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:6;backdrop-filter:blur(7px)}
   .loadout.show{transform:none}
+  /* demo 选择器（右栏顶部） */
+  .dplist{display:flex;flex-direction:column;gap:6px}
+  .dplist button{text-align:left;padding:8px 10px;font:12.5px ui-monospace,Menlo,monospace;cursor:pointer}
+  .dplist button.sel{outline:2px solid var(--accent);outline-offset:-2px}
+  .dplist .tag{opacity:.5;font-size:11px;margin-left:6px}
   /* 语音字幕条：显示"当前时刻前 4 秒内"的队内沟通 */
   #voiceBar{position:absolute;left:10px;right:10px;bottom:96px;display:none;pointer-events:none}
   #voiceBar.on{display:block}
@@ -252,6 +257,10 @@
 
     <div class="side">
       <div class="card">
+        <h2>DEMO 选择</h2>
+        <div class="body"><div id="demoPicker" class="dplist"></div></div>
+      </div>
+      <div class="card">
         <h2>播放器 · 全场回放</h2>
         <div class="body">
           <div class="row"><span class="k">回合</span><span class="v" id="pRounds">—</span></div>
@@ -270,10 +279,16 @@
 <footer id="foot"></footer>
 </div>
 
-<script id="viz-data" type="application/json">__DATA__</script>
+<script id="viz-demos" type="application/json">__DEMOS__</script>
+<script id="viz-demo-list" type="application/json">__DEMO_LIST__</script>
 <script>
 (function(){
-  const D = JSON.parse(document.getElementById('viz-data').textContent);
+  const DEMOS = JSON.parse(document.getElementById('viz-demos').textContent);
+  const DEMO_LIST = JSON.parse(document.getElementById('viz-demo-list').textContent);
+  const DEMO_IDS = Object.keys(DEMOS);
+  let curDemo = (location.hash || '').replace(/^#/, '') || DEMO_IDS[0];
+  if(!DEMOS[curDemo]) curDemo = DEMO_IDS[0];
+  const D = DEMOS[curDemo];
   const P = D.players;                       // [{name,team}]
   const N = P.length;
   const IDX = {}; P.forEach((p,i)=>IDX[p.name]=i);
@@ -1129,6 +1144,27 @@
       box.appendChild(b);
     });
   }
+
+  // ---- demo 选择器：切 demo = 改 hash + reload（播放器是单次初始化，重载最稳）----
+  (function pickerInit(){
+    const host = document.getElementById('demoPicker');
+    if(host){
+      DEMO_LIST.forEach(d=>{
+        const b = document.createElement('button');
+        b.className = (d.id === curDemo) ? 'sel' : '';
+        b.innerHTML = esc(d.label) + (d.id === curDemo ? '<span class="tag">当前</span>' : '');
+        b.onclick = ()=>{ if(d.id === curDemo) return; location.hash = d.id; location.reload(); };
+        host.appendChild(b);
+      });
+    }
+    // 没有语音的 demo（如 HLTV 那场）直接隐藏语音按钮，避免误以为坏了
+    if(!(D.voice && D.voice.length)){
+      const vb = document.getElementById('tglVoice');
+      if(vb) vb.style.display = 'none';
+      const vbm = document.getElementById('voiceBar');
+      if(vbm) vbm.style.display = 'none';
+    }
+  })();
 
   function buildRounds(){
     const host = document.getElementById('rounds'); host.innerHTML='';
