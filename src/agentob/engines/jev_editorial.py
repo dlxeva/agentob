@@ -902,6 +902,7 @@ def _build_ask(
     by_primitive = {str(q.get("primitive")): q for q in questions_spec if isinstance(q, Mapping)}
     choice_q = by_primitive.get("Choice") or {}
     score_q = by_primitive.get("Score") or {}
+    strip = _strip_cues_enabled(state)
 
     candidates = _candidates(state, tree_a, template, choice_q, generated)
     if state.current_pov and state.current_pov not in candidates:
@@ -911,7 +912,8 @@ def _build_ask(
 
     blurbs = _player_blurbs(tree_a)
     criteria = _choice_criteria(candidates, choice_q.get("criteria"), blurbs)
-    _annotate_event_criteria(criteria, generated)
+    if not strip:
+        _annotate_event_criteria(criteria, generated)
     choice_id = str(choice_q.get("id") or Q_CHOICE)
     choice_instructions = str(choice_q.get("instructions") or DEFAULT_CHOICE_INSTRUCTIONS)
     score_levels = _score_levels(score_q.get("levels"), score_q.get("criteria"))
@@ -979,6 +981,8 @@ def _build_ask(
         ),
         "primary_event": _primary_payload(generated),
     }
+    if strip:
+        payload = _strip_model_cues(payload)
     return _Ask(
         payload=payload,
         questions=questions,
@@ -987,6 +991,46 @@ def _build_ask(
         noul_ids=noul_ids,
         candidates=candidates,
     )
+
+
+# ---------------------------------------------------------------- 题面净化
+#
+# 动机（板子 2026-10-03 的质疑）：payload 里带着我们自己算好的 score，
+# 候选还被贴上 `P0-2` 这种我们的优先级标签，criteria 里甚至拼进了
+# `event=... P0-2 expression=0.62`。
+#
+# **等于把答案摆在模型面前，再问它怎么想。**
+#
+# 后果：DeepSeek 在脏题面下与 rule 重合 96.9%，于是无法区分
+# 「它独立思考后同意我们的排名」与「它照抄我们的排名」。
+#
+# `state.meta["strip_model_cues"] = True` 打开后：
+#   保留 —— 事实（谁在哪、距离多少、什么类型的事件、参与者、有效窗口）
+#   删除 —— 我们的结论（score / priority / probability / impact / rank / expression）
+#
+# 注意：**默认关闭**，既有全部行为与测试不受影响。
+_STRIP_KEYS = frozenset({"score", "priority", "probability", "impact", "rank", "expression"})
+
+
+def _strip_cues_enabled(state: GameState) -> bool:
+    return bool(state.meta.get("strip_model_cues"))
+
+
+def _strip_model_cues(obj: Any) -> Any:
+    """递归删除「我们的结论」字段；字符串型证据里的 `expression=...` 整条丢弃。"""
+    if isinstance(obj, dict):
+        return {k: _strip_model_cues(v) for k, v in obj.items() if k not in _STRIP_KEYS}
+    if isinstance(obj, list):
+        kept = []
+        for item in obj:
+            if isinstance(item, str) and item.startswith("expression="):
+                continue
+            stripped = _strip_model_cues(item)
+            if stripped is None:
+                continue
+            kept.append(stripped)
+        return kept
+    return obj
 
 
 def _parse_judgment(response: Any, ask: _Ask, fallback_model: str) -> _Judgment:

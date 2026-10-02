@@ -141,6 +141,9 @@ def parse_rounds(spec: str) -> list[int]:
     return out
 
 
+STRIP_MODEL_CUES = False
+
+
 def run_arm(name: str, model: str | None, ticks: list[int], builder: StateBuilder,
             match_id: str) -> list[dict]:
     engine, cap = make_arm(name, model)
@@ -154,6 +157,9 @@ def run_arm(name: str, model: str | None, ticks: list[int], builder: StateBuilde
             world = builder.at(tick)
             tree_a = build_tree_a(world, match_id=match_id, tick_rate=builder.tick_rate)
             state = _arm_state(world, tree_a, mem)
+            if STRIP_MODEL_CUES:
+                # 题面净化：拿掉我们算好的 score / P0-2 标签，模型只能看到事实
+                state.meta["strip_model_cues"] = True
             try:
                 decision = engine.decide(state)
             except Exception as e:  # noqa: BLE001
@@ -213,7 +219,15 @@ def main() -> int:
     ap.add_argument("--model-jev", default=None)
     ap.add_argument("--model-deepseek", default=None)
     ap.add_argument("--limit-ticks", type=int, default=None, help="每臂只跑前 N 个决策时点（干跑用）")
+    ap.add_argument("--strip-model-cues", action="store_true",
+                    help="题面净化：删掉 payload 里我们算好的 score / P0-x 优先级标签，"
+                         "模型只能看到事实。用于检验「模型的判断有多少是照抄我们的排名」")
     args = ap.parse_args()
+
+    global STRIP_MODEL_CUES
+    STRIP_MODEL_CUES = bool(args.strip_model_cues)
+    if STRIP_MODEL_CUES:
+        print("题面净化已开启：payload 不含 score / priority / probability / impact / rank / expression", flush=True)
 
     arm_names = [a.strip() for a in args.arms.split(",") if a.strip()]
     match_id = args.match_id or args.derived.name
