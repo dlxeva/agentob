@@ -270,6 +270,12 @@ def main() -> int:
             for n in arm_names if n in results
         }
     model_arms = [n for n in arm_names if n in ("jev", "deepseek")]
+    # future_leaks 是**每个模型臂各自**的因果检查，只要有一个模型臂就该跑。
+    # （原先它被塞在 len(model_arms)==2 里，导致单模型臂跑批根本不检查因果——已修。）
+    audit["future_leaks"] = {
+        n: sorted({x for r in results[n] for x in ((r.get("model_call") or {}).get("future_leaks") or [])})
+        for n in arm_names if n in results and n in ("jev", "deepseek")
+    }
     if len(model_arms) == 2:
         a, b = model_arms
         pa = {r["tick"]: (r.get("model_call") or {}).get("payload_sha256") for r in results[a] if "error" not in r}
@@ -278,10 +284,6 @@ def main() -> int:
         audit["payload_identical"] = {
             "compared_ticks": len(common),
             "mismatched": [t for t in common if pa[t] != pb[t]],
-        }
-        audit["future_leaks"] = {
-            n: sorted({x for r in results[n] for x in ((r.get("model_call") or {}).get("future_leaks") or [])})
-            for n in arm_names if n in results
         }
     (args.out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=1), encoding="utf-8")
     print("审计:", json.dumps(audit, ensure_ascii=False)[:600])
