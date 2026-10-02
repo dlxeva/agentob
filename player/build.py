@@ -20,7 +20,8 @@ ROOT = HERE.parent
 TEMPLATE = HERE / "index.template.html"
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "data.json"
 ASSETS = ROOT / "viz" / "assets"          # 复用雷达底图（Valve 资产，本地）
-RADAR_PNG = ASSETS / "de_mirage.png"
+RADARS_DIR = ASSETS / "radars"          # 主流赛事地图的雷达底图 + Valve 标定（同 overviews 格式）
+RADAR_PNG = ASSETS / "de_mirage.png"    # 兼容旧路径
 RADAR_TXT = ASSETS / "de_mirage.txt"
 OUT = HERE / "index.html"
 LABELS = {"liquid-nrg": "Liquid vs NRG（HLTV·无语音）",
@@ -85,17 +86,37 @@ def main() -> int:
         py = (overview["pos_y"] - y) / overview["scale"] / size
         print(f"  {name:8s} -> ({px:.3f},{py:.3f})  hint ({overview[hx]:.2f},{overview[hy]:.2f})")
 
-    radar = {
-        "dataUri": "data:image/png;base64," + base64.b64encode(RADAR_PNG.read_bytes()).decode("ascii"),
-        "pos_x": overview["pos_x"], "pos_y": overview["pos_y"], "scale": overview["scale"], "size": size,
-    }
+    # 收集全部地图的雷达底图 + 标定；播放器按 D.meta.map 选
+    radars = {}
+    if RADARS_DIR.is_dir():
+        for png in sorted(RADARS_DIR.glob("*.png")):
+            mp = png.stem
+            txt = RADARS_DIR / f"{mp}.txt"
+            if not txt.is_file():
+                continue
+            try:
+                ov = parse_overview(txt)
+                sz = png_size(png)
+            except Exception as e:
+                print(f"  ! 跳过 {mp}: {e}")
+                continue
+            radars[mp] = {
+                "dataUri": "data:image/png;base64," + base64.b64encode(png.read_bytes()).decode("ascii"),
+                "pos_x": ov["pos_x"], "pos_y": ov["pos_y"], "scale": ov["scale"], "size": sz,
+            }
+    if not radars:
+        radars = {"de_mirage": {
+            "dataUri": "data:image/png;base64," + base64.b64encode(RADAR_PNG.read_bytes()).decode("ascii"),
+            "pos_x": overview["pos_x"], "pos_y": overview["pos_y"], "scale": overview["scale"], "size": size}}
+    print(f"  雷达底图 {len(radars)} 张: {', '.join(sorted(radars))}")
+    radar = radars["de_mirage"]
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("__ZONES__", json.dumps([list(b) for b in ZONE_BOXES], separators=(",", ":")))
-    html = html.replace("__RADAR__", json.dumps(radar, separators=(",", ":")))
+    html = html.replace("__RADARS__", json.dumps(radars, separators=(",", ":")))
     html = html.replace("__DEMOS__", "{" + ",".join(f'"{k}":{v}' for k, v in blobs.items()) + "}")
     html = html.replace("__DEMO_LIST__", json.dumps([{"id": k, "label": LABELS.get(k, k)} for k, _ in specs],
                                                     ensure_ascii=False, separators=(",", ":")))
-    for token in ("__DEMOS__", "__DEMO_LIST__", "__ZONES__", "__RADAR__"):
+    for token in ("__DEMOS__", "__DEMO_LIST__", "__ZONES__", "__RADARS__"):
         if token in html:
             raise SystemExit(f"placeholder {token} left")
     out_path.write_text(html, encoding="utf-8")

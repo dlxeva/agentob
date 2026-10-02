@@ -60,6 +60,11 @@ def main() -> int:
     out = pathlib.Path(sys.argv[3])
     meta, d, P, sc, y = read_bpsc(src)
     tr = meta["tickRate"]; stride = meta["sampleStride"]
+    # tick 归一化基准：整场从 0 开始（与 Liquid 那场口径一致；热身段位置全是 0 也会被丢掉）
+    T0 = meta["rounds"][0]["startTick"]
+
+    def nz(t):
+        return int(t) - T0
     players = meta["players"]
     # 只保留真人玩家（bot 无语音、也不参与分析）
     real_idx = [i for i, p in enumerate(players) if not p.get("bot")]
@@ -81,7 +86,7 @@ def main() -> int:
 
     # 回合边界（tick 区间）
     rounds = meta["rounds"]
-    bounds = {str(r["round"]): [r["startTick"], r["endTick"]] for r in rounds}
+    bounds = {str(r["round"]): [nz(r["startTick"]), nz(r["endTick"])] for r in rounds}
 
     def round_of(tick: int):
         for r in rounds:
@@ -96,8 +101,11 @@ def main() -> int:
 
     # frames：[round, [tick, x,y,hp,alive,yaw,weapon,teamCode, ...×10]]
     frames = []
+    first_tick = T0
     for slot in range(sc):
         tick = slot * stride
+        if tick < first_tick:
+            continue
         ent = [tick]
         for p_i in real_idx:
             base_i = slot * P + p_i
@@ -106,7 +114,7 @@ def main() -> int:
             hp = int(d["hp"][base_i])
             ent += [round(x, 1), round(yy, 1), hp, 1 if hp > 0 else 0,
                     round(float(d["yaw"][base_i]), 1), int(d["weapon"][base_i]), team_code(slot, p_i)]
-        frames.append([round_of(tick), ent])
+        frames.append([round_of(tick), [nz(tick)] + ent[1:]])
 
     # kills：steamid → 玩家索引
     sid2idx = {p.get("steamid"): k for k, p in enumerate(players)}
@@ -118,7 +126,7 @@ def main() -> int:
             continue
         a, v = idx_remap[a_sid], idx_remap[v_sid]
         w = kk.get("weaponIdx", 0)
-        kills.append({"tick": kk["tick"], "r": round_of(kk["tick"]),
+        kills.append({"tick": nz(kk["tick"]), "r": round_of(kk["tick"]),
                       "a": a, "v": v,
                       "w": meta["weapons"][w] if isinstance(w, int) and w < len(meta["weapons"]) else str(w),
                       "hs": bool(kk.get("headshot"))})
@@ -134,6 +142,8 @@ def main() -> int:
             return "CT" if team_code(slot, real_idx[k]) == 0 else "T"
         for v in voice:
             v["team"] = team_at(int(v["tick"]), v["player"])
+            v["tick"] = nz(v["tick"])
+            v["t"] = round(v["tick"] / tr, 2)
 
     # --- 投掷物：把 nades/projectiles 摊成播放器要的 throws/effects/trajs ---
     throws, effects, trajs = [], [], []
@@ -181,6 +191,10 @@ def main() -> int:
             "rounds": [r["round"] for r in rounds],       # 播放器要的是数组
             "stride": stride, "tickRate": tr, "mode": "player",
             "hasVoice": bool(voice),
+            "teamT": meta.get("teams", {}).get("t"),
+            "teamCT": meta.get("teams", {}).get("ct"),
+            "scoreT": sum(1 for r in rounds if r["winnerSide"] == "t"),
+            "scoreCT": sum(1 for r in rounds if r["winnerSide"] == "ct"),
         },
         "director": None,
         "grenades": {

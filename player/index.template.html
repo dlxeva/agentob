@@ -309,7 +309,8 @@
 
   // ---- world / map ---------------------------------------------------------
   const ZONES = __ZONES__;
-  const RADAR = __RADAR__;                       // official CS2 radar + de_mirage.txt calibration
+  const RADARS = __RADARS__;                     // 各图官方雷达 + Valve 标定（pos_x/pos_y/scale）
+  const RADAR = RADARS[(D.meta && D.meta.map) || 'de_mirage'] || RADARS[Object.keys(RADARS)[0]];
   const W = RADAR.size, H = RADAR.size;
   const map = document.getElementById('map'), mctx = map.getContext('2d');
   map.width = W; map.height = H;
@@ -423,8 +424,18 @@
     const et = ECON[econ.T], ec = ECON[econ.CT];
     const econTxt = (et&&ec) ? '<span class="sep">·</span><span style="color:'+ec.c+'">'+ec.n+'</span>'+
       ' <span class="sep">vs</span> <span style="color:'+et.c+'">'+et.n+'</span>' : '';   // CT 在左
-    el.innerHTML = '<span class="t1">Liquid 13</span><span class="sep">:</span>'+
-      '<span class="t2">10 NRG</span><span class="sep">·</span>'+
+    // 比分跟着数据走（原来硬编码 "Liquid 13 : 10 NRG"，切 demo 后就不对了）。
+    // 用"阵营比分"避免换边歧义：CT 在左、T 在右。
+    const M = D.meta || {};
+    let sCT = M.scoreCT, sT = M.scoreT;
+    if(sCT == null){
+      const mm = /(\d+)\s*[\u2013\-:]+\s*(\d+)/.exec(M.match || '');
+      if(mm){ sT = +mm[1]; sCT = +mm[2]; }
+    }
+    const lbCT = (M.teamCT ? M.teamCT + ' ' : 'CT ') + (sCT != null ? sCT : '–');
+    const lbT  = (M.teamT  ? M.teamT  + ' ' : 'T ')  + (sT  != null ? sT  : '–');
+    el.innerHTML = '<span class="t2">'+lbCT+'</span><span class="sep">:</span>'+
+      '<span class="t1">'+lbT+'</span><span class="sep">·</span>'+
       '<span class="phase">R'+cur+'</span><span class="sep">·</span>'+
       '<span class="phase">'+phase+'</span>'+econTxt+'<span class="sep">·</span>'+
       '<span class="sclock">'+sclock+'</span>';
