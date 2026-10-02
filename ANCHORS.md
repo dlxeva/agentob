@@ -1,0 +1,135 @@
+# Authoritative Anchors
+
+> 定义当前项目的权威锚点文件。
+> 同一主题下只有一份文件是"当前真相"，其他版本只能当参考或汇报壳。
+> Agent 接手时应优先读取锚点文件，冲突时以锚点为准。
+
+## Anchors
+
+### 当前状态
+
+- **File:** `SNAPSHOT.md`
+- **Role:** 当前状态快照（阶段 / 判断 / 已确认 / 未确认 / 风险 / 下一步 / 不做什么）
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **接手时第一个读的文件。** 与任何其它文件的"当前状态"描述冲突时以此为准。
+
+### 目标与边界
+
+- **File:** `FRAMING.md`
+- **Role:** 问题定义、证据基础、目标、非目标、用户对象、评审对象、成功标准、约束、未决问题
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** 定位变更时才更新。日常推进不改这个文件。
+
+### 决策链
+
+- **File:** `DECISIONS.md`
+- **Role:** 关键决策链（每条含背景/备选/理由/放弃理由/风险/验证方式/复盘入口）
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** 只收录"选 A 不选 B"的方向选择，不收录状态描述。
+
+### 导播决策的因果契约
+
+- **File:** `docs/question-sheet-v0.md`
+- **Role:** 导播引擎（Tree A / Tree B）的决策契约 —— 信息可见性、守卫分类、字段语义
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-02
+- **Notes:** 涉及"引擎能看到什么信息"的判断，以这份为准。
+
+### 指标口径
+
+- **File:** `docs/metric-definitions-v0.md`
+- **Role:** 指标定义与归因纪律（命中类 ≠ 覆盖类禁止相减；`pov_role` 必须拆分）
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-02
+- **Notes:** 任何跨口径计算前先读这份。FB −3s 口径的缺陷记录在 `ab-closure-v0.md` §5.6。
+
+### 第一轮判决（当前结论）
+
+- **File:** `docs/holdout-verdict-v0.md`
+- **Role:** 留出集验收判决书 —— 四个候选改动全部"尚未证实"，零改动胜出
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **这是本项目当前最重要的结论性文件。** 与开发集报告（`ab-closure-v0.md`）冲突时以留出集判决为准。
+
+### 语料与资产清单
+
+- **File:** `docs/HANDOFF-real-mirage-v5.md`
+- **Role:** 语料/实验资产总接手说明；记录 `los`/`nav_distance` 为 null 等已知缺口
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-02
+- **Notes:** 涉及"资产在哪 / 哪些结论不能过度解读"时以此为准。
+
+### 真人导播参照
+
+- **File:** `docs/vod-eval-r1r6/`
+- **Role:** 逐帧审计真人导播镜头；官方导播同口径 −3s 仅 1/5 的证据
+- **Authority:** reference_only（参照，不是目标函数）
+- **Provenance:** internal + external
+- **Lifecycle:** active
+- **Updated:** 2026-10-02
+- **Notes:** 用于校准"人类到底怎么做"，**不作为要拟合的 ground truth**。
+
+### 外置盘存储约定
+
+- **File:** skill `devops/orico-workspace`
+- **Role:** ORICO 目录约定、迁移流程、隔离区（quarantine）规范
+- **Authority:** authoritative（针对存储）
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-09-22
+- **Notes:** 任何"大产物写哪里"的判断以此为准。**写前先确认卷已挂载。**
+
+### 项目入口说明
+
+- **File:** `README.md`
+- **Role:** 仓库入口（安装、跑测试、harness、JevEditorial、Rule vs Jev、demo 下载）
+- **Authority:** authoritative（项目入口）；`tools/`、`viz/`、`player/` 下的子 README 为**局部模块说明**
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **子 README 不是竞争版本**，各自只描述自己那层；冲突时以本 README 与 FLG 账本为准。
+
+### Rule vs Jev 对照口径
+
+- **File:** `docs/r1-compare.md`
+- **Role:** Rule 与 Jev 两个引擎在同一世界输入下的对照口径
+- **Authority:** authoritative（口径）；`data/derived/liquid-vs-nrg-m2-mirage/*-compare*/*.md` 为**按回合生成的产物**，不是竞争版本
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-02
+- **Notes:** `data/derived/` 整体是可重建目录（`.gitignore` 已排除）。**不同回合的 compare.md 之间不存在"哪个才是真相"的问题**——它们各自描述一个回合。
+
+---
+
+## 冲突处理
+
+同一主题出现多份文件时，优先级：
+
+1. `SNAPSHOT.md`（当前状态）
+2. 本文件列出的 `authoritative` 锚点
+3. `项目进展.md`（完整历史账本，日常不读）
+4. `docs/` 下的其它素材（参考区，FLG 不审计）
+
+**`docs/` 不是正式账本**，是参考区。素材与账本冲突时以账本为准。
+
+---
+
+*Created: 2026-10-03*
+*Last Updated: 2026-10-03*

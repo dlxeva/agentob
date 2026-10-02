@@ -42,3 +42,11 @@ models/*.pkl
 models/SHA256SUMS
 player/faceit.html
 player/*.faceit.json
+
+# FlowGrid private project state
+.flg/
+
+# Local credentials
+.env
+.env.*
+!.env.example
