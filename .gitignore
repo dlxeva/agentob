@@ -44,7 +44,11 @@ player/faceit.html
 player/*.faceit.json
 
 # FlowGrid private project state
-.flg/
+# 只跟踪 Agent 契约（它自称 Layer 1 正式账本，必须随仓库交付）；
+# 其余（state.json / index.json / context/ / sessions/ / patches/ / memory/）
+# 是机器状态或可重建，跟踪只会带来噪音 diff。
+.flg/*
+!.flg/CONTRACT.md
 
 # Local credentials
 .env
