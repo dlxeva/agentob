@@ -7,6 +7,8 @@
 
 ## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
 
+- [learned-value-v0.md](learned-value-v0.md) — **C 交付（learned baseline，本阶段第一个"真赢了"的结果）**：一个 16 特征的 GBDT **只用 ≤T 信息**，在"未来 1 秒谁会卷进事"上拿到 **67.1%** 可达空间，现有 Rule 45.8%、距离基线 39.9%。配对 t=16.28（vs rule）/ 12.36（vs distance），远超校正阈值。**这活儿是可学的。** 工具 `tools/oracle/learned_value.py`。
+
 - [oracle-viewing-value-v0.md](oracle-viewing-value-v0.md) — **B 交付（Oracle 上限）**：每时点 × 每存活玩家的未来价值。**答案：Rule 只抓住约 41–45% 的可达空间，还有六成没拿到 → 继续建预测器有意义。** 但**距离基线已抓 37–38%，Rule 相对朴素基线净增只有 5–7pp**。工具 `tools/oracle/viewing_value.py`。
 
 - [evaluation-contract-v1.md](evaluation-contract-v1.md) — **评测契约 v1（**v1 已实现**）**：三个时间锚点、到场四态（predict/pass_by/react/miss）、固定提前时点命中、fail-closed 边界纪律、**可复现性硬要求**、事件价值分层。**产出任何"提前量"数字前先读这份。**

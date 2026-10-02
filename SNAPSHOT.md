@@ -30,6 +30,17 @@ merge `51c5079`）。目标从泛化的"继续优化自动导播"收紧为：
 
 `docs/oracle-viewing-value-v0.md`。**下一步 C（Learned Value Baseline）。**
 
+**✅ C 交付（Learned Value Baseline v0）已完成（2026-10-03）—— 本阶段第一个"真赢了"的结果。**
+
+> **一个 16 特征的 GBDT，只用 ≤T 信息，在"未来 1 秒谁会卷进事"上拿到 67.1% 的可达空间**
+> （现有 Rule 45.8%、距离基线 39.9%）。配对 t=16.28（vs rule）/ 12.36（vs distance）。
+> **→ 这活儿是可学的，只用过去信息就够了。**
+
+`docs/learned-value-v0.md`。**下一步 D（Visual Eval Set）。**
+
+⚠️ **边界**：这是**排名**结果不是导播结果（未算切镜代价）；validation 集不是确认集；
+标签是 Oracle v0 的价值观（未含多杀簇/残局）。
+
 ## Current Core Goal
 
 把"镜头给谁"变成**带证据链的可复现判断**——并建立一套能识别自己是否在自欺的评测机制。
@@ -65,6 +76,16 @@ merge `51c5079`）。目标从泛化的"继续优化自动导播"收紧为：
 - **`both`（去重 none + rank28，两层同时放松）是唯一统计站住的正向改动**：
   `cover_t0` **+2.27pp（t=4.44）**，且 `both > 各自单独` → 印证"两道闸串联"。
   但**量级约为旧报告所称 +3.8pp 的 1/6**，且**提前量 `cover_pre` 只 +0.63pp（不显著）**。
+
+### 可学性（C 交付，2026-10-03）
+
+- **只用 ≤T 信息，未来镜头价值可学。** 16 特征 GBDT：H=1s 抓 **67.1%**、H=3s **56.2%**、H=5s **54.1%**，
+  vs Rule（45.8 / 43.6 / 41.1%）与距离基线（39.9 / 39.7 / 38.2%）。
+- **配对检验全部远超校正阈值**（gbdt vs rule t=16.28 @H=1s），翻转计数一边倒（271 赢 / 91 输）。
+- **越近越可学**（优势 +21.3pp @1s → +13.0pp @5s）→ 远期需要当前特征没有的信息。
+- **与项目此前 GBDT 失败互为解释**：旧 GBDT 预测"哪对接触更该排前面"（= 重算距离）；
+  本模型预测"未来谁会卷进事"（**距离给不出的量**）。同一种模型，换目标，一败一成。
+- ⚠️ **排名 ≠ 导播**（未算切镜代价）；**validation 集 ≠ 确认集**。
 
 ### Oracle 上限（B 交付，2026-10-03）
 
@@ -156,9 +177,8 @@ merge `51c5079`）。目标从泛化的"继续优化自动导播"收紧为：
 1. ~~**A. Evaluation Contract v1**~~ ✅ **已完成** —— 四态口径 + 可复现统计
    （`tools/judge/event_window.py` · `eval_v1.py` · `paired_stats.py` · 9 条不变式测试）
 2. ~~**B. Oracle Viewing Value v0**~~ ✅ **已完成**（`tools/oracle/viewing_value.py` + `docs/oracle-viewing-value-v0.md`）
-3. **C. Learned Value Baseline v0** ← **当前第一优先级** —— 只用 ≤T 信息训一个**最简单的模型**（LR / GBDT），
-   **先只做 POV ranking**。⚠️ 必须预测**规则表达不出的量**，否则会重演旧 GBDT 的失败
-4. **D. Visual Eval Set v0** —— 100–200 个真实高价值片段，把"数字改善"与"画面改善"接起来
+3. ~~**C. Learned Value Baseline v0**~~ ✅ **已完成**（`tools/oracle/learned_value.py` + `docs/learned-value-v0.md`）
+4. **D. Visual Eval Set v0** ← **当前第一优先级** —— 100–200 个真实高价值片段，把"数字改善"与"画面改善"接起来
 
 **另外两条常驻口径：**
 - **Error Bucket 八类**（PR #18 §15）成为日常推进方式：每周只攻最大的 bucket

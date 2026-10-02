@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""Learned Value Baseline v0 —— C 交付。
+
+## 一句话
+
+让一个**只许看当下**的模型，去逼近 **Oracle（事后诸葛亮）** 的高度。
+
+## 四条硬纪律（都是踩过的坑换来的）
+
+1. **只用 ≤T 信息。** 特征全部来自 `tick <= T` 的快照与事件。
+2. **标签来自 Oracle（可看未来），但永远不进特征。** 答案只用于判卷，不许塞进考场。
+3. **必须超过"距离基线"，不只是超过随机。** 项目此前的 GBDT（`pair_gbdt_v3a.pkl`）
+   失败不是模型不行，是它在重算规则已经算过的距离排序。B 交付已量出：
+   **距离基线已抓 37–38%，Rule 才 41–45%** —— 净增只有 5–7pp。
+4. **场内 10 人一起排名**，不是"我给的候选里选一个"（那正是题面污染那件事）。
+
+## 三个对照臂
+
+| 臂 | 说明 |
+|---|---|
+| `random` | 随机存活玩家（下界） |
+| `distance` | 傻瓜办法：离最近敌人最近的玩家（**及格线**） |
+| `model` | 本模型（LR / GBDT）|
+| `oracle` | 事后诸葛亮（上限）|
+| `rule` | 现有 Rule 的 POV（从决策日志读）|
+
+## 用法
+
+    learned_value.py --root /Volumes/ORICO/Projects/agentob-corpus/derived-v2 \
+        --split /Volumes/ORICO/Projects/agentob-corpus/hf-selection-v2.json \
+        --horizon 3 --model gbdt --out /tmp/learned-v0.json
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import json
+import math
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import polars as pl
+
+TICK_RATE = 64
+# Oracle 价值权重（与 tools/oracle/viewing_value.py 保持一致）
+KILL_W, DEATH_W, DMG_W, DMG_CAP = 1.0, 1.0, 0.25, 0.5
+
+FEATURES = [
+    "d_nearest_enemy", "d_nearest_mate", "n_enemy_alive", "n_mate_alive",
+    "hp", "armor", "n_enemy_within_500", "n_enemy_within_1000",
+    "yaw_off_nearest_enemy", "speed",
+    "t_since_fire", "t_since_dmg_dealt", "t_since_dmg_taken", "t_since_kill",
+    "round_time_s", "is_alive_ratio",
+]
+
+
+# ------------------------------------------------------------------ 一场比赛
+
+class MatchView:
+    def __init__(self, derived: Path, decisions: Path | None = None):
+        t = pl.read_parquet(derived / "ticks.parquet")
+        need = {"X", "Y", "is_alive", "team_name", "name", "tick"}
+        if not need <= set(t.columns):
+            raise ValueError(f"ticks.parquet 缺少列 {need - set(t.columns)}")
+        self.rows: dict[int, dict[str, dict]] = defaultdict(dict)
+        for r in t.iter_rows(named=True):
+            self.rows[int(r["tick"])][str(r["name"])] = {
+                "x": float(r["X"] or 0.0), "y": float(r["Y"] or 0.0),
+                "alive": bool(r["is_alive"]), "team": r.get("team_name"),
+                "hp": float(r.get("health") or 0.0),
+                "armor": float(r.get("armor_value") or 0.0),
+                "yaw": float(r.get("yaw") or 0.0),
+                "tick": int(r["tick"]),
+            }
+        self.ticks = sorted(self.rows)
+        self._pos = {tick: {n: (s["x"], s["y"]) for n, s in d.items()}
+                     for tick, d in self.rows.items()}
+
+        ev = pl.read_parquet(derived / "events.parquet")
+        nc = "event_name" if "event_name" in ev.columns else "type"
+        self.deaths = sorted((int(r["tick"]), str(r.get("attacker_name") or ""),
+                              str(r.get("user_name") or ""))
+                             for r in ev.filter(pl.col(nc) == "player_death").iter_rows(named=True))
+        self.dmg = sorted((int(r["tick"]), str(r.get("attacker_name") or ""), str(r.get("user_name") or ""))
+                          for r in ev.filter(pl.col(nc) == "player_hurt").iter_rows(named=True))
+        fires = []
+        for r in ev.filter(pl.col(nc) == "weapon_fire").iter_rows(named=True):
+            w = str(r.get("weapon") or "")
+            if any(w.startswith(p) for p in ("weapon_smoke", "weapon_flash", "weapon_he",
+                                             "weapon_molotov", "weapon_incgrenade", "weapon_decoy",
+                                             "weapon_knife", "weapon_c4", "weapon_tagrenade")):
+                continue
+            if r.get("user_name"):
+                fires.append((int(r["tick"]), str(r["user_name"])))
+        self.fires = sorted(fires)
+        self._fire_ticks = [x[0] for x in self.fires]
+        self._dmg_ticks = [x[0] for x in self.dmg]
+        self._death_ticks = [x[0] for x in self.deaths]
+        self.round_start = self._round_starts(ev, nc)
+
+        self.decisions: dict[int, str | None] = {}
+        if decisions is not None and decisions.exists():
+            for line in decisions.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if "error" not in r:
+                    self.decisions[int(r["tick"])] = r.get("target_player_id")
+        self.decision_ticks = sorted(self.decisions)
+
+    @staticmethod
+    def _round_starts(ev: pl.DataFrame, nc: str) -> list[int]:
+        out = []
+        for r in ev.filter(pl.col(nc) == "round_start").iter_rows(named=True):
+            out.append(int(r["tick"]))
+        return sorted(out)
+
+    def snap(self, tick: int) -> dict[str, dict]:
+        i = bisect.bisect_right(self.ticks, tick) - 1
+        return self.rows[self.ticks[i]] if i >= 0 else {}
+
+    # ------------------------------------------------ 未来价值（= 标签）
+
+    def oracle_value(self, T: int, p: str, H: int) -> float:
+        hi = T + H * TICK_RATE
+        i, j = bisect.bisect_right(self._death_ticks, T), bisect.bisect_right(self._death_ticks, hi)
+        kills = deaths = 0
+        for _, k, v in self.deaths[i:j]:
+            if k == p:
+                kills += 1
+            if v == p:
+                deaths += 1
+        a, b = bisect.bisect_right(self._dmg_ticks, T), bisect.bisect_right(self._dmg_ticks, hi)
+        dmg = sum(1 for _, at, vi in self.dmg[a:b] if p in (at, vi))
+        return KILL_W * kills + DEATH_W * deaths + min(DMG_W * dmg, DMG_CAP)
+
+    # ------------------------------------------------ ≤T 特征
+
+    def _last_before(self, ticks_list: list[int], T: int) -> int | None:
+        i = bisect.bisect_right(ticks_list, T) - 1
+        return ticks_list[i] if i >= 0 else None
+
+    def features(self, T: int, p: str) -> dict | None:
+        s = self.snap(T)
+        me = s.get(p)
+        if not me or not me["alive"]:
+            return None
+        enemies = [(n, o) for n, o in s.items() if o["alive"] and o["team"] != me["team"]]
+        mates = [(n, o) for n, o in s.items() if o["alive"] and n != p and o["team"] == me["team"]]
+        if not enemies:
+            return None
+        d_en = [math.dist((me["x"], me["y"]), (o["x"], o["y"])) for _, o in enemies]
+        d_mt = [math.dist((me["x"], me["y"]), (o["x"], o["y"])) for _, o in mates] or [9999.0]
+        ni = int(np.argmin(d_en))
+        ne = enemies[ni][1]
+        ang = math.degrees(math.atan2(ne["y"] - me["y"], ne["x"] - me["x"]))
+        yaw_off = abs((ang - me["yaw"] + 180) % 360 - 180)
+
+        # 速度：用最近两个 tick 的位置差（仍是 ≤T，只用过去）
+        speed = 0.0
+        i = bisect.bisect_right(self.ticks, T) - 1
+        if i > 0:
+            pt = self.ticks[i - 1]
+            pm = self.rows[pt].get(p)
+            if pm:
+                dt = (T - pt) / TICK_RATE
+                if dt > 0:
+                    speed = math.dist((me["x"], me["y"]), (pm["x"], pm["y"])) / dt
+
+        def since(ticks_list, who, kind):
+            # 找 T 之前最后一次"涉及 who"的事件
+            if kind == "fire":
+                i = bisect.bisect_right(self._fire_ticks, T) - 1
+                j = i
+                while j >= 0:
+                    if self.fires[j][1] == who:
+                        return (T - self.fires[j][0]) / TICK_RATE
+                    j -= 1
+                return 999.0
+            k = bisect.bisect_right(self._dmg_ticks, T) - 1
+            for j in range(k, -1, -1):
+                _, at, vi = self.dmg[j]
+                if (kind == "dealt" and at == who) or (kind == "taken" and vi == who):
+                    return (T - self.dmg[j][0]) / TICK_RATE
+                if T - self.dmg[j][0] > 30 * TICK_RATE:
+                    break
+            return 999.0
+
+        def since_kill(who):
+            k = bisect.bisect_right(self._death_ticks, T) - 1
+            for j in range(k, -1, -1):
+                _, at, _ = self.deaths[j]
+                if at == who:
+                    return (T - self.deaths[j][0]) / TICK_RATE
+                if T - self.deaths[j][0] > 30 * TICK_RATE:
+                    break
+            return 999.0
+
+        rs = self._last_before(self.round_start, T) or T
+        n_alive = sum(1 for o in s.values() if o["alive"])
+        return {
+            "d_nearest_enemy": min(d_en), "d_nearest_mate": min(d_mt),
+            "n_enemy_alive": len(enemies), "n_mate_alive": len(mates),
+            "hp": me["hp"], "armor": me["armor"],
+            "n_enemy_within_500": sum(1 for d in d_en if d < 500),
+            "n_enemy_within_1000": sum(1 for d in d_en if d < 1000),
+            "yaw_off_nearest_enemy": yaw_off, "speed": speed,
+            "t_since_fire": since(None, p, "fire"),
+            "t_since_dmg_dealt": since(None, p, "dealt"),
+            "t_since_dmg_taken": since(None, p, "taken"),
+            "t_since_kill": since_kill(p),
+            "round_time_s": (T - rs) / TICK_RATE,
+            "is_alive_ratio": n_alive / 10.0,
+        }
+
+
+# ------------------------------------------------------------------ 配对检验
+
+def _picks(df: pd.DataFrame, score_col: str) -> pd.DataFrame:
+    """每个 (match,tick) 里打分最高者 → 一行，带 match 供聚类。"""
+    sig = df[df["has_signal"]].copy()
+    if sig.empty:
+        return sig
+    idx = sig.groupby(["match", "tick"])[score_col].idxmax()
+    return sig.loc[idx, ["match", "tick", "player", "y"]].rename(columns={"y": "picked_y"})
+
+
+def paired_vs(df: pd.DataFrame, score_a: str, score_b: str, name_a: str, name_b: str) -> dict:
+    """a 相对 b 的配对差 + 按场次聚类的稳健 SE（只在两边都选出的时点上）。"""
+    pa = _picks(df, score_a).set_index(["match", "tick"])
+    pb = _picks(df, score_b).set_index(["match", "tick"])
+    common = pa.index.intersection(pb.index)
+    if len(common) < 2:
+        return {"pair": f"{name_a} vs {name_b}", "n": 0}
+    a = pa.loc[common, "picked_y"].to_numpy(dtype=float)
+    b = pb.loc[common, "picked_y"].to_numpy(dtype=float)
+    groups = [i[0] for i in common]
+    d = a - b
+    diff = float(d.mean())
+    g = len(set(groups))
+    by: dict[str, list[float]] = defaultdict(list)
+    for gl, v in zip(groups, d):
+        by[gl].append(v)
+    s = sum((sum(v) - diff * len(v)) ** 2 for v in by.values())
+    var = (g / (g - 1)) * s / (len(d) ** 2) if g > 1 else float("nan")
+    se = math.sqrt(max(var, 0.0)) if var == var else float("nan")
+    # McNemar：只在"选中者是否就是 Oracle 第一"这个二值上
+    ta = pa.loc[common, "picked_y"].to_numpy(dtype=float)
+    tb = pb.loc[common, "picked_y"].to_numpy(dtype=float)
+    gain = int(((tb <= 1e-9) & (ta > 1e-9)).sum())
+    loss = int(((ta <= 1e-9) & (tb > 1e-9)).sum())
+    chi2 = ((abs(gain - loss) - 1) ** 2 / (gain + loss)) if (gain + loss) else 0.0
+    pval = math.erfc(math.sqrt(max(chi2, 0.0) / 2.0)) if (gain + loss) else 1.0
+    return {"pair": f"{name_a} vs {name_b}", "n": int(len(d)),
+            "diff": round(diff, 4), "cluster_se": round(se, 4) if se == se else None,
+            "t": round(diff / se, 2) if se == se and se > 0 else None,
+            "value_gain": gain, "value_loss": loss,
+            "chi2": round(chi2, 3), "p": round(pval, 4)}
+
+
+# ------------------------------------------------------------------ 数据集
+
+def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
+          limit: int | None) -> pd.DataFrame:
+    rows = []
+    matches = sorted(p for p in root.iterdir()
+                     if (p / subdir / f"decisions_{arm}.jsonl").exists())
+    if limit:
+        matches = matches[:limit]
+    for mpath in matches:
+        m = MatchView(mpath, mpath / subdir / f"decisions_{arm}.jsonl")
+        for T in m.decision_ticks[::stride]:
+            s = m.snap(T)
+            vals = {}
+            feats = {}
+            for p, o in s.items():
+                if not o["alive"]:
+                    continue
+                f = m.features(T, p)
+                if f is None:
+                    continue
+                vals[p] = m.oracle_value(T, p, horizon)
+                feats[p] = f
+            if len(vals) < 2:
+                continue
+            top = max(vals.values())
+            for p, f in feats.items():
+                row = {"match": mpath.name, "tick": T, "player": p,
+                       "y": vals[p], "oracle_top": top,
+                       "has_signal": top > 1e-9,
+                       "rule_pov": m.decisions.get(T)}
+                row.update(f)
+                rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def add_distance_pick(df: pd.DataFrame) -> pd.DataFrame:
+    """距离基线 = 每个 (match,tick) 里 `d_nearest_enemy` 最小的玩家。"""
+    idx = df.groupby(["match", "tick"])["d_nearest_enemy"].idxmin()
+    picks = set(zip(df.loc[idx, "match"], df.loc[idx, "tick"], df.loc[idx, "player"]))
+    df = df.copy()
+    df["is_distance_pick"] = [(m, t, p) in picks for m, t, p in
+                              zip(df["match"], df["tick"], df["player"])]
+    df["is_rule_pick"] = df["rule_pov"] == df["player"]
+    return df
+
+
+def evaluate(df: pd.DataFrame, score_col: str, label: str) -> dict:
+    """对一个打分列做排名评估（只在"有信号"的时点上）。"""
+    sig = df[df["has_signal"]].copy()
+    if sig.empty:
+        return {"label": label, "n": 0}
+    sig["rank"] = sig.groupby(["match", "tick"])[score_col].rank(ascending=False, method="min")
+    top = sig[sig["rank"] == 1]
+    n = len(top)
+    # 命中：打分最高者是否就是 Oracle 最高者（tie-aware：值相等即算）
+    hit = float((top["y"] >= top["oracle_top"] - 1e-9).mean())
+    oracle_mean = float(top["oracle_top"].mean())
+    picked = float(top["y"].mean())
+    rnd = float(sig.groupby(["match", "tick"])["y"].transform("mean").loc[top.index].mean())
+    # 距离基线与 rule 作为对照（同一批时点）
+    dm = float(top["is_distance_pick"].mean())
+    dval = df[df["is_distance_pick"] & df["has_signal"]].groupby(["match", "tick"])["y"].first().mean()
+    rval = df[df["is_rule_pick"] & df["has_signal"]].groupby(["match", "tick"])["y"].first().mean()
+    denom = oracle_mean - rnd
+    return {
+        "label": label, "n": n,
+        "oracle_mean": round(oracle_mean, 4),
+        "picked_mean": round(picked, 4),
+        "random_mean": round(rnd, 4),
+        "distance_pick_mean": round(float(dval), 4) if dval == dval else None,
+        "rule_pick_mean": round(float(rval), 4) if rval == rval else None,
+        "top1_is_oracle": round(hit, 4),
+        "headroom_captured": round((picked - rnd) / denom, 4) if denom > 1e-9 else None,
+        "headroom_distance": round((float(dval) - rnd) / denom, 4) if denom > 1e-9 and dval == dval else None,
+        "headroom_rule": round((float(rval) - rnd) / denom, 4) if denom > 1e-9 and rval == rval else None,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Learned Value Baseline v0（C 交付）")
+    ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--subdir", default="ab-cfg-orig")
+    ap.add_argument("--arm", default="baseline")
+    ap.add_argument("--split", type=Path, default=None, help="hf-selection-v2.json（按场次切 train/validation）")
+    ap.add_argument("--horizon", type=int, default=3)
+    ap.add_argument("--stride", type=int, default=4)
+    ap.add_argument("--model", choices=["lr", "gbdt", "both"], default="both")
+    ap.add_argument("--limit-matches", type=int, default=None)
+    ap.add_argument("--out", type=Path, default=None)
+    args = ap.parse_args()
+
+    print(f"构建数据集（H={args.horizon}s, stride={args.stride}）…", flush=True)
+    df = build(args.root, args.subdir, args.arm, args.horizon, args.stride, args.limit_matches)
+    if df.empty:
+        print("数据集为空", file=sys.stderr)
+        return 1
+    df = add_distance_pick(df)
+    print(f"  行数 {len(df)} · 场次 {df['match'].nunique()} · "
+          f"时点 {df.groupby(['match','tick']).ngroups} · 有信号时点 "
+          f"{df[df['has_signal']].groupby(['match','tick']).ngroups}", flush=True)
+
+    # 按场次切分
+    if args.split and args.split.exists():
+        sel = json.loads(args.split.read_text())
+        split_of = {f"hltv{r['hltv_demo_id']}": r["split"] for r in sel}
+        df["split"] = df["match"].map(lambda m: split_of.get(m, "train"))
+    else:
+        names = sorted(df["match"].unique())
+        val = set(names[:max(1, len(names) // 3)])
+        df["split"] = df["match"].map(lambda m: "validation" if m in val else "train")
+    tr = df[df["split"] == "train"]
+    va = df[df["split"] == "validation"]
+    print(f"  train {tr['match'].nunique()} 场 / validation {va['match'].nunique()} 场", flush=True)
+
+    results = []
+    # 下界与上限（不需要模型）
+    results.append({**evaluate(va, "y", "oracle"), "note": "上限（直接看答案）"})
+    neg = va.copy(); neg["rnd"] = np.random.default_rng(0).random(len(neg))
+    results.append({**evaluate(neg, "rnd", "random"), "note": "下界"})
+    results.append({**evaluate(va.assign(ds=-va["d_nearest_enemy"]), "ds", "distance"),
+                    "note": "傻瓜办法 / 及格线"})
+    results.append({**evaluate(va.assign(rp=va["is_rule_pick"].astype(float)), "rp", "rule"),
+                    "note": "现有 Rule"})
+
+    Xtr = tr[FEATURES].to_numpy(dtype=float)
+    ytr = tr["y"].to_numpy(dtype=float)
+    Xva = va[FEATURES].to_numpy(dtype=float)
+
+    if args.model in ("lr", "both"):
+        from sklearn.linear_model import Ridge
+        mdl = Ridge(alpha=1.0).fit(Xtr, ytr)
+        va2 = va.copy(); va2["score"] = mdl.predict(Xva)
+        results.append({**evaluate(va2, "score", "LR"), "note": "线性回归"})
+
+    if args.model in ("gbdt", "both"):
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        g = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.06,
+                                          max_depth=4, random_state=0).fit(Xtr, ytr)
+        va3 = va.copy(); va3["score"] = g.predict(Xva)
+        results.append({**evaluate(va3, "score", "GBDT"), "note": "梯度提升树"})
+
+    print("\n" + "=" * 104)
+    print(f"C 交付 · Learned Value Baseline v0（validation 集，H={args.horizon}s，只在有信号时点上排名）")
+    print("=" * 104)
+    print(f"{'臂':<10}{'已抓可达空间':>14}{'选中者价值':>12}{'Oracle':>9}{'随机':>9}{'命中第一':>10}  说明")
+    for r in results:
+        hc = f"{r['headroom_captured']*100:.1f}%" if r.get("headroom_captured") is not None else "—"
+        print(f"{r['label']:<10}{hc:>14}{r['picked_mean']:>12.3f}{r['oracle_mean']:>9.3f}"
+              f"{r['random_mean']:>9.3f}{r['top1_is_oracle']*100:>9.1f}%  {r.get('note','')}")
+    print()
+    print("及格线 = distance。模型必须超过它，否则就是在重算距离（项目此前 GBDT 的失败原因）。")
+
+    # ---- 配对检验（没有 SE 的"赢了多少"不算数）----
+    va_model = va.copy()
+    if args.model in ("lr", "both"):
+        from sklearn.linear_model import Ridge
+        va_model["score_lr"] = Ridge(alpha=1.0).fit(Xtr, ytr).predict(Xva)
+    if args.model in ("gbdt", "both"):
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        va_model["score_gbdt"] = HistGradientBoostingRegressor(
+            max_iter=300, learning_rate=0.06, max_depth=4, random_state=0).fit(Xtr, ytr).predict(Xva)
+    va_model["score_distance"] = -va_model["d_nearest_enemy"]
+    va_model["score_rule"] = va_model["is_rule_pick"].astype(float)
+    va_model["score_oracle"] = va_model["y"]
+
+    pairs = []
+    for m in ("score_lr", "score_gbdt"):
+        if m not in va_model.columns:
+            continue
+        for other in ("score_distance", "score_rule"):
+            pairs.append((m, other))
+    print("\n=== 配对检验（同场同时点，按场次聚类稳健 SE）===")
+    print(f"{'对比':<26}{'时点':>7}{'差值':>9}{'聚类SE':>9}{'t':>8}{'+':>6}{'−':>6}{'χ²':>8}{'p':>9}")
+    ptests = []
+    for a, b in pairs:
+        r = paired_vs(va_model, a, b, a.replace("score_", ""), b.replace("score_", ""))
+        ptests.append(r)
+        if not r.get("n"):
+            continue
+        star = "  ← 过校正" if r["t"] and abs(r["t"]) > 3.0 else ""
+        se_s = f"{r['cluster_se']:.3f}" if r.get("cluster_se") is not None else "—"
+        print(f"{r['pair']:<26}{r['n']:>7}{r['diff']:>+9.3f}{se_s:>9}"
+              f"{r['t']:>8.2f}{r['value_gain']:>6}{r['value_loss']:>6}"
+              f"{r['chi2']:>8.2f}{r['p']:>9.4f}{star}")
+    print("\n注：校正阈值由 family 决定（此处 2 模型 × 2 对照 = 4 次比较 → |t| > 2.50）。")
+
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps({"horizon": args.horizon, "results": results,
+                                        "paired": ptests},
+                                       ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\n写出 {args.out}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
