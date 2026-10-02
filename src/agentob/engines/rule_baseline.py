@@ -34,6 +34,12 @@ class RuleBaselineConfig:
     switch_margin: float = 0.15  # candidate must beat current by this
     ping_pong_window_ticks: int = 128  # ~2s
     site_anchor_near_dist: float = 1500.0
+    # Opt-in: units whose clear_p0 may NOT override soft guards (MIN_DWELL /
+    # PING_PONG / SWITCH_COST). Empty frozenset = today's behaviour (any
+    # clear_p0 may override). Rationale: soft P0 (story/plan units such as
+    # local_anchor / execute_handoff) should stop overriding, while hard
+    # events (global_clutch / defuse / plant) keep their bypass.
+    p0_hardened_units: frozenset[str] = frozenset()
 
 
 @dataclass
@@ -276,7 +282,11 @@ class RuleBaselineEngine:
             return _Guard("KEEP", current, [], [], [])
 
         would = self._soft_codes(state, preferred, preferred_score, current_score)
-        if clear_p0 and would:
+        # Opt-in hardening: a soft P0 unit in p0_hardened_units does NOT
+        # override soft guards (falls through to SOFT_BLOCKED_P0). Empty set =
+        # unchanged behaviour.
+        hardened = p0_event is not None and p0_event in self.config.p0_hardened_units
+        if clear_p0 and would and not hardened:
             log_p0_soft_guard(
                 state,
                 target=preferred,
