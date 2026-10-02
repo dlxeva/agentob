@@ -64,6 +64,8 @@
 
 - [process-record-addendum-20261003.md](process-record-addendum-20261003.md) — **过程记录续记**：承接外部过程档案（截止 10-02 11:23 UTC / 2502dbb），覆盖之后 37 个提交（11:47–17:07 UTC）——四组对照判决、留出集判决、语音链路、播放器建设、迁移与 FLG 立项、字段清查。
 
+- [los-vs-spotted-v0.md](los-vs-spotted-v0.md) — **los_proxy vs m_bSpottedByMask 实测**：证实 los_proxy 不含遮挡项；发现 mask 92% 挂在尸体上；四格加区域分层。
+
 ## 约定
 
 - 每次新增素材文件，在对应小节登记一行：`- [文件名](文件名) — 一句话说明`
