@@ -103,13 +103,33 @@ class MatchView:
         self.round_start = self._round_starts(ev, nc)
 
         self.decisions: dict[int, str | None] = {}
+        # 「菜单」= 该 tick 引擎实际拿到的候选名单。
+        # 用来做公平性对照：把模型也关进同一份菜单，看菜单让 Rule 亏了多少分。
+        self.menu_pid: dict[int, set[str]] = {}
+        self.menu_all: dict[int, set[str]] = {}
         if decisions is not None and decisions.exists():
             for line in decisions.read_text(encoding="utf-8").splitlines():
                 if not line.strip():
                     continue
                 r = json.loads(line)
-                if "error" not in r:
-                    self.decisions[int(r["tick"])] = r.get("target_player_id")
+                if "error" in r:
+                    continue
+                T = int(r["tick"])
+                self.decisions[T] = r.get("target_player_id")
+                cands = r.get("candidates") or []
+                pid = {c.get("player_id") for c in cands if isinstance(c, dict) and c.get("player_id")}
+                allp: set[str] = set()
+                for c in cands:
+                    if not isinstance(c, dict):
+                        continue
+                    allp |= set(c.get("participants") or [])
+                    if c.get("player_id"):
+                        allp.add(c["player_id"])
+                if r.get("target_player_id"):
+                    pid.add(r["target_player_id"])
+                if cands:
+                    self.menu_pid[T] = pid
+                    self.menu_all[T] = allp
         self.decision_ticks = sorted(self.decisions)
 
     @staticmethod
@@ -289,9 +309,12 @@ def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
                 continue
             top = max(vals.values())
             for p, f in feats.items():
+                menu = m.menu_pid.get(T)
                 row = {"match": mpath.name, "tick": T, "player": p,
                        "y": vals[p], "oracle_top": top,
                        "has_signal": top > 1e-9,
+                       "menu_known": menu is not None,
+                       "in_menu": bool(menu is not None and p in menu),
                        "rule_pov": m.decisions.get(T)}
                 row.update(f)
                 rows.append(row)
@@ -309,9 +332,15 @@ def add_distance_pick(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def evaluate(df: pd.DataFrame, score_col: str, label: str) -> dict:
-    """对一个打分列做排名评估（只在"有信号"的时点上）。"""
+def evaluate(df: pd.DataFrame, score_col: str, label: str, menu_only: bool = False) -> dict:
+    """对一个打分列做排名评估（只在"有信号"的时点上）。
+
+    `menu_only=True` → **把该臂也关进菜单**（只能在候选名单里挑）。
+    这是公平性对照：模型不受菜单限制，而 Rule / Jev 受限，直接比不公平。
+    """
     sig = df[df["has_signal"]].copy()
+    if menu_only:
+        sig = sig[sig["menu_known"] & sig["in_menu"]]
     if sig.empty:
         return {"label": label, "n": 0}
     sig["rank"] = sig.groupby(["match", "tick"])[score_col].rank(ascending=False, method="min")
@@ -448,10 +477,44 @@ def main() -> int:
               f"{r['t']:>8.2f}{r['value_gain']:>6}{r['value_loss']:>6}"
               f"{r['chi2']:>8.2f}{r['p']:>9.4f}{star}")
     print("\n注：校正阈值由 family 决定（此处 2 模型 × 2 对照 = 4 次比较 → |t| > 2.50）。")
+    # ---- 公平性对照：把模型也关进菜单 ----
+    menu_rows = []
+    vm = va[va["menu_known"]].copy() if "menu_known" in va.columns else va.copy()
+    n_menu_known = int(va["menu_known"].sum()) if "menu_known" in va.columns else 0
+    if not vm.empty:
+        # 菜单内排名：不在菜单里的玩家打 -inf
+        for arm_col, tag in (("score_lr", "LR"), ("score_gbdt", "GBDT")):
+            if arm_col not in va_model.columns:
+                continue
+            v = va_model.copy()
+            v["m_score"] = v[arm_col].where(v["in_menu"], float("-inf"))
+            menu_rows.append({**evaluate(v, "m_score", f"{tag}(菜单内)", menu_only=True),
+                              "note": f"{tag} 也被关进菜单"})
+        v = va_model.copy()
+        v["m_score"] = v["y"].where(v["in_menu"], float("-inf"))
+        menu_rows.append({**evaluate(v, "m_score", "oracle(菜单内)", menu_only=True),
+                          "note": "菜单内的理论上限"})
+        menu_rows.append({**evaluate(v.assign(ms2=v["is_rule_pick"].astype(float)),
+                                     "ms2", "rule", menu_only=True), "note": "现有 Rule"})
+        menu_rows.append({**evaluate(v.assign(ms3=-v["d_nearest_enemy"]),
+                                     "ms3", "distance", menu_only=True), "note": "傻瓜办法"})
+
+
+    if menu_rows:
+        print("\n" + "=" * 104)
+        print("公平性对照：把模型也关进「菜单」（同一批已知菜单的时点）")
+        print("=" * 104)
+        print(f"  菜单已知的行: {n_menu_known}（validation 共 {len(va)} 行）")
+        print(f"{'臂':<14}{'已抓可达空间':>14}{'选中者价值':>12}{'Oracle':>9}{'随机':>9}{'命中第一':>10}  说明")
+        for r in menu_rows:
+            hcx = f"{r['headroom_captured']*100:.1f}%" if r.get("headroom_captured") is not None else "—"
+            print(f"{r['label']:<14}{hcx:>14}{r['picked_mean']:>12.3f}{r['oracle_mean']:>9.3f}"
+                  f"{r['random_mean']:>9.3f}{r['top1_is_oracle']*100:>9.1f}%  {r.get('note','')}")
 
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"horizon": args.horizon, "results": results,
+                                        "menu_restricted": menu_rows,
                                         "paired": ptests},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\n写出 {args.out}", file=sys.stderr)
