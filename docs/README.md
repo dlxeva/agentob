@@ -60,6 +60,8 @@
 - [demo-field-inventory-v0.md](demo-field-inventory-v0.md) — **.dem 字段清查**：973 架构字段 → 743 真实存在 → 376 带信息；按「认知层」分层（感知/执行/输入/经济/世界/物理/身份/渲染）。含可复跑的扫描与报告生成工具。
 - [visibility-field-findings-v0.md](visibility-field-findings-v0.md) — **可见性字段实测**：`m_bSpottedByMask` 语义已定死（100% 只含敌方 = 「谁看到了我」），但**不等于当前可见性**（击杀命中率仅 43%）；置位条件未确认。
 
+- [signal-combinations-v0.md](signal-combinations-v0.md) — **数据组合 → 主目标**：按「导演每 tick 必须回答的问题」组织（Q1 值不值得留 / Q2 谁即将接触 / Q3 是不是交火 / Q4 信息不对称 / Q5 回合语境 / Q6 主角），每条给字段组合、现状缺口与 ≤T 风险。
+
 ## 约定
 
 - 每次新增素材文件，在对应小节登记一行：`- [文件名](文件名) — 一句话说明`
