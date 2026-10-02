@@ -321,6 +321,10 @@ def main() -> int:
         "roundBounds": {str(r): list(v) for r, v in round_bounds.items()},
         "director": director,
         "stats": {"players": stats_players, "rounds": stats_rounds, "roundCount": n_rounds},
+        # 每回合的队伍映射：下半场会换边，静态的 teams 只对 R1 成立，分析时必须用这个
+        "teamByRound": {str(r): {n: ("CT" if c == 0 else "T")
+                                 for (rr, n), c in teams_by_round.items() if rr == r}
+                        for r in rounds},
     }
     OUT.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     size = OUT.stat().st_size

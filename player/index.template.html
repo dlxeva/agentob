@@ -204,6 +204,7 @@
           <div class="toggles">
             <button id="tglRadar" class="on">雷达</button>
             <button id="tglZones">区域</button>
+            <button id="tglHeat">热图</button>
             <button id="tglCloud">站位</button>
             <button id="tglGren" class="on">投掷物</button>
             <button id="tglDirector">导播层</button>
@@ -601,6 +602,49 @@
         if(r[o+3]) c.fillRect(sx(x)-2, sy(y)-2, 4, 4); } });
   })();
 
+  // ---- 热图：整场位置分布（CT / T / 全部三档循环）----------------------------
+  let heatMode = null;
+  const HEAT_GRID = 110;
+  const heatCache = {};
+  function buildHeat(mode){
+    if(!mode) return null;
+    if(heatCache[mode]) return heatCache[mode];
+    const g = new Float32Array(HEAT_GRID*HEAT_GRID);
+    const all = D.frames;
+    for(let i=0;i<all.length;i++){
+      const f = all[i][1];        // D.frames 每项是 [round, ent]，ent 才是 [tick,x,y,hp,al,yaw,w,tc, ...]
+      for(let p=0;p<N;p++){
+        const o = 1+p*7;
+        if(!f[o+3]) continue;                        // 已阵亡的帧不计
+        const tm = D.teamNames[String(f[o+6])];
+        if(mode!=='ALL' && tm!==mode) continue;
+        const X = sx(f[o]), Y = sy(f[o]);
+        if(X<0||Y<0||X>=W||Y>=H) continue;
+        g[((Y/H*HEAT_GRID)|0)*HEAT_GRID + ((X/W*HEAT_GRID)|0)]++;
+      }
+    }
+    let mx=0; for(let i=0;i<g.length;i++) if(g[i]>mx) mx=g[i];
+    heatCache[mode] = {g, mx};
+    return heatCache[mode];
+  }
+  function drawHeat(){
+    const h = buildHeat(heatMode);
+    if(!h || !h.mx) return;
+    const cell = W/HEAT_GRID;
+    const col = heatMode==='CT' ? [111,179,217] : heatMode==='T' ? [232,177,74] : [232,109,74];
+    mctx.save();
+    for(let gy=0;gy<HEAT_GRID;gy++){
+      for(let gx=0;gx<HEAT_GRID;gx++){
+        const v = h.g[gy*HEAT_GRID+gx]; if(!v) continue;
+        const t = Math.pow(v/h.mx, .42);             // 提亮弱信号，避免只有几个热点
+        if(t < .05) continue;
+        mctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(t*.62).toFixed(3)+')';
+        mctx.fillRect(gx*cell, gy*cell, cell+1, cell+1);
+      }
+    }
+    mctx.restore();
+  }
+
   // ---- rendering -----------------------------------------------------------
   function drawMap(){
     mctx.clearRect(0,0,W,H);
@@ -649,6 +693,7 @@
     }
 
     drawMap();
+    drawHeat();
 
     // kills of this round: draw recent ones with a fading tracer
     const live = RR.kills.filter(k=>k.tick<=tick && tick-k.tick < 3.0*TICK_RATE);
@@ -912,6 +957,12 @@
   document.getElementById('tglCloud').onclick = ()=>{ showCloud = !showCloud; applyToggles(); };
   document.getElementById('tglGren').onclick = ()=>{ showGren = !showGren;
     document.getElementById('tglGren').classList.toggle('on', showGren); drawFrame(); };
+  document.getElementById('tglHeat').onclick = (e)=>{
+    heatMode = heatMode===null ? 'CT' : heatMode==='CT' ? 'T' : heatMode==='T' ? 'ALL' : null;
+    e.target.classList.toggle('on', heatMode!==null);
+    e.target.textContent = heatMode===null ? '热图' : '热图 · '+heatMode;
+    drawFrame();
+  };
   document.getElementById('tglDirector').onclick = ()=>{
     showDirector = !showDirector;
     document.getElementById('tglDirector').classList.toggle('on', showDirector);
