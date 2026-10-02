@@ -701,13 +701,12 @@
     const mt = moment.data;
     if(mt && tick - mt.tick < 4.2*TICK_RATE){
       const card = document.getElementById('moment');
-      card.classList.toggle('miss', !mt.hit); card.classList.toggle('hit', mt.hit);
+      card.classList.remove('miss', 'hit');
       card.classList.add('show');
-      document.getElementById('mVerdict').textContent =
-        (mt.fb ? '首杀 · ' : '') + (mt.hit ? 'HIT · 镜头在这段故事上' : 'MISS · 镜头在看别处');
+      document.getElementById('mVerdict').textContent = mt.fb ? '首杀' : '击杀';
       document.getElementById('mKill').textContent = mt.a + ' → ' + mt.v + (mt.w?' · '+mt.w:'');
       document.getElementById('mTags').innerHTML = (mt.tags||[]).map(s=>'<span>'+s+'</span>').join('');
-      document.getElementById('mWhy').innerHTML = mt.why;
+      document.getElementById('mWhy').textContent = mt.why || '';
     } else document.getElementById('moment').classList.remove('show');
 
     drawStrip();
@@ -792,10 +791,11 @@
         if(k.smoke) tags.push('穿烟');
         if(k.blind) tags.push('盲狙');
         if(k.noscope) tags.push('无镜');
-        if(k.dist!=null) tags.push(k.dist+' 单位');
-        if(k.dmg!=null) tags.push('−'+k.dmg+' HP');
-        if(k.assist) tags.push('助攻 '+k.assist);
-        moment = { tick: k.tick, data: {tick:k.tick, a:k.a, v:k.v, w:shortWeapon(k.w), hs:k.hs, tags, fb:isFirst} };
+        const why = [];
+        if(k.dmg!=null) why.push('−'+k.dmg+' HP');
+        if(k.dist!=null) why.push(k.dist+' 单位');
+        if(k.assist) why.push('助攻 '+k.assist);
+        moment = { tick: k.tick, data: {tick:k.tick, a:k.a, v:k.v, w:shortWeapon(k.w), hs:k.hs, tags, fb:isFirst, why: why.join(' · ')} };
       }
     });
     drawFrame();
