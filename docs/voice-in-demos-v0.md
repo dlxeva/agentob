@@ -47,7 +47,42 @@ CS2/CS:GO 的 demo **默认不录语音**。要录进去需要**服务器侧**�
 - **替代方案**：若只想近似"沟通强度"，只能用**可观测行为代理**（道具同时出手、转点同步、
   突然停步/回头），并在文档里说清**这是行为代理，不是语音**。
 
-## 四、下一步（如果要语音）
+## 五、实测补充（同日）：**找到了一份含语音的 demo**
+
+**上一版"拿不到"的结论范围太窄**——只测了 HLTV 的 37 场。FACEIT 的 demo
+**确实含语音**，而且有**公开可下载的样本**。
+
+### 证据
+
+```
+下载  https://cstools.io/samples/faceit-mirage-1-2c40d55c.bin.gz   (7.4MB gz → 12.6MB)
+格式  BPSC（cstools 私有容器）= 12 字节头 + 201KB JSON + 12.4MB 二进制
+```
+
+- JSON 的 `"voice"` 数组 **852 条**：`{playerIdx, startTick, endTick, packetCount, byteLen}`
+- 音频合计 **6,187,133 字节**；二进制区尾部 6,224,174 起正好是音频区
+  （起点 + 长度 = 文件尾，完全吻合）；密度 99.6% → 高熵压缩
+- 6.19MB / 1661s ≈ **30 kbps** → **Opus 量级**
+
+这是一场**职业选手的 FACEIT 局**：
+`team_Magnojezzz` vs `team_b1t`，选手 b1t、YEKINDAR、donk666、HeavyGod、ToM223、
+threex1、seximanjak、-GODlike---、Magnojezzz、Goofiacz。
+
+**谁说话多（语音段数）**：b1t **217**、HeavyGod 144、Goofiacz 142、ToM223 113、
+threex1 66、seximanjak 55、YEKINDAR 46、-GODlike--- 37、Magnojezzz 17、donk666 **15**
+
+另有 **15 条文字聊天**，含俄语原话：`povezlo vam y nas tehnicheskie nepoladki`、
+`.TAC`、`ДУРКА`、`new meta 4v4`、`ahaahahha`。
+
+### 还差的一步
+
+`BPSC` 里的音频是**裸 Opus、无容器头**，且"每包"长度不固定
+（byteLen/packetCount = 64.8 / 69.5 / 66.9）→ 按固定长度切分解几包就断，
+`libopus` 能解但边界不对。要拿到可听音频，**最干净的路径是原始 FACEIT dem**：
+`demoparser2.parse_voice()` 直接返回带 wav 头的 bytes（本仓 `tools/voice_export.py` 已备好）。
+需要一场 FACEIT 比赛的 demo（match room → Watch Demo，需登录）。
+
+## 六、下一步（如果要语音）
 
 1. 找一份 FACEIT / FASTCUP 公开 demo，`parse_voice()` 实测——**先验证二手说法**再投入。
 2. 自搭 GOTV 服务器录一场（`tv_relayvoice 1` / 插件），确认 demo 真含语音。
