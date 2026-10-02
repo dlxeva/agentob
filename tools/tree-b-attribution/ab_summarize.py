@@ -37,8 +37,16 @@ def load_deaths(derived: Path):
     return deaths, ends
 
 
-def pov_at(ticks, rows, tick):
-    i = bisect.bisect_right(ticks, tick) - 1
+def pov_at(ticks, rows, tick, inclusive=True):
+    """镜头在 tick 时刻的目标。
+
+    ``inclusive=True``（默认，主口径）取"最后一个 ≤ tick 的决策"；
+    ``inclusive=False``（严格口径）取"严格 < tick 的决策"。
+    两者只在 tick 恰好等于某个决策时点时才可能不同——那正是顺序不确定的样本
+    （见 docs/proposals/ob-interview-absorption-v0.md：事件、决策与镜头生效若落在
+    同一 tick，先后顺序无法从日志区分）。
+    """
+    i = (bisect.bisect_right(ticks, tick) if inclusive else bisect.bisect_left(ticks, tick)) - 1
     return rows[i]["target_player_id"] if i >= 0 else None
 
 
@@ -97,8 +105,12 @@ def _report(title, matches, arms, h, per_match):
                      if rows[i]["target_player_id"] != rows[i - 1]["target_player_id"])
 
             k = v = 0
+            uncertain = 0
             for r, tick, att, vic in fbs:
-                pov = pov_at(ticks, rows, tick - h * TICK_RATE)
+                tgt = tick - h * TICK_RATE
+                pov = pov_at(ticks, rows, tgt)
+                if pov_at(ticks, rows, tgt, inclusive=False) != pov:
+                    uncertain += 1
                 if pov == att:
                     k += 1; fb_sets[a].add((m.name, r))
                 elif pov == vic:
@@ -117,7 +129,7 @@ def _report(title, matches, arms, h, per_match):
 
             g = agg[a]
             g["switches"] += sw; g["rounds"] += n_rounds; g["kills"] += n_kills
-            g["fb_killer"] += k; g["fb_victim"] += v
+            g["fb_killer"] += k; g["fb_victim"] += v; g["timing_uncertain"] += uncertain
             g["kill_killer"] += kk; g["kill_victim"] += vv; g["early_leave"] += el
             row[a] = f"{k+v}/{n_rounds} (k{k}/v{v})"
         per_match_rows.append(row)
@@ -130,15 +142,16 @@ def _report(title, matches, arms, h, per_match):
             print(f"{r['match']:<12} {r['rounds']:>5} | " + " | ".join(f"{r.get(a,'-'):<20}" for a in keys))
 
     print(f"\n=== 跨 {len(matches)} 场汇总 · FB −{h}s ===")
-    print(f"{'arm':<15} | {'命中(合计)':>12} | {'：killer':>9} | {'：victim':>9} | {'切换':>7} | {'提前离开':>8}")
-    print("-" * 80)
+    print(f"{'arm':<15} | {'命中(合计)':>12} | {'：killer':>9} | {'：victim':>9} | {'切换':>7} | {'提前离开':>8} | {'时序不确定':>10}")
+    print("-" * 92)
     for a in arms:
         g = agg[a]
         if not g["rounds"]:
             continue
         tot = g["fb_killer"] + g["fb_victim"]
         print(f"{a:<15} | {tot:>4}/{g['rounds']} {tot/g['rounds']:>5.1%} | "
-              f"{g['fb_killer']:>9} | {g['fb_victim']:>9} | {g['switches']:>7} | {g['early_leave']:>8}")
+              f"{g['fb_killer']:>9} | {g['fb_victim']:>9} | {g['switches']:>7} | {g['early_leave']:>8} | "
+              f"{g['timing_uncertain']:>10}")
 
     print(f"\n=== 全部击杀 −{h}s 预滚 ===")
     print(f"{'arm':<15} | {'命中(合计)':>12} | {'：killer':>9} | {'：victim':>9}")
