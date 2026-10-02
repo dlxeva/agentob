@@ -25,6 +25,7 @@ echo 'd619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f  data/dem
 校验、HLTV demo id `111966` 回退、比赛与 VOD：[`data/demos/MANIFEST.md`](data/demos/MANIFEST.md)。  
 从解析到 Rule/Jev 对照、评测和双视角审片：[`docs/analysis-toolkit-v0.md`](docs/analysis-toolkit-v0.md)。  
 硬预测指标 First Blood Pre-roll（R1–R6：−3s 0/6，−2s 3/6，−1s 3/6）与审计语料：[`docs/first-blood-preroll-v0.md`](docs/first-blood-preroll-v0.md)。不需要 `.dem` 即可跑 `python -m agentob.eval_preroll --check-golden`。  
+真实 Mirage 语料实验 v0–v5（map prior / pair 排序器 / 导播内 contact ranker 与策略，全部默认 OFF）：接手说明 [`docs/HANDOFF-real-mirage-v5.md`](docs/HANDOFF-real-mirage-v5.md)，报告与预注册 [`docs/real-mirage-corpus/`](docs/real-mirage-corpus/README.md)，脚本 `tools/real-mirage-corpus/`。  
 VOD 多模态评测（转播画面侧，离线评测用）：[`docs/vod-eval-r1r6/`](docs/vod-eval-r1r6/)。含 tick↔VOD 标定、事件级数据表、Case Book 与逐问汇总；管线脚本在 `tools/vod-eval/`。
 
 ## 安装
@@ -157,6 +158,10 @@ docs/r1-compare.md
 docs/eval-metrics-v0.md
 docs/watchable-dual-pov-v0.md
 docs/ob-priority-ladder-v0.md
+docs/HANDOFF-real-mirage-v5.md   # real Mirage v0–v5 接手说明
+docs/real-mirage-corpus/      # 报告、预注册、manifest、结果 JSON（小文本）
+docs/proposals/               # 未验证的提案：weapon-economy-context-v0.md、round-plan-recognition-v0.md
+tools/real-mirage-corpus/     # 语料下载/解析/评测脚本（研究用）
 schemas/              # GameState、Decision、Tree A snapshot
 tests/fixtures/       # Stage 0 DU JSON；dual_pov 仅导出器单测
 data/fixtures/        # Tree A / Tree B 样例（Liquid–NRG Mirage R1）

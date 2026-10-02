@@ -1,0 +1,846 @@
+{
+  "fixed_snapshot_pair_recall": {
+    "snapshots": 36632,
+    "positive_pair_windows": 7312,
+    "rounds": 209,
+    "recall_at_k": {
+      "distance": {
+        "1": 0.33834792122538293,
+        "3": 0.6694474835886215,
+        "5": 0.8230306345733042
+      },
+      "lr_distance": {
+        "1": 0.33807439824945296,
+        "3": 0.6694474835886215,
+        "5": 0.8230306345733042
+      },
+      "lr_move": {
+        "1": 0.43517505470459517,
+        "3": 0.7609409190371991,
+        "5": 0.8793763676148797
+      },
+      "gbdt_move": {
+        "1": 0.4554157549234136,
+        "3": 0.7820021881838074,
+        "5": 0.8946936542669585
+      },
+      "lr_zone": {
+        "1": 0.35968271334792123,
+        "3": 0.7040481400437637,
+        "5": 0.8520240700218819
+      },
+      "gbdt_zone": {
+        "1": 0.37267505470459517,
+        "3": 0.7119803063457331,
+        "5": 0.861597374179431
+      },
+      "lr_nozone": {
+        "1": 0.4402352297592998,
+        "3": 0.7605306345733042,
+        "5": 0.8811542669584245
+      },
+      "gbdt_nozone": {
+        "1": 0.46580962800875275,
+        "3": 0.7933533916849015,
+        "5": 0.9011214442013129
+      },
+      "lr_full": {
+        "1": 0.44652625820568925,
+        "3": 0.7751641137855579,
+        "5": 0.901258205689278
+      },
+      "gbdt_full": {
+        "1": 0.46772428884026257,
+        "3": 0.7956783369803063,
+        "5": 0.9116520787746171
+      },
+      "random": {
+        "1": 0.10038350200583515,
+        "3": 0.28309798960612687,
+        "5": 0.4309838849380015
+      }
+    },
+    "brier": {
+      "_base_rate": 0.011257234275317569,
+      "lr_distance": 0.010697336333838509,
+      "lr_move": 0.009538937553294635,
+      "gbdt_move": 0.009247929486684504,
+      "lr_zone": 0.010209232203088987,
+      "gbdt_zone": 0.01006888522602202,
+      "lr_nozone": 0.00948831043901834,
+      "gbdt_nozone": 0.009085357248431234,
+      "lr_full": 0.009429273968787373,
+      "gbdt_full": 0.009083032144234478
+    },
+    "per_match_recall_at_3": {
+      "hltv-2393230-mouz-vs-aurora-m2-mirage": {
+        "distance": 0.6661676646706587,
+        "lr_distance": 0.6661676646706587,
+        "lr_move": 0.7514970059880239,
+        "gbdt_move": 0.7754491017964071,
+        "lr_zone": 0.75,
+        "gbdt_zone": 0.7784431137724551,
+        "lr_nozone": 0.7514970059880239,
+        "gbdt_nozone": 0.7934131736526946,
+        "lr_full": 0.7559880239520959,
+        "gbdt_full": 0.8068862275449101,
+        "random": 0.2866005489021956,
+        "positive_pair_windows": 668
+      },
+      "hltv-2393232-red-canids-vs-spirit-m1-mirage": {
+        "distance": 0.6510745891276865,
+        "lr_distance": 0.6510745891276865,
+        "lr_move": 0.7572692793931732,
+        "gbdt_move": 0.7787610619469026,
+        "lr_zone": 0.6649810366624526,
+        "gbdt_zone": 0.6788874841972187,
+        "lr_nozone": 0.7496839443742098,
+        "gbdt_nozone": 0.8027812895069533,
+        "lr_full": 0.7850821744627055,
+        "gbdt_full": 0.797724399494311,
+        "random": 0.3008670459334176,
+        "positive_pair_windows": 791
+      },
+      "hltv-2393234-b8-vs-aurora-m1-mirage": {
+        "distance": 0.6139860139860139,
+        "lr_distance": 0.6139860139860139,
+        "lr_move": 0.7118881118881119,
+        "gbdt_move": 0.7594405594405594,
+        "lr_zone": 0.6545454545454545,
+        "gbdt_zone": 0.6727272727272727,
+        "lr_nozone": 0.7202797202797203,
+        "gbdt_nozone": 0.7734265734265734,
+        "lr_full": 0.7342657342657343,
+        "gbdt_full": 0.7776223776223776,
+        "random": 0.26606410256410257,
+        "positive_pair_windows": 715
+      },
+      "hltv-2393236-vitality-vs-falcons-m1-mirage": {
+        "distance": 0.6986301369863014,
+        "lr_distance": 0.6986301369863014,
+        "lr_move": 0.7957658779576587,
+        "gbdt_move": 0.8107098381070984,
+        "lr_zone": 0.7559153175591532,
+        "gbdt_zone": 0.7521793275217933,
+        "lr_nozone": 0.7907845579078456,
+        "gbdt_nozone": 0.8181818181818182,
+        "lr_full": 0.8144458281444583,
+        "gbdt_full": 0.8293897882938979,
+        "random": 0.2817507264425072,
+        "positive_pair_windows": 803
+      },
+      "hltv-2393237-g2-vs-spirit-m1-mirage": {
+        "distance": 0.6836158192090396,
+        "lr_distance": 0.6836158192090396,
+        "lr_move": 0.7457627118644068,
+        "gbdt_move": 0.769774011299435,
+        "lr_zone": 0.7203389830508474,
+        "gbdt_zone": 0.7161016949152542,
+        "lr_nozone": 0.751412429378531,
+        "gbdt_nozone": 0.7909604519774012,
+        "lr_full": 0.7528248587570622,
+        "gbdt_full": 0.7951977401129944,
+        "random": 0.2644785781544256,
+        "positive_pair_windows": 708
+      },
+      "hltv-2393238-furia-vs-mouz-m1-mirage": {
+        "distance": 0.6290322580645161,
+        "lr_distance": 0.6290322580645161,
+        "lr_move": 0.7598566308243727,
+        "gbdt_move": 0.7634408602150538,
+        "lr_zone": 0.6577060931899642,
+        "gbdt_zone": 0.6881720430107527,
+        "lr_nozone": 0.7508960573476703,
+        "gbdt_nozone": 0.7706093189964157,
+        "lr_full": 0.7634408602150538,
+        "gbdt_full": 0.7670250896057348,
+        "random": 0.29321236559139785,
+        "positive_pair_windows": 558
+      },
+      "hltv-2393239-natus-vincere-vs-aurora-m2-mirage": {
+        "distance": 0.6891252955082743,
+        "lr_distance": 0.6891252955082743,
+        "lr_move": 0.7600472813238771,
+        "gbdt_move": 0.776595744680851,
+        "lr_zone": 0.6950354609929078,
+        "gbdt_zone": 0.7080378250591016,
+        "lr_nozone": 0.7541371158392435,
+        "gbdt_nozone": 0.7777777777777778,
+        "lr_full": 0.776595744680851,
+        "gbdt_full": 0.7789598108747045,
+        "random": 0.2828703703703703,
+        "positive_pair_windows": 846
+      },
+      "hltv-2393240-spirit-vs-mouz-m2-mirage": {
+        "distance": 0.6968085106382979,
+        "lr_distance": 0.6968085106382979,
+        "lr_move": 0.788563829787234,
+        "gbdt_move": 0.8085106382978723,
+        "lr_zone": 0.7247340425531915,
+        "gbdt_zone": 0.7327127659574468,
+        "lr_nozone": 0.800531914893617,
+        "gbdt_nozone": 0.8231382978723404,
+        "lr_full": 0.8125,
+        "gbdt_full": 0.8284574468085106,
+        "random": 0.28705895390070924,
+        "positive_pair_windows": 752
+      },
+      "hltv-2393242-falcons-vs-spirit-m2-mirage": {
+        "distance": 0.7046263345195729,
+        "lr_distance": 0.7046263345195729,
+        "lr_move": 0.8345195729537367,
+        "gbdt_move": 0.8576512455516014,
+        "lr_zone": 0.7633451957295374,
+        "gbdt_zone": 0.7455516014234875,
+        "lr_nozone": 0.8238434163701067,
+        "gbdt_nozone": 0.8576512455516014,
+        "lr_full": 0.8309608540925267,
+        "gbdt_full": 0.8469750889679716,
+        "random": 0.27005189798339263,
+        "positive_pair_windows": 562
+      },
+      "hltv-2393244-falcons-vs-furia-m2-mirage": {
+        "distance": 0.6567656765676567,
+        "lr_distance": 0.6567656765676567,
+        "lr_move": 0.7238723872387238,
+        "gbdt_move": 0.7392739273927392,
+        "lr_zone": 0.6677667766776678,
+        "gbdt_zone": 0.6644664466446645,
+        "lr_nozone": 0.7282728272827282,
+        "gbdt_nozone": 0.7447744774477447,
+        "lr_full": 0.735973597359736,
+        "gbdt_full": 0.7447744774477447,
+        "random": 0.29294462779611297,
+        "positive_pair_windows": 909
+      }
+    }
+  },
+  "event_anchored_pair_recall": {
+    "query_set": "exact_event_anchor_snapshots",
+    "anchored_events": 1392,
+    "unaligned": 0,
+    "censored": 0,
+    "pair_absent": 0,
+    "recall_at_k": {
+      "distance": {
+        "1": 0.30387931034482757,
+        "3": 0.6422413793103449,
+        "5": 0.7945402298850575
+      },
+      "lr_distance": {
+        "1": 0.3031609195402299,
+        "3": 0.6422413793103449,
+        "5": 0.7945402298850575
+      },
+      "lr_move": {
+        "1": 0.3390804597701149,
+        "3": 0.6860632183908046,
+        "5": 0.8254310344827587
+      },
+      "gbdt_move": {
+        "1": 0.33261494252873564,
+        "3": 0.6875,
+        "5": 0.8419540229885057
+      },
+      "lr_zone": {
+        "1": 0.3218390804597701,
+        "3": 0.6645114942528736,
+        "5": 0.826867816091954
+      },
+      "gbdt_zone": {
+        "1": 0.33477011494252873,
+        "3": 0.6695402298850575,
+        "5": 0.8311781609195402
+      },
+      "lr_nozone": {
+        "1": 0.33620689655172414,
+        "3": 0.6839080459770115,
+        "5": 0.826867816091954
+      },
+      "gbdt_nozone": {
+        "1": 0.34770114942528735,
+        "3": 0.7040229885057471,
+        "5": 0.8505747126436781
+      },
+      "lr_full": {
+        "1": 0.34985632183908044,
+        "3": 0.694683908045977,
+        "5": 0.8548850574712644
+      },
+      "gbdt_full": {
+        "1": 0.3577586206896552,
+        "3": 0.7104885057471264,
+        "5": 0.8584770114942529
+      },
+      "random": {
+        "1": 0.12183109833971902,
+        "3": 0.3220306513409962,
+        "5": 0.4641004150702427
+      }
+    },
+    "per_match_recall_at_3": {
+      "hltv-2393230-mouz-vs-aurora-m2-mirage": {
+        "distance": 0.6535433070866141,
+        "lr_distance": 0.6535433070866141,
+        "lr_move": 0.7165354330708661,
+        "gbdt_move": 0.7086614173228346,
+        "lr_zone": 0.7480314960629921,
+        "gbdt_zone": 0.7480314960629921,
+        "lr_nozone": 0.7007874015748031,
+        "gbdt_nozone": 0.7401574803149606,
+        "lr_full": 0.7165354330708661,
+        "gbdt_full": 0.7874015748031497,
+        "random": 0.3130774278215223,
+        "events": 127
+      },
+      "hltv-2393232-red-canids-vs-spirit-m1-mirage": {
+        "distance": 0.5675675675675675,
+        "lr_distance": 0.5675675675675675,
+        "lr_move": 0.6148648648648649,
+        "gbdt_move": 0.6283783783783784,
+        "lr_zone": 0.5945945945945946,
+        "gbdt_zone": 0.5945945945945946,
+        "lr_nozone": 0.6013513513513513,
+        "gbdt_nozone": 0.6148648648648649,
+        "lr_full": 0.6486486486486487,
+        "gbdt_full": 0.6621621621621622,
+        "random": 0.3304054054054054,
+        "events": 148
+      },
+      "hltv-2393234-b8-vs-aurora-m1-mirage": {
+        "distance": 0.6214285714285714,
+        "lr_distance": 0.6214285714285714,
+        "lr_move": 0.6357142857142857,
+        "gbdt_move": 0.6571428571428571,
+        "lr_zone": 0.6785714285714286,
+        "gbdt_zone": 0.65,
+        "lr_nozone": 0.6857142857142857,
+        "gbdt_nozone": 0.6857142857142857,
+        "lr_full": 0.6642857142857143,
+        "gbdt_full": 0.6857142857142857,
+        "random": 0.3251607142857143,
+        "events": 140
+      },
+      "hltv-2393236-vitality-vs-falcons-m1-mirage": {
+        "distance": 0.6624203821656051,
+        "lr_distance": 0.6624203821656051,
+        "lr_move": 0.7133757961783439,
+        "gbdt_move": 0.7006369426751592,
+        "lr_zone": 0.6942675159235668,
+        "gbdt_zone": 0.7133757961783439,
+        "lr_nozone": 0.7261146496815286,
+        "gbdt_nozone": 0.7006369426751592,
+        "lr_full": 0.7261146496815286,
+        "gbdt_full": 0.7261146496815286,
+        "random": 0.3184023354564756,
+        "events": 157
+      },
+      "hltv-2393237-g2-vs-spirit-m1-mirage": {
+        "distance": 0.6838235294117647,
+        "lr_distance": 0.6838235294117647,
+        "lr_move": 0.7058823529411765,
+        "gbdt_move": 0.6764705882352942,
+        "lr_zone": 0.6838235294117647,
+        "gbdt_zone": 0.6911764705882353,
+        "lr_nozone": 0.6911764705882353,
+        "gbdt_nozone": 0.7205882352941176,
+        "lr_full": 0.6985294117647058,
+        "gbdt_full": 0.7426470588235294,
+        "random": 0.31768382352941177,
+        "events": 136
+      },
+      "hltv-2393238-furia-vs-mouz-m1-mirage": {
+        "distance": 0.5742574257425742,
+        "lr_distance": 0.5742574257425742,
+        "lr_move": 0.6732673267326733,
+        "gbdt_move": 0.693069306930693,
+        "lr_zone": 0.6039603960396039,
+        "gbdt_zone": 0.6633663366336634,
+        "lr_nozone": 0.6633663366336634,
+        "gbdt_nozone": 0.7029702970297029,
+        "lr_full": 0.6534653465346535,
+        "gbdt_full": 0.7227722772277227,
+        "random": 0.318976897689769,
+        "events": 101
+      },
+      "hltv-2393239-natus-vincere-vs-aurora-m2-mirage": {
+        "distance": 0.6809815950920245,
+        "lr_distance": 0.6809815950920245,
+        "lr_move": 0.6932515337423313,
+        "gbdt_move": 0.6748466257668712,
+        "lr_zone": 0.656441717791411,
+        "gbdt_zone": 0.6687116564417178,
+        "lr_nozone": 0.6871165644171779,
+        "gbdt_nozone": 0.7300613496932515,
+        "lr_full": 0.6687116564417178,
+        "gbdt_full": 0.6932515337423313,
+        "random": 0.32576175869120655,
+        "events": 163
+      },
+      "hltv-2393240-spirit-vs-mouz-m2-mirage": {
+        "distance": 0.6642335766423357,
+        "lr_distance": 0.6642335766423357,
+        "lr_move": 0.7445255474452555,
+        "gbdt_move": 0.7737226277372263,
+        "lr_zone": 0.6788321167883211,
+        "gbdt_zone": 0.6715328467153284,
+        "lr_nozone": 0.708029197080292,
+        "gbdt_nozone": 0.7956204379562044,
+        "lr_full": 0.781021897810219,
+        "gbdt_full": 0.7737226277372263,
+        "random": 0.3240632603406326,
+        "events": 137
+      },
+      "hltv-2393242-falcons-vs-spirit-m2-mirage": {
+        "distance": 0.6727272727272727,
+        "lr_distance": 0.6727272727272727,
+        "lr_move": 0.7727272727272727,
+        "gbdt_move": 0.7727272727272727,
+        "lr_zone": 0.7,
+        "gbdt_zone": 0.7,
+        "lr_nozone": 0.7909090909090909,
+        "gbdt_nozone": 0.7818181818181819,
+        "lr_full": 0.7454545454545455,
+        "gbdt_full": 0.7545454545454545,
+        "random": 0.30133333333333334,
+        "events": 110
+      },
+      "hltv-2393244-falcons-vs-furia-m2-mirage": {
+        "distance": 0.630057803468208,
+        "lr_distance": 0.630057803468208,
+        "lr_move": 0.6242774566473989,
+        "gbdt_move": 0.630057803468208,
+        "lr_zone": 0.6184971098265896,
+        "gbdt_zone": 0.6184971098265896,
+        "lr_nozone": 0.6184971098265896,
+        "gbdt_nozone": 0.6127167630057804,
+        "lr_full": 0.6589595375722543,
+        "gbdt_full": 0.6069364161849711,
+        "random": 0.3354335260115607,
+        "events": 173
+      }
+    }
+  },
+  "first_death_pair_at_minus_h": {
+    "label": "pair ranking of each round's first attributed death at -H s; NOT First Blood POV pre-roll, NOT watch quality",
+    "rounds": 208,
+    "first_death_not_anchorable": 0,
+    "top1": {
+      "distance": 68,
+      "lr_distance": 68,
+      "lr_move": 81,
+      "gbdt_move": 81,
+      "lr_zone": 66,
+      "gbdt_zone": 68,
+      "lr_nozone": 75,
+      "gbdt_nozone": 82,
+      "lr_full": 88,
+      "gbdt_full": 94
+    },
+    "top3": {
+      "distance": 126,
+      "lr_distance": 126,
+      "lr_move": 146,
+      "gbdt_move": 146,
+      "lr_zone": 134,
+      "gbdt_zone": 132,
+      "lr_nozone": 145,
+      "gbdt_nozone": 148,
+      "lr_full": 145,
+      "gbdt_full": 153
+    },
+    "random_expected_top3": 24.96
+  },
+  "bootstrap": {
+    "unit": "(match_id, round) clusters resampled with replacement",
+    "reps": 2000,
+    "seed": 0,
+    "clusters": 209,
+    "contrasts": {
+      "primary_gbdt_full_vs_distance": {
+        "minuend": "gbdt_full",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.06824712643678162,
+          "ci95": [
+            0.04337926491793545,
+            0.09224397387102869
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.1262308533916849,
+          "ci95": [
+            0.10641964518648861,
+            0.1455432888021204
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 27.0,
+          "ci95": [
+            11.0,
+            43.0
+          ]
+        }
+      },
+      "lr_distance_vs_distance": {
+        "minuend": "lr_distance",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "lr_move_vs_distance": {
+        "minuend": "lr_move",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.04382183908045977,
+          "ci95": [
+            0.022451889969351848,
+            0.06708737646001796
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.09149343544857769,
+          "ci95": [
+            0.07113073861608506,
+            0.1112926116494496
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 20.0,
+          "ci95": [
+            6.0,
+            34.0
+          ]
+        }
+      },
+      "gbdt_move_vs_distance": {
+        "minuend": "gbdt_move",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.04525862068965517,
+          "ci95": [
+            0.02110434591232809,
+            0.06953022016822544
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.11255470459518599,
+          "ci95": [
+            0.0920847188013473,
+            0.13171233878017305
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 20.0,
+          "ci95": [
+            6.0,
+            34.0
+          ]
+        }
+      },
+      "lr_zone_vs_distance": {
+        "minuend": "lr_zone",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.022270114942528736,
+          "ci95": [
+            0.002110420666425258,
+            0.042493644754222286
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.03460065645514223,
+          "ci95": [
+            0.016843243134830557,
+            0.052061849175973
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 8.0,
+          "ci95": [
+            -8.0,
+            23.0
+          ]
+        }
+      },
+      "gbdt_zone_vs_distance": {
+        "minuend": "gbdt_zone",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.027298850574712645,
+          "ci95": [
+            0.005574107606859817,
+            0.04707881779012655
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.0425328227571116,
+          "ci95": [
+            0.025434846334955633,
+            0.05981858899554196
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 6.0,
+          "ci95": [
+            -9.0,
+            21.0
+          ]
+        }
+      },
+      "lr_nozone_vs_distance": {
+        "minuend": "lr_nozone",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.041666666666666664,
+          "ci95": [
+            0.019395856008509377,
+            0.06443665135334241
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.09108315098468271,
+          "ci95": [
+            0.07002794838094088,
+            0.11169678237251417
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 19.0,
+          "ci95": [
+            3.0,
+            34.0
+          ]
+        }
+      },
+      "gbdt_nozone_vs_distance": {
+        "minuend": "gbdt_nozone",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.0617816091954023,
+          "ci95": [
+            0.03642760969016427,
+            0.08708532838285342
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.12390590809628009,
+          "ci95": [
+            0.10319936769077882,
+            0.14410773269469654
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 22.0,
+          "ci95": [
+            6.0,
+            38.0
+          ]
+        }
+      },
+      "lr_full_vs_distance": {
+        "minuend": "lr_full",
+        "subtrahend": "distance",
+        "anchored_r3": {
+          "point": 0.05244252873563218,
+          "ci95": [
+            0.029305601686531475,
+            0.07465052119173228
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.10571663019693654,
+          "ci95": [
+            0.08470380189599241,
+            0.12691154943768962
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 19.0,
+          "ci95": [
+            2.0,
+            35.0
+          ]
+        }
+      },
+      "zones_gbdt_full_vs_gbdt_nozone": {
+        "minuend": "gbdt_full",
+        "subtrahend": "gbdt_nozone",
+        "anchored_r3": {
+          "point": 0.00646551724137931,
+          "ci95": [
+            -0.008427708625317719,
+            0.02211166417710602
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.002324945295404814,
+          "ci95": [
+            -0.004272128970648321,
+            0.008674938804807892
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 5.0,
+          "ci95": [
+            -3.0,
+            13.0
+          ]
+        }
+      },
+      "zones_lr_full_vs_lr_nozone": {
+        "minuend": "lr_full",
+        "subtrahend": "lr_nozone",
+        "anchored_r3": {
+          "point": 0.010775862068965518,
+          "ci95": [
+            -0.0042502789325438856,
+            0.025899746725297944
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.014633479212253829,
+          "ci95": [
+            0.00614887325199838,
+            0.023064618765800952
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 0.0,
+          "ci95": [
+            -9.0,
+            9.0
+          ]
+        }
+      },
+      "move_gbdt_move_vs_lr_distance": {
+        "minuend": "gbdt_move",
+        "subtrahend": "lr_distance",
+        "anchored_r3": {
+          "point": 0.04525862068965517,
+          "ci95": [
+            0.02110434591232809,
+            0.06953022016822544
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.11255470459518599,
+          "ci95": [
+            0.0920847188013473,
+            0.13171233878017305
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 20.0,
+          "ci95": [
+            6.0,
+            34.0
+          ]
+        }
+      },
+      "move_lr_move_vs_lr_distance": {
+        "minuend": "lr_move",
+        "subtrahend": "lr_distance",
+        "anchored_r3": {
+          "point": 0.04382183908045977,
+          "ci95": [
+            0.022451889969351848,
+            0.06708737646001796
+          ]
+        },
+        "fixed_r3": {
+          "point": 0.09149343544857769,
+          "ci95": [
+            0.07113073861608506,
+            0.1112926116494496
+          ]
+        },
+        "first_death_top3_count": {
+          "point": 20.0,
+          "ci95": [
+            6.0,
+            34.0
+          ]
+        }
+      }
+    }
+  },
+  "schema_version": 2,
+  "eval_split": "validation",
+  "target": "kill",
+  "horizon_s": 3,
+  "zone_schema": [
+    "mirage-aabb-v0-trainfill-k16-v1-c14141tr18"
+  ],
+  "train_matches": [
+    "hltv-2393013-astralis-vs-b8-m1-mirage",
+    "hltv-2393017-the-mongolz-vs-eyeballers-m2-mirage",
+    "hltv-2393020-legacy-vs-mibr-m2-mirage",
+    "hltv-2393023-astralis-vs-the-mongolz-m1-mirage",
+    "hltv-2393024-inner-circle-vs-faze-m2-mirage",
+    "hltv-2393025-parivision-vs-fut-m2-mirage",
+    "hltv-2393030-b8-vs-inner-circle-m2-mirage",
+    "hltv-2393040-astralis-vs-eyeballers-m1-mirage",
+    "hltv-2393042-the-mongolz-vs-parivision-m2-mirage",
+    "hltv-2393044-fut-vs-the-mongolz-m2-mirage",
+    "hltv-2393059-faze-vs-cybershoke-m1-mirage",
+    "hltv-2393063-faze-vs-illwill-m2-mirage",
+    "hltv-2393085-furia-vs-passion-ua-m2-mirage",
+    "hltv-2393087-aurora-vs-hotu-m1-mirage",
+    "hltv-2393088-legacy-vs-mouz-m3-mirage",
+    "hltv-2393226-spirit-vs-falcons-m2-mirage",
+    "hltv-2393228-natus-vincere-vs-furia-m1-mirage",
+    "hltv-2393229-b8-vs-passion-ua-m2-mirage"
+  ],
+  "evaluation_matches": [
+    "hltv-2393230-mouz-vs-aurora-m2-mirage",
+    "hltv-2393232-red-canids-vs-spirit-m1-mirage",
+    "hltv-2393234-b8-vs-aurora-m1-mirage",
+    "hltv-2393236-vitality-vs-falcons-m1-mirage",
+    "hltv-2393237-g2-vs-spirit-m1-mirage",
+    "hltv-2393238-furia-vs-mouz-m1-mirage",
+    "hltv-2393239-natus-vincere-vs-aurora-m2-mirage",
+    "hltv-2393240-spirit-vs-mouz-m2-mirage",
+    "hltv-2393242-falcons-vs-spirit-m2-mirage",
+    "hltv-2393244-falcons-vs-furia-m2-mirage"
+  ],
+  "train_pair_rows": 1006521,
+  "train_base_rate": 0.012310721783251417,
+  "held_out_motion_feature_coverage": {
+    "closing_speed": 1.0,
+    "t_speed": 1.0,
+    "ct_speed": 1.0,
+    "t_yaw_off": 1.0,
+    "ct_yaw_off": 1.0,
+    "t_pitch_off": 1.0,
+    "ct_pitch_off": 1.0,
+    "mutual_facing_30": 1.0,
+    "los_proxy": 1.0,
+    "since_pair_damage_s": 0.04319419944354431,
+    "since_t_damage_s": 0.22532113004231819,
+    "since_ct_damage_s": 0.21093654069044832
+  },
+  "evidence_level": "offline_experiment_not_ob_quality",
+  "calibrated": false,
+  "input_sha256": "0a1db10168d02f0a93d1af8cd84dc527c3334e37ec9c442d717986e377887158",
+  "implementation_sha256": "0d0ba6ecde30d19cf3aa4b26f2c5df1ec4afdc2c798edf9bb82c5d5b2671ac3a"
+}

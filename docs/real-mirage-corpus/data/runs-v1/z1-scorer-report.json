@@ -1,0 +1,378 @@
+{
+  "fixed_snapshot_pair_recall": {
+    "snapshots": 7426,
+    "positive_pair_windows": 1625,
+    "rounds": 47,
+    "recall_at_k": {
+      "distance": {
+        "1": 0.30523076923076925,
+        "3": 0.6436923076923077,
+        "5": 0.8141538461538461
+      },
+      "map_prior": {
+        "1": 0.2,
+        "3": 0.44984615384615384,
+        "5": 0.6141538461538462
+      },
+      "lr_distance": {
+        "1": 0.30030769230769233,
+        "3": 0.6436923076923077,
+        "5": 0.8147692307692308
+      },
+      "lr_nozone": {
+        "1": 0.32676923076923076,
+        "3": 0.6603076923076923,
+        "5": 0.827076923076923
+      },
+      "lr_full": {
+        "1": 0.3372307692307692,
+        "3": 0.6707692307692308,
+        "5": 0.8289230769230769
+      },
+      "gbdt_nozone": {
+        "1": 0.3009230769230769,
+        "3": 0.6338461538461538,
+        "5": 0.8067692307692308
+      },
+      "gbdt_full": {
+        "1": 0.3273846153846154,
+        "3": 0.676923076923077,
+        "5": 0.8424615384615385
+      },
+      "random": {
+        "1": 0.09938717948717948,
+        "3": 0.27416153846153846,
+        "5": 0.41770512820512823
+      }
+    },
+    "per_match_recall_at_3": {
+      "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+        "distance": 0.6484375,
+        "map_prior": 0.4205729166666667,
+        "lr_distance": 0.6471354166666666,
+        "lr_nozone": 0.6731770833333334,
+        "lr_full": 0.6705729166666666,
+        "gbdt_nozone": 0.6549479166666666,
+        "gbdt_full": 0.6627604166666666,
+        "random": 0.2581456163194454,
+        "positive_pair_windows": 768
+      },
+      "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+        "distance": 0.6394399066511085,
+        "map_prior": 0.47607934655775963,
+        "lr_distance": 0.6406067677946324,
+        "lr_nozone": 0.6487747957992999,
+        "lr_full": 0.6709451575262544,
+        "gbdt_nozone": 0.6149358226371062,
+        "gbdt_full": 0.6896149358226371,
+        "random": 0.28851419681058044,
+        "positive_pair_windows": 857
+      }
+    },
+    "brier": {
+      "map_prior": 0.01328495526982996,
+      "lr_distance": 0.012273149930534693,
+      "lr_nozone": 0.011826328827287973,
+      "lr_full": 0.011656027524788422,
+      "gbdt_nozone": 0.011835176392333172,
+      "gbdt_full": 0.011452550970366343,
+      "_base_rate": 0.012953230721604769
+    },
+    "brier_note": "_base_rate = constant train positive rate; map_prior Brier here is on snapshots it fully supports"
+  },
+  "event_anchored_pair_recall": {
+    "query_set": "exact_event_anchor_snapshots",
+    "anchored_events": 307,
+    "unaligned": 0,
+    "censored": 0,
+    "pair_absent": 0,
+    "recall_at_k": {
+      "distance": {
+        "1": 0.2768729641693811,
+        "3": 0.6286644951140065,
+        "5": 0.7882736156351792
+      },
+      "map_prior": {
+        "1": 0.1791530944625407,
+        "3": 0.46254071661237783,
+        "5": 0.6254071661237784
+      },
+      "lr_distance": {
+        "1": 0.2768729641693811,
+        "3": 0.6254071661237784,
+        "5": 0.7882736156351792
+      },
+      "lr_nozone": {
+        "1": 0.2996742671009772,
+        "3": 0.6188925081433225,
+        "5": 0.7850162866449512
+      },
+      "lr_full": {
+        "1": 0.2964169381107492,
+        "3": 0.6188925081433225,
+        "5": 0.7785016286644951
+      },
+      "gbdt_nozone": {
+        "1": 0.2899022801302932,
+        "3": 0.5993485342019544,
+        "5": 0.762214983713355
+      },
+      "gbdt_full": {
+        "1": 0.2964169381107492,
+        "3": 0.6319218241042345,
+        "5": 0.8013029315960912
+      },
+      "random": {
+        "1": 0.11862468331523707,
+        "3": 0.307014115092291,
+        "5": 0.44410061527325373
+      }
+    },
+    "per_match_recall_at_3": {
+      "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+        "distance": {
+          "1": 0.29333333333333333,
+          "3": 0.6466666666666666,
+          "5": 0.7533333333333333
+        },
+        "map_prior": {
+          "1": 0.2,
+          "3": 0.4266666666666667,
+          "5": 0.6133333333333333
+        },
+        "lr_distance": {
+          "1": 0.3,
+          "3": 0.6466666666666666,
+          "5": 0.7533333333333333
+        },
+        "lr_nozone": {
+          "1": 0.30666666666666664,
+          "3": 0.6333333333333333,
+          "5": 0.78
+        },
+        "lr_full": {
+          "1": 0.2733333333333333,
+          "3": 0.6133333333333333,
+          "5": 0.7666666666666667
+        },
+        "gbdt_nozone": {
+          "1": 0.3,
+          "3": 0.6266666666666667,
+          "5": 0.7666666666666667
+        },
+        "gbdt_full": {
+          "1": 0.29333333333333333,
+          "3": 0.6266666666666667,
+          "5": 0.7933333333333333
+        },
+        "random": {
+          "1": 0.11638148148148147,
+          "3": 0.3024777777777778,
+          "5": 0.43857407407407406
+        }
+      },
+      "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+        "distance": {
+          "1": 0.2611464968152866,
+          "3": 0.6114649681528662,
+          "5": 0.821656050955414
+        },
+        "map_prior": {
+          "1": 0.1592356687898089,
+          "3": 0.4968152866242038,
+          "5": 0.6369426751592356
+        },
+        "lr_distance": {
+          "1": 0.25477707006369427,
+          "3": 0.6050955414012739,
+          "5": 0.821656050955414
+        },
+        "lr_nozone": {
+          "1": 0.2929936305732484,
+          "3": 0.6050955414012739,
+          "5": 0.7898089171974523
+        },
+        "lr_full": {
+          "1": 0.3184713375796178,
+          "3": 0.6242038216560509,
+          "5": 0.7898089171974523
+        },
+        "gbdt_nozone": {
+          "1": 0.2802547770700637,
+          "3": 0.5732484076433121,
+          "5": 0.7579617834394905
+        },
+        "gbdt_full": {
+          "1": 0.29936305732484075,
+          "3": 0.6369426751592356,
+          "5": 0.8089171974522293
+        },
+        "random": {
+          "1": 0.12076786978060863,
+          "3": 0.31134819532908703,
+          "5": 0.4493807501769285
+        }
+      }
+    }
+  },
+  "first_death_pair_at_minus_h": {
+    "label": "pair ranking of each round's first attributed death at -H s; NOT First Blood POV pre-roll, NOT watch quality",
+    "rounds": 47,
+    "first_death_not_anchorable": 0,
+    "top1": {
+      "distance": 13,
+      "map_prior": 6,
+      "lr_distance": 13,
+      "lr_nozone": 13,
+      "lr_full": 12,
+      "gbdt_nozone": 17,
+      "gbdt_full": 12
+    },
+    "top3": {
+      "distance": 23,
+      "map_prior": 12,
+      "lr_distance": 23,
+      "lr_nozone": 20,
+      "lr_full": 21,
+      "gbdt_nozone": 22,
+      "gbdt_full": 23
+    },
+    "random_expected_top3": 5.64,
+    "per_match_top3": {
+      "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+        "distance": 12,
+        "map_prior": 5,
+        "lr_distance": 12,
+        "lr_nozone": 10,
+        "lr_full": 12,
+        "gbdt_nozone": 11,
+        "gbdt_full": 11,
+        "rounds": 23
+      },
+      "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+        "distance": 11,
+        "map_prior": 7,
+        "lr_distance": 11,
+        "lr_nozone": 10,
+        "lr_full": 9,
+        "gbdt_nozone": 11,
+        "gbdt_full": 12,
+        "rounds": 24
+      }
+    }
+  },
+  "bootstrap_vs_distance": {
+    "unit": "(match_id, round) clusters resampled with replacement",
+    "reps": 2000,
+    "seed": 0,
+    "clusters": 47,
+    "ci95": {
+      "map_prior": {
+        "fixed_r3": [
+          -0.25014194439103765,
+          -0.13465071674114684
+        ],
+        "anchored_r3": [
+          -0.22910551001306276,
+          -0.1
+        ],
+        "first_death_top3": [
+          -19.0,
+          -3.0
+        ]
+      },
+      "lr_distance": {
+        "fixed_r3": [
+          -0.001857613912322902,
+          0.0018094635583293995
+        ],
+        "anchored_r3": [
+          -0.01,
+          0.0
+        ],
+        "first_death_top3": [
+          0.0,
+          0.0
+        ]
+      },
+      "lr_nozone": {
+        "fixed_r3": [
+          -0.01312302395840652,
+          0.05006494848404332
+        ],
+        "anchored_r3": [
+          -0.045461972667855025,
+          0.03051368080060158
+        ],
+        "first_death_top3": [
+          -8.0,
+          2.0
+        ]
+      },
+      "lr_full": {
+        "fixed_r3": [
+          -0.012630654551664146,
+          0.07016764856557375
+        ],
+        "anchored_r3": [
+          -0.0625,
+          0.04436860068259386
+        ],
+        "first_death_top3": [
+          -9.0,
+          5.0
+        ]
+      },
+      "gbdt_nozone": {
+        "fixed_r3": [
+          -0.042370233999560115,
+          0.024880222990061603
+        ],
+        "anchored_r3": [
+          -0.08000964630225081,
+          0.02676263219741477
+        ],
+        "first_death_top3": [
+          -8.0,
+          6.0
+        ]
+      },
+      "gbdt_full": {
+        "fixed_r3": [
+          -0.011847325997645533,
+          0.08179493687157927
+        ],
+        "anchored_r3": [
+          -0.04560633156628558,
+          0.05471541626510488
+        ],
+        "first_death_top3": [
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "note": "first_death_top3 diff is a count over the resampled rounds; fixed/anchored are recall differences"
+  },
+  "schema_version": 1,
+  "eval_split": "validation",
+  "target": "kill",
+  "horizon_s": 3,
+  "zone_schema": [
+    "mirage-aabb-v0-trainfill-k16-v1"
+  ],
+  "train_matches": [
+    "hltv-2398292-m80-vs-bestia-m1-mirage",
+    "hltv-2398294-m80-vs-dendele-m1-mirage",
+    "hltv-2398295-bestia-vs-voca-m2-mirage"
+  ],
+  "evaluation_matches": [
+    "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+    "hltv-2398298-dendele-vs-wildcard-m1-mirage"
+  ],
+  "train_base_rate": 0.012954157866799182,
+  "evidence_level": "offline_experiment_not_ob_quality",
+  "calibrated": false,
+  "input_sha256": "e4632717a6908bbadb857c9d2fee1f631fabc76934313e0df30b9341dceffb25",
+  "implementation_sha256": "e542054a3d59fa5e1220b52b2c044f774931f16331bcba600974e5bfe24034df"
+}

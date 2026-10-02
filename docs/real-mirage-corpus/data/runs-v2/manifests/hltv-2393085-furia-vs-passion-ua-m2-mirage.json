@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393085-furia-vs-passion-ua-m2-mirage",
+   "series_id": "hltv-series-2393085",
+   "demo_sha256": "efb48c0a5f2321db7b5534059cf69e3902a23216ee8805c2fd8f64acf78302fe",
+   "map": "de_mirage",
+   "played_at": "2026-04-13T22:23:07+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107116/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107116/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107116/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107116/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-1574a6a2/2393085/furia-vs-passion-ua-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107116"
+  }
+ ]
+}

@@ -129,12 +129,22 @@ def parse_demo(
     event_names: list[str] | None = None,
     tick_stride: int = 1,
     tick_list: list[int] | None = None,
+    anchor_horizons: list[int] | None = None,
+    anchor_tick_rate: int | None = None,
+    anchor_events: tuple[str, ...] = ("player_death", "player_hurt"),
+    anchor_lookback_ticks: int = 0,
 ) -> dict[str, Path]:
     """Parse a .dem file into ticks.parquet and events.parquet under out_dir.
 
     Args:
         tick_stride: keep every Nth tick (1 = all). Ignored if tick_list is set.
         tick_list: explicit tick numbers to export (memory-safe for large demos).
+        anchor_horizons: also export exact frames at ``event_tick - H * anchor_tick_rate``
+            for each ``anchor_events`` row into a separate ``anchor_ticks.parquet``.
+            ``ticks.parquet`` (the fixed-cadence frames) is not changed by this.
+        anchor_lookback_ticks: when > 0, also export ``anchor - lookback`` frames so
+            causal motion (velocity over the lookback window) exists at each anchor.
+            Lookback frames are earlier than the anchor, never later.
     """
     dem_path = Path(dem_path)
     out_dir = Path(out_dir)
@@ -151,6 +161,13 @@ def parse_demo(
         raise DemoParseError(f"Expected a .dem file, got: {dem_path}")
     if tick_stride < 1:
         raise DemoParseError(f"tick_stride must be >= 1, got {tick_stride}")
+    if anchor_horizons:
+        if anchor_tick_rate is None or anchor_tick_rate < 1:
+            raise DemoParseError("anchor_horizons need an explicit anchor_tick_rate (do not guess 64 vs 128)")
+        if any(h < 1 for h in anchor_horizons):
+            raise DemoParseError("anchor horizons must be positive seconds")
+    if anchor_lookback_ticks < 0:
+        raise DemoParseError("anchor_lookback_ticks must be >= 0")
 
     DemoParser = _import_demoparser2()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -242,10 +259,39 @@ def parse_demo(
         if not events_df.is_empty() and "tick" in events_df.columns:
             events_df = events_df.sort("tick")
 
+        anchor_meta: dict[str, Any] | None = None
+        anchor_df = None
+        if anchor_horizons:
+            source_ticks: set[int] = set()
+            for ename in anchor_events:
+                for frame in event_frames:
+                    if "event_name" in frame.columns and "tick" in frame.columns:
+                        rows = frame.filter(pl.col("event_name") == ename)["tick"].to_list()
+                        source_ticks.update(int(t) for t in rows if t is not None)
+            anchor_set = {t - h * anchor_tick_rate for t in source_ticks for h in anchor_horizons}
+            if anchor_lookback_ticks:
+                anchor_set |= {t - anchor_lookback_ticks for t in anchor_set}
+            wanted = sorted(t for t in anchor_set if t >= 0)
+            anchor_df = _to_polars(parser.parse_ticks(default_props, ticks=wanted)) if wanted else pl.DataFrame()
+            anchor_df = _normalize_ticks(anchor_df, round_start_df if not round_start_df.is_empty() else None)
+            if not anchor_df.is_empty() and "tick" in anchor_df.columns:
+                anchor_df = anchor_df.sort(["tick", "player_id"] if "player_id" in anchor_df.columns else ["tick"])
+            anchor_meta = {
+                "horizons_s": sorted(set(anchor_horizons)), "tick_rate": anchor_tick_rate,
+                "events": list(anchor_events), "requested_ticks": len(wanted),
+                "lookback_ticks": anchor_lookback_ticks,
+                "rows": int(anchor_df.height),
+                "exported_ticks": int(anchor_df["tick"].n_unique()) if not anchor_df.is_empty() and "tick" in anchor_df.columns else 0,
+                "note": "exact frames for event-anchored evaluation only; ticks.parquet is unchanged",
+            }
+
         ticks_path = out_dir / "ticks.parquet"
         events_path = out_dir / "events.parquet"
         ticks_df.write_parquet(ticks_path)
         events_df.write_parquet(events_path)
+        anchor_path = out_dir / "anchor_ticks.parquet"
+        if anchor_df is not None:
+            anchor_df.write_parquet(anchor_path)
 
         elapsed = time.perf_counter() - t0
         meta = {
@@ -263,10 +309,15 @@ def parse_demo(
             "tick_max": int(ticks_df["tick"].max()) if not ticks_df.is_empty() and "tick" in ticks_df.columns else None,
             "elapsed_sec": round(elapsed, 3),
         }
+        if anchor_meta is not None:
+            meta["anchor_ticks"] = anchor_meta
         meta_path = out_dir / "parse_meta.json"
         meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-        return {"ticks": ticks_path, "events": events_path, "meta": meta_path}
+        paths = {"ticks": ticks_path, "events": events_path, "meta": meta_path}
+        if anchor_df is not None:
+            paths["anchor_ticks"] = anchor_path
+        return paths
     finally:
         close = getattr(parser, "close", None)
         if callable(close):
@@ -297,7 +348,19 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Comma-separated event names (default: deaths/bombs/rounds)",
     )
+    parser.add_argument(
+        "--anchor-horizons",
+        type=str,
+        default=None,
+        help="Comma-separated seconds; also write anchor_ticks.parquet at death/hurt tick - H*rate",
+    )
+    parser.add_argument("--anchor-tick-rate", type=int, default=None, help="Required with --anchor-horizons")
+    parser.add_argument("--anchor-lookback-ticks", type=int, default=0,
+                        help="Also export anchor - N frames (causal motion window; default 0)")
     args = parser.parse_args(argv)
+    anchor_horizons = (
+        [int(h) for h in args.anchor_horizons.split(",") if h.strip()] if args.anchor_horizons else None
+    )
     event_names = [e.strip() for e in args.events.split(",") if e.strip()] if args.events else None
     try:
         paths = parse_demo(
@@ -305,6 +368,9 @@ def main(argv: list[str] | None = None) -> int:
             args.out_dir,
             tick_stride=args.tick_stride,
             event_names=event_names,
+            anchor_horizons=anchor_horizons,
+            anchor_tick_rate=args.anchor_tick_rate,
+            anchor_lookback_ticks=args.anchor_lookback_ticks,
         )
     except DemoParseError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

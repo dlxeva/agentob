@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+   "series_id": "hltv-series-2398291",
+   "demo_sha256": "bb7c2939ea9047c7f4ad1d2ac812ae2eeb59e50f34c3993b5c73280575f35a78",
+   "map": "de_mirage",
+   "played_at": "2026-09-26T17:00:00+00:00",
+   "split": "test",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/sept-wildcard-vs-nrg-m1-mirage/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/sept-wildcard-vs-nrg-m1-mirage/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/sept-wildcard-vs-nrg-m1-mirage/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/sept-wildcard-vs-nrg-m1-mirage/anchor_ticks.parquet"
+  }
+ ]
+}

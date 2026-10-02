@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393232-red-canids-vs-spirit-m1-mirage",
+   "series_id": "hltv-series-2393232",
+   "demo_sha256": "2b93aab77fedfd7f3b70a70c08d107af05f0e9fccb23d41dd2ee45d591aee22b",
+   "map": "de_mirage",
+   "played_at": "2026-04-15T15:43:39+00:00",
+   "split": "validation",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107149/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107149/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107149/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107149/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-5457b143/2393232/red-canids-vs-spirit-m1-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107149"
+  }
+ ]
+}

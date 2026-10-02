@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2398294-m80-vs-dendele-m1-mirage",
+   "series_id": "hltv-series-2398294",
+   "demo_sha256": "81835ca9758faaeba3df8df05c9abbe652d00406b6c0564fe57a929958bc3d7e",
+   "map": "de_mirage",
+   "played_at": "2026-09-26T01:30:00+00:00",
+   "split": "test",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-dendele-m1-mirage/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-dendele-m1-mirage/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-dendele-m1-mirage/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-dendele-m1-mirage/anchor_ticks.parquet"
+  }
+ ]
+}

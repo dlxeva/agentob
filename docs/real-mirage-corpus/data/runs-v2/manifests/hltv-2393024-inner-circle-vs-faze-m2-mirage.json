@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393024-inner-circle-vs-faze-m2-mirage",
+   "series_id": "hltv-series-2393024",
+   "demo_sha256": "e5f61c8edadc4efcc5547a591ffef7ec9fd4caaa4221d69e30fe3db4305563b4",
+   "map": "de_mirage",
+   "played_at": "2026-04-06T14:31:10+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106924/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv106924/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv106924/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106924/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-db22335d/2393024/inner-circle-vs-faze-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "106924"
+  }
+ ]
+}

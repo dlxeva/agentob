@@ -52,6 +52,9 @@ class _Choice:
     unit: str | None
     clear_p0: bool
     p0: bool
+    # v5 policy B (opt-in): a contact whose calibrated p >= margin tau may
+    # override soft guards like a clear P0. Never touches hard guards.
+    contact_override: bool = False
 
 
 @dataclass
@@ -89,6 +92,7 @@ class RuleBaselineEngine:
             current_score,
             clear_p0=choice.clear_p0,
             p0_event=choice.unit if choice.p0 else None,
+            contact_override=choice.contact_override,
         )
         hard_codes = {"TIME_TRAVEL", "DEAD_POV", "INVALID_POV", "INVALID_TARGET"}
         hard_stop = bool(hard_codes & set(guard.reasons)) and guard.target != desired
@@ -150,6 +154,12 @@ class RuleBaselineEngine:
                     "candidate_event_set": [item.as_dict() for item in contact_set],
                     "candidate_set_k": int(state.meta.get("candidate_set_k", DEFAULT_CANDIDATE_K)),
                     "jev_multi_event_choice": False,
+                    **(
+                        {"contact_policy": dict(state.meta["contact_policy"]),
+                         "contact_override": choice.contact_override}
+                        if isinstance(state.meta.get("contact_policy"), dict)
+                        else {}
+                    ),
                 },
             },
         )
@@ -233,6 +243,7 @@ class RuleBaselineEngine:
         *,
         clear_p0: bool,
         p0_event: str | None,
+        contact_override: bool = False,
     ) -> _Guard:
         current = state.current_pov
         if current is not None and not state.pov_is_live(current):
@@ -274,6 +285,16 @@ class RuleBaselineEngine:
                 blocked=[],
             )
             return _Guard("SWITCH", preferred, [], would, [])
+        if contact_override and would:
+            # Policy B: soft guards only (hard guards returned above).
+            log_p0_soft_guard(
+                state,
+                target=preferred,
+                event=p0_event,
+                overridden=would,
+                blocked=[],
+            )
+            return _Guard("SWITCH", preferred, ["CONTACT_P0_OVERRIDE"], would, [])
         if would and p0_event:
             log_p0_soft_guard(
                 state,
@@ -355,6 +376,11 @@ def _from_event(event: GeneratedCandidate) -> _Choice:
     reasons = list(event.extra.get("reason_codes") or [])
     if not reasons:
         reasons = [event.decision_unit.upper()]
+    override = False
+    tau = event.extra.get("contact_margin_tau")
+    p_cal = event.extra.get("contact_rank_p_cal")
+    if event.decision_unit == "approaching_contact" and tau is not None and p_cal is not None:
+        override = float(p_cal) >= float(tau)
     return _Choice(
         player_id=event.player_id,
         score=event.score,
@@ -362,6 +388,7 @@ def _from_event(event: GeneratedCandidate) -> _Choice:
         unit=event.decision_unit,
         clear_p0=event.clear_p0,
         p0=str(event.priority or "").startswith("P0"),
+        contact_override=override,
     )
 
 

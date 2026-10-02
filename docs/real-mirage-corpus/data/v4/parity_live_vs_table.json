@@ -1,0 +1,122 @@
+{
+  "hltv-2393230-mouz-vs-aurora-m2-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1079,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393232-red-canids-vs-spirit-m1-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 928,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393234-b8-vs-aurora-m1-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 991,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393237-g2-vs-spirit-m1-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1026,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393236-vitality-vs-falcons-m1-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1008,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393239-natus-vincere-vs-aurora-m2-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1096,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393238-furia-vs-mouz-m1-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1067,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393240-spirit-vs-mouz-m2-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 921,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393242-falcons-vs-spirit-m2-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 1035,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2393244-falcons-vs-furia-m2-mirage": {
+    "split": "validation",
+    "snapshots": 60,
+    "pairs": 991,
+    "max_abs_feature_diff": 8.881784197001252e-16,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2398292-m80-vs-bestia-m1-mirage": {
+    "split": "test",
+    "snapshots": 60,
+    "pairs": 1045,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2398295-bestia-vs-voca-m2-mirage": {
+    "split": "test",
+    "snapshots": 60,
+    "pairs": 1078,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2398294-m80-vs-dendele-m1-mirage": {
+    "split": "test",
+    "snapshots": 60,
+    "pairs": 897,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+    "split": "test",
+    "snapshots": 60,
+    "pairs": 825,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  },
+  "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+    "split": "test",
+    "snapshots": 60,
+    "pairs": 990,
+    "max_abs_feature_diff": 1.7763568394002505e-15,
+    "categorical_mismatches": 0,
+    "max_abs_prob_diff": 0.0
+  }
+}

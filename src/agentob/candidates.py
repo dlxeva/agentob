@@ -19,10 +19,11 @@ from __future__ import annotations
 
 import logging
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
 from agentob.models import CandidateEvent, GameState, Player
+from agentob.contact_ranker import ranker_for
 
 
 # Proximity for approaching_contact. 1200 catches mid-round near-misses
@@ -157,7 +158,34 @@ def select_primary_event(candidates: list[GeneratedCandidate]) -> GeneratedCandi
     if not pool:
         return None
     pool.sort(key=_primary_sort_key)
+    if pool[0].decision_unit == "local_anchor":
+        lifted = _contact_ladder_lift(pool)
+        if lifted is not None:
+            return lifted
     return pool[0]
+
+
+def _contact_ladder_lift(pool: list[GeneratedCandidate]) -> GeneratedCandidate | None:
+    """v5 policy A (opt-in): the top contact may outrank Local Anchor only.
+
+    Fires only when the contact carries ``contact_ladder_tau`` (flag on), its
+    train-calibrated probability is at least that threshold, and every unit
+    sorted ahead of it is a local_anchor (never clutch, defuse, execute or
+    plant). Engagement Lock is applied later by the engines and still wins.
+    """
+    contacts = [item for item in pool if item.decision_unit == "approaching_contact"]
+    if not contacts:
+        return None
+    top = contacts[0]
+    tau = top.extra.get("contact_ladder_tau")
+    p_cal = top.extra.get("contact_rank_p_cal")
+    if tau is None or p_cal is None or float(p_cal) < float(tau):
+        return None
+    ahead = pool[: pool.index(top)]
+    if not ahead or any(item.decision_unit != "local_anchor" for item in ahead):
+        return None
+    reasons = [*(top.extra.get("reason_codes") or ["APPROACHING_CONTACT"]), "CONTACT_LADDER_OVER_ANCHOR"]
+    return replace(top, extra={**top.extra, "reason_codes": reasons, "contact_ladder_lift": True})
 
 
 def rank_contact_set(candidates: list[GeneratedCandidate]) -> list[GeneratedCandidate]:
@@ -382,6 +410,8 @@ def _event_payload(candidate: GeneratedCandidate) -> dict[str, Any]:
         "selection_distance",
         "set_index",
         "candidate_set_k",
+        "contact_rank_score",
+        "contact_ranker",
     ):
         if key in candidate.extra:
             payload[key] = candidate.extra[key]
@@ -411,6 +441,15 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
                 continue
             pairs.append((dist, attacker, defender))
     pairs.sort(key=lambda item: (item[0], item[1].id, item[2].id))
+    ranker = ranker_for(state)
+    rank_scores: dict[tuple[str, str], float] = {}
+    if ranker is not None:
+        # Opt-in (--contact-ranker): learned score first, then the old
+        # (distance, ids) order. The CONTACT_DISTANCE gate above, the
+        # expression filter and CLEAR_P0 below are unchanged.
+        scores = ranker.score_pairs(state, [(a, d) for _dist, a, d in pairs])
+        rank_scores = {(a.id, d.id): p for (_dist, a, d), p in zip(pairs, scores)}
+        pairs.sort(key=lambda item: (-rank_scores[(item[1].id, item[2].id)], item[0], item[1].id, item[2].id))
     chosen = _spatially_distinct_pairs(pairs, _candidate_k(state))
     found: list[GeneratedCandidate] = []
     for index, (dist, attacker, defender) in enumerate(chosen):
@@ -425,6 +464,17 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
             set_k=_candidate_k(state),
         )
         if candidate is not None:
+            if ranker is not None:
+                candidate.extra["contact_rank_score"] = rank_scores[(attacker.id, defender.id)]
+                candidate.extra["contact_ranker"] = ranker.name
+                policy = state.meta.get("contact_policy")
+                if isinstance(policy, dict):
+                    # v5 opt-in policies read a train-OOF calibrated probability.
+                    candidate.extra["contact_rank_p_cal"] = ranker.calibrate(rank_scores[(attacker.id, defender.id)])
+                    if policy.get("ladder_tau") is not None:
+                        candidate.extra["contact_ladder_tau"] = float(policy["ladder_tau"])
+                    if policy.get("margin_tau") is not None:
+                        candidate.extra["contact_margin_tau"] = float(policy["margin_tau"])
             found.append(candidate)
     return found
 
@@ -1097,7 +1147,10 @@ def _primary_sort_key(item: GeneratedCandidate) -> tuple[Any, ...]:
     silent pair. ``CLEAR_P0_EXPRESSION`` is not part of this key's tuning.
     """
     extra = item.extra or {}
-    if item.type == "approaching_contact" and extra.get("selection_distance") is not None:
+    if item.type == "approaching_contact" and extra.get("contact_rank_score") is not None:
+        # Only with the opt-in contact ranker: higher learned score first.
+        distance_key = -float(extra["contact_rank_score"])
+    elif item.type == "approaching_contact" and extra.get("selection_distance") is not None:
         distance_key = float(extra["selection_distance"])
     else:
         distance_key = 0.0

@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393242-falcons-vs-spirit-m2-mirage",
+   "series_id": "hltv-series-2393242",
+   "demo_sha256": "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+   "map": "de_mirage",
+   "played_at": "2026-04-18T16:40:15+00:00",
+   "split": "validation",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107195/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107195/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107195/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107195/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-e407f24a/2393242/falcons-vs-spirit-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107195"
+  }
+ ]
+}

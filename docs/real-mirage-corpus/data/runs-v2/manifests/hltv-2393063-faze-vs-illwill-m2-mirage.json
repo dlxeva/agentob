@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393063-faze-vs-illwill-m2-mirage",
+   "series_id": "hltv-series-2393063",
+   "demo_sha256": "37ebbe7b4ef665c17911e66b1e37d1babb1da99c34d7d3947e6b60b9ce620d49",
+   "map": "de_mirage",
+   "played_at": "2026-04-05T16:55:34+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106890/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv106890/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv106890/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106890/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-b529dd16/2393063/faze-vs-illwill-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "106890"
+  }
+ ]
+}

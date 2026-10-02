@@ -1,0 +1,16 @@
+@CORPUS@/v5/eval/R/liquid-vs-nrg-m2-mirage-s8 @CORPUS@/derived-v4/liquid-vs-nrg-m2-mirage-s8 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/sept-m80-vs-bestia-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-bestia-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/sept-bestia-vs-voca-m2-mirage @CORPUS@/derived-v2/sept-bestia-vs-voca-m2-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/sept-m80-vs-dendele-m1-mirage @CORPUS@/derived-v2/sept-m80-vs-dendele-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/sept-wildcard-vs-nrg-m1-mirage @CORPUS@/derived-v2/sept-wildcard-vs-nrg-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/sept-dendele-vs-wildcard-m1-mirage @CORPUS@/derived-v2/sept-dendele-vs-wildcard-m1-mirage --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107140 @CORPUS@/derived-v2/hltv107140 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107149 @CORPUS@/derived-v2/hltv107149 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107153 @CORPUS@/derived-v2/hltv107153 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107157 @CORPUS@/derived-v2/hltv107157 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107158 @CORPUS@/derived-v2/hltv107158 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107160 @CORPUS@/derived-v2/hltv107160 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107159 @CORPUS@/derived-v2/hltv107159 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107175 @CORPUS@/derived-v2/hltv107175 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107195 @CORPUS@/derived-v2/hltv107195 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl
+@CORPUS@/v5/eval/R/hltv107215 @CORPUS@/derived-v2/hltv107215 --contact-ranker pair_gbdt_v3a --contact-ranker-model @CORPUS@/models/pair_gbdt_v3a.pkl

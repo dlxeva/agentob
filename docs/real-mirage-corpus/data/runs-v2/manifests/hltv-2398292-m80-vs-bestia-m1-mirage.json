@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2398292-m80-vs-bestia-m1-mirage",
+   "series_id": "hltv-series-2398292",
+   "demo_sha256": "716144b04d5625af5454aad78f27405f120f10a0348f02759f88dca063d835e9",
+   "map": "de_mirage",
+   "played_at": "2026-09-25T20:00:00+00:00",
+   "split": "test",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-bestia-m1-mirage/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-bestia-m1-mirage/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-bestia-m1-mirage/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/sept-m80-vs-bestia-m1-mirage/anchor_ticks.parquet"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393017-the-mongolz-vs-eyeballers-m2-mirage",
+   "series_id": "hltv-series-2393017",
+   "demo_sha256": "ab711b27e0f25c9f2c69699489ee4b6e89eb1a25ee1a7bbc6c6c294151ffd8d3",
+   "map": "de_mirage",
+   "played_at": "2026-04-05T16:07:21+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106887/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv106887/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv106887/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv106887/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-b529dd16/2393017/the-mongolz-vs-eyeballers-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "106887"
+  }
+ ]
+}

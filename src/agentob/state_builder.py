@@ -27,11 +27,15 @@ class StateBuilder:
         *,
         map_name: str = "de_dust2",
         tick_rate: float = 64.0,
+        lookback_ticks: int | None = None,
     ) -> None:
         self.ticks = ticks if ticks is not None else pl.DataFrame()
         self.events = events if events is not None else pl.DataFrame()
         self.map_name = map_name
         self.tick_rate = tick_rate
+        # Opt-in (contact ranker only): alive positions at exactly frame - N
+        # ticks in meta['lookback_positions']. None keeps meta unchanged.
+        self.lookback_ticks = lookback_ticks
         self._assert_sorted()
         self._freeze_ends = self._collect_event_ticks("round_freeze_end")
         self._round_starts = self._collect_event_ticks("round_start")
@@ -71,11 +75,14 @@ class StateBuilder:
         events: list[dict[str, Any]] | pl.DataFrame | None = None,
         **kwargs: Any,
     ) -> StateBuilder:
-        tdf = ticks if isinstance(ticks, pl.DataFrame) else pl.DataFrame(ticks)
+        # Scan every row for the schema. Real demo event tables mix many event
+        # types; the first 100 rows can be all-null for a column (e.g. round_end
+        # ``reason``), and polars' default inference then rejects later strings.
+        tdf = ticks if isinstance(ticks, pl.DataFrame) else pl.DataFrame(ticks, infer_schema_length=None)
         edf = (
             events
             if isinstance(events, pl.DataFrame)
-            else pl.DataFrame(events or [])
+            else pl.DataFrame(events or [], infer_schema_length=None)
         )
         return cls(ticks=tdf, events=edf, **kwargs)
 
@@ -173,6 +180,8 @@ class StateBuilder:
                     meta["round_phase"] = "early"
         meta["tick_rate"] = self.tick_rate
         meta["prev_positions"] = _positions_from_rows(prev_rows)
+        if self.lookback_ticks:
+            meta.update(self._lookback_meta(tick_rows))
 
         return GameState(
             tick=tick,
@@ -189,6 +198,36 @@ class StateBuilder:
             tags=tags,
             meta=meta,
         )
+
+    def _lookback_meta(self, tick_rows: pl.DataFrame) -> dict[str, Any]:
+        """Alive x/y/z at exactly (frame tick - lookback_ticks); causal (< T).
+
+        The frame tick is the single tick shared by every current row; with
+        mixed per-player ticks (or no exact lookback frame) the map is empty,
+        so velocity features fall back to missing rather than a wrong window.
+        """
+        lookback = int(self.lookback_ticks or 0)
+        out: dict[str, Any] = {"lookback_ticks": lookback, "lookback_positions": {}, "lookback_frame_tick": None}
+        if tick_rows.is_empty() or "tick" not in tick_rows.columns:
+            return out
+        frame_ticks = set(int(t) for t in tick_rows["tick"].to_list())
+        if len(frame_ticks) != 1:
+            return out
+        target = next(iter(frame_ticks)) - lookback
+        out["lookback_frame_tick"] = target
+        rows = self.ticks.filter(pl.col("tick") == target)
+        positions: dict[str, list[float]] = {}
+        for row in rows.to_dicts():
+            if row.get("is_alive") is False or row.get("alive") is False:
+                continue
+            coords = [row.get(axis) if row.get(axis) is not None else row.get(axis.upper()) for axis in ("x", "y", "z")]
+            if any(c is None for c in coords):
+                continue
+            pid = str(row.get("player_id") or row.get("name") or row.get("steamid") or "")
+            if pid:
+                positions[pid] = [float(c) for c in coords]
+        out["lookback_positions"] = positions
+        return out
 
     def _round_at(self, tick: int, tick_rows: pl.DataFrame) -> int:
         if not tick_rows.is_empty() and "round" in tick_rows.columns:

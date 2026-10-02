@@ -13,6 +13,15 @@ import sys
 import time
 from pathlib import Path
 
+from agentob.contact_ranker import (
+    CONTACT_POLICIES,
+    CONTACT_RANKERS,
+    DISTANCE_RANKER,
+    LOOKBACK_TICKS,
+    load_calibration,
+    load_contact_ranker,
+    policy_taus,
+)
 from agentob.engines.jev_editorial import JevEditorialEngine
 from agentob.engines.passthrough import PassthroughEngine
 from agentob.engines.rule_baseline import RuleBaselineEngine
@@ -137,7 +146,50 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Do not print full timeline to stdout (still write files)",
     )
+    parser.add_argument(
+        "--contact-ranker",
+        choices=list(CONTACT_RANKERS),
+        default=DISTANCE_RANKER,
+        help="Top-K approaching-contact ranking (default distance = unchanged). "
+        "pair_gbdt_v3a needs --contact-ranker-model and parquet --ticks.",
+    )
+    parser.add_argument(
+        "--contact-ranker-model",
+        type=Path,
+        default=None,
+        help="Local pair_gbdt_v3a artifact (sha256-checked against models/*.card.json)",
+    )
+    parser.add_argument(
+        "--contact-ranker-sha256",
+        default=None,
+        help="Research only: pin a non-card artifact (e.g. a train out-of-fold model) by sha256",
+    )
+    parser.add_argument(
+        "--contact-policy",
+        choices=list(CONTACT_POLICIES),
+        default="off",
+        help="v5 opt-in: ladder (A), margin (B), ladder_margin (C). Needs --contact-ranker pair_gbdt_v3a.",
+    )
+    parser.add_argument("--contact-calibration", type=Path, default=None,
+                        help="Calibration JSON (default models/contact_ranker_pair_gbdt_v3a.calibration.json)")
+    parser.add_argument("--contact-ladder-tau", type=float, default=None, help="Research override of the A threshold")
+    parser.add_argument("--contact-margin-tau", type=float, default=None, help="Research override of the B threshold")
     args = parser.parse_args(argv)
+    ranker_on = args.contact_ranker != DISTANCE_RANKER
+    policy: dict | None = None
+    if args.contact_policy != "off" and not ranker_on:
+        print("ERROR: --contact-policy needs --contact-ranker pair_gbdt_v3a", file=sys.stderr)
+        return 2
+    if ranker_on:
+        if args.contact_ranker_model is None or args.ticks is None:
+            print("ERROR: --contact-ranker pair_gbdt_v3a needs --contact-ranker-model and --ticks", file=sys.stderr)
+            return 2
+        load_contact_ranker(args.contact_ranker_model, expected_sha256=args.contact_ranker_sha256)
+        if args.contact_policy != "off":
+            doc = load_calibration(args.contact_calibration)
+            policy = {"policy": args.contact_policy,
+                      **policy_taus(args.contact_policy, doc, ladder_tau=args.contact_ladder_tau,
+                                    margin_tau=args.contact_margin_tau)}
 
     decisions: list[Decision] = []
     t0 = time.perf_counter()
@@ -147,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
         kwargs = {}
         if args.map_name:
             kwargs["map_name"] = args.map_name
+        if ranker_on:
+            kwargs["lookback_ticks"] = LOOKBACK_TICKS
         builder = StateBuilder.from_parquet(args.ticks, events, **kwargs)
         if builder.ticks.is_empty() or "tick" not in builder.ticks.columns:
             print("ERROR: ticks.parquet empty or missing tick column", file=sys.stderr)
@@ -173,6 +227,10 @@ def main(argv: list[str] | None = None) -> int:
         engine.reset()
         for t in decision_ticks:
             state = builder.at(t)
+            if ranker_on:
+                state.meta["contact_ranker"] = args.contact_ranker
+            if policy is not None:
+                state.meta["contact_policy"] = dict(policy)
             # seed pov from previous decision
             if decisions:
                 state.current_pov = decisions[-1].target_player_id

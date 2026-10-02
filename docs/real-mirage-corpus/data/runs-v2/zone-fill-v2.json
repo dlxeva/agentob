@@ -1,0 +1,123 @@
+{
+  "zone_schema": "mirage-aabb-v0-trainfill-k16-v1-c14141tr18",
+  "base_zone_schema": "mirage-coarse-aabb-v0",
+  "map": "de_mirage",
+  "map_revision": "cs2-mirage-experimental-geometry-v0",
+  "geometry": "v0_xy_aabb_then_train_kmeans_xyz_fill",
+  "z_scale": 2.0,
+  "max_assign_units": 515.876482819859,
+  "centroids": [
+    [
+      -1716.5621689206655,
+      -1950.675446940548,
+      -532.7269987682943
+    ],
+    [
+      403.27299564359845,
+      748.3495197527088,
+      -270.3591579891808
+    ],
+    [
+      906.4837888203259,
+      -1961.0195838181671,
+      -129.4493537301949
+    ],
+    [
+      -1220.8582248276218,
+      496.13936155700685,
+      -226.17756596316713
+    ],
+    [
+      435.7445273585224,
+      -2224.387363328195,
+      -71.81895980427339
+    ],
+    [
+      292.99818555790523,
+      -126.21587045185554,
+      -344.48167616314873
+    ],
+    [
+      1156.2116644658029,
+      -1058.998300944658,
+      -389.31824244350065
+    ],
+    [
+      -637.0439111010974,
+      -625.7020311009295,
+      -431.2810632807004
+    ],
+    [
+      933.7355547081811,
+      488.21835705557766,
+      -479.70370363862855
+    ],
+    [
+      -292.91066570726,
+      -1682.4481526135082,
+      -285.73275989665893
+    ],
+    [
+      383.67204312755314,
+      320.8784351515974,
+      -504.9384990924573
+    ],
+    [
+      238.90294733761706,
+      -596.3536748882401,
+      -336.9872631959321
+    ],
+    [
+      -1298.616124764647,
+      -1265.2833084546132,
+      -388.44624952910493
+    ],
+    [
+      -331.00035296183324,
+      610.5157152656266,
+      -189.81293107748428
+    ],
+    [
+      -1775.2752171810969,
+      -1797.8296182405275,
+      -528.2726393471803
+    ],
+    [
+      -810.4468027412198,
+      488.05423701170145,
+      -417.13992303342786
+    ]
+  ],
+  "fit": {
+    "train_match_ids": [
+      "hltv-2393013-astralis-vs-b8-m1-mirage",
+      "hltv-2393017-the-mongolz-vs-eyeballers-m2-mirage",
+      "hltv-2393020-legacy-vs-mibr-m2-mirage",
+      "hltv-2393023-astralis-vs-the-mongolz-m1-mirage",
+      "hltv-2393024-inner-circle-vs-faze-m2-mirage",
+      "hltv-2393025-parivision-vs-fut-m2-mirage",
+      "hltv-2393030-b8-vs-inner-circle-m2-mirage",
+      "hltv-2393040-astralis-vs-eyeballers-m1-mirage",
+      "hltv-2393042-the-mongolz-vs-parivision-m2-mirage",
+      "hltv-2393044-fut-vs-the-mongolz-m2-mirage",
+      "hltv-2393059-faze-vs-cybershoke-m1-mirage",
+      "hltv-2393063-faze-vs-illwill-m2-mirage",
+      "hltv-2393085-furia-vs-passion-ua-m2-mirage",
+      "hltv-2393087-aurora-vs-hotu-m1-mirage",
+      "hltv-2393088-legacy-vs-mouz-m3-mirage",
+      "hltv-2393226-spirit-vs-falcons-m2-mirage",
+      "hltv-2393228-natus-vincere-vs-furia-m1-mirage",
+      "hltv-2393229-b8-vs-passion-ua-m2-mirage"
+    ],
+    "points_total": 723654,
+    "points_outside_v0": 272742,
+    "k": 16,
+    "seed": 0,
+    "assign_quantile": 0.99
+  },
+  "not": [
+    "navmesh",
+    "line_of_sight",
+    "official_callout_mesh"
+  ]
+}

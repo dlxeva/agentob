@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "match_id": "hltv-2393044-fut-vs-the-mongolz-m2-mirage",
+   "series_id": "hltv-series-2393044",
+   "demo_sha256": "bc286cc5669d3258137ced54acefaf95edced334e09e217455c7352888e816fd",
+   "map": "de_mirage",
+   "played_at": "2026-04-10T18:59:06+00:00",
+   "split": "train",
+   "source_kind": "real",
+   "tick_rate": 64,
+   "ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107044/ticks.parquet",
+   "events_path": "/workspace/agentob-corpus/derived-v2/hltv107044/events.parquet",
+   "parse_meta_path": "/workspace/agentob-corpus/derived-v2/hltv107044/parse_meta.json",
+   "anchor_ticks_path": "/workspace/agentob-corpus/derived-v2/hltv107044/anchor_ticks.parquet",
+   "source_uri": "hf://datasets/blanchon/cs2_dataset_demo/demos/shard-europe-879a6745/2393044/fut-vs-the-mongolz-m2-mirage.dem",
+   "patch_version": "14141",
+   "hltv_demo_id": "107044"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "metric": "fixed_snapshot_pair_recall",
+  "calibrated": false,
+  "results": [
+    {
+      "target": "kill",
+      "horizon_s": 3,
+      "snapshots": 7678,
+      "censored_snapshots": 252,
+      "pair_exposures": 123805,
+      "positive_pair_windows": 1625,
+      "recall_at_k": {
+        "distance": {
+          "1": 0.30523076923076925,
+          "3": 0.6436923076923077,
+          "5": 0.8141538461538461
+        },
+        "map_prior": {
+          "1": 0.1753846153846154,
+          "3": 0.39692307692307693,
+          "5": 0.5612307692307692
+        }
+      },
+      "brier_on_supported_pairs": 0.013236730377046823,
+      "supported_pairs": 123805,
+      "backoff_counts": {
+        "3": 63067,
+        "2": 44992,
+        "1": 15696,
+        "0": 50
+      },
+      "per_match_recall_at_3": {
+        "hltv-2398291-wildcard-vs-nrg-m1-mirage": {
+          "positive_pair_windows": 768,
+          "distance": 0.6484375,
+          "map_prior": 0.3671875
+        },
+        "hltv-2398298-dendele-vs-wildcard-m1-mirage": {
+          "positive_pair_windows": 857,
+          "distance": 0.6394399066511085,
+          "map_prior": 0.4235705950991832
+        }
+      }
+    }
+  ],
+  "event_anchored": {
+    "metric": "event_anchored_pair_recall",
+    "definition": "Rank the snapshot at event_tick - horizon_s * tick_rate. Exact tick only.",
+    "not_proven": [
+      "Not fixed_snapshot_pair_recall (overlapping windows can repeat one kill).",
+      "Not First Blood pre-roll and not OB watch quality."
+    ],
+    "results": [
+      {
+        "target": "kill",
+        "horizon_s": 3,
+        "anchored_events": 307,
+        "unaligned_events": 0,
+        "censored_anchors": 0,
+        "pair_absent": 0,
+        "recall_at_k": {
+          "distance": {
+            "1": 0.2768729641693811,
+            "3": 0.6286644951140065,
+            "5": 0.7882736156351792
+          },
+          "map_prior": {
+            "1": 0.18566775244299674,
+            "3": 0.4234527687296417,
+            "5": 0.5635179153094463
+          }
+        }
+      }
+    ],
+    "query_set": "exact_event_anchor_snapshots"
+  },
+  "schema_version": 1,
+  "eval_split": "validation",
+  "min_matches": 3,
+  "train_matches": [
+    "hltv-2398292-m80-vs-bestia-m1-mirage",
+    "hltv-2398294-m80-vs-dendele-m1-mirage",
+    "hltv-2398295-bestia-vs-voca-m2-mirage"
+  ],
+  "evaluation_matches": [
+    "hltv-2398291-wildcard-vs-nrg-m1-mirage",
+    "hltv-2398298-dendele-vs-wildcard-m1-mirage"
+  ],
+  "evidence_level": "offline_experiment_not_ob_quality",
+  "limitations": [
+    "No LOS, navigation, utility visibility or multi-event Jev integration.",
+    "Exposures and overlapping windows are correlated; no significance claim.",
+    "Recall is pair-set retrieval, not camera quality or the 47-kill pre-roll metric."
+  ],
+  "anchor_samples_sha256": "4a9cdef50e497f13e8ece77b65b5d6975b8b9697fb7dab0966cfe206357a49f4",
+  "input_sha256": "c816c67ede44e64745f89686b2a627d7613a1ce0a306d4761eaf9a6315c09fd0",
+  "events_sha256": "e7c2536826e06bc02d0ed6852d50fadadc1cc77e5aa8984e9cd047e21f4928b8",
+  "implementation_sha256": "ff7ac4d63e3d54dbd37a772e4870b6f954b593896db9fa8958583932a3f499ea"
+}

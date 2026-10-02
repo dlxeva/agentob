@@ -1,0 +1,12 @@
+{
+  "artifact": "/workspace/agentob-corpus/models/pair_gbdt_v3a.pkl",
+  "sha256": "da1b96bb8473723aee7a8b971368021b7b1b5f0605fd4c4d1d792dfde08aa158",
+  "bytes": 459794,
+  "zone_schema": "mirage-aabb-v0-trainfill-k16-v1-c14141tr18",
+  "dist_fill": 4463.410038424685,
+  "train_pair_rows": 1006521,
+  "train_matches": 18,
+  "validation_fixed_recall_at_3": 0.7992341356673961,
+  "table_sha256": "0a1db10168d02f0a93d1af8cd84dc527c3334e37ec9c442d717986e377887158",
+  "sklearn_version": "1.9.1"
+}
