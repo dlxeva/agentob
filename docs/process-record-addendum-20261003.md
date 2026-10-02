@@ -181,6 +181,24 @@ P0 硬化的失败模式：镜头更黏（切换 −20%），代价是命中后�
 
 > 这一段正面回应了原档最后的未闭合问题"Tree B 与新的对照"："111 样本的恢复与新留出集结果"**在此给出结论**。
 
+### 6.1 事后核对：判决里有一行是误导性的（2026-10-03 补）
+
+整理续记时核对「冻结条件」，发现 §2 把 `models/pair_gbdt_v3a.pkl` 的 sha256 列为冻结输入，
+**但本轮全程没有加载模型**：
+
+- `ab_runner.py`（本轮唯一 runner）**没有 `--contact-ranker` 参数**，实测传即报 `unrecognized arguments`
+- 两档之间唯一差异是 `--contact-rank 2.8` → `world.meta["contact_rank_override"]`
+- 42 个产物目录里只有 `arms_summary.json` + `decisions_baseline.jsonl`，无任何模型产物
+- grep `ab_runner.py` 的模型标识 → 零命中
+
+**模型不可能漂移，也不可能影响结果。** 文件与 sha256 无误，错在把它列进「冻结条件」
+会让人以为它是受控输入。按本项目体例，原行保留，另立 §5.1 更正。
+（另测可复现性：`hltv106791` 原样重跑得 3183 决策，与存档一致。）
+
+**由此暴露一个更实际的后果**：`scikit-learn` 只在 `pyproject.toml` 的 optional extras 里，
+**迁移后重建 venv 时未安装** → **v4/v5 的 learned contact ranker 实验在当前 venv 中不可复跑**。
+这直接影响下一步（`signal-combinations-v0.md` 排第一的实验要用 ranker 特征）。
+
 ---
 
 ## 7 项目迁移与 FLG 立项（16:33–16:39 UTC）

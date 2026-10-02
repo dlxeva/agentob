@@ -21,7 +21,7 @@
 | 项 | 值 |
 |---|---|
 | 代码版本 | `2f326b3`（导播引擎代码；跑批期间新增的两个分析脚本 `0ae3aa7` 不改 `src/agentob/`）|
-| 模型 | `models/pair_gbdt_v3a.pkl` · 459,794 字节 · sha256 `da1b96bb8473723aee7a8b971368021b7b1b5f0605fd4c4d1d792dfde08aa158` |
+| 模型 | **本轮不参与 —— 见 §5.1 更正。** `models/pair_gbdt_v3a.pkl`（459,794 字节 · sha256 `da1b96bb8473723aee7a8b971368021b7b1b5f0605fd4c4d1d792dfde08aa158`）只是仓库内该文件的指纹记录；`ab_runner.py` 无 `--contact-ranker` 参数，全程未加载模型 |
 | 留出集清单 | `hf-holdout-v2.json` · sha256 `84e86f2c886bb8200d59a40192a8d671be6accc8977b8fd12c25e6ab2faf249b` |
 | 开发集清单 | `hf-selection-v2.json` · sha256 `d12c0c7d66cbe47328086b8eabb4695f51c408a65ebe15fac93a65daac02ebc3` |
 | 配置旗标 | `p0_hardened_units=` 空 · `eta_mode=None` · `candidate_dedup_mode` 默认 · 仅 `contact_rank_override=2.8`（rank28 档）|
@@ -108,10 +108,10 @@
 ## 5. 复跑
 
 ```bash
-# 1) 冻结检查（可选，确认代码/模型未漂移）
-cd ~/Projects/agentob
-git log --oneline -1                        # 期望 2f326b3 或其之后仅 0ae3aa7
-shasum -a 256 models/pair_gbdt_v3a.pkl      # 期望 da1b96bb…a158
+# 1) 冻结检查（确认代码未漂移）
+cd /Volumes/ORICO/Projects/agentob        # 迁移后路径（原 ~/Projects/agentob 已废）
+git log --oneline -1                      # 期望 2f326b3 或其之后仅 0ae3aa7
+#    注：模型 sha256 无需检查 —— 本轮未加载模型（见 §5.1）
 
 # 2) 两档独立时序对照（21 场 × 2 档，约 15 分钟）
 .venv/bin/python tools/tree-b-attribution/holdout_verify.py
@@ -123,6 +123,39 @@ shasum -a 256 models/pair_gbdt_v3a.pkl      # 期望 da1b96bb…a158
 
 中间产物：`derived-v2/<match>/ab-holdout-{orig,rank28}/decisions_baseline.jsonl`
 （`baseline` 是 runner 固定的 arm 名；档位由输出子目录区分）
+
+---
+
+## 5.1 更正（2026-10-03）：本轮的「模型」行不参与，且 venv 缺依赖
+
+§2 原把 `models/pair_gbdt_v3a.pkl` 的 sha256 列为**冻结条件**，**这个表述是误导性的**。
+
+**证据**：
+
+- `ab_runner.py`（本轮唯一的 runner）**没有 `--contact-ranker` 参数**——实测传入即报
+  `unrecognized arguments`。两档之间唯一的差异是 `--contact-rank 2.8`
+  → 写入 `world.meta["contact_rank_override"]`
+- 42 个产物目录（21 场 × 2 档）里**只有 `arms_summary.json` + `decisions_baseline.jsonl`**，
+  没有任何模型产物或 ranker 元数据
+- 对 `ab_runner.py` grep 模型相关标识（`contact-ranker` / `load_contact_ranker` /
+  `pair_gbdt` / `models/`）→ **零命中**
+
+因此模型**既不可能漂移，也不可能影响结果**，它不是被控制的输入。
+文件与 sha256 本身无误（实测逐字相符）；问题在于**把它列入「冻结条件」会让人以为它是受控输入**。
+按本项目"保留旧判断 + 修正依据"的体例，原行保留在 v0 中，此处更正。
+
+**可复现性另测**：对 `hltv106791` 原样重跑得 `3183 决策`，
+与产物中存档的 `n: 3183` **逐字一致**。
+
+**由此暴露的一个后果（重要）**：`pair_gbdt_v3a` 这条路径**在当前 venv 里跑不起来**——
+`scikit-learn` 只声明在 `pyproject.toml` 的 optional extras（`dev` / `research`）里，
+**迁移后重建 venv 时未被安装**（核心依赖只有 `pydantic` / `polars`）。
+故 v4/v5 的 learned contact ranker 实验**在当前 venv 中不可复跑**，
+需先 `pip install scikit-learn`。
+
+> 这条对下一步有直接影响：`docs/signal-combinations-v0.md` 里排第一的实验
+> （用引擎级可见性替换/增强 `los_proxy` 这个 **ranker 特征**）
+> **需要能跑 ranker**，而当前环境不具备。
 
 ---
 
