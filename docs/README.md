@@ -7,6 +7,8 @@
 
 ## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
 
+- [oracle-viewing-value-v0.md](oracle-viewing-value-v0.md) — **B 交付（Oracle 上限）**：每时点 × 每存活玩家的未来价值。**答案：Rule 只抓住约 41–45% 的可达空间，还有六成没拿到 → 继续建预测器有意义。** 但**距离基线已抓 37–38%，Rule 相对朴素基线净增只有 5–7pp**。工具 `tools/oracle/viewing_value.py`。
+
 - [evaluation-contract-v1.md](evaluation-contract-v1.md) — **评测契约 v1（**v1 已实现**）**：三个时间锚点、到场四态（predict/pass_by/react/miss）、固定提前时点命中、fail-closed 边界纪律、**可复现性硬要求**、事件价值分层。**产出任何"提前量"数字前先读这份。**
 
 - [next-stage-high-value-shot-capture-v0.md](next-stage-high-value-shot-capture-v0.md) — **本阶段目标与计划（PR #18，已合并 `51c5079`）**：目标收敛为「高价值镜头捕获」；四个交付 A(Evaluation Contract v1) / B(Oracle Viewing Value v0) / C(Learned Value Baseline v0) / D(Visual Eval Set v0)；**含对本项目此前四处结论的纠偏**。**开工前先读这份。**
