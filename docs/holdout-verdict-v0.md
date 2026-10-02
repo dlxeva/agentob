@@ -35,7 +35,7 @@
 | patch | 14141 |
 | 与开发集关系 | **无队伍重叠** |
 | 地图 | 全部 `de_mirage` |
-| 解析产物 | `/Volumes/ORICO/agentob-corpus/derived-v2/hltv*/`（21/21 场；`.dem` 与解析产物均经完整性复核达标）|
+| 解析产物 | `/Volumes/ORICO/Projects/agentob-corpus/derived-v2/hltv*/`（21/21 场；`.dem` 与解析产物均经完整性复核达标）|
 | 决策日志 | `derived-v2/hltv*/ab-holdout-{orig,rank28}/decisions_baseline.jsonl` |
 
 **方法纪律**：每组从开局独立运行完整导播时序，各自维护 current POV / 停留历史 / 交战锁；
@@ -118,7 +118,7 @@ shasum -a 256 models/pair_gbdt_v3a.pkl      # 期望 da1b96bb…a158
 
 # 3) 汇总出判决
 .venv/bin/python tools/tree-b-attribution/holdout_summarize.py \
-  --root /Volumes/ORICO/agentob-corpus/derived-v2
+  --root /Volumes/ORICO/Projects/agentob-corpus/derived-v2
 ```
 
 中间产物：`derived-v2/<match>/ab-holdout-{orig,rank28}/decisions_baseline.jsonl`

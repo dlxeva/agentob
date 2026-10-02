@@ -16,8 +16,8 @@
 用法::
 
     python tools/tree-b-attribution/attribute_fb_all.py \
-      --root /Volumes/ORICO/agentob-corpus/derived-v2 \
-      --manifest /Volumes/ORICO/agentob-corpus/hf-selection-v2.json --horizon 3
+      --root /Volumes/ORICO/Projects/agentob-corpus/derived-v2 \
+      --manifest /Volumes/ORICO/Projects/agentob-corpus/hf-selection-v2.json --horizon 3
 """
 
 from __future__ import annotations

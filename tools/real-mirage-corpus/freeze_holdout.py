@@ -13,7 +13,7 @@ import glob, json
 from pathlib import Path
 import polars as pl
 
-C = Path("/Volumes/ORICO/agentob-corpus")
+C = Path("/Volumes/ORICO/Projects/agentob-corpus")
 OUT = C / "hf-holdout-v2.json"
 cols = ['file_name', 'meta_file_name', 'match_id', 'hltv_demo_id', 'match_url', 'event',
         'team1', 'team2', 'score1', 'score2', 'format', 'stars', 'match_date',

@@ -10,7 +10,7 @@
 用法::
 
     python tools/tree-b-attribution/ab_summarize.py \
-      --root /Volumes/ORICO/agentob-corpus/derived-v2 \
+      --root /Volumes/ORICO/Projects/agentob-corpus/derived-v2 \
       --arms baseline,p0_hardened,closing_speed,p0_cs --horizon 3
 """
 

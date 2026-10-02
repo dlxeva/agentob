@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CORPUS = Path("/Volumes/ORICO/agentob-corpus")
+CORPUS = Path("/Volumes/ORICO/Projects/agentob-corpus")
 VENV = REPO / ".venv/bin/python"
 RUNNER = REPO / "tools/tree-b-attribution/ab_runner.py"
 

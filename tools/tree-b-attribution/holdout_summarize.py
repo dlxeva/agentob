@@ -8,7 +8,7 @@
 另报切换数与提前离开），便于与开发集数字直接对照。
 
 用法：
-  python holdout_summarize.py --root /Volumes/ORICO/agentob-corpus/derived-v2
+  python holdout_summarize.py --root /Volumes/ORICO/Projects/agentob-corpus/derived-v2
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def pov_at(ticks, rows, tick):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path,
-                    default=Path("/Volumes/ORICO/agentob-corpus/derived-v2"))
+                    default=Path("/Volumes/ORICO/Projects/agentob-corpus/derived-v2"))
     ap.add_argument("--horizon", type=int, default=3)
     ap.add_argument("--per-match", action="store_true")
     args = ap.parse_args()

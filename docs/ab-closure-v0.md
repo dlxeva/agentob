@@ -24,8 +24,8 @@
 | | |
 |---|---|
 | 冻结清单 | `docs/real-mirage-corpus/data/hf-selection-v2.json`（30 条：train 20 / validation 10） |
-| 语料 | `/Volumes/ORICO/agentob-corpus/hf/blanchon/`（30/30 已下） |
-| 解析产物 | `/Volumes/ORICO/agentob-corpus/derived-v2/hltv<id>/`（ticks/events parquet，stride 32，anchor lookback 32） |
+| 语料 | `/Volumes/ORICO/Projects/agentob-corpus/hf/blanchon/`（30/30 已下） |
+| 解析产物 | `/Volumes/ORICO/Projects/agentob-corpus/derived-v2/hltv<id>/`（ticks/events parquet，stride 32，anchor lookback 32） |
 | 开发集 | **validation 10 场 = 210 回合** |
 | 参考集 | train 20 场 = 449 回合（**v4/v5 训练用过，非开发集**） |
 | 地图 | 全部 `de_mirage` |
