@@ -200,6 +200,41 @@ def rank_contact_set(candidates: list[GeneratedCandidate]) -> list[GeneratedCand
     return pool
 
 
+def candidate_log_rows(candidates: Any) -> list[dict]:
+    """候选在**决策日志**里的精简视图。
+
+    **必须带 ``pov_options``**：引擎真正允许切的 POV 是 ``pov_options[].player_id``，
+    ``player_id`` 只是它的默认第一名 —— ``_contact_candidate`` 把 ``options`` 按
+    ``expression`` 排序后取 ``options[0]`` 当 ``player_id``，**另一个 POV 留在
+    ``pov_options`` 里，下游（引擎、评测）看不见**。
+
+    缺了它，"菜单提到了谁"就只能用 ``participants`` 近似；两者对 contact 候选恰好
+    相同，对别的候选类型不一定，于是 ``docs/menu-recall-attribution-v0.md`` 里的
+    候选上限只能是近似值。
+
+    两个跑批工具（``tools/arm-compare/run_arms.py`` 与
+    ``tools/tree-b-attribution/ab_runner.py``）共用本函数，避免各写一份而漂移。
+    """
+    def g(c: Any, key: str, default: Any = None) -> Any:
+        return c.get(key, default) if isinstance(c, dict) else getattr(c, key, default)
+
+    rows: list[dict] = []
+    for c in candidates or []:
+        rows.append({
+            "type": g(c, "type"),
+            "participants": list(g(c, "participants", []) or []),
+            "player_id": g(c, "player_id"),
+            "pov_options": [
+                {"player_id": (o.get("player_id") if isinstance(o, dict)
+                               else getattr(o, "player_id", None)),
+                 "expression": float((o.get("expression") if isinstance(o, dict)
+                                      else getattr(o, "expression", 0.0)) or 0.0)}
+                for o in (g(c, "pov_options", []) or [])
+            ],
+        })
+    return rows
+
+
 def candidate_identity(candidate: GeneratedCandidate) -> tuple[Any, ...]:
     """Identity for de-dupe. Contact events are pairs, not a single POV."""
     if candidate.type == "approaching_contact" and candidate.participants:

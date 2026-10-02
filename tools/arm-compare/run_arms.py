@@ -141,6 +141,11 @@ def parse_rounds(spec: str) -> list[int]:
     return out
 
 
+# 决策日志的候选视图由 src/agentob/candidates.py 提供 —— 两个跑批工具
+# （本文件与 tools/tree-b-attribution/ab_runner.py）共用**一份**定义，避免漂移。
+from agentob.candidates import candidate_log_rows as _candidate_rows  # noqa: E402
+
+
 STRIP_MODEL_CUES = False
 
 
@@ -185,14 +190,7 @@ def run_arm(name: str, model: str | None, ticks: list[int], builder: StateBuilde
                         (str(p.id), p.team, p.hp, p.alive, round(p.x, 3), round(p.y, 3))
                         for p in state.players if hasattr(state, "players")),
                 })),
-                "candidates": [
-                    {"type": (c.get("type") if isinstance(c, dict) else getattr(c, "type", None)),
-                     "participants": list((c.get("participants") if isinstance(c, dict)
-                                           else getattr(c, "participants", [])) or []),
-                     "player_id": (c.get("player_id") if isinstance(c, dict)
-                                   else getattr(c, "player_id", None))}
-                    for c in (meta.get("generated_candidates") or [])
-                ],
+                "candidates": _candidate_rows(meta.get("generated_candidates")),
             }
             if cap is not None and cap.last:
                 rec["model_call"] = dict(cap.last)

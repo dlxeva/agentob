@@ -20,6 +20,7 @@ import argparse
 import json
 from pathlib import Path
 
+from agentob.candidates import candidate_log_rows
 from agentob.engines.rule_baseline import RuleBaselineConfig, RuleBaselineEngine
 from agentob.r1_compare import _ArmMemory, _advance, _arm_state, r1_decision_ticks
 from agentob.state_builder import StateBuilder
@@ -79,13 +80,18 @@ def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
             "winning_unit": ((decision.meta or {}).get("editorial") or {}).get("winning_unit"),
             "blocked_by": ((decision.meta or {}).get("final_action") or {}).get("blocked_by") or [],
             "desired_target": ((decision.meta or {}).get("final_action") or {}).get("desired_target"),
-            # 归因需要 Tree A 候选集（哪一对进了候选）。只留判定必需的字段，避免日志膨胀。
-            "candidates": [
-                {"type": c.get("type"),
-                 "participants": list(c.get("participants") or []),
-                 "player_id": c.get("player_id")}
-                for c in (((decision.meta or {}).get("editorial") or {}).get("candidate_event_set") or [])
-            ],
+            # 归因需要 Tree A 候选集（哪一对进了候选）。`candidate_log_rows` 会带上
+            # `pov_options` —— 那才是引擎**真正允许切**的 POV 集合。缺了它，评测
+            # 只能用 `participants` 近似，上限只能是近似值
+            # （见 docs/menu-recall-attribution-v0.md §7）。
+            "candidates": candidate_log_rows(
+                ((decision.meta or {}).get("editorial") or {}).get("candidate_event_set")),
+            # ⚠️ `candidates` 只是 **Top-K 接触集**，是引擎可达集合的**子集**。
+            # 引擎真正能从**所有类型**的候选里挑（`select_primary_event` 的池是
+            # `generated`，不只 contact），所以只用 `candidates` 评"菜单漏没漏人"，
+            # 会把引擎自己够得着的人算成"漏了"。另存全量以便把这两件事分开。
+            "all_candidates": candidate_log_rows(
+                (decision.meta or {}).get("generated_candidates")),
         })
     return out
 
