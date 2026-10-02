@@ -116,6 +116,16 @@
 - **Updated:** 2026-10-02
 - **Notes:** `data/derived/` 整体是可重建目录（`.gitignore` 已排除）。**不同回合的 compare.md 之间不存在"哪个才是真相"的问题**——它们各自描述一个回合。
 
+### Rule vs Jev 对照产出（compare.md）
+
+- **File:** `data/derived/liquid-vs-nrg-m2-mirage/r1-compare-vod/compare.md`
+- **Role:** Rule vs Jev 对照的**产物样例**（每回合一份）
+- **Authority:** reference_only —— 与它并列的 7 份 `compare.md` 是**其它回合各自的产出**，不存在"哪个才是真相"
+- **Provenance:** internal
+- **Lifecycle:** regenerable（`data/derived/` 整体可重建，`.gitignore` 已排除）
+- **Updated:** 2026-10-02
+- **Notes:** 对照的**口径**锚点在 `docs/r1-compare.md`（见上一条）。本条仅用于消除 audit 的"多版本无锚点"误报——同目录下 8 份 `compare.md` 是逐回合产物，不是竞争版本。
+
 ---
 
 ## 冲突处理
