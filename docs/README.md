@@ -5,7 +5,9 @@
 > 当素材与正式账本冲突时，以账本为准。
 > 用这个文件作为索引，让接手的 agent 一眼看到 docs/ 里有什么。
 
-## 本阶段目标（最高优先级 · 2026-10-03 起）
+## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
+
+- [evaluation-contract-v1.md](evaluation-contract-v1.md) — **评测契约 v1（A 交付的设计）**：三个时间锚点、到场四态（predict/pass_by/react/miss）、固定提前时点命中、fail-closed 边界纪律、**可复现性硬要求**、事件价值分层。**产出任何"提前量"数字前先读这份。**
 
 - [next-stage-high-value-shot-capture-v0.md](next-stage-high-value-shot-capture-v0.md) — **本阶段目标与计划（PR #18，已合并 `51c5079`）**：目标收敛为「高价值镜头捕获」；四个交付 A(Evaluation Contract v1) / B(Oracle Viewing Value v0) / C(Learned Value Baseline v0) / D(Visual Eval Set v0)；**含对本项目此前四处结论的纠偏**。**开工前先读这份。**
 
