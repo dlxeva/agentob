@@ -199,6 +199,7 @@ def main() -> int:
         },
         "director": None,
         "grenades": {
+            "colors": {"smoke": "#8FA3B8", "flash": "#FFD166", "he": "#E86D4A", "fire": "#F07A3C"},
             "throws": throws, "effects": effects, "trajs": trajs, "economy": {},
             # 模板会读 c4_events / c —— 缺任何一个都会让 boot 中断（回合按钮就没了）
             "c4_events": [{"t": round(c["tick"] / tr, 2), "kind": c.get("state", "")} for c in meta.get("c4", [])],

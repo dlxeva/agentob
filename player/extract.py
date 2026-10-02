@@ -313,7 +313,9 @@ def main() -> int:
         "frames": out_frames,
         "kills": kills,
         "grenades": {
-            "colors": {"smoke": "#B8C0C8", "flash": "#F4E9D2", "he": "#E86D4A", "fire": "#E8A24A"},
+            # 投掷物配色必须和"玩家标记 / 文字"用的纸白 (#F4E9D2) 区分开。
+            # 之前 flash 用了纸白，而闪光轨迹全场最多（149 条），满屏白点看不出是什么。
+            "colors": {"smoke": "#8FA3B8", "flash": "#FFD166", "he": "#E86D4A", "fire": "#F07A3C"},
             "throws": throws, "trajs": trajs, "effects": effects, "c4_events": c4_events,
             "freeze": {"end_tick": freeze_end, "loadout": loadout},
             "economy": economy,

@@ -93,6 +93,13 @@
   .dplist button.sel{outline:2px solid var(--accent);outline-offset:-2px}
   .dplist .tag{opacity:.5;font-size:11px;margin-left:6px}
   /* 语音字幕条：显示"当前时刻前 4 秒内"的队内沟通 */
+  #grenLegend{position:absolute;right:8px;bottom:8px;display:none;gap:9px;align-items:center;
+    font-size:11px;line-height:1;background:rgba(12,11,10,.74);border:1px solid rgba(244,233,210,.14);
+    border-radius:4px;padding:6px 9px;color:#F4E9D2;opacity:.9;pointer-events:none;z-index:3}
+  #grenLegend.on{display:flex}
+  #grenLegend span{display:inline-flex;align-items:center}
+  #grenLegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+  #grenLegend i.trail{width:14px;height:2px;border-radius:1px}
   #voiceBar{position:absolute;left:10px;right:10px;bottom:96px;display:none;pointer-events:none}
   #voiceBar.on{display:block}
   #voiceBar .vc{background:rgba(12,11,10,.88);border-left:3px solid #8C8577;border-radius:3px;
@@ -190,6 +197,7 @@
         <div class="radar">
           <canvas id="map" width="1240" height="1090"></canvas>
           <div class="scoreboard" id="scoreboard"></div>
+          <div id="grenLegend"></div>
           <div class="c4badge" id="c4badge"><span class="dot"></span><span id="c4text">C4 —</span></div>
           <div class="killfeed" id="killfeed"></div>
           <div class="povwin">
@@ -352,6 +360,20 @@
 
   // ---- grenades -------------------------------------------------------------------
   const G = D.grenades, GCOL = G.colors;
+  // #RRGGBB + alpha → rgba()（投掷物特效要按配色表着色，不能再硬编码纸白）
+  const hexA = (h, a) => {
+    const n = parseInt(String(h).slice(1), 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
+  };
+  // 投掷物图例：不写清楚根本认不出地图上的点是什么（板子实测反馈"这些白点啥意思"）
+  (function buildGrenLegend(){
+    const el = document.getElementById('grenLegend');
+    if(!el) return;
+    const names = {smoke:'烟', flash:'闪', he:'雷', fire:'火'};
+    el.innerHTML = Object.keys(names).map(k=>
+      '<span><i style="background:'+(GCOL[k]||'#ccc')+'"></i>'+names[k]+'</span>').join('')
+      + '<span><i class="trail" style="background:'+(GCOL.flash||'#ccc')+'"></i>飞行轨迹</span>';
+  })();
   const SMOKE_TTL = 18.0 * TICK_RATE;   // CS2 smoke ~18s
   const fireEnds = G.effects.filter(e=>e.kind==='fire_end').map(e=>e.tick);
   const fires = [];
@@ -599,9 +621,9 @@
     for(const e of flashes){
       const age = tick - e.tick; if(age < 0 || age > 1.2*TICK_RATE) continue;
       const X=sx(e.x), Y=sy(e.y), a = 1 - age/(1.2*TICK_RATE);
-      mctx.strokeStyle='rgba(244,233,210,'+a.toFixed(3)+')'; mctx.lineWidth=3;
+      mctx.strokeStyle = hexA(GCOL.flash || '#FFD166', a); mctx.lineWidth=3;
       mctx.beginPath(); mctx.arc(X,Y,10+age/TICK_RATE*110,0,Math.PI*2); mctx.stroke();
-      mctx.fillStyle='rgba(244,233,210,'+(a*.5).toFixed(3)+')';
+      mctx.fillStyle = hexA(GCOL.flash || '#FFD166', a*.5);
       mctx.beginPath(); mctx.arc(X,Y,7,0,Math.PI*2); mctx.fill();
     }
     for(const e of hes){
@@ -1031,14 +1053,15 @@
     document.getElementById('tglRadar').classList.toggle('on', showRadar);
     document.getElementById('tglZones').classList.toggle('on', showZones);
     document.getElementById('tglCloud').classList.toggle('on', showCloud);
+    document.getElementById('tglGren').classList.toggle('on', showGren);
+    const gl = document.getElementById('grenLegend'); if(gl) gl.classList.toggle('on', showGren);
     if(DIR) document.getElementById('tglDirector').classList.toggle('on', showDirector);
     drawFrame();
   }
   document.getElementById('tglRadar').onclick = ()=>{ showRadar = !showRadar; applyToggles(); };
   document.getElementById('tglZones').onclick = ()=>{ showZones = !showZones; applyToggles(); };
   document.getElementById('tglCloud').onclick = ()=>{ showCloud = !showCloud; applyToggles(); };
-  document.getElementById('tglGren').onclick = ()=>{ showGren = !showGren;
-    document.getElementById('tglGren').classList.toggle('on', showGren); drawFrame(); };
+  document.getElementById('tglGren').onclick = ()=>{ showGren = !showGren; applyToggles(); };
   document.getElementById('tglVoice').onclick = (e)=>{
     voiceMode = voiceMode===null ? 'CT' : voiceMode==='CT' ? 'T' : voiceMode==='T' ? 'ALL' : null;
     e.target.classList.toggle('on', voiceMode!==null);
@@ -1051,6 +1074,8 @@
     e.target.textContent = heatMode===null ? '热图' : '热图 · '+heatMode;
     drawFrame();
   };
+  // 初始化开关状态（图例这类派生 UI 依赖它；之前只在点击时才调，导致图例初始不可见）
+  applyToggles();
   document.getElementById('tglDirector').onclick = ()=>{
     showDirector = !showDirector;
     document.getElementById('tglDirector').classList.toggle('on', showDirector);
