@@ -381,34 +381,61 @@ def add_distance_pick(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def evaluate(df: pd.DataFrame, score_col: str, label: str, menu_col: str | None = None) -> dict:
+def evaluate(df: pd.DataFrame, score_col: str, label: str,
+             menu_col: str | None = None, row_col: str | None = None) -> dict:
     """对一个打分列做排名评估（只在"有信号"的时点上）。
 
-    `menu_col` → **把该臂也关进这份菜单**（只能从该列为 True 的人里挑）。
-    这是公平性对照：模型不受菜单限制，而 Rule / Jev 受限，直接比不公平。
-    `menu_col` 必须是这一臂真正被允许挑的那一列 —— 早前版本硬编码 `in_menu`，
-    导致「扩到 participants」的臂反而被过滤掉更多人、分数不升反降（方向性错误）。
+    `menu_col` = 这一臂**允许挑**的玩家掩码（`in_menu` / `in_menu_any`）。
+    `row_col`  = **参与打分**的行集掩码，必须宽于等于所有待比臂的 `menu_col`。
+                 两臂比大小时**必须传同一个 `row_col`** —— 否则行集不同，
+                 `oracle_mean` / `random_mean` 跟着变，两个百分比的分母不一样、不可比。
+                 （早前版本就是这里一列干两件事，导致 44.4% 与 71.3% 不可比。）
+
+    单调性只在 oracle 臂成立：oracle 拿 `y` 当分数，放宽可选集合 → `max y` 只能升。
+    模型臂的分数是 `f(特征)`，放宽后多出来的高分玩家未必真好，`picked_mean` 可以合法下降
+    （`GBDT 34.4% → 30.9%` 就是这个，不是 bug，是"没在更宽的问题上训过"的证据）。
     """
     sig = df[df["has_signal"]].copy()
-    if menu_col:
-        sig = sig[sig["menu_known"] & sig[menu_col]]
+    rowc = row_col or menu_col
+    if rowc:
+        sig = sig[sig["menu_known"] & sig[rowc]]
     if sig.empty:
         return {"label": label, "n": 0}
-    sig["rank"] = sig.groupby(["match", "tick"])[score_col].rank(ascending=False, method="min")
-    top = sig[sig["rank"] == 1]
-    n = len(top)
-    # 命中：打分最高者是否就是 Oracle 最高者（tie-aware：值相等即算）
-    hit = float((top["y"] >= top["oracle_top"] - 1e-9).mean())
-    oracle_mean = float(top["oracle_top"].mean())
-    picked = float(top["y"].mean())
-    rnd = float(sig.groupby(["match", "tick"])["y"].transform("mean").loc[top.index].mean())
+    # 掩码：不许选的打 -inf —— 行仍参与统计（分母不变），只是选不到
+    sc = sig[score_col]
+    if menu_col and menu_col != rowc:
+        sc = sc.where(sig[menu_col], float("-inf"))
+    sig["_sc"] = sc
+    # 「无可选」的时点：这一臂在该时点一个人都不能挑。它不该被按随机计分。
+    elig = sig["_sc"] > float("-inf")
+    grp = sig.groupby(["match", "tick"])
+    n_dead = int((grp["_sc"].apply(lambda s: int((s > float("-inf")).sum())) == 0).sum())
+    sig_e = sig[elig]
+    if sig_e.empty:
+        return {"label": label, "n": 0, "n_groups": 0, "n_dead_groups": n_dead}
+    sig_e = sig_e.assign(rank=sig_e.groupby(["match", "tick"])["_sc"]
+                         .rank(ascending=False, method="min"))
+    top = sig_e[sig_e["rank"] == 1]
+    # ⚠️ 一律**按时点聚合**，不按行聚合：
+    # 并列第一会产出多行，按行求均值等于给并列多的时点更大权重 ——
+    # 而并列结构随各臂的掩码而变，于是分母被换掉、百分比互不可比（D-021 方向检查）。
+    tt = top.groupby(["match", "tick"])
+    picked_by = tt["y"].mean()                     # 并列 → 随机打破的期望值
+    hit_by = tt["y"].max() >= tt["oracle_top"].first() - 1e-9   # 并列里有一个是最高即算命中
+    common = picked_by.index
+    oracle_mean = float(grp["oracle_top"].first().loc[common].mean())
+    rnd = float(grp["y"].mean().loc[common].mean())
+    picked = float(picked_by.mean())
+    hit = float(hit_by.mean())
+    n_groups = int(len(common))
+    n = int(len(top))
     # 距离基线与 rule 作为对照（同一批时点）
     dm = float(top["is_distance_pick"].mean())
     dval = df[df["is_distance_pick"] & df["has_signal"]].groupby(["match", "tick"])["y"].first().mean()
     rval = df[df["is_rule_pick"] & df["has_signal"]].groupby(["match", "tick"])["y"].first().mean()
     denom = oracle_mean - rnd
     return {
-        "label": label, "n": n,
+        "label": label, "n": n, "n_groups": n_groups, "n_dead_groups": n_dead,
         "oracle_mean": round(oracle_mean, 4),
         "picked_mean": round(picked, 4),
         "random_mean": round(rnd, 4),
@@ -533,43 +560,50 @@ def main() -> int:
     vm = va[va["menu_known"]].copy() if "menu_known" in va.columns else va.copy()
     n_menu_known = int(va["menu_known"].sum()) if "menu_known" in va.columns else 0
     if not vm.empty:
-        # 菜单内排名：不在菜单里的玩家打 -inf
+        # 所有臂共用同一批行（row_col=ROW）—— 否则 oracle_mean/random_mean 被行集换掉，
+        # 两个百分比的分母不同、不可比。各臂只在"允许挑谁"（menu_col）上不同。
+        ROW = "in_menu_any"
         for arm_col, tag in (("score_lr", "LR"), ("score_gbdt", "GBDT")):
             if arm_col not in va_model.columns:
                 continue
-            v = va_model.copy()
-            v["m_score"] = v[arm_col].where(v["in_menu"], float("-inf"))
-            menu_rows.append({**evaluate(v, "m_score", f"{tag}(菜单内)", menu_col="in_menu"),
-                              "note": f"{tag} 也被关进菜单"})
-            # 「便宜那一档」：把菜单从 player_id 扩到 participants（提到了都算）
-            v2 = va_model.copy()
-            v2["m_score2"] = v2[arm_col].where(v2["in_menu_any"], float("-inf"))
-            menu_rows.append({**evaluate(v2, "m_score2", f"{tag}(参与者内)", menu_col="in_menu"),
+            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}(菜单内)",
+                                         menu_col="in_menu", row_col=ROW),
+                              "note": f"{tag} 也只能在默认绑定的 POV 里挑"})
+            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}(参与者内)",
+                                         menu_col="in_menu_any", row_col=ROW),
                               "note": f"{tag} · 菜单扩到 participants"})
-        v = va_model.copy()
-        v["m_score"] = v["y"].where(v["in_menu"], float("-inf"))
-        menu_rows.append({**evaluate(v, "m_score", "oracle(菜单内)", menu_col="in_menu"),
+        menu_rows.append({**evaluate(va_model, "y", "oracle(菜单内)",
+                                     menu_col="in_menu", row_col=ROW),
                           "note": "菜单内的理论上限"})
-        v2 = va_model.copy()
-        v2["m_score2"] = v2["y"].where(v2["in_menu_any"], float("-inf"))
-        menu_rows.append({**evaluate(v2, "m_score2", "oracle(参与者内)", menu_col="in_menu_any"),
-                          "note": "菜单扩到 participants 的上限"})
-        menu_rows.append({**evaluate(v.assign(ms2=v["is_rule_pick"].astype(float)),
-                                     "ms2", "rule", menu_col="in_menu"), "note": "现有 Rule"})
-        menu_rows.append({**evaluate(v.assign(ms3=-v["d_nearest_enemy"]),
-                                     "ms3", "distance", menu_col="in_menu"), "note": "傻瓜办法"})
+        menu_rows.append({**evaluate(va_model, "y", "oracle(参与者内)",
+                                     menu_col="in_menu_any", row_col=ROW),
+                          "note": "菜单扩到 participants 的上限 ← 唯一单调可比的一行"})
+        menu_rows.append({**evaluate(va_model, "score_rule", "rule",
+                                     menu_col="in_menu", row_col=ROW), "note": "现有 Rule"})
+        menu_rows.append({**evaluate(va_model.assign(ms3=-va_model["d_nearest_enemy"]),
+                                     "ms3", "distance", row_col=ROW), "note": "傻瓜办法（不受菜单限制）"})
 
 
     if menu_rows:
         print("\n" + "=" * 104)
-        print("公平性对照：把模型也关进「菜单」（同一批已知菜单的时点）")
+        print("公平性对照：所有臂在同一批行上打分，只在「允许挑谁」上不同")
         print("=" * 104)
         print(f"  菜单已知的行: {n_menu_known}（validation 共 {len(va)} 行）")
-        print(f"{'臂':<14}{'已抓可达空间':>14}{'选中者价值':>12}{'Oracle':>9}{'随机':>9}{'命中第一':>10}  说明")
+        o_s = sorted({r["oracle_mean"] for r in menu_rows})
+        r_s = sorted({r["random_mean"] for r in menu_rows})
+        print(f"  分母检查 · oracle_mean 取值 {o_s}")
+        print(f"  分母检查 · random_mean 取值 {r_s}")
+        if len(o_s) > 1 or len(r_s) > 1:
+            print("  ⚠️ 分母有多个值 = 行集没对齐 → 下面的百分比互不可比（D-021 方向检查）")
+        print(f"{'臂':<16}{'时点':>7}{'无可选':>8}{'已抓可达空间':>13}{'选中者价值':>11}{'Oracle':>9}{'随机':>9}{'命中第一':>10}  说明")
         for r in menu_rows:
             hcx = f"{r['headroom_captured']*100:.1f}%" if r.get("headroom_captured") is not None else "—"
-            print(f"{r['label']:<14}{hcx:>14}{r['picked_mean']:>12.3f}{r['oracle_mean']:>9.3f}"
-                  f"{r['random_mean']:>9.3f}{r['top1_is_oracle']*100:>9.1f}%  {r.get('note','')}")
+            ng = r.get("n_groups") or 0
+            print(f"{r['label']:<16}{ng:>7}{r.get('n_dead_groups', 0):>8}{hcx:>13}"
+                  f"{r.get('picked_mean', float('nan')):>11.3f}"
+                  f"{r.get('oracle_mean', float('nan')):>9.3f}"
+                  f"{r.get('random_mean', float('nan')):>9.3f}"
+                  f"{r.get('top1_is_oracle', 0.0)*100:>9.1f}%  {r.get('note','')}")
 
     # ---- 菜单为什么漏人 ----
     try:
