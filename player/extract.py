@@ -234,6 +234,56 @@ def main() -> int:
             "tickRate": TICK_RATE,
         }
 
+    # ---- 统计（教练/分析师视图）------------------------------------------------------------
+    first_kill: dict[int, dict] = {}
+    for k in kills:
+        first_kill.setdefault(k["r"], k)
+
+    hurt_dmg: dict[str, int] = {}
+    for row in events.filter(pl.col("type") == "player_hurt").iter_rows(named=True):
+        at = row["attacker_name"]
+        if at in pidx and row["dmg_health"]:
+            hurt_dmg[at] = hurt_dmg.get(at, 0) + int(row["dmg_health"])
+
+    round_res: dict[int, dict] = {}
+    for row in events.filter(pl.col("type") == "round_end").iter_rows(named=True):
+        r0 = round_of(int(row["tick"]))
+        if r0 is not None:
+            round_res[r0] = {"winner": row["winner"], "reason": row["reason"]}
+
+    n_rounds = len(rounds)
+    stats_players = []
+    for n in players:
+        ks = [k for k in kills if k["a"] == n]
+        ds = [k for k in kills if k["v"] == n]
+        per_r: dict[int, int] = {}
+        for k in ks:
+            per_r[k["r"]] = per_r.get(k["r"], 0) + 1
+        multi = list(per_r.values())
+        stats_players.append({
+            "name": n, "team": teams.get(n),
+            "k": len(ks), "d": len(ds),
+            "a": sum(1 for k in kills if k["assist"] == n),
+            "hs": sum(1 for k in ks if k["hs"]),
+            "ok": sum(1 for k in ks if (first_kill.get(k["r"]) or {}).get("tick") == k["tick"]),
+            "od": sum(1 for k in ds if (first_kill.get(k["r"]) or {}).get("tick") == k["tick"]),
+            "dmg": hurt_dmg.get(n, 0),
+            "adr": round(hurt_dmg.get(n, 0) / max(n_rounds, 1), 1),
+            "k2": sum(1 for v in multi if v == 2),
+            "k3": sum(1 for v in multi if v == 3),
+            "k4": sum(1 for v in multi if v >= 4),
+            "util": sum(1 for t in throws if t["owner"] == n),
+        })
+    stats_rounds = []
+    for r in rounds:
+        res = round_res.get(r, {})
+        stats_rounds.append({
+            "r": r, "winner": res.get("winner"), "reason": res.get("reason"),
+            "kills": sum(1 for k in kills if k["r"] == r),
+            "fb": (first_kill.get(r) or {}).get("a"),
+            "econ": economy.get(str(r)) or {},
+        })
+
     payload = {
         "meta": {
             "match": "Liquid vs NRG · iBUYPOWER Masters FML 2026 · de_mirage (13–10)",
@@ -254,6 +304,7 @@ def main() -> int:
         },
         "roundBounds": {str(r): list(v) for r, v in round_bounds.items()},
         "director": director,
+        "stats": {"players": stats_players, "rounds": stats_rounds, "roundCount": n_rounds},
     }
     OUT.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     size = OUT.stat().st_size

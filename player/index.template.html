@@ -215,6 +215,25 @@
           <div id="dirSummary" style="opacity:.75;margin-bottom:7px"></div>
           <div id="dirList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
         </div>
+        <div id="statsPanel" style="padding:12px 14px;font:12px ui-monospace,Menlo,monospace;color:#F4E9D2;background:#0f0e0d;border-top:1px solid rgba(244,233,210,.12)">
+          <style>
+            .stbl{width:100%;border-collapse:collapse;font:12px ui-monospace,Menlo,monospace}
+            .stbl th{background:#141312;color:#8C8577;text-align:right;padding:5px 7px;
+                     border-bottom:1px solid rgba(244,233,210,.18);font-weight:600;white-space:nowrap}
+            .stbl th:first-child,.stbl td:first-child{text-align:left}
+            .stbl td{padding:4px 7px;text-align:right;border-bottom:1px solid rgba(244,233,210,.06)}
+            .stbl tr:hover td{background:rgba(244,233,210,.04)}
+            .stbl .tT{color:#E8B14A}.stbl .tCT{color:#6FB3D9}
+          </style>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="opacity:.78">数据 · 教练视图　｜　ADR = 总伤害 / 回合数（伤害取自 demo 的 player_hurt 事件）</div>
+            <div style="display:flex;gap:8px">
+              <button id="expCsv">导出 CSV</button>
+              <button id="expJson">导出 JSON</button>
+            </div>
+          </div>
+          <div id="statsTable"></div>
+        </div>
         <div class="rounds" id="rounds"></div>
       </div>
     </div>
@@ -940,6 +959,37 @@
   }
 
   // ---- round buttons -------------------------------------------------------
+  // ---- 教练视图：统计表 + 导出 --------------------------------------------------
+  function renderStats(){
+    const S = D.stats; if(!S || !document.getElementById('statsTable')) return;
+    const cols = [['name','选手'],['team','队'],['k','K'],['d','D'],['a','A'],
+                  ['ok','首杀'],['od','首死'],['hs','爆头'],['adr','ADR'],
+                  ['k2','2K'],['k3','3K'],['k4','4K'],['util','道具']];
+    let h = '<table class="stbl"><thead><tr>' +
+            cols.map(c=>'<th>'+c[1]+'</th>').join('') + '</tr></thead><tbody>';
+    S.players.slice().sort((x,y)=>(y.k-x.k)||(x.d-y.d)).forEach(p=>{
+      h += '<tr>' + cols.map((c,i)=>'<td'+(i===1?' class="t'+p.team+'"':'')+'>'+p[c[0]]+'</td>').join('') + '</tr>';
+    });
+    document.getElementById('statsTable').innerHTML = h + '</tbody></table>';
+  }
+  function download(name, text){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById('expJson').onclick = ()=>
+    download('agentob-stats.json', JSON.stringify(D.stats, null, 1));
+  document.getElementById('expCsv').onclick = ()=>{
+    const S = D.stats;
+    const cols = ['name','team','k','d','a','ok','od','hs','adr','k2','k3','k4','util','dmg'];
+    const lines = [cols.join(',')].concat(S.players.map(p=>cols.map(c=>p[c]).join(',')));
+    lines.push('', 'round,winner,reason,kills,first_blood,T_econ,CT_econ');
+    S.rounds.forEach(r=>lines.push([r.r, r.winner, r.reason, r.kills, r.fb,
+      (r.econ && r.econ.T) || '', (r.econ && r.econ.CT) || ''].join(',')));
+    download('agentob-stats.csv', lines.join('\n'));
+  };
+  renderStats();
+
   function renderDirList(){
     const panel = document.getElementById('dirPanel');
     if(!DIR){ panel.style.display='none'; return; }
