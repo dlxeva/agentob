@@ -380,7 +380,7 @@
   function updateLoadout(){
     const fe = FREEZE.end_tick[String(cur)];
     const inFreeze = fe != null && tick < fe;
-    document.getElementById('loadout').classList.toggle('show', inFreeze);
+    document.getElementById('loadout').classList.add('show');   // 常驻：不再随冻结期隐藏
   }
   function updateScoreboard(){
     const fe = FREEZE.end_tick[String(cur)];
@@ -618,13 +618,16 @@
         if(!f[o+3]) continue;                        // 已阵亡的帧不计
         const tm = D.teamNames[String(f[o+6])];
         if(mode!=='ALL' && tm!==mode) continue;
-        const X = sx(f[o]), Y = sy(f[o]);
+        const X = sx(f[o]), Y = sy(f[o+1]);      // f[o]=x, f[o+1]=y（曾写成两个 f[o] → 对角线 bug）
         if(X<0||Y<0||X>=W||Y>=H) continue;
         g[((Y/H*HEAT_GRID)|0)*HEAT_GRID + ((X/W*HEAT_GRID)|0)]++;
       }
     }
-    let mx=0; for(let i=0;i<g.length;i++) if(g[i]>mx) mx=g[i];
-    heatCache[mode] = {g, mx};
+    // 用 98.5 分位而非最大值做满值：出生点能待上千帧，用最大值会把整张图压成黑的
+    const nz = []; for(let i=0;i<g.length;i++) if(g[i]>0) nz.push(g[i]);
+    nz.sort((a,b)=>a-b);
+    const q = nz.length ? nz[Math.min(nz.length-1, Math.floor(nz.length*0.985))] : 1;
+    heatCache[mode] = {g, mx: Math.max(q, 1)};
     return heatCache[mode];
   }
   function drawHeat(){
@@ -636,9 +639,12 @@
     for(let gy=0;gy<HEAT_GRID;gy++){
       for(let gx=0;gx<HEAT_GRID;gx++){
         const v = h.g[gy*HEAT_GRID+gx]; if(!v) continue;
-        const t = Math.pow(v/h.mx, .42);             // 提亮弱信号，避免只有几个热点
-        if(t < .05) continue;
-        mctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(t*.62).toFixed(3)+')';
+        const t = Math.min(1, Math.log(1+v)/Math.log(1+h.mx));
+        if(t < .06) continue;
+        const a = .12 + t*.70;                       // 底噪也可见
+        const w = Math.max(0, (t-.70)/.30);          // 热点向白偏，避免被蓝灰底图吃掉
+        const rr = Math.round(col[0]*(1-w)+255*w), gg = Math.round(col[1]*(1-w)+255*w), bb = Math.round(col[2]*(1-w)+255*w);
+        mctx.fillStyle = 'rgba('+rr+','+gg+','+bb+','+a.toFixed(3)+')';
         mctx.fillRect(gx*cell, gy*cell, cell+1, cell+1);
       }
     }
