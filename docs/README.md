@@ -66,6 +66,8 @@
 
 - [los-vs-spotted-v0.md](los-vs-spotted-v0.md) — **los_proxy vs m_bSpottedByMask 实测**：证实 los_proxy 不含遮挡项；发现 mask 92% 挂在尸体上；四格加区域分层。
 
+- 工具 `tools/analysis-desk/pick_key_rounds.py` — **关键回合识别**（分析台第一个功能）：从已解析比赛里挑出值得复盘的回合，带理由标签（多杀/残局/弱装备取胜/翻盘/接近）与排序分。
+
 ## 约定
 
 - 每次新增素材文件，在对应小节登记一行：`- [文件名](文件名) — 一句话说明`
