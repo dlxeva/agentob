@@ -10,6 +10,7 @@ Writes: player/data.json
 """
 from __future__ import annotations
 
+import bisect
 import json
 from pathlib import Path
 
@@ -180,6 +181,59 @@ def main() -> int:
             row += [x, y, hp, al, yaw, wi, tc]
         out_frames.append([fr["r"], row])
 
+    # ---- director（导播层：引擎把镜头给了谁、哪几拍漏了）--------------------------------
+    director = None
+    dec_path = DERIVED / "viz-rule" / "decisions.jsonl"
+    if dec_path.is_file():
+        dec = [json.loads(l) for l in dec_path.open(encoding="utf-8")]
+        dec_ticks = [int(d["tick"]) for d in dec]
+        pov_track: list[list] = []
+        switches: list[list] = []
+        last = "__init__"
+        for d in dec:
+            tgt = d.get("target_player_id")
+            if tgt != last:
+                ed = ((d.get("meta") or {}).get("editorial") or {})
+                pov_track.append([int(d["tick"]), pidx.get(tgt, -1)])
+                switches.append([int(d["tick"]), pidx.get(tgt, -1),
+                                 d.get("action"), ed.get("winning_unit"),
+                                 list(d.get("reason_codes") or [])])
+                last = tgt
+        pv_ticks = [p[0] for p in pov_track]
+
+        def pov_at(t: int) -> int:
+            i = bisect.bisect_right(pv_ticks, t) - 1
+            return pov_track[i][1] if i >= 0 else -1
+
+        first_by_round: dict[int, dict] = {}
+        for k in kills:
+            first_by_round.setdefault(k["r"], k)
+        fbs = []
+        for r in sorted(first_by_round):
+            k = first_by_round[r]
+            t3 = k["tick"] - 3 * 64
+            p3 = pov_at(t3)
+            a_i, v_i = pidx.get(k["a"], -1), pidx.get(k["v"], -1)
+            j = bisect.bisect_right(dec_ticks, t3) - 1
+            mm = (dec[j].get("meta") or {}) if j >= 0 else {}
+            ed = mm.get("editorial") or {}
+            fa = mm.get("final_action") or {}
+            fbs.append({
+                "r": r, "tick": k["tick"], "a": k["a"], "v": k["v"],
+                "pov3": players[p3] if p3 >= 0 else None,
+                "hit": p3 in (a_i, v_i),
+                "unit": ed.get("winning_unit"),
+                "want": fa.get("desired_target"),
+                "blocked": list(fa.get("blocked_by") or []),
+                "cands": [c.get("player_id") for c in (ed.get("candidate_event_set") or [])],
+            })
+        director = {
+            "source": "viz-rule/decisions.jsonl (rule engine, 全场)",
+            "pov": pov_track, "switches": switches, "fbs": fbs,
+            "hit": sum(1 for f in fbs if f["hit"]), "total": len(fbs),
+            "tickRate": TICK_RATE,
+        }
+
     payload = {
         "meta": {
             "match": "Liquid vs NRG · iBUYPOWER Masters FML 2026 · de_mirage (13–10)",
@@ -199,6 +253,7 @@ def main() -> int:
             "economy": economy,
         },
         "roundBounds": {str(r): list(v) for r, v in round_bounds.items()},
+        "director": director,
     }
     OUT.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     size = OUT.stat().st_size
