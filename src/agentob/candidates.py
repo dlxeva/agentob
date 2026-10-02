@@ -517,7 +517,8 @@ def _contact_candidate(
     local_t, local_ct, pressure = _local_numerical_pressure(state, cx, cy, cz)
     fired, hurt = _pair_combat(state, attacker.id, defender.id)
     area_id = f"cell:{math.floor(cx / LOCAL_ANCHOR_RADIUS)}:{math.floor(cy / LOCAL_ANCHOR_RADIUS)}"
-    selection = _selection_distance(dist, hurt=hurt, fire=fired, closing_speed=closing)
+    selection = _selection_distance(dist, hurt=hurt, fire=fired, closing_speed=closing,
+                                    eta_mode=state.meta.get("eta_mode"))
     return GeneratedCandidate(
         type="approaching_contact",
         player_id=focus.player_id,
@@ -1222,8 +1223,19 @@ def _selection_distance(
     hurt: bool,
     fire: bool,
     closing_speed: float | None,
+    eta_mode: str | None = None,
 ) -> float:
-    """Lower is better inside the contact set. Not a CLEAR_P0 threshold."""
+    """Lower is better inside the contact set. Not a CLEAR_P0 threshold.
+
+    ``eta_mode="closing_speed"`` ranks by measured time-to-contact
+    (``dist / closing_rate``, clamped) instead of distance-minus-credit, so a
+    pair sprinting at each other outranks a nearer pair that is standing still.
+    Default ``None`` keeps the old key exactly.
+    """
+    if eta_mode == "closing_speed" and closing_speed is not None and closing_speed > 0:
+        speed = min(max(float(closing_speed), DISTANCE_TIME_DIVISOR * 0.5),
+                    DISTANCE_TIME_DIVISOR * 3.0)
+        return dist / speed
     credit = 0.0
     if hurt:
         credit += HURT_DISTANCE_CREDIT

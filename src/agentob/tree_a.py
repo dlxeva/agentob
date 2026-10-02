@@ -21,7 +21,12 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from agentob.candidates import DISTANCE_TIME_DIVISOR, event_payload, generate_candidates
+from agentob.candidates import (
+    DISTANCE_TIME_DIVISOR,
+    _closing_speed,
+    event_payload,
+    generate_candidates,
+)
 from agentob.models import Bomb, GameState, Player
 from agentob.state_builder import CausalLeakError
 
@@ -31,6 +36,14 @@ TICK_RATE = 64.0
 # ``distance_time_proxy`` (exposed on players as that field, with
 # ``t_contact_s`` kept as a backward-compatible alias). Not contact time.
 RUN_SPEED = DISTANCE_TIME_DIVISOR
+
+# ``eta_mode="closing_speed"`` divides by the pair's measured closing rate
+# (units/s) instead of the flat run speed, so a pair sprinting at each other
+# reads as "closer in time" than a pair that is far apart standing still.
+# Clamped both ways: a nearly-stationary pair must not report an unbounded ETA,
+# and a fast approach must not shrink it without limit.
+ETA_SPEED_FLOOR = 0.5   # x RUN_SPEED, when the pair is barely closing
+ETA_SPEED_CEIL = 3.0    # x RUN_SPEED, when they are closing very fast
 
 # T-spawn cluster from the public CS2 spawn guide (X about 1136–1376, Y about -352–32).
 T_SPAWN = (1250.0, -150.0)
@@ -134,7 +147,7 @@ def build_tree_a(
         t_sec_rel = round(float(state.t_sec), 3)
 
     generated = generate_candidates(state)
-    contacts = _contact_seconds(state)
+    contacts = _contact_seconds(state, state.meta.get("eta_mode"))
     assignments = {
         player.id: assign_line(player.x, player.y) if player.alive else None
         for player in state.players
@@ -352,11 +365,15 @@ def _line_probabilities(
     return probs
 
 
-def _contact_seconds(state: GameState) -> dict[str, float | None]:
+def _contact_seconds(state: GameState, eta_mode: str | None = None) -> dict[str, float | None]:
     """Per-player ``distance_time_proxy``: nearest enemy distance / run speed.
 
     The dict values are not calibrated time-to-contact. Callers that still
     read ``t_contact_s`` are reading this same proxy.
+
+    ``eta_mode="closing_speed"`` divides by the nearest pair's measured closing
+    rate instead of the flat run speed; ``None`` (the default) reproduces the
+    old number exactly.
     """
     alive = [p for p in state.alive_players() if _placed(p)]
     out: dict[str, float | None] = {}
@@ -368,8 +385,15 @@ def _contact_seconds(state: GameState) -> dict[str, float | None]:
         if not enemies:
             out[player.id] = None
             continue
-        dist = min(_distance(player, other) for other in enemies)
-        out[player.id] = dist / RUN_SPEED
+        nearest = min(enemies, key=lambda other: _distance(player, other))
+        dist = _distance(player, nearest)
+        speed = RUN_SPEED
+        if eta_mode == "closing_speed":
+            closing = _closing_speed(state, player, nearest)
+            if closing is not None and closing > 0:
+                speed = min(max(float(closing), RUN_SPEED * ETA_SPEED_FLOOR),
+                            RUN_SPEED * ETA_SPEED_CEIL)
+        out[player.id] = dist / speed
     return out
 
 
