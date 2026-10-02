@@ -514,9 +514,13 @@ A 的成本与收益完全不匹配（见上 1–5）。**放弃 A 不等于放�
     实测取值 `0 / 1(ATTACK) / 4(DUCK) / 8(FORWARD) / 9 / 12 / 16(BACK) / 512(MOVELEFT) / 516 / 520` 等，语义自洽。
   - 另有 `shots_fired` / `aim_punch_angle`（后坐力）/ `is_scoped` / `duck_amount` / `ducking` /
     `old_jump_pressed` / `move_type` / `is_walking` / `ping` / `crosshair_code` 均**有数据**。
-  - **`list_updated_fields()` 会误导**：它列出 973 个"游戏网络架构里存在"的字段
-    （含 `m_nButtonDownMaskPrev` 等原始名），**但其中多数并不在 demo 里**——
-    实测这些原始名全部解析为空。**必须用友好名 + 实际解析验证**（`buttons` 就是友好名）。
+  - **`list_updated_fields()` 会误导（但结论要分清）**：它列出 973 个"游戏网络架构里存在"的字段名，
+    其中 **743 个在本 demo 里真实存在**（字段清查实测）。**未命中的会被静默丢弃**——
+    返回的 DataFrame 里直接没有那一列，不报错。
+    **命名的坑**（我先后搞错过两次）：三种写法都能用，但不能混——
+    `m_angEyeAngles` ❌（裸名）/ `CCSPlayerPawn.m_angEyeAngles` ✅（限定路径）/ `yaw` ✅（友好名）。
+    早先"原始名全部解析为空"的判断是**错的**，原因是用裸名测的；
+    `CCSPlayerPawn.CCSPlayer_MovementServices.m_nButtonDownMaskPrev` 实测有 147 个唯一值。
   - **三个限制**：
     1. `buttons` 是**瞬时按住状态**，不是事件。按 64-tick 采样时，`weapon_fire` 事件
        （如 tick 8221）处的 `buttons` 只有 `FORWARD`，抓不到瞬时开火 → **要用必须逐 tick 采**。
