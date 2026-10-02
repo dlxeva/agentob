@@ -286,7 +286,9 @@
   const DEMOS = JSON.parse(document.getElementById('viz-demos').textContent);
   const DEMO_LIST = JSON.parse(document.getElementById('viz-demo-list').textContent);
   const DEMO_IDS = Object.keys(DEMOS);
-  let curDemo = (location.hash || '').replace(/^#/, '') || DEMO_IDS[0];
+  // 默认 demo：可由 build.py --default 指定；未指定则取列表第一个
+  const DEFAULT_DEMO = __DEFAULT__ || DEMO_IDS[0];
+  let curDemo = (location.hash || '').replace(/^#/, '') || DEFAULT_DEMO;
   if(!DEMOS[curDemo]) curDemo = DEMO_IDS[0];
   const D = DEMOS[curDemo];
   const P = D.players;                       // [{name,team}]
@@ -1178,12 +1180,18 @@
         host.appendChild(b);
       });
     }
-    // 没有语音的 demo（如 HLTV 那场）直接隐藏语音按钮，避免误以为坏了
-    if(!(D.voice && D.voice.length)){
-      const vb = document.getElementById('tglVoice');
-      if(vb) vb.style.display = 'none';
-      const vbm = document.getElementById('voiceBar');
-      if(vbm) vbm.style.display = 'none';
+    // 语音按钮常驻：没有语音的 demo 也保留按钮（置灰 + 说明原因）。
+    // 之前直接隐藏 —— 打开默认 demo（HLTV 无语音）时会以为这个功能不存在。
+    const hasVoice = !!(D.voice && D.voice.length);
+    const vb = document.getElementById('tglVoice');
+    if(vb){
+      vb.disabled = !hasVoice;
+      vb.style.opacity = hasVoice ? '' : '.38';
+      vb.style.cursor = hasVoice ? '' : 'not-allowed';
+      vb.title = hasVoice
+        ? '语音沟通层：关 → CT → T → 全部'
+        : '这场 demo 没有语音录制（HLTV/Valve 匹配 demo 默认不录）。切到「FACEIT」那场可听队内沟通。';
+      vb.textContent = hasVoice ? '语音' : '语音（无）';
     }
   })();
 

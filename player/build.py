@@ -59,13 +59,15 @@ def parse_overview(path: Path) -> dict[str, float]:
 
 def main() -> int:
     # 支持多 demo：--demo <名字>=<json路径> 可重复；不给就退回单 demo（player/data.json）
-    specs, out_path = [], OUT
+    specs, out_path, default_id = [], OUT, None
     a = sys.argv[1:]
     k = 0
     while k < len(a):
         if a[k] == "--demo" and k + 1 < len(a):
             nm, _, pth = a[k + 1].partition("=")
             specs.append((nm, Path(pth))); k += 2
+        elif a[k] == "--default" and k + 1 < len(a):
+            default_id = a[k + 1]; k += 2
         elif a[k] == "-o" and k + 1 < len(a):
             out_path = Path(a[k + 1]); k += 2
         else:
@@ -114,9 +116,12 @@ def main() -> int:
     html = html.replace("__ZONES__", json.dumps([list(b) for b in ZONE_BOXES], separators=(",", ":")))
     html = html.replace("__RADARS__", json.dumps(radars, separators=(",", ":")))
     html = html.replace("__DEMOS__", "{" + ",".join(f'"{k}":{v}' for k, v in blobs.items()) + "}")
+    if default_id is None or default_id not in blobs:
+        default_id = specs[0][0]
+    html = html.replace("__DEFAULT__", json.dumps(default_id))
     html = html.replace("__DEMO_LIST__", json.dumps([{"id": k, "label": LABELS.get(k, k)} for k, _ in specs],
                                                     ensure_ascii=False, separators=(",", ":")))
-    for token in ("__DEMOS__", "__DEMO_LIST__", "__ZONES__", "__RADARS__"):
+    for token in ("__DEMOS__", "__DEMO_LIST__", "__DEFAULT__", "__ZONES__", "__RADARS__"):
         if token in html:
             raise SystemExit(f"placeholder {token} left")
     out_path.write_text(html, encoding="utf-8")
