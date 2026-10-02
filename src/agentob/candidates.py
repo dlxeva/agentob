@@ -450,7 +450,7 @@ def _approaching_contact(state: GameState) -> list[GeneratedCandidate]:
         scores = ranker.score_pairs(state, [(a, d) for _dist, a, d in pairs])
         rank_scores = {(a.id, d.id): p for (_dist, a, d), p in zip(pairs, scores)}
         pairs.sort(key=lambda item: (-rank_scores[(item[1].id, item[2].id)], item[0], item[1].id, item[2].id))
-    chosen = _spatially_distinct_pairs(pairs, _candidate_k(state))
+    chosen = _spatially_distinct_pairs(pairs, _candidate_k(state), mode=_dedup_mode(state))
     found: list[GeneratedCandidate] = []
     for index, (dist, attacker, defender) in enumerate(chosen):
         candidate = _contact_candidate(
@@ -1181,17 +1181,32 @@ def _candidate_k(state: GameState) -> int:
     return max(1, k)
 
 
+def _dedup_mode(state: GameState) -> str:
+    """候选去重模式（默认 strict = 原行为）。
+
+    ``strict``      共享参与者或中心点 < separation 都丢弃（历史行为）
+    ``allow_shared`` 只按中心点丢弃（允许同一玩家同时出现在多条边上）
+    ``none``        不做空间去重，纯按距离取 Top-K
+    """
+    raw = state.meta.get("candidate_dedup_mode", "strict")
+    return raw if raw in ("strict", "allow_shared", "none") else "strict"
+
+
 def _spatially_distinct_pairs(
     pairs: list[tuple[float, Player, Player]],
     k: int,
     *,
     separation: float = LOCAL_ANCHOR_RADIUS,
+    mode: str = "strict",
 ) -> list[tuple[float, Player, Player]]:
     """Greedy nearest-first pick of pairs that are not the same fight.
 
     A later pair is dropped when it shares a participant or its centroid sits
     inside ``separation`` of an already chosen fight. ``separation`` is the
     local-anchor radius used as a same-fight dedup, not a contact-time knob.
+
+    ``mode`` relaxes those two drops for diagnosis (see ``_dedup_mode``);
+    ``strict`` reproduces the historical behaviour exactly.
     """
     chosen: list[tuple[float, Player, Player, tuple[float, float, float], set[str]]] = []
     for dist, attacker, defender in pairs:
@@ -1202,13 +1217,14 @@ def _spatially_distinct_pairs(
         )
         parts = {attacker.id, defender.id}
         same_fight = False
-        for _dist, _a, _b, prev_c, prev_parts in chosen:
-            if parts & prev_parts:
-                same_fight = True
-                break
-            if _xyz_distance(centroid, prev_c) < separation:
-                same_fight = True
-                break
+        if mode != "none":
+            for _dist, _a, _b, prev_c, prev_parts in chosen:
+                if mode == "strict" and parts & prev_parts:
+                    same_fight = True
+                    break
+                if _xyz_distance(centroid, prev_c) < separation:
+                    same_fight = True
+                    break
         if same_fight:
             continue
         chosen.append((dist, attacker, defender, centroid, parts))

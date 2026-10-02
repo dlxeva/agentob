@@ -56,12 +56,14 @@ def main() -> int:
     ap.add_argument("--arms", default="baseline,p0_hardened,closing_speed,p0_cs")
     ap.add_argument("--horizon", type=int, default=3)
     ap.add_argument("--per-match", action="store_true", help="同时打印每场明细")
+    ap.add_argument("--subdir", default="ab-run",
+                    help="决策日志所在子目录（K 扫描用 ab-k3 / ab-k5 / ab-k8）")
     ap.add_argument("--manifest", type=Path, default=None,
                     help="hf-selection-v2.json；给了就按 split 分列（train / validation）")
     args = ap.parse_args()
 
     arms = args.arms.split(",")
-    matches = sorted(p for p in args.root.iterdir() if (p / "ab-run").is_dir())
+    matches = sorted(p for p in args.root.iterdir() if (p / args.subdir).is_dir())
     if args.manifest is not None:
         sel = json.loads(args.manifest.read_text())
         split_of = {f"hltv{r['hltv_demo_id']}": r["split"] for r in sel}
@@ -71,12 +73,12 @@ def main() -> int:
               % (len(keep["validation"]), len(keep["train"])))
         for s in ("validation", "train"):
             if keep[s]:
-                _report(s, keep[s], arms, args.horizon, args.per_match)
+                _report(s, keep[s], arms, args.horizon, args.per_match, args.subdir)
         return 0
-    return _report("全部", matches, arms, args.horizon, args.per_match)
+    return _report("全部", matches, arms, args.horizon, args.per_match, args.subdir)
 
 
-def _report(title, matches, arms, h, per_match):
+def _report(title, matches, arms, h, per_match, subdir="ab-run"):
 
     # 累积：arm -> {switches, fb_killer, fb_victim, fb_total_rounds, kill_killer, kill_victim, kill_total, early_leave}
     agg = {a: defaultdict(int) for a in arms}
@@ -96,7 +98,7 @@ def _report(title, matches, arms, h, per_match):
 
         row = {"match": m.name, "rounds": n_rounds, "kills": n_kills}
         for a in arms:
-            f = m / "ab-run" / f"decisions_{a}.jsonl"
+            f = m / subdir / f"decisions_{a}.jsonl"
             if not f.exists():
                 continue
             rows = [json.loads(l) for l in f.open(encoding="utf-8")]

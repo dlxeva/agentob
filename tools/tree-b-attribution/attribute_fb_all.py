@@ -81,11 +81,11 @@ def classify(pair, snap):
     return "unclassified"
 
 
-def report(title, matches, arm, h, keep_examples=True):
+def report(title, matches, arm, h, subdir="ab-run", keep_examples=True):
     dist = Counter()
     examples = defaultdict(list)
     for m in matches:
-        f = m / "ab-run" / f"decisions_{arm}.jsonl"
+        f = m / subdir / f"decisions_{arm}.jsonl"
         if not f.exists():
             continue
         rows = [json.loads(l) for l in f.open(encoding="utf-8")]
@@ -123,18 +123,20 @@ def main() -> int:
     ap.add_argument("--manifest", type=Path, default=None)
     ap.add_argument("--arm", default="baseline")
     ap.add_argument("--horizon", type=int, default=3)
+    ap.add_argument("--subdir", default="ab-run",
+                    help="决策日志所在子目录（K 扫描用 ab-k3 / ab-k5 / ab-k8）")
     args = ap.parse_args()
 
-    matches = sorted(p for p in args.root.iterdir() if (p / "ab-run").is_dir())
+    matches = sorted(p for p in args.root.iterdir() if (p / args.subdir).is_dir())
     if args.manifest is not None:
         sel = json.loads(args.manifest.read_text())
         split_of = {f"hltv{r['hltv_demo_id']}": r["split"] for r in sel}
         for s in ("validation", "train"):
             sub = [m for m in matches if split_of.get(m.name) == s]
             if sub:
-                report(s, sub, args.arm, args.horizon)
+                report(s, sub, args.arm, args.horizon, args.subdir)
     else:
-        report("全部", matches, args.arm, args.horizon)
+        report("全部", matches, args.arm, args.horizon, args.subdir)
     return 0
 
 

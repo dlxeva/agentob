@@ -41,7 +41,9 @@ ARMS: dict[str, tuple[bool, str | None]] = {
 
 
 def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
-            builder: StateBuilder, match_id: str) -> list[dict]:
+            builder: StateBuilder, match_id: str,
+            candidate_k: int | None = None,
+            dedup_mode: str | None = None) -> list[dict]:
     engine = RuleBaselineEngine(RuleBaselineConfig(
         min_dwell_ticks=MIN_DWELL,
         ping_pong_window_ticks=PING_PONG,
@@ -54,6 +56,12 @@ def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
         world = builder.at(tick)
         if eta_mode is not None:
             world.meta["eta_mode"] = eta_mode
+        if candidate_k is not None:
+            # 候选集容量：Top-K 接触候选集（默认 3，见 candidates.DEFAULT_CANDIDATE_K）
+            world.meta["candidate_set_k"] = candidate_k
+        if dedup_mode is not None:
+            # 候选去重模式：strict（默认）/ allow_shared / none
+            world.meta["candidate_dedup_mode"] = dedup_mode
         tree_a = build_tree_a(world, match_id=match_id, tick_rate=builder.tick_rate)
         state = _arm_state(world, tree_a, mem)
         decision = engine.decide(state)
@@ -84,6 +92,13 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--match-id", default="match")
     ap.add_argument("--every-n-ticks", type=int, default=16)
+    ap.add_argument("--dedup-mode", default=None,
+                    choices=["strict", "allow_shared", "none"],
+                    help="候选去重模式（默认不设置 = 原行为 strict）")
+    ap.add_argument("--candidate-k", type=int, default=None,
+                    help="覆盖 Top-K 接触候选集容量（默认 3）")
+    ap.add_argument("--arms", default="baseline,p0_hardened,closing_speed,p0_cs",
+                    help="只跑指定 arm（逗号分隔）")
     ap.add_argument("--ticks-list", type=Path, default=None,
                     help="可选：json 文件，[tick,...]（复现旧实验时固定决策时点）")
     args = ap.parse_args()
@@ -106,8 +121,9 @@ def main() -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for arm, (harden, eta) in ARMS.items():
-        rows = run_arm(harden, eta, ticks, builder, args.match_id)
+    run_arms = {a: ARMS[a] for a in args.arms.split(",") if a in ARMS}
+    for arm, (harden, eta) in run_arms.items():
+        rows = run_arm(harden, eta, ticks, builder, args.match_id, args.candidate_k, args.dedup_mode)
         p = args.out / f"decisions_{arm}.jsonl"
         with p.open("w", encoding="utf-8") as f:
             for r in rows:
