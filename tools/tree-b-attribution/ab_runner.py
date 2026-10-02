@@ -67,6 +67,13 @@ def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
             "winning_unit": ((decision.meta or {}).get("editorial") or {}).get("winning_unit"),
             "blocked_by": ((decision.meta or {}).get("final_action") or {}).get("blocked_by") or [],
             "desired_target": ((decision.meta or {}).get("final_action") or {}).get("desired_target"),
+            # 归因需要 Tree A 候选集（哪一对进了候选）。只留判定必需的字段，避免日志膨胀。
+            "candidates": [
+                {"type": c.get("type"),
+                 "participants": list(c.get("participants") or []),
+                 "player_id": c.get("player_id")}
+                for c in (((decision.meta or {}).get("editorial") or {}).get("candidate_event_set") or [])
+            ],
         })
     return out
 
