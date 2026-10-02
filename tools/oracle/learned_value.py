@@ -282,6 +282,50 @@ def paired_vs(df: pd.DataFrame, score_a: str, score_b: str, name_a: str, name_b:
             "chi2": round(chi2, 3), "p": round(pval, 4)}
 
 
+# ------------------------------------------------------------------ 菜单诊断
+
+def menu_diagnosis(df: pd.DataFrame, contact_distance: float) -> dict:
+    """菜单为什么漏人 —— 把「规则本就不该看」与「该看却没进菜单」分开。
+
+    判据只用日志与位置，不重跑引擎：
+      oracle 第一名离最近敌人的距离 <= CONTACT_DISTANCE（接触半径）
+      → 按现有规则**本应**产生接触候选；若仍不在菜单里，就是菜单的漏洞。
+      反之是"物理上就不该看"，不算漏洞。
+    """
+    sig = df[df["has_signal"] & df["menu_known"]]
+    tops = sig[sig["is_oracle_top"]].drop_duplicates(["match", "tick"])
+    n = len(tops)
+    if not n:
+        return {"n": 0}
+    in_pid = int(tops["in_menu"].sum())
+    # participants 并集：重新读日志成本高，这里用 in_menu（player_id）为主口径，
+    # 另用"菜单里是否有任何候选提到该玩家"近似 —— 见 in_menu_any
+    not_in = tops[~tops["in_menu"]]
+    far = int((not_in["d_nearest_enemy"] > contact_distance).sum())
+    near_rows = not_in[not_in["d_nearest_enemy"] <= contact_distance]
+    near = int(len(near_rows))
+    # 该看却没进菜单，再拆：
+    #   mentioned  → 菜单**提到了**这个人（在某个候选的 participants 里），只是把 POV 绑给了别人
+    #                → 这不是召回问题，是绑定/POV 选择问题（便宜得多）
+    #   unmentioned → 菜单**压根没提**这个人 → 真正的召回漏洞（贵）
+    mentioned = int(near_rows["in_menu_any"].sum())
+    unmentioned = near - mentioned
+    return {
+        "n_signal_menu_known": n,
+        "oracle_top_in_menu": in_pid,
+        "oracle_top_in_menu_rate": round(in_pid / n, 4),
+        "oracle_top_not_in_menu": int(n - in_pid),
+        "not_in_menu_far": far,          # 离敌人 > 接触半径 → 规则本就不该看
+        "not_in_menu_near": near,        # 离敌人 <= 接触半径 → **菜单漏洞**
+        "not_in_menu_near_rate": round(near / n, 4),
+        "near_mentioned_not_bound": mentioned,
+        "near_unmentioned": unmentioned,
+        "near_mentioned_rate": round(mentioned / n, 4),
+        "near_unmentioned_rate": round(unmentioned / n, 4),
+        "contact_distance": contact_distance,
+    }
+
+
 # ------------------------------------------------------------------ 数据集
 
 def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
@@ -308,13 +352,18 @@ def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
             if len(vals) < 2:
                 continue
             top = max(vals.values())
+            top_player = min((p for p, v in vals.items() if v >= top - 1e-9), default=None)
             for p, f in feats.items():
                 menu = m.menu_pid.get(T)
+                menu_any = m.menu_all.get(T)
                 row = {"match": mpath.name, "tick": T, "player": p,
                        "y": vals[p], "oracle_top": top,
+                       "is_oracle_top": p == top_player,
+                       "oracle_top_player": top_player,
                        "has_signal": top > 1e-9,
                        "menu_known": menu is not None,
                        "in_menu": bool(menu is not None and p in menu),
+                       "in_menu_any": bool(menu_any is not None and p in menu_any),
                        "rule_pov": m.decisions.get(T)}
                 row.update(f)
                 rows.append(row)
@@ -332,15 +381,17 @@ def add_distance_pick(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def evaluate(df: pd.DataFrame, score_col: str, label: str, menu_only: bool = False) -> dict:
+def evaluate(df: pd.DataFrame, score_col: str, label: str, menu_col: str | None = None) -> dict:
     """对一个打分列做排名评估（只在"有信号"的时点上）。
 
-    `menu_only=True` → **把该臂也关进菜单**（只能在候选名单里挑）。
+    `menu_col` → **把该臂也关进这份菜单**（只能从该列为 True 的人里挑）。
     这是公平性对照：模型不受菜单限制，而 Rule / Jev 受限，直接比不公平。
+    `menu_col` 必须是这一臂真正被允许挑的那一列 —— 早前版本硬编码 `in_menu`，
+    导致「扩到 participants」的臂反而被过滤掉更多人、分数不升反降（方向性错误）。
     """
     sig = df[df["has_signal"]].copy()
-    if menu_only:
-        sig = sig[sig["menu_known"] & sig["in_menu"]]
+    if menu_col:
+        sig = sig[sig["menu_known"] & sig[menu_col]]
     if sig.empty:
         return {"label": label, "n": 0}
     sig["rank"] = sig.groupby(["match", "tick"])[score_col].rank(ascending=False, method="min")
@@ -488,16 +539,25 @@ def main() -> int:
                 continue
             v = va_model.copy()
             v["m_score"] = v[arm_col].where(v["in_menu"], float("-inf"))
-            menu_rows.append({**evaluate(v, "m_score", f"{tag}(菜单内)", menu_only=True),
+            menu_rows.append({**evaluate(v, "m_score", f"{tag}(菜单内)", menu_col="in_menu"),
                               "note": f"{tag} 也被关进菜单"})
+            # 「便宜那一档」：把菜单从 player_id 扩到 participants（提到了都算）
+            v2 = va_model.copy()
+            v2["m_score2"] = v2[arm_col].where(v2["in_menu_any"], float("-inf"))
+            menu_rows.append({**evaluate(v2, "m_score2", f"{tag}(参与者内)", menu_col="in_menu"),
+                              "note": f"{tag} · 菜单扩到 participants"})
         v = va_model.copy()
         v["m_score"] = v["y"].where(v["in_menu"], float("-inf"))
-        menu_rows.append({**evaluate(v, "m_score", "oracle(菜单内)", menu_only=True),
+        menu_rows.append({**evaluate(v, "m_score", "oracle(菜单内)", menu_col="in_menu"),
                           "note": "菜单内的理论上限"})
+        v2 = va_model.copy()
+        v2["m_score2"] = v2["y"].where(v2["in_menu_any"], float("-inf"))
+        menu_rows.append({**evaluate(v2, "m_score2", "oracle(参与者内)", menu_col="in_menu_any"),
+                          "note": "菜单扩到 participants 的上限"})
         menu_rows.append({**evaluate(v.assign(ms2=v["is_rule_pick"].astype(float)),
-                                     "ms2", "rule", menu_only=True), "note": "现有 Rule"})
+                                     "ms2", "rule", menu_col="in_menu"), "note": "现有 Rule"})
         menu_rows.append({**evaluate(v.assign(ms3=-v["d_nearest_enemy"]),
-                                     "ms3", "distance", menu_only=True), "note": "傻瓜办法"})
+                                     "ms3", "distance", menu_col="in_menu"), "note": "傻瓜办法"})
 
 
     if menu_rows:
@@ -511,11 +571,36 @@ def main() -> int:
             print(f"{r['label']:<14}{hcx:>14}{r['picked_mean']:>12.3f}{r['oracle_mean']:>9.3f}"
                   f"{r['random_mean']:>9.3f}{r['top1_is_oracle']*100:>9.1f}%  {r.get('note','')}")
 
+    # ---- 菜单为什么漏人 ----
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+        from agentob.candidates import CONTACT_DISTANCE as _CD
+    except Exception:
+        _CD = 1200.0
+    diag = menu_diagnosis(va, float(_CD))
+    if diag.get("n_signal_menu_known"):
+        print("\n" + "=" * 104)
+        print("菜单为什么漏人（validation · 有信号且菜单已知的时点）")
+        print("=" * 104)
+        print(f"  时点总数                        : {diag['n_signal_menu_known']}")
+        print(f"  oracle 第一名在菜单 player_id 里 : {diag['oracle_top_in_menu']}"
+              f"  ({diag['oracle_top_in_menu_rate']*100:.1f}%)")
+        print(f"  不在菜单里                      : {diag['oracle_top_not_in_menu']}")
+        print(f"     ├─ 离最近敌人 > {diag['contact_distance']:.0f}（规则本就不该看）: "
+              f"{diag['not_in_menu_far']}")
+        print(f"     └─ 离最近敌人 <= {diag['contact_distance']:.0f}（**该看却没进菜单**）: "
+              f"{diag['not_in_menu_near']}  ({diag['not_in_menu_near_rate']*100:.1f}%)")
+        print(f"          ├─ 菜单**提到了**这个人，只是 POV 绑给了队里别人: "
+              f"{diag['near_mentioned_not_bound']}  ({diag['near_mentioned_rate']*100:.1f}%)  ← 绑定问题，便宜")
+        print(f"          └─ 菜单**压根没提**这个人（真召回漏洞）            : "
+              f"{diag['near_unmentioned']}  ({diag['near_unmentioned_rate']*100:.1f}%)  ← 贵")
+
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"horizon": args.horizon, "results": results,
                                         "menu_restricted": menu_rows,
-                                        "paired": ptests},
+                                        "paired": ptests,
+                                        "menu_diagnosis": diag},
                                        ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\n写出 {args.out}", file=sys.stderr)
     return 0
