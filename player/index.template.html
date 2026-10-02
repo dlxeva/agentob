@@ -348,7 +348,12 @@
     const host = document.getElementById('loadout'); host.innerHTML='';
     const lo = FREEZE.loadout[String(cur)];
     if(!lo) return;
-    for(const nm of P.map(p=>p.name)){
+    // 分侧排：CT 5 人在左、T 5 人在右（同队内保持原序，不打乱）
+    const LO_ORDER = P.map(p=>p.name).slice().sort((a,b)=>{
+      const A = P.find(p=>p.name===a), B = P.find(p=>p.name===b);
+      return (A && A.team==='CT' ? 0 : 1) - (B && B.team==='CT' ? 0 : 1);
+    });
+    for(const nm of LO_ORDER){
       const d = lo[nm]; if(!d) continue;
       const team = d.team === 'T' ? 'T' : 'CT';
       const el = document.createElement('div');
@@ -389,8 +394,8 @@
     }
     const econ = (D.grenades.economy||{})[String(cur)] || {};
     const et = ECON[econ.T], ec = ECON[econ.CT];
-    const econTxt = (et&&ec) ? '<span class="sep">·</span><span style="color:'+et.c+'">'+et.n+'</span>'+
-      ' <span class="sep">vs</span> <span style="color:'+ec.c+'">'+ec.n+'</span>' : '';
+    const econTxt = (et&&ec) ? '<span class="sep">·</span><span style="color:'+ec.c+'">'+ec.n+'</span>'+
+      ' <span class="sep">vs</span> <span style="color:'+et.c+'">'+et.n+'</span>' : '';   // CT 在左
     el.innerHTML = '<span class="t1">Liquid 13</span><span class="sep">:</span>'+
       '<span class="t2">10 NRG</span><span class="sep">·</span>'+
       '<span class="phase">R'+cur+'</span><span class="sep">·</span>'+
@@ -967,7 +972,10 @@
                   ['k2','2K'],['k3','3K'],['k4','4K'],['util','道具']];
     let h = '<table class="stbl"><thead><tr>' +
             cols.map(c=>'<th>'+c[1]+'</th>').join('') + '</tr></thead><tbody>';
-    S.players.slice().sort((x,y)=>(y.k-x.k)||(x.d-y.d)).forEach(p=>{
+    S.players.slice().sort((x,y)=>{
+      const tx = x.team==='CT' ? 0 : 1, ty = y.team==='CT' ? 0 : 1;
+      return (tx - ty) || (y.k - x.k) || (x.d - y.d);       // 先分侧，再按 K/D
+    }).forEach(p=>{
       h += '<tr>' + cols.map((c,i)=>'<td'+(i===1?' class="t'+p.team+'"':'')+'>'+p[c[0]]+'</td>').join('') + '</tr>';
     });
     document.getElementById('statsTable').innerHTML = h + '</tbody></table>';
