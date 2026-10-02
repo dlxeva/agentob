@@ -537,6 +537,10 @@ def _contact_candidate(
         score=max(proximity, focus.expression),
         extra={
             "reason_codes": ["APPROACHING_CONTACT"],
+            # 选择层开关：把 approaching_contact 的 ladder rank 临时提上来
+            # （默认不设 → 用 P0_UNIT_RANK 里的 5，逐字等价旧行为）
+            **({"contact_rank_override": state.meta["contact_rank_override"]}
+               if state.meta.get("contact_rank_override") is not None else {}),
             "area_id": area_id,
             "distance": dist,
             "distance_time_proxy": proxy,
@@ -1155,8 +1159,13 @@ def _primary_sort_key(item: GeneratedCandidate) -> tuple[Any, ...]:
         distance_key = float(extra["selection_distance"])
     else:
         distance_key = 0.0
+    rank = P0_UNIT_RANK[item.decision_unit]
+    if item.decision_unit == "approaching_contact":
+        ov = extra.get("contact_rank_override")
+        if ov is not None:
+            rank = float(ov)
     return (
-        P0_UNIT_RANK[item.decision_unit],
+        rank,
         0 if item.clear_p0 else 1,
         distance_key,
         -item.impact,

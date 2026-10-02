@@ -43,7 +43,8 @@ ARMS: dict[str, tuple[bool, str | None]] = {
 def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
             builder: StateBuilder, match_id: str,
             candidate_k: int | None = None,
-            dedup_mode: str | None = None) -> list[dict]:
+            dedup_mode: str | None = None,
+            contact_rank: float | None = None) -> list[dict]:
     engine = RuleBaselineEngine(RuleBaselineConfig(
         min_dwell_ticks=MIN_DWELL,
         ping_pong_window_ticks=PING_PONG,
@@ -62,6 +63,9 @@ def run_arm(harden: bool, eta_mode: str | None, ticks: list[int],
         if dedup_mode is not None:
             # 候选去重模式：strict（默认）/ allow_shared / none
             world.meta["candidate_dedup_mode"] = dedup_mode
+        if contact_rank is not None:
+            # 选择层：把 approaching_contact 的 ladder rank 提上来（默认 5）
+            world.meta["contact_rank_override"] = contact_rank
         tree_a = build_tree_a(world, match_id=match_id, tick_rate=builder.tick_rate)
         state = _arm_state(world, tree_a, mem)
         decision = engine.decide(state)
@@ -92,6 +96,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--match-id", default="match")
     ap.add_argument("--every-n-ticks", type=int, default=16)
+    ap.add_argument("--contact-rank", type=float, default=None,
+                    help="覆盖 approaching_contact 的 ladder rank（默认 5，比 local_anchor 的 3 低）")
     ap.add_argument("--dedup-mode", default=None,
                     choices=["strict", "allow_shared", "none"],
                     help="候选去重模式（默认不设置 = 原行为 strict）")
@@ -123,7 +129,7 @@ def main() -> int:
     summary = {}
     run_arms = {a: ARMS[a] for a in args.arms.split(",") if a in ARMS}
     for arm, (harden, eta) in run_arms.items():
-        rows = run_arm(harden, eta, ticks, builder, args.match_id, args.candidate_k, args.dedup_mode)
+        rows = run_arm(harden, eta, ticks, builder, args.match_id, args.candidate_k, args.dedup_mode, args.contact_rank)
         p = args.out / f"decisions_{arm}.jsonl"
         with p.open("w", encoding="utf-8") as f:
             for r in rows:
