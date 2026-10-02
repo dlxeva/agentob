@@ -13,14 +13,16 @@ from pathlib import Path
 
 from agentob.mirage_zones import ZONE_BOXES
 
+import sys
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "index.template.html"
-DATA = HERE / "data.json"
+DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "data.json"
 ASSETS = ROOT / "viz" / "assets"          # 复用雷达底图（Valve 资产，本地）
 RADAR_PNG = ASSETS / "de_mirage.png"
 RADAR_TXT = ASSETS / "de_mirage.txt"
-OUT = HERE / "index.html"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "index.html"
 
 CHECKS = (
     ("t_spawn", (1250.0, -150.0), ("TSpawn_x", "TSpawn_y")),

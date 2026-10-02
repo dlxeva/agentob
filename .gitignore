@@ -40,3 +40,5 @@ viz/assets/
 # Model pickles (rebuild from release; sha-checked at load)
 models/*.pkl
 models/SHA256SUMS
+player/faceit.html
+player/*.faceit.json
