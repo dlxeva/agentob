@@ -59,13 +59,18 @@ def parse_overview(path: Path) -> dict[str, float]:
 
 def main() -> int:
     # 支持多 demo：--demo <名字>=<json路径> 可重复；不给就退回单 demo（player/data.json）
+    # --summary <名字>=<summary.json路径> 可重复：回合摘要（分析台首页数据），可选
     specs, out_path, default_id = [], OUT, None
+    summaries: dict[str, dict] = {}
     a = sys.argv[1:]
     k = 0
     while k < len(a):
         if a[k] == "--demo" and k + 1 < len(a):
             nm, _, pth = a[k + 1].partition("=")
             specs.append((nm, Path(pth))); k += 2
+        elif a[k] == "--summary" and k + 1 < len(a):
+            nm, _, pth = a[k + 1].partition("=")
+            summaries[nm] = json.loads(Path(pth).read_text(encoding="utf-8")); k += 2
         elif a[k] == "--default" and k + 1 < len(a):
             default_id = a[k + 1]; k += 2
         elif a[k] == "-o" and k + 1 < len(a):
@@ -121,7 +126,10 @@ def main() -> int:
     html = html.replace("__DEFAULT__", json.dumps(default_id))
     html = html.replace("__DEMO_LIST__", json.dumps([{"id": k, "label": LABELS.get(k, k)} for k, _ in specs],
                                                     ensure_ascii=False, separators=(",", ":")))
-    for token in ("__DEMOS__", "__DEMO_LIST__", "__DEFAULT__", "__ZONES__", "__RADARS__"):
+    # 回合摘要（可选）。转义 "</" 以免正文里出现 script 终止符。
+    sum_json = json.dumps(summaries, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = html.replace("__SUMMARIES__", sum_json)
+    for token in ("__DEMOS__", "__DEMO_LIST__", "__DEFAULT__", "__ZONES__", "__RADARS__", "__SUMMARIES__"):
         if token in html:
             raise SystemExit(f"placeholder {token} left")
     out_path.write_text(html, encoding="utf-8")

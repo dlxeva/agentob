@@ -9,11 +9,25 @@ player 是全场 + 纯事件回放，服务「工作1」产品。
 ## 重跑
 
 ```bash
+# 单场（最简）
 python player/extract.py   # 读 derived/*.parquet + loadout.json -> player/data.json
 python player/build.py     # 内联数据 + 雷达底图 -> player/index.html（单文件，双击即开）
+
+# 当前实际使用的多 demo 构建（含回合摘要）
+bash player/rebuild.sh
 ```
 
-数据源全部来自 `data/derived/liquid-vs-nrg-m2-mirage/`（ticks/events/grenades/bomb/loadout），
+`rebuild.sh` 会：① 为有解析产物的 demo 生成 `summary.json`（回合摘要）
+② 把多个 demo 的数据 + 摘要内联进单文件。
+
+**回合摘要**由 `tools/analysis-desk/build_summary.py` 产生，
+与 `tools/analysis-desk/pick_key_rounds.py` **共用同一套打分逻辑**（直接 import，不复制），
+避免两份实现漂移。播放器端只负责展示，不在前端重算。
+
+> ⚠️ `faceit` 那场的数据 json 目前放在 `~/.hermes/cache/scratch/faceit/`（临时目录，**闲置 24h 会被清理**）。
+> 重建前先确认它还在，否则把路径改成常驻位置。
+
+数据源：`liquid-nrg` 来自 `data/derived/liquid-vs-nrg-m2-mirage/`（ticks/events/grenades/bomb/loadout），
 由 `viz/parse_*.py` 解析产生。雷达底图复用 `viz/assets/`（Valve 资产，只本机用，不进仓库）。
 
 ## 能力
@@ -23,6 +37,9 @@ python player/build.py     # 内联数据 + 雷达底图 -> player/index.html（
 - 全事件渲染：投掷物（轨迹/烟雾/火/闪/雷）、C4（携带/掉落/安装/爆炸）、击杀 feed、装备栏（冻结时间弹出）
 - 比分栏（冻结倒计时 → 进行中）、击杀卡片（爆头/穿墙/穿烟/距离/助攻）
 - **经济局着色**：每回合按 buy state 分 pistol / eco / force / semi / full，回合 tab 与比分栏显示
+- **回合摘要（分析台首页）**：右栏「回合摘要 · 这场发生了什么」——每回合一行
+  （胜方 / 理由标签 / 关键人物 / 一句话 / 分值），可切「全部回合 / 只看关键」，点击跳到该回合。
+  数据由 `tools/analysis-desk/build_summary.py` 预生成并内联（见「重跑」），前端只展示不重算。
 
 ## 经济局分类（计划识别提案的第一步验证）
 
