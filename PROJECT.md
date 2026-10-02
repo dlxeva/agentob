@@ -4,7 +4,8 @@
 
 - **Project Type:** research + engineering（离线研究 → 实时导播）
 - **Client/Sponsor:** 板子本人（独立研究项目，非商业委托）
-- **Current Stage:** 第二轮 —— 评测口径重建（主指标拆细到逐击杀）+ 模型侧对比纠错 + 提前量归因
+- **Current Stage:** 第三阶段 —— **高价值镜头捕获**（2026-10-03 采纳 PR #18）
+  上一阶段成果：评测口径重建（逐击杀）+ 模型对比纠错 + 提前量归因
 - **Core Deliverables:**
   1. **工作1 · 网页版整场回放播放器**（可独立发布，也是工作2的测试台）
   2. **工作2 · 自动化导播引擎**（Tree A 世界树 + Tree B 决策树）
@@ -81,6 +82,26 @@ AgentOB 要回答的问题是：**这件事能不能自动化，以及怎么验�
 `docs/lead-time-attribution-v0.md` · `docs/prompt-contamination-v0.md` ·
 `docs/holdout-verdict-v0.md` · `docs/ab-closure-v0.md`。
 
+### 当前阶段计划（PR #18，2026-10-03）
+
+**目标**：只验证"AI 能否用 ≤T 信息，在高价值事件发生前预测哪里要出事、值不值得看、哪个 POV 最能表达"。
+
+**核心研究问题**：`ShotValue(player,T) = P(H 秒内高价值事件 | state≤T, player) × EventValue × POVExpression`
+—— 第一阶段只做 ranking。
+
+**四个交付（按依赖顺序）**：
+
+| # | 交付 | 关键点 |
+|---|---|---|
+| **A** | **Evaluation Contract v1** | 修 `cover_pre` 混合语义；结论必须一条命令可复现 |
+| B | Oracle Viewing Value v0 | 每个 T × 存活玩家的未来 1/2/3/5 秒价值；回答"离上限还有多少空间" |
+| C | Learned Value Baseline v0 | 最简模型，只做 POV ranking；**必须预测规则表达不出的量** |
+| D | Visual Eval Set v0 | 100–200 个高价值片段，把数字与画面接起来 |
+
+**常驻口径**：Error Bucket 八类（每周只攻最大的 bucket）；模型输入纪律（事实可看，Rule 的答案不可看）。
+
+完整计划与四处纠偏：`docs/next-stage-high-value-shot-capture-v0.md`。
+
 ## 仓库位置
 
 - **代码 + 语料**：`/Volumes/ORICO/Projects/agentob/` 与 `.../agentob-corpus/`
@@ -91,4 +112,4 @@ AgentOB 要回答的问题是：**这件事能不能自动化，以及怎么验�
 ---
 
 *Created: 2026-10-03*
-*Last Updated: 2026-10-03（第二次 closeout）*
+*Last Updated: 2026-10-03（采纳 PR #18）*

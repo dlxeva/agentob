@@ -56,6 +56,30 @@
 - **Updated:** 2026-10-02
 - **Notes:** 任何跨口径计算前先读这份。FB −3s 口径的缺陷记录在 `ab-closure-v0.md` §5.6。
 
+### 当前阶段目标与计划（最高优先级）
+
+- **File:** `docs/next-stage-high-value-shot-capture-v0.md`
+- **Role:** **本阶段的目标定义 + 四个交付的研发计划**（PR #18，已合并 `51c5079`）——
+  高价值镜头捕获、评测语义重修（A）、Oracle 上限（B）、learned baseline（C）、画面评测集（D）
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **开工前先读这份。** 它同时包含对本项目此前结论的**四处纠偏**（见下）。
+  与任何"下一步做什么"的描述冲突时以本条为准。
+
+### 评测语义（待修，第一优先级）
+
+- **File:** `docs/next-stage-high-value-shot-capture-v0.md` §2 / §3
+- **Role:** `cover_pre` 的混合语义问题（"真提前预判 / 短暂路过 / 交火后反应"混成一个布尔值）
+  与 `per_kill_audit.py` / `lead_time_attribution.py` 需要补的字段
+- **Authority:** authoritative（**作为"已知缺陷"的声明**）
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **现有 `docs/per-kill-verdict-v0.md` 与 `docs/lead-time-attribution-v0.md`
+  的结论建立在这个待修口径上 —— 引用它们的数字时必须同时说明这一点。**
+
 ### 候选改动判决（当前结论）
 
 - **File:** `docs/per-kill-verdict-v0.md`
@@ -64,7 +88,7 @@
 - **Provenance:** internal
 - **Lifecycle:** active
 - **Updated:** 2026-10-03
-- **Notes:** **这是本项目当前最重要的结论性文件。** 它**替换**（不推翻）`docs/holdout-verdict-v0.md` 的**逐回合口径判决** —— 后者的数据仍有效，但其"尚未证实"的读法由粗单元造成。冲突时以本条为准。
+- **Notes:** ⚠️ **其口径（`cover_pre`）已被 PR #18 §2 指出混语义，结论的适用性受限。** 它**替换**（不推翻）`docs/holdout-verdict-v0.md` 的**逐回合口径判决** —— 后者的数据仍有效，但其"尚未证实"的读法由粗单元造成。冲突时以本条为准。
 
 ### 第一轮判决（逐回合口径，历史）
 
@@ -182,4 +206,4 @@
 ---
 
 *Created: 2026-10-03*
-*Last Updated: 2026-10-03（第二次 closeout）*
+*Last Updated: 2026-10-03（采纳 PR #18）*

@@ -5,10 +5,14 @@
 > 当素材与正式账本冲突时，以账本为准。
 > 用这个文件作为索引，让接手的 agent 一眼看到 docs/ 里有什么。
 
-## 当前结论（先看这四份 · 2026-10-03 第二轮）
+## 本阶段目标（最高优先级 · 2026-10-03 起）
 
-- [per-kill-verdict-v0.md](per-kill-verdict-v0.md) — **候选改动判决（当前口径）**：评估单元从「每回合」拆细到「每次击杀」，配对 SE 3.4pp → **0.41pp**。`p0_hardened` / `p0_cs` 由"尚未证实"转为**明确更差**（t≈−8）；`ranking28` 未复现；**`both` 是唯一统计站住的正向改动**（cover_t0 +2.27pp, t=4.44）。
-- [lead-time-attribution-v0.md](lead-time-attribution-v0.md) — **提前量归因**：守卫假设（`MIN_DWELL`=3.0 秒=提前量窗口）只解释 **5.8%，否证**；召回层松开后提前到场率不动，**也否证** → **瓶颈在选择层**。**决定下一步往哪改时读这份。**
+- [next-stage-high-value-shot-capture-v0.md](next-stage-high-value-shot-capture-v0.md) — **本阶段目标与计划（PR #18，已合并 `51c5079`）**：目标收敛为「高价值镜头捕获」；四个交付 A(Evaluation Contract v1) / B(Oracle Viewing Value v0) / C(Learned Value Baseline v0) / D(Visual Eval Set v0)；**含对本项目此前四处结论的纠偏**。**开工前先读这份。**
+
+## 第二轮结论（2026-10-03，口径待修）
+
+- [per-kill-verdict-v0.md](per-kill-verdict-v0.md) — ⚠️ **口径待修**（`cover_pre` 混合语义，见上）—— **候选改动判决**：评估单元从「每回合」拆细到「每次击杀」，配对 SE 3.4pp → **0.41pp**。`p0_hardened` / `p0_cs` 由"尚未证实"转为**明确更差**（t≈−8）；`ranking28` 未复现；**`both` 是唯一统计站住的正向改动**（cover_t0 +2.27pp, t=4.44）。
+- [lead-time-attribution-v0.md](lead-time-attribution-v0.md) — ⚠️ **口径待修** —— **提前量归因**：守卫假设（`MIN_DWELL`=3.0 秒=提前量窗口）只解释 **5.8%，否证**；召回层松开后提前到场率不动，**也否证** → **瓶颈在选择层**。**决定下一步往哪改时读这份。**
 - [prompt-contamination-v0.md](prompt-contamination-v0.md) — **题面污染（模型对比的准入门槛）**：payload 里带着我们自己算好的分数与 `P0-x` 标签 → "模型 vs 规则"对比整体失效。净化后同一模型决策变 10.2%、与规则一致率 97.1%→90.7%。**做模型对比前必读。**
 - [per-kill-attribution-v0.md](per-kill-attribution-v0.md) — **归因阶梯（逐击杀口径）**：`A_miss` 仍是最大损耗层（四个配置全部）；`rank28` 旧报告的双赢**未复现**；粗单元会放大 split 间噪声（11.5pp → 1.8pp）。
 
