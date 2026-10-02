@@ -5,9 +5,16 @@
 > 当素材与正式账本冲突时，以账本为准。
 > 用这个文件作为索引，让接手的 agent 一眼看到 docs/ 里有什么。
 
-## 当前结论（先看这两个）
+## 当前结论（先看这四份 · 2026-10-03 第二轮）
 
-- [holdout-verdict-v0.md](holdout-verdict-v0.md) — **留出集验收判决书**：四个候选改动全部"尚未证实"，零改动（`orig`）胜出。含冻结指纹、McNemar 检验、复跑命令。
+- [per-kill-verdict-v0.md](per-kill-verdict-v0.md) — **候选改动判决（当前口径）**：评估单元从「每回合」拆细到「每次击杀」，配对 SE 3.4pp → **0.41pp**。`p0_hardened` / `p0_cs` 由"尚未证实"转为**明确更差**（t≈−8）；`ranking28` 未复现；**`both` 是唯一统计站住的正向改动**（cover_t0 +2.27pp, t=4.44）。
+- [lead-time-attribution-v0.md](lead-time-attribution-v0.md) — **提前量归因**：守卫假设（`MIN_DWELL`=3.0 秒=提前量窗口）只解释 **5.8%，否证**；召回层松开后提前到场率不动，**也否证** → **瓶颈在选择层**。**决定下一步往哪改时读这份。**
+- [prompt-contamination-v0.md](prompt-contamination-v0.md) — **题面污染（模型对比的准入门槛）**：payload 里带着我们自己算好的分数与 `P0-x` 标签 → "模型 vs 规则"对比整体失效。净化后同一模型决策变 10.2%、与规则一致率 97.1%→90.7%。**做模型对比前必读。**
+- [per-kill-attribution-v0.md](per-kill-attribution-v0.md) — **归因阶梯（逐击杀口径）**：`A_miss` 仍是最大损耗层（四个配置全部）；`rank28` 旧报告的双赢**未复现**；粗单元会放大 split 间噪声（11.5pp → 1.8pp）。
+
+### 第一轮结论（历史，口径已被取代）
+
+- [holdout-verdict-v0.md](holdout-verdict-v0.md) — 留出集验收判决书（**逐回合口径**）：四个候选改动"尚未证实"，零改动胜出。含冻结指纹、McNemar 检验、复跑命令。**其"尚未证实"的读法由粗单元造成，当前口径见上。**
 - [ab-closure-v0.md](ab-closure-v0.md) — 四组独立时序对照的可复跑报告（开发集 + 参考集，含具体回合差集）。§5.6 记录了主指标口径的缺陷。
 
 ## 语料与资产
@@ -26,7 +33,10 @@
 
 ## 归因与诊断
 
-- [fb-attribution-v1.md](fb-attribution-v1.md) — 首杀预滚命中的归因（hit / A_miss / story_miss 拆解；A_miss 里 59.4% 是"半径内没进 Top-K"）。
+- [fb-attribution-v1.md](fb-attribution-v1.md) — 首杀预滚命中的归因（逐回合·首杀口径；hit / A_miss / story_miss 拆解）。**注：A_miss 里 59.4% 是"半径内没进 Top-K"——这 59.4% 是 A_miss 内部比例，不是总漏拍比例；A_miss 本身是 36.7%/48.2%。**
+- 工具 `tools/judge/per_kill_audit.py` — **逐击杀判决口径**（配对 + 按场次聚类稳健 SE）。
+- 工具 `tools/judge/lead_time_attribution.py` — **提前量归因**（守卫 / 选择 / 配对 / 世界四层拆分，支持 `--compare` 并排）。
+- 工具 `tools/tree-b-attribution/attribute_kills.py` — **逐击杀归因**（复用 `attribute_fb_all.py` 的阶梯定义，一行不复制）。
 - [tree-b-attribution-v0.md](tree-b-attribution-v0.md) — Tree B 决策归因口径。
 - [tree-b-jitter-findings-v0.md](tree-b-jitter-findings-v0.md) — Tree B 镜头抖动（乒乓）的现象与发现。
 - [contact-ranker-v0.md](contact-ranker-v0.md) — contact ranker（`pair_gbdt_v3a`）的设计与默认关闭状态。

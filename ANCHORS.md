@@ -56,15 +56,55 @@
 - **Updated:** 2026-10-02
 - **Notes:** 任何跨口径计算前先读这份。FB −3s 口径的缺陷记录在 `ab-closure-v0.md` §5.6。
 
-### 第一轮判决（当前结论）
+### 候选改动判决（当前结论）
 
-- **File:** `docs/holdout-verdict-v0.md`
-- **Role:** 留出集验收判决书 —— 四个候选改动全部"尚未证实"，零改动胜出
+- **File:** `docs/per-kill-verdict-v0.md`
+- **Role:** 四个候选改动在**逐击杀口径**下的判决 —— `p0_hardened` / `p0_cs` 由"尚未证实"转为**明确更差**（t≈−8）；`closing_speed` 仍中性；`rank28` 未复现（三指标全负）
 - **Authority:** authoritative
 - **Provenance:** internal
 - **Lifecycle:** active
 - **Updated:** 2026-10-03
-- **Notes:** **这是本项目当前最重要的结论性文件。** 与开发集报告（`ab-closure-v0.md`）冲突时以留出集判决为准。
+- **Notes:** **这是本项目当前最重要的结论性文件。** 它**替换**（不推翻）`docs/holdout-verdict-v0.md` 的**逐回合口径判决** —— 后者的数据仍有效，但其"尚未证实"的读法由粗单元造成。冲突时以本条为准。
+
+### 第一轮判决（逐回合口径，历史）
+
+- **File:** `docs/holdout-verdict-v0.md`
+- **Role:** 留出集验收判决书（逐回合口径）——四个候选改动"尚未证实"，零改动胜出
+- **Authority:** reference_only（口径已被 `per-kill-verdict-v0.md` 取代；数据仍有效）
+- **Provenance:** internal
+- **Lifecycle:** superseded
+- **Updated:** 2026-10-03（§5.1 更正）
+- **Notes:** 保留作为口径对照与统计方法记录（McNemar、冻结指纹、复跑命令）。**不要再从它引用"尚未证实"作为当前状态。**
+
+### 归因阶梯（当前结论）
+
+- **File:** `docs/per-kill-attribution-v0.md`
+- **Role:** 归因阶梯在逐击杀单元下的重跑；`A_miss` 仍是最大损耗层（四个配置全部），`rank28` 旧"双赢"**未复现**
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** 与 `docs/fb-attribution-v1.md`（逐回合·首杀口径）冲突时以本条为准。**阶梯定义本身不变**（`attribute_kills.py` 复用老脚本的 `classify`），变的是单元。
+
+### 提前量瓶颈定位（当前结论）
+
+- **File:** `docs/lead-time-attribution-v0.md`
+- **Role:** 镜头为何不提前到 —— 守卫（仅 5.8%）与召回层（松开后提前量不动）**双双否证**，瓶颈锁定在**选择层**
+- **Authority:** authoritative
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **决定"下一步往哪改"时以本条为准。** 它明确排除两个方向（召回层 / 守卫层）——重提这两个方向前先读这份。
+
+### 题面污染（模型侧对比的准入条件）
+
+- **File:** `docs/prompt-contamination-v0.md`
+- **Role:** payload 里的分数/优先级标签如何让"模型 vs 规则"对比整体失效；净化方法、量化后果、作废范围、污染分层（L1/L2/L3）
+- **Authority:** authoritative（**准入门槛**，不是参考）
+- **Provenance:** internal
+- **Lifecycle:** active
+- **Updated:** 2026-10-03
+- **Notes:** **任何"模型 vs 规则"的对比，动手前先读这份。** 题面带着规则算出的排序 → 该对比无效。**净化开关 `--strip-model-cues` 默认关闭，做模型对比时应显式开启。**
 
 ### 语料与资产清单
 
@@ -142,4 +182,4 @@
 ---
 
 *Created: 2026-10-03*
-*Last Updated: 2026-10-03*
+*Last Updated: 2026-10-03（第二次 closeout）*
