@@ -1,5 +1,10 @@
 # 提前量归因 v0 —— 守卫不是瓶颈，召回不是瓶颈，卡在选择层
 
+> ⚠️ **口径已升级**：本文数字基于旧 `cover_pre`（混合语义），
+> 已被 `docs/evaluation-contract-v1.md` 取代为四态口径。
+> 数值本身仍可复现（`tools/judge/paired_stats.py`），但**引用时必须说明口径**。
+
+
 问题：**为什么镜头不在击杀前就到场？**（`cover_pre`，26.3% 的击杀未做到）
 数据：`ab-cfg-*` 30 场 / 4,365 击杀；`ab-dedup-*` 10 场 / 1,407 击杀
 前置：[`per-kill-attribution-v0.md`](per-kill-attribution-v0.md)

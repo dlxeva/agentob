@@ -18,8 +18,10 @@ merge `51c5079`）。目标从泛化的"继续优化自动导播"收紧为：
 模型对比纠错（题面污染）、提前量归因。第一轮"零改动最优"方向未变，**理由换掉了**：
 不是"改动没效果"，是"改动有可测的负效果"。
 
-**本阶段第一件事是修评测语义** —— 现有 `cover_pre` 把"真提前预判 / 短暂路过 / 交火后反应"
-混成一个布尔值（PR #18 §2）。**这条不修，后面所有数字都不牢。**
+**✅ A 交付（Evaluation Contract v1）已完成（2026-10-03）** —— 评测语义已重写为四态口径
+（`predict` / `pass_by` / `react` / `miss`），统计可由一条命令复现。
+**量化结果：旧 `cover_pre` 73.3% 里，只有 57.5% 是真提前预判，15.0% 是"路过就离开"。**
+契约：`docs/evaluation-contract-v1.md`。**下一步 B（Oracle 上限）。**
 
 ## Current Core Goal
 
@@ -134,12 +136,9 @@ merge `51c5079`）。目标从泛化的"继续优化自动导播"收紧为：
 
 **本阶段四个交付（PR #18 §18），按依赖顺序：**
 
-1. **A. Evaluation Contract v1** ← **当前第一优先级**
-   - 统一 event start / death tick、T−3/T−2/T−1/T0 语义
-   - **区分"提前进入 / 提前离开 / 事件后反应"**（修 `cover_pre` 的混合语义）
-   - **结论必须能由正式工具一条命令复现**（现在配对 t 值与多重比较阈值是手算的）
-   - 修正评测脚本与归因脚本的窗口边界一致性
-2. **B. Oracle Viewing Value v0** —— 对每个 T × 存活玩家生成未来 1/2/3/5 秒的 OracleValue；
+1. ~~**A. Evaluation Contract v1**~~ ✅ **已完成** —— 四态口径 + 可复现统计
+   （`tools/judge/event_window.py` · `eval_v1.py` · `paired_stats.py` · 9 条不变式测试）
+2. **B. Oracle Viewing Value v0** ← **当前第一优先级** —— 对每个 T × 存活玩家生成未来 1/2/3/5 秒的 OracleValue；
    回答"当前 Rule 离理论上限还有多少空间"（**项目已有 `oracle_fb.py` 可扩展，不是从零**）
 3. **C. Learned Value Baseline v0** —— 只用 ≤T 信息训一个**最简单的模型**（LR / GBDT），
    **先只做 POV ranking**。⚠️ 必须预测**规则表达不出的量**，否则会重演旧 GBDT 的失败

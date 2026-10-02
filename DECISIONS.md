@@ -864,3 +864,63 @@ Learned Value Baseline v0 · Visual Eval Set v0。
 ### 复盘入口
 若 Oracle 与 Rule 差距极小（"没有空间"），或 learned baseline 无法逼近 Oracle
 （"不可学"），应回到本决策重估方向。
+
+---
+
+## D-017 | 评测契约 v1 的三个核心口径选择
+
+### 决策时间
+2026-10-03
+
+### 所属阶段
+第三阶段 · A 交付（Evaluation Contract v1）
+
+### 决策背景
+评测语义重修需要几个口径选择，其中最关键的一个依赖一项**我们做不了的能力**。
+板子把选择权交给我（"听你的"）。
+
+### 核心问题
+"交火何时开始"用什么信号定义？—— 它决定"提前量"这个数字的含义。
+
+### 备选方案
+A. `first visibility`（真正"看见"）—— **最理想，但当前算不了**：
+   `los_proxy` 不含遮挡项（`docs/los-vs-spotted-v0.md`），无法判定"是否真的看得见"
+B. `first shot`（`weapon_fire`）
+C. `first damage`（`player_hurt`）—— 更晚，等于"交火已经打起来"才算事件开始
+
+### 最终决策
+**B（`first shot`）为默认**，`first damage` 同时作为候选信号参与取最早值；
+两者都取不到时回退 `death_tick`，并用 `start_source` 字段记录实际来源。
+**`first visibility` 列为已知不可得**，待遮挡计算实现后再升级。
+
+### 决策理由
+1. **可得性**：`weapon_fire` 与 `player_hurt` 都在事件流里，无额外依赖。
+   实测 30 场：`weapon_fire` 2,251 / `player_hurt` 2,078，**无一条回退到 `none`**。
+2. **语义贴近**：比 `first damage` 更接近"事件开始"。用 `first damage` 会把
+   "已经打起来"算作事件起点，使"提前"更难也更失真。
+3. **可升级**：`start_source` 如实记录来源 → 日后换成 `first visibility` 时，
+   新旧口径的数字能区分开，不会混淆。
+
+### 放弃理由
+- **A** 当前不可实现 —— 选了会得到假的"提前量"（用几何代理冒充可见性，正是本项目的已知坑）。
+- **C** 会把事件起点整体后移，让"提前"变成"在已经挨打之后才到"，与本阶段目标不符。
+
+### 风险判断
+- **`first shot` 不是"事件开始"的真值**：一次交火可能先有对枪前的对峙/架枪。
+  已接受 —— 契约要求每条数字**显式声明 anchor**，不声称它是真理。
+- **同一 pair 的开火可能不是对着彼此**（无法归因子弹目标）。已接受 ——
+  作为"该 pair 开始有动作"的代理，比 `death_tick` 好得多。
+
+### 附带确定的两项口径
+1. **到场四态互斥穷尽**：`predict` / `pass_by` / `react` / `miss`，
+   其中 `react`（交火开始后才进）`lead_time ≤ 0`，**绝不再记作"提前"**。
+2. **多重比较阈值自动计算**：`family = (臂数−1) × 指标数`，由 `α/family` 反推。
+   **更正此前手写的 "t≈2.39（family=9）"** —— 2.39 对应 family=3，family=9 应为 **2.773**。
+
+### 后续验证
+`tests/test_evaluation_contract.py` 9 条不变式测试；
+旧文档数字已由 `tools/judge/paired_stats.py` 一条命令重算并对上（见契约文首）。
+
+### 复盘入口
+若日后实现遮挡计算，应新增 `first visibility` 作为 `event_start` 来源并与 `weapon_fire` 对照 ——
+两者的差异本身就是"对峙期有多长"的度量。

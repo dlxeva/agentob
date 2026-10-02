@@ -7,7 +7,7 @@
 
 ## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
 
-- [evaluation-contract-v1.md](evaluation-contract-v1.md) — **评测契约 v1（A 交付的设计）**：三个时间锚点、到场四态（predict/pass_by/react/miss）、固定提前时点命中、fail-closed 边界纪律、**可复现性硬要求**、事件价值分层。**产出任何"提前量"数字前先读这份。**
+- [evaluation-contract-v1.md](evaluation-contract-v1.md) — **评测契约 v1（**v1 已实现**）**：三个时间锚点、到场四态（predict/pass_by/react/miss）、固定提前时点命中、fail-closed 边界纪律、**可复现性硬要求**、事件价值分层。**产出任何"提前量"数字前先读这份。**
 
 - [next-stage-high-value-shot-capture-v0.md](next-stage-high-value-shot-capture-v0.md) — **本阶段目标与计划（PR #18，已合并 `51c5079`）**：目标收敛为「高价值镜头捕获」；四个交付 A(Evaluation Contract v1) / B(Oracle Viewing Value v0) / C(Learned Value Baseline v0) / D(Visual Eval Set v0)；**含对本项目此前四处结论的纠偏**。**开工前先读这份。**
 
@@ -40,7 +40,10 @@
 ## 归因与诊断
 
 - [fb-attribution-v1.md](fb-attribution-v1.md) — 首杀预滚命中的归因（逐回合·首杀口径；hit / A_miss / story_miss 拆解）。**注：A_miss 里 59.4% 是"半径内没进 Top-K"——这 59.4% 是 A_miss 内部比例，不是总漏拍比例；A_miss 本身是 36.7%/48.2%。**
-- 工具 `tools/judge/per_kill_audit.py` — **逐击杀判决口径**（配对 + 按场次聚类稳健 SE）。
+- 工具 `tools/judge/event_window.py` — **评测契约 v1 的唯一实现**（事件锚点 / 窗口 / 四态判定）。
+- 工具 `tools/judge/eval_v1.py` — 契约版长表导出（四态 + 固定时点 + 旧口径并排）。
+- 工具 `tools/judge/paired_stats.py` — **可复现配对统计**（聚类 SE + DEFF + 配对 t + McNemar + 自动多重比较阈值）。
+- 工具 `tools/judge/per_kill_audit.py` — **旧口径**逐击杀判决（保留用于跨轮对比，口径已被契约取代）。
 - 工具 `tools/judge/lead_time_attribution.py` — **提前量归因**（守卫 / 选择 / 配对 / 世界四层拆分，支持 `--compare` 并排）。
 - 工具 `tools/tree-b-attribution/attribute_kills.py` — **逐击杀归因**（复用 `attribute_fb_all.py` 的阶梯定义，一行不复制）。
 - [tree-b-attribution-v0.md](tree-b-attribution-v0.md) — Tree B 决策归因口径。

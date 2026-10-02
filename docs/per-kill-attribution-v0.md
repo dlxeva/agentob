@@ -1,5 +1,10 @@
 # 逐击杀归因 v0 —— 换单元之后，一个结论扛住了，两个"双赢"没复现
 
+> ⚠️ **口径已升级**：本文数字基于旧 `cover_pre`（混合语义），
+> 已被 `docs/evaluation-contract-v1.md` 取代为四态口径。
+> 数值本身仍可复现（`tools/judge/paired_stats.py`），但**引用时必须说明口径**。
+
+
 前置：
 - [`fb-attribution-v1.md`](fb-attribution-v1.md)（旧归因：每回合首杀，210/438 单元）
 - [`per-kill-verdict-v0.md`](per-kill-verdict-v0.md)（逐击杀判决口径的定义）

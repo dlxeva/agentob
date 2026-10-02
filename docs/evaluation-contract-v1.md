@@ -4,7 +4,16 @@
 > 必须按本契约的口径产出，并且**能由一条命令复现**。
 >
 > 来源：PR #18 §2/§3（`docs/next-stage-high-value-shot-capture-v0.md`）。
-> 状态：**草案，待实现。** 实现前不产生新数字。
+> 状态：**v1 已实现（2026-10-03）。** 实现文件：
+> `tools/judge/event_window.py`（唯一实现）· `tools/judge/eval_v1.py`（长表导出）
+> · `tools/judge/paired_stats.py`（§5 统计）· `tests/test_evaluation_contract.py`（不变式）
+>
+> **验收结果**：旧文档 `docs/per-kill-verdict-v0.md` 的数字已能用一条命令重算 ——
+> `both` cover_t0 **+2.25pp / t=4.45**（旧 +2.27 / 4.44）· `none` **+0.64pp / t=2.99**（旧 +0.65 / 2.98）
+> · `rank28` **−0.32pp / t=−0.59**（旧同）。差异来自事件集合口径的微调，结论不变。
+>
+> **同时更正一处旧错误**：`per-kill-verdict-v0.md` 写"Bonferroni 阈值 t≈2.39（family=9）"，
+> **2.39 实际对应 family=3**；family=9 的正确阈值是 **2.773**。现在由工具计算，不再手写。
 
 ---
 
@@ -54,6 +63,9 @@
 
 - `first_enter_tick` —— 首次进入 acceptable POV 的 tick
 - `lead_time` —— `event_start_tick − first_enter_tick`（**负值 = 反应，不是提前**）
+- `lead_time_capped` —— ⚠️ **`lead_time` 的上限是 `lead_search`（默认 6 秒）**。
+  实测 **40.5% 的事件撞到该上限**（相机在窗口开始前就在参与者身上，只能观测到"至少提前 6 秒"）。
+  **引用 `lead_time` 时必须同时报 `lead_time_capped` 比例**，否则会把"窗口不够长"当成"提前量很大"。
 - `leave_before_event` —— 是否在 `peak_tick` 之前离开
 - `stayed_through_event` —— 是否持续到 `peak_tick`
 - `event_started_before_enter` —— 进入时交火是否已开始
@@ -141,11 +153,21 @@ T−3.0s   T−2.0s   T−1.0s   T−0.5s   T0
 
 | # | 动作 | 文件 |
 |---|---|---|
-| 1 | 输出 §2 的五个新字段 + 四态判定 | `tools/judge/per_kill_audit.py` |
-| 2 | 新增 `--compare-paired`（§5 全部输出） | 同上（或拆 `paired_stats.py`） |
-| 3 | 窗口定义抽成单一函数，两脚本共用 | `tools/judge/` 公共模块 |
-| 4 | 四条不变式的测试 + 两脚本窗口一致性测试 | `tests/` |
-| 5 | 用新口径重算 `both` vs `orig`，与旧数字并排 | `docs/` |
+| # | 动作 | 文件 | 状态 |
+|---|---|---|---|
+| 1 | 输出 §2 的新字段 + 四态判定 | `tools/judge/eval_v1.py`（+ `event_window.py`）| ✅ |
+| 2 | §5 全部输出（聚类 SE / DEFF / 配对 t / McNemar / 自动阈值）| `tools/judge/paired_stats.py` | ✅ |
+| 3 | 窗口与四态定义抽成单一实现，各脚本共用 | `tools/judge/event_window.py` | ✅ |
+| 4 | 不变式测试 | `tests/test_evaluation_contract.py`（9 条）| ✅ |
+| 5 | 用新口径重算 `both` vs `orig`，与旧数字并排 | 见文首验收结果 | ✅ |
+
+**实现中发现并修掉两个真 bug：**
+
+1. **`classify_state` 漏采窗口起点的 POV。** POV 是阶跃函数（相机保持到下一条决策），
+   若相机在窗口开始前就设好了、窗口内没有新决策，原实现只看窗口内的决策 tick
+   → 会误判成 `miss`。已修（`sample = {窗口起点} ∪ {窗口内决策 tick}`）。
+2. **事件主键撞键。** 同一 tick 可能有多人同时死（多杀簇），
+   `(match, event_tick)` 不唯一 → `.loc` 返回多余行。已改用 `event_id = match:tick:victim`。
 
 **第 1–4 项完成 = Evaluation Contract v1 交付。第 5 项是它的第一次真实使用。**
 

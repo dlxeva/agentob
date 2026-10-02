@@ -1,5 +1,10 @@
 # 逐击杀判决 v0 —— 拆细之后，两个判决翻转
 
+> ⚠️ **口径已升级**：本文数字基于旧 `cover_pre`（混合语义），
+> 已被 `docs/evaluation-contract-v1.md` 取代为四态口径。
+> 数值本身仍可复现（`tools/judge/paired_stats.py`），但**引用时必须说明口径**。
+
+
 前置：
 - [`holdout-verdict-v0.md`](holdout-verdict-v0.md)（每回合口径：463 回合，rank28 +0.43pp，p=0.902）
 - [`ab-closure-v0.md`](ab-closure-v0.md)（四组对照，开发集判决"全部尚未证实"）
