@@ -508,19 +508,31 @@ A 的成本与收益完全不匹配（见上 1–5）。**放弃 A 不等于放�
 解决，而不是靠引入 11 TB 视频；若确实要看画面，用**官方 HLTV VOD 按需拉取**即可。
 
 ### 后续验证
-- **C 项待验证**：OpenCS2 数据集卡提到 `Parquet Tables` / `Ticks And Frame Pairs` /
-  `Filter Before Media Access`，暗示输入与状态表可能可**独立于视频**获取
-  （含"每帧键鼠输入"——这是 AgentOB 目前**唯一没有**的维度，可支撑机械层面复盘：
-  压枪轨迹、道具投掷手法、peek 时机）。
-  **未验证原因**：本机 HF 直连被 Clash fake-IP 拦截，无法读取数据集卡全文。
-  **验证方式**：能访问 HF 时，确认 parquet 是否可在不拉取媒体的情况下单独下载。
+- **C 项已核实（2026-10-03，结论与原先相反）**：**键鼠输入本来就在 `.dem` 里，不需要从 OpenCS2 拿。**
+  实测（`demoparser2` 0.42.0，真实 HLTV demo）：
+  - `buttons` 字段**有数据**（样本玩家 495/625 个采样有按键），值是**按键位掩码**：
+    实测取值 `0 / 1(ATTACK) / 4(DUCK) / 8(FORWARD) / 9 / 12 / 16(BACK) / 512(MOVELEFT) / 516 / 520` 等，语义自洽。
+  - 另有 `shots_fired` / `aim_punch_angle`（后坐力）/ `is_scoped` / `duck_amount` / `ducking` /
+    `old_jump_pressed` / `move_type` / `is_walking` / `ping` / `crosshair_code` 均**有数据**。
+  - **`list_updated_fields()` 会误导**：它列出 973 个"游戏网络架构里存在"的字段
+    （含 `m_nButtonDownMaskPrev` 等原始名），**但其中多数并不在 demo 里**——
+    实测这些原始名全部解析为空。**必须用友好名 + 实际解析验证**（`buttons` 就是友好名）。
+  - **三个限制**：
+    1. `buttons` 是**瞬时按住状态**，不是事件。按 64-tick 采样时，`weapon_fire` 事件
+       （如 tick 8221）处的 `buttons` 只有 `FORWARD`，抓不到瞬时开火 → **要用必须逐 tick 采**。
+    2. **只有按键，没有鼠标位移增量**。鼠标的*结果*（`yaw`/`pitch` 视角）有，
+       原始 delta 没有 → "压枪轨迹"可借 `yaw/pitch + aim_punch_angle` 重建，拿不到真实鼠标位移。
+    3. 出现经典 CS:GO `IN_*` 位之外的位（实测 `8589934600 = 0x200000008`，含 bit 33），
+       说明 CS2 的按钮定义有扩展，解码时不能只按旧表。
+  - **成本**：逐 tick 采 `buttons` 对 10 人 × ~15 万 tick ≈ 每图百万行量级，
+    存整型远低于视频（估每图数 MB 级）——与 11 TB 视频完全不是一回事。
 - 顺带核实（已确认）：OpenCS2 的 audio 是**该选手视角的游戏音效**
   （数据集原文 "Audio — per-player stereo, mixed from that player's POV"），
   **不是队内语音**。故报告"语音转录分析队内沟通"一项无法用该数据集实现。
 
 ### 复盘入口
 需要"观感"证据时（当前主指标的观感缺口）；
-或 C 项验证后发现键鼠输入可低成本获取时。
+或要用 `buttons` 做机械层面复盘（压枪/peek/道具手法）时——**从自己已有的 demo 逐 tick 解析即可**。
 
 **证据来源**：板子原话【原话】"那我们不需要第一视角画面这个11tb"；
 数据集体积与结构【文件】（作者公告 + HF 数据集卡）；
