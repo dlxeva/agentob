@@ -82,7 +82,41 @@ threex1 66、seximanjak 55、YEKINDAR 46、-GODlike--- 37、Magnojezzz 17、donk
 `demoparser2.parse_voice()` 直接返回带 wav 头的 bytes（本仓 `tools/voice_export.py` 已备好）。
 需要一场 FACEIT 比赛的 demo（match room → Watch Demo，需登录）。
 
-## 六、下一步（如果要语音）
+## 六、已打通：转写 + 时间线对齐（同日）
+
+**链路**：`BPSC 语音 → voice_timeline.py（按 tick 插静音，时间轴 = 比赛时间）
+→ whisper -osrt → voice_align.py（秒×tickRate → 回合 → 最近击杀）`
+
+**关键：用`segments.json`（852 段的精确 tick）做双重校验**
+1. whisper 条目必须与"该玩家真实说话的段"重叠 —— 否则是静音处的幻觉 → 丢弃
+2. 用段的 `startTick` 校正 whisper 的时间戳（实测偏差可达 3 秒）
+
+**三重幻觉过滤**：whisper 标记（`[BLANK_AUDIO]`/`[Mas]`/`[M]`）、
+俄语字幕幻觉黑名单（`Редактор субтитров` 等）、同玩家同文本 10 秒内重复。
+
+**实测 faceit-mirage-1-2c40d55c**：原始 1024 条 → **162 条**（丢弃 323 条幻觉/空转），
+覆盖 **R1–R13 全部 13 回合**，**63 条落在击杀 ±4 秒内**。
+
+样例（回合 / 时间 / 说话人 / 内容 / 邻近击杀）::
+
+    R1  127.3s  Goofiacz   "Fire, fire."                            <<< 击杀 -0.2s
+    R1  122.5s  Goofiacz   "It's outside, inside and trap."         <<< 击杀 -0.4s
+    R1  103.4s  YEKINDAR   "I'm going to flash out, push the theater."
+    R2  173.9s  Goofiacz   "I can play B then."
+    R2  196.9s  Goofiacz   "Thomas will go short and you will play B."
+
+### 两层数据，可靠性不同（重要）
+
+| 层 | 来源 | 可靠性 |
+| --- | --- | --- |
+| **谁在何时说了多久** | 包长度表（客观） | **100% 可靠** |
+| **说了什么**（文本） | whisper base 转写 | 有少量幻觉，需人工校验 |
+
+客观层示例：b1t 217 段 / 212.2s，donk666 15 段 / 29.7s，全场 852 段 / 1018.6s。
+**"说了什么"仍有残留幻觉**（`I can go to the window` 等固定句在静音上循环），
+换更大模型（medium/large）或人工复核可改善。
+
+## 七、下一步（如果要语音）
 
 1. 找一份 FACEIT / FASTCUP 公开 demo，`parse_voice()` 实测——**先验证二手说法**再投入。
 2. 自搭 GOTV 服务器录一场（`tv_relayvoice 1` / 插件），确认 demo 真含语音。
