@@ -36,3 +36,7 @@ viz/stills/
 viz/assets/
 # macOS
 .DS_Store
+
+# Model pickles (rebuild from release; sha-checked at load)
+models/*.pkl
+models/SHA256SUMS
