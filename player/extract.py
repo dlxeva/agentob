@@ -110,16 +110,32 @@ def main() -> int:
         kind = grenade_kind(grp["grenade_type"][0])
         if kind == "other":
             continue
-        t0, t1 = int(grp["tick"].min()), int(grp["tick"].max())
-        names = grp["name"].drop_nulls()
-        owner = names[0] if names.len() else None
-        pts = [[int(r["tick"]), round(float(r["x"])), round(float(r["y"]))]
-               for r in grp.gather_every(8).iter_rows(named=True)]
-        last = grp.tail(1).to_dicts()[0]
-        if not pts or pts[-1][0] != int(last["tick"]):
-            pts.append([int(last["tick"]), round(float(last["x"])), round(float(last["y"]))])
-        throws.append({"tick": t0, "kind": kind, "owner": owner})
-        trajs.append({"t0": t0, "t1": t1, "kind": kind, "owner": owner, "pts": pts})
+        # 实体 id 会被复用（同一 id 在不同回合为不同投掷物）→ 必须按时间连续性切段，
+        # 否则整场会连成一条假轨迹（实测未切段时单条"飞行"2665s，R9 时刻有 93 条在"飞"）。
+        segs: list[list[dict]] = []
+        run: list[dict] = []
+        prev = None
+        for row in grp.iter_rows(named=True):
+            t = int(row["tick"])
+            if prev is not None and t - prev > 64:      # 间隔 > 1s = 另一次投掷
+                if len(run) >= 2:
+                    segs.append(run)
+                run = []
+            run.append(row)
+            prev = t
+        if len(run) >= 2:
+            segs.append(run)
+        for seg in segs:
+            t0, t1 = int(seg[0]["tick"]), int(seg[-1]["tick"])
+            names = [r["name"] for r in seg if r["name"]]
+            owner = names[0] if names else None
+            step = max(1, len(seg) // 24)
+            pts = [[int(r["tick"]), round(float(r["x"])), round(float(r["y"]))]
+                   for r in seg[::step]]
+            if pts[-1][0] != t1:
+                pts.append([t1, round(float(seg[-1]["x"])), round(float(seg[-1]["y"]))])
+            throws.append({"tick": t0, "kind": kind, "owner": owner})
+            trajs.append({"t0": t0, "t1": t1, "kind": kind, "owner": owner, "pts": pts})
 
     ge = pl.read_parquet(DERIVED / "grenade_events.parquet")
     for row in ge.sort("tick").iter_rows(named=True):
