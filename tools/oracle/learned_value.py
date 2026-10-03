@@ -40,6 +40,7 @@ import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -103,11 +104,37 @@ class MatchView:
         self.round_start = self._round_starts(ev, nc)
 
         self.decisions: dict[int, str | None] = {}
-        # 「菜单」= 该 tick 引擎实际拿到的候选名单。
-        # 用来做公平性对照：把模型也关进同一份菜单，看菜单让 Rule 亏了多少分。
+        # 「菜单」= 该 tick 引擎实际拿到的候选名单，分三层：
+        #   ① menu_pid    —— 默认绑定：只有候选的 `player_id` 可达（引擎**现在**的行为）
+        #   ② menu_all    —— Top-K 接触集里所有可选 POV（`pov_options`）
+        #   ③ menu_engine —— **所有类型**候选的可选 POV（引擎真正够得着的全集；
+        #                    因为 `select_primary_event` 的池是 `generated`，不只 contact）
+        # 用 ③ 才是"菜单漏没漏人"的正确口径：只用 ② 会把引擎自己够得着的人算成"漏了"。
         self.menu_pid: dict[int, set[str]] = {}
         self.menu_all: dict[int, set[str]] = {}
+        self.menu_engine: dict[int, set[str]] = {}
         if decisions is not None and decisions.exists():
+            def _pov_set(cands: Any) -> set[str]:
+                """一个候选列表里所有可达 POV。
+
+                以 `pov_options` 为准；缺该字段（老日志 / 不产生 POV 的类型）时
+                退回 `participants ∪ {player_id}` —— 实测对 contact 候选两者
+                完全相同（2609/2609 tick），退回只是为了让老日志还能读。
+                """
+                out: set[str] = set()
+                for c in cands or []:
+                    if not isinstance(c, dict):
+                        continue
+                    opts = [o.get("player_id") for o in (c.get("pov_options") or [])
+                            if isinstance(o, dict) and o.get("player_id")]
+                    if opts:
+                        out |= set(opts)
+                    else:
+                        out |= set(c.get("participants") or [])
+                        if c.get("player_id"):
+                            out.add(c["player_id"])
+                return out
+
             for line in decisions.read_text(encoding="utf-8").splitlines():
                 if not line.strip():
                     continue
@@ -117,19 +144,19 @@ class MatchView:
                 T = int(r["tick"])
                 self.decisions[T] = r.get("target_player_id")
                 cands = r.get("candidates") or []
-                pid = {c.get("player_id") for c in cands if isinstance(c, dict) and c.get("player_id")}
-                allp: set[str] = set()
-                for c in cands:
-                    if not isinstance(c, dict):
-                        continue
-                    allp |= set(c.get("participants") or [])
-                    if c.get("player_id"):
-                        allp.add(c["player_id"])
+                pid = {c["player_id"] for c in cands
+                       if isinstance(c, dict) and c.get("player_id")}
                 if r.get("target_player_id"):
                     pid.add(r["target_player_id"])
-                if cands:
+                if cands or r.get("all_candidates"):
+                    # 三层必须**真包含**（pid ⊆ all ⊆ engine）：否则各臂行集不同 →
+                    # oracle_mean/random_mean 被换掉 → 百分比不可比（D-021 方向检查）。
+                    # 规则实际选中的人**三层都要算可达** —— 引擎确实够得着他，
+                    # 哪怕他不在接触集里（走 engagement_lock / 早回合倾向 / 兜底）。
+                    tgt = {r["target_player_id"]} if r.get("target_player_id") else set()
                     self.menu_pid[T] = pid
-                    self.menu_all[T] = allp
+                    self.menu_all[T] = _pov_set(cands) | tgt
+                    self.menu_engine[T] = _pov_set(r.get("all_candidates")) | self.menu_all[T] | tgt
         self.decision_ticks = sorted(self.decisions)
 
     @staticmethod
@@ -296,32 +323,48 @@ def menu_diagnosis(df: pd.DataFrame, contact_distance: float) -> dict:
     tops = sig[sig["is_oracle_top"]].drop_duplicates(["match", "tick"])
     n = len(tops)
     if not n:
-        return {"n": 0}
-    in_pid = int(tops["in_menu"].sum())
-    # participants 并集：重新读日志成本高，这里用 in_menu（player_id）为主口径，
-    # 另用"菜单里是否有任何候选提到该玩家"近似 —— 见 in_menu_any
-    not_in = tops[~tops["in_menu"]]
-    far = int((not_in["d_nearest_enemy"] > contact_distance).sum())
-    near_rows = not_in[not_in["d_nearest_enemy"] <= contact_distance]
-    near = int(len(near_rows))
-    # 该看却没进菜单，再拆：
-    #   mentioned  → 菜单**提到了**这个人（在某个候选的 participants 里），只是把 POV 绑给了别人
-    #                → 这不是召回问题，是绑定/POV 选择问题（便宜得多）
-    #   unmentioned → 菜单**压根没提**这个人 → 真正的召回漏洞（贵）
-    mentioned = int(near_rows["in_menu_any"].sum())
-    unmentioned = near - mentioned
+        return {"n_signal_menu_known": 0}
+
+    # 四段阶梯（逐层包含）：绑定 ⊂ 接触集 ⊂ 引擎可达 ⊂ 全部
+    #   ① 在绑定里   —— 引擎够得着，且默认就绑给了他
+    #   ② 绑定档漏   —— 在接触集里但没绑给他 → **改绑定就能拿回来（便宜）**
+    #   ③ 接触集档漏 —— 在引擎可达里，但被接触集排序挡在外面（中）
+    #   ④ 真召回缺口 —— 连引擎可达都没有（贵）；再按距离分：
+    #                    "规则本就不该看" vs "该看却没进"
+    B = "in_menu"
+    A = "in_menu_any" if "in_menu_any" in tops.columns else B
+    W = "in_engine_menu" if "in_engine_menu" in tops.columns else A
+    mb = tops[B].to_numpy(dtype=bool)
+    ma = tops[A].to_numpy(dtype=bool)
+    mw = tops[W].to_numpy(dtype=bool)
+    dd = tops["d_nearest_enemy"].to_numpy(dtype=float)
+    in_bind = int(mb.sum())
+    bind_miss = int((ma & ~mb).sum())          # ② 便宜档
+    contact_miss = int((mw & ~ma).sum())       # ③ 中档
+    # ④ 定义为"三层都不在"—— 用并集取反，**无论三层是否单调都能保证阶梯互斥、合计 = n**；
+    #    单调性单独用 monotone_masks 报出来看，不让它悄悄影响计数。
+    recall = ~(mb | ma | mw)
+    far = int((recall & (dd > contact_distance)).sum())
+    near = int((recall & (dd <= contact_distance)).sum())
     return {
         "n_signal_menu_known": n,
-        "oracle_top_in_menu": in_pid,
-        "oracle_top_in_menu_rate": round(in_pid / n, 4),
-        "oracle_top_not_in_menu": int(n - in_pid),
-        "not_in_menu_far": far,          # 离敌人 > 接触半径 → 规则本就不该看
-        "not_in_menu_near": near,        # 离敌人 <= 接触半径 → **菜单漏洞**
-        "not_in_menu_near_rate": round(near / n, 4),
-        "near_mentioned_not_bound": mentioned,
-        "near_unmentioned": unmentioned,
-        "near_mentioned_rate": round(mentioned / n, 4),
-        "near_unmentioned_rate": round(unmentioned / n, 4),
+        # 自查用：三个掩码各自的基数 + 缺口基数。mb ⊆ ma ⊆ mw 必须成立，否则阶梯会重复计数。
+        "sum_bind": in_bind, "sum_contact": int(ma.sum()), "sum_engine": int(mw.sum()),
+        "sum_recall": int(recall.sum()), "dd_nan": int(np.isnan(dd).sum()),
+        # ⚠️ 必须比**真子集关系**，不能只比基数 —— 两个集合互不包含时基数仍可能递增。
+        # 早前版本就是这么漏掉「绑定层有规则选中的人不在接触集里」的。
+        "nested": bool(not (mb & ~ma).any() and not (ma & ~mw).any()),
+        "bind_not_in_contact": int((mb & ~ma).sum()),
+        "contact_not_in_engine": int((ma & ~mw).sum()),
+        "level_cols": {"绑定": B, "接触集": A, "引擎可达": W},
+        "in_bind": in_bind, "in_bind_rate": round(in_bind / n, 4),
+        "in_contact": int(ma.sum()), "in_contact_rate": round(float(ma.sum()) / n, 4),
+        "in_engine": int(mw.sum()), "in_engine_rate": round(float(mw.sum()) / n, 4),
+        "miss_binding": bind_miss, "miss_binding_rate": round(bind_miss / n, 4),
+        "miss_contact_set": contact_miss, "miss_contact_set_rate": round(contact_miss / n, 4),
+        "miss_recall_far": far,        # 离敌人 > 接触半径 → 规则本就不该看
+        "miss_recall_near": near,      # 离敌人 <= 接触半径 → **该看却没进**
+        "miss_recall_near_rate": round(near / n, 4),
         "contact_distance": contact_distance,
     }
 
@@ -356,6 +399,7 @@ def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
             for p, f in feats.items():
                 menu = m.menu_pid.get(T)
                 menu_any = m.menu_all.get(T)
+                menu_eng = m.menu_engine.get(T)
                 row = {"match": mpath.name, "tick": T, "player": p,
                        "y": vals[p], "oracle_top": top,
                        "is_oracle_top": p == top_player,
@@ -364,6 +408,7 @@ def build(root: Path, subdir: str, arm: str, horizon: int, stride: int,
                        "menu_known": menu is not None,
                        "in_menu": bool(menu is not None and p in menu),
                        "in_menu_any": bool(menu_any is not None and p in menu_any),
+                       "in_engine_menu": bool(menu_eng is not None and p in menu_eng),
                        "rule_pov": m.decisions.get(T)}
                 row.update(f)
                 rows.append(row)
@@ -562,22 +607,26 @@ def main() -> int:
     if not vm.empty:
         # 所有臂共用同一批行（row_col=ROW）—— 否则 oracle_mean/random_mean 被行集换掉，
         # 两个百分比的分母不同、不可比。各臂只在"允许挑谁"（menu_col）上不同。
-        ROW = "in_menu_any"
+        # 行集统一用**最宽的那一层**（引擎真可达），三层菜单才有同一个分母、才能比。
+        ROW = "in_engine_menu" if "in_engine_menu" in va_model.columns else "in_menu_any"
+        # 三层菜单必须**逐层包含**：默认绑定 ⊆ Top-K 接触集 ⊆ 所有类型候选。
+        # 单调用一次 evaluate 会掩盖这个前提，所以逐层报 oracle 的上限（只能单调不降）。
         for arm_col, tag in (("score_lr", "LR"), ("score_gbdt", "GBDT")):
             if arm_col not in va_model.columns:
                 continue
-            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}(菜单内)",
+            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}·默认绑定",
                                          menu_col="in_menu", row_col=ROW),
-                              "note": f"{tag} 也只能在默认绑定的 POV 里挑"})
-            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}(参与者内)",
+                              "note": f"{tag} 只在候选默认绑定的 POV 里挑"})
+            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}·接触集",
                                          menu_col="in_menu_any", row_col=ROW),
-                              "note": f"{tag} · 菜单扩到 participants"})
-        menu_rows.append({**evaluate(va_model, "y", "oracle(菜单内)",
-                                     menu_col="in_menu", row_col=ROW),
-                          "note": "菜单内的理论上限"})
-        menu_rows.append({**evaluate(va_model, "y", "oracle(参与者内)",
-                                     menu_col="in_menu_any", row_col=ROW),
-                          "note": "菜单扩到 participants 的上限 ← 唯一单调可比的一行"})
+                              "note": f"{tag} · 可选 Top-K 接触集里任一 POV"})
+            menu_rows.append({**evaluate(va_model, arm_col, f"{tag}·引擎可达",
+                                         menu_col=ROW, row_col=ROW),
+                              "note": f"{tag} · 可选**所有类型**候选的任一 POV"})
+        for lvl, lab in (("in_menu", "默认绑定"), ("in_menu_any", "接触集"), (ROW, "引擎可达")):
+            menu_rows.append({**evaluate(va_model, "y", f"oracle·{lab}",
+                                         menu_col=lvl, row_col=ROW),
+                              "note": f"{lab} 口径下的理论上限"})
         menu_rows.append({**evaluate(va_model, "score_rule", "rule",
                                      menu_col="in_menu", row_col=ROW), "note": "现有 Rule"})
         menu_rows.append({**evaluate(va_model.assign(ms3=-va_model["d_nearest_enemy"]),
@@ -604,6 +653,15 @@ def main() -> int:
                   f"{r.get('oracle_mean', float('nan')):>9.3f}"
                   f"{r.get('random_mean', float('nan')):>9.3f}"
                   f"{r.get('top1_is_oracle', 0.0)*100:>9.1f}%  {r.get('note','')}")
+        # D-021 方向检查：三层菜单逐层包含 → oracle 的上限只能**单调不降**。
+        _oc = {r["label"]: r.get("headroom_captured") for r in menu_rows
+               if r["label"].startswith("oracle·")}
+        _seq = [_oc.get(f"oracle·{k}") for k in ("默认绑定", "接触集", "引擎可达")]
+        if all(v is not None for v in _seq):
+            _mono = all(b >= a - 1e-9 for a, b in zip(_seq, _seq[1:]))
+            print("  方向检查 · oracle 逐层上限 "
+                  + " → ".join(f"{v*100:.1f}%" for v in _seq)
+                  + ("  单调不降 ✓" if _mono else "  ⚠️ 不单调 = 测量有问题，别信这张表"))
 
     # ---- 菜单为什么漏人 ----
     try:
@@ -613,21 +671,31 @@ def main() -> int:
         _CD = 1200.0
     diag = menu_diagnosis(va, float(_CD))
     if diag.get("n_signal_menu_known"):
+        _n = diag["n_signal_menu_known"]
         print("\n" + "=" * 104)
-        print("菜单为什么漏人（validation · 有信号且菜单已知的时点）")
+        print("菜单为什么漏人 · 四段阶梯（validation · 有信号且菜单已知的时点）")
         print("=" * 104)
-        print(f"  时点总数                        : {diag['n_signal_menu_known']}")
-        print(f"  oracle 第一名在菜单 player_id 里 : {diag['oracle_top_in_menu']}"
-              f"  ({diag['oracle_top_in_menu_rate']*100:.1f}%)")
-        print(f"  不在菜单里                      : {diag['oracle_top_not_in_menu']}")
-        print(f"     ├─ 离最近敌人 > {diag['contact_distance']:.0f}（规则本就不该看）: "
-              f"{diag['not_in_menu_far']}")
-        print(f"     └─ 离最近敌人 <= {diag['contact_distance']:.0f}（**该看却没进菜单**）: "
-              f"{diag['not_in_menu_near']}  ({diag['not_in_menu_near_rate']*100:.1f}%)")
-        print(f"          ├─ 菜单**提到了**这个人，只是 POV 绑给了队里别人: "
-              f"{diag['near_mentioned_not_bound']}  ({diag['near_mentioned_rate']*100:.1f}%)  ← 绑定问题，便宜")
-        print(f"          └─ 菜单**压根没提**这个人（真召回漏洞）            : "
-              f"{diag['near_unmentioned']}  ({diag['near_unmentioned_rate']*100:.1f}%)  ← 贵")
+        print(f"  时点总数: {_n}")
+        ladder = [
+            ("① 在默认绑定里（够得着且绑给他）", diag["in_bind"], "引擎现在的默认行为"),
+            ("② 绑定档漏（在接触集里没绑给他）", diag["miss_binding"], "**改绑定就能拿回来** ← 便宜"),
+            ("③ 接触集档漏（可达但没进接触集）", diag["miss_contact_set"], "被接触集排序挡在外面 ← 中"),
+            ("④ 真缺口 · 离敌人 > 半径", diag["miss_recall_far"], "规则本就不该看，不算漏洞"),
+            ("④ 真缺口 · 离敌人 <= 半径", diag["miss_recall_near"], "**该看却没进** ← 贵"),
+        ]
+        print(f"  {'档':<34}{'数量':>7}{'占比':>9}  说明")
+        for lab, v, note in ladder:
+            print(f"  {lab:<34}{v:>7}{v/_n*100:>8.1f}%  {note}")
+        print(f"  {'合计':<34}{sum(v for _, v, _ in ladder):>7}   （应等于 {_n}）")
+        _ok = (sum(v for _, v, _ in ladder) == _n)
+        print(f"  自查 · 掩码基数 绑定 {diag['sum_bind']} ⊆ 接触集 {diag['sum_contact']} ⊆ "
+              f"引擎可达 {diag['sum_engine']}  真包含 {diag['nested']}  "
+              f"合计{'==n ✓' if _ok else '!=n ✗'}  d_nearest_enemy 缺失 {diag['dd_nan']}")
+        if diag["bind_not_in_contact"] or diag["contact_not_in_engine"]:
+            print(f"     ⚠️ 越层: 绑定→接触集 {diag['bind_not_in_contact']} 个, "
+                  f"接触集→引擎 {diag['contact_not_in_engine']} 个（三层必须真包含）")
+        if not _ok or not diag["nested"]:
+            print("  ⚠️ 阶梯不自洽 —— 先修测量，别引这张表")
 
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
