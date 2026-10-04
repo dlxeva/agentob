@@ -628,7 +628,7 @@ def diagnose(inputs: dict, expected_misses: int = 37) -> dict:
                                      "action_qualified_protected_point_units": dict(protection_units),
                                      "action_guard_points": guard_examples,
                                      "counts_boundary": "point unit counts can repeat within one event; qualification includes original Rule retention, not just ordinary replacement"},
-              "issues": issues, "isolated_diagnostic_suggestion": "优先建议保护窗口诊断，唯一因素聚焦 engagement_lock 最后接触证据年龄/剩余保护寿命：在冻结同历史的受保护时点核对 <=T 原始接触事件与当前候选证据，区分仍在续接的原故事与证据已陈旧的延续；保留其余P0、menu、guard与全部历史，不切镜头、不直接缩短保护、不用未来y选目标。当前被保护故事合理性保持unknown，43个engagement_lock时点也不是43个独立事件。low-margin abstain适合后续隔离检验额外切镜，当前动作窗未保护资格为0，尚无它能改善这些miss的证据。本报告仅提出建议，未执行这项诊断或policy实验。",
+              "issues": issues, "isolated_diagnostic_suggestion": "优先建议保护窗口诊断，唯一因素聚焦 engagement_lock 最后接触证据年龄/剩余保护寿命：在冻结同历史的受保护时点核对 <=T 原始接触事件与当前候选证据，区分仍在续接的原故事与证据已陈旧的延续；保留其余P0、menu、guard与全部历史，不切镜头、不直接缩短保护、不用未来y选目标。当前被保护故事合理性保持unknown，43个engagement_lock时点也不是43个独立事件。low-margin abstain适合后续隔离检验额外切镜，当前动作窗未保护资格为0，尚无它能改善这些miss的证据。本报告仅提出建议，未执行这项诊断或policy实验。", 
               "guard_config": inputs["replay"]["guard_config"], "feature_names": inputs["feature_names"],
               "cases": cases, "all_event_comparisons": [{k: v for k, v in e.items() if k not in ("rule", "model")} for e in inputs["events"]],
               "sources": list(inputs["sources"].values())}

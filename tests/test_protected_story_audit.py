@@ -136,8 +136,12 @@ def test_diagnosis_sha_mismatch_is_rejected_before_reading_raw_inputs(tmp_path):
     source["sha256"] = "0" * 64
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(json.dumps({"outputs": [source]}))
+    # Only its fingerprint is read before the diagnosis integrity rejection.
+    # Keep this unit test runnable without the ignored local replay artifacts.
+    replay_path = tmp_path / "replay-manifest.json"
+    replay_path.write_text("{}")
     with pytest.raises(ValueError, match="fingerprint mismatch"):
-        audit.load_and_audit(diag_path, manifest_path, ROOT / "data/derived/continuous-frozen-policy-v3-p0-engine/manifest.json")
+        audit.load_and_audit(diag_path, manifest_path, replay_path)
 
 
 @pytest.mark.skipif(not (ROOT / "data/derived/protected-story-audit-v1/audit.json").exists(), reason="local shadow audit unavailable")
