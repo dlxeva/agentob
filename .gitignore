@@ -25,6 +25,10 @@ dist/
 # --- AgentOB local artifacts (regenerate locally; do not commit) ---
 # Player / viz generated bundles: rebuild with player/build.py / viz/build_viz.py
 player/index.html
+player/comparison.html
+player/comparison-player.html
+player/director.html
+player/director-player.html
 player/data.json
 player/economy.json
 viz/ob-director.html
@@ -42,6 +46,13 @@ models/*.pkl
 models/SHA256SUMS
 player/faceit.html
 player/*.faceit.json
+
+# Full diagnostic JSON/HTML copies are local, regenerable artifacts.
+# Keep the Markdown/CSV summaries, review records and source manifests in Git.
+/docs/visual-eval-v0/policy-loss-diagnosis-v1.html
+/docs/visual-eval-v0/policy-loss-diagnosis-v1.json
+/docs/visual-eval-v0/protected-story-audit-v1.html
+/docs/visual-eval-v0/protected-story-audit-v1.json
 
 # FlowGrid private project state
 # 只跟踪 Agent 契约（它自称 Layer 1 正式账本，必须随仓库交付）；
