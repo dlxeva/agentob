@@ -1,9 +1,11 @@
 """Deterministic default-output snapshot of the live director (no flags).
 
-Used by ``test_contact_ranker_default_unchanged.py`` to prove that adding the
-opt-in contact ranker leaves default Rule / Passthrough / Jev (fake client) /
-Tree A / candidate output byte-identical. The golden JSON was generated from
-commit f94eb1e (before the ranker existed) with::
+Used by contact-ranker / policy tests to prove that adding opt-in features
+leaves default Rule / Passthrough / Jev (fake client) / Tree A / candidate
+output byte-identical to commit f94eb1e (before the ranker existed). Snapshots
+are fixed per platform because libm atan2 changes final float bits. See the
+fixture README for historical-source provenance and the exact differences.
+The original glibc golden was generated with::
 
     PYTHONPATH=src python tests/default_output_golden.py --write
 
@@ -17,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import platform
 import random
 import sys
 from pathlib import Path
@@ -24,7 +27,24 @@ from types import SimpleNamespace
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-GOLDEN = ROOT / "tests" / "fixtures" / "default_output_golden" / "golden.json"
+GOLDEN_DIR = ROOT / "tests" / "fixtures" / "default_output_golden"
+
+
+def golden_path(*, system: str | None = None, machine: str | None = None) -> Path:
+    """Select a fixed historical snapshot, never one based on current output.
+
+    Only the independently reproduced Darwin / arm64 variant is special-cased.
+    Linux and other platforms retain the original glibc golden and fail loudly
+    if a new numerical environment needs its own historical-source validation.
+    """
+    system = platform.system() if system is None else system
+    machine = platform.machine() if machine is None else machine
+    if (system, machine) == ("Darwin", "arm64"):
+        return GOLDEN_DIR / "golden.darwin-arm64.json"
+    return GOLDEN_DIR / "golden.json"
+
+
+GOLDEN = golden_path()
 
 
 def synthetic_stream(seed: int = 7, rounds: int = 2, stride: int = 32) -> tuple[list[dict], list[dict]]:

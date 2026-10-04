@@ -14,7 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 
-from default_output_golden import GOLDEN, compute_outputs, synthetic_stream  # noqa: E402
+from default_output_golden import GOLDEN, compute_outputs, golden_path, synthetic_stream  # noqa: E402
 
 from agentob import contact_ranker as cr  # noqa: E402
 from agentob.candidates import generate_candidates, select_primary_event  # noqa: E402
@@ -25,6 +25,17 @@ from agentob.state_builder import StateBuilder  # noqa: E402
 
 
 # --------------------------------------------------------------------------- default byte-identity
+@pytest.mark.parametrize("system,machine,filename", [
+    ("Darwin", "arm64", "golden.darwin-arm64.json"),
+    ("Linux", "x86_64", "golden.json"),
+    ("Linux", "aarch64", "golden.json"),
+    ("Darwin", "x86_64", "golden.json"),
+    ("Windows", "AMD64", "golden.json"),
+])
+def test_golden_selection_keeps_original_for_unvalidated_platforms(system, machine, filename):
+    assert golden_path(system=system, machine=machine).name == filename
+
+
 def test_default_outputs_match_pre_ranker_golden():
     """Rule / Passthrough / Jev (fake client) / Tree A / candidates equal the f94eb1e snapshot."""
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
