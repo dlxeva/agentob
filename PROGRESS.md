@@ -594,3 +594,220 @@ GBDT 从场上 10 人自由排名，Rule / Jev 只能从我们给的候选名单
 
 *Created: 2026-10-03*
 *Last Updated: 2026-10-03*
+
+
+### 2026-10-03 · Codex 项目复核与优化（本地验收）
+
+User: “d画面怎么做。其他的你该优化优化”
+
+- 默认输出失败根因已复现为 Apple libm / glibc atan2 末位差异；保留原 Linux golden，新增 f94eb1e 历史源码的 Mac arm64 固定快照。全套 347 passed / 2 skipped / 0 failed。产品默认动作与 POV 未变。
+- D-019/020 历史菜单判断保留原文并标 superseded，FLG resume 不再按当前 confirmed 继承；同步排名与连续导播的边界。没有新增产品方向。
+- 正确 three2 H1/H3 结果逐字节归档、SHA256 回读及分母/集合/阶梯检查通过。原生成 commit unknown；本次不声称重训或新确认性验收。
+- FACEIT 输入复制到 data/derived/player-inputs/，回读相等，scratch 原件保留；rebuild.sh 已接常驻路径，播放器重建成功。语音文案改为字幕。
+- D 实施方案在 docs/visual-eval-v0.md；12 个官方 VOD 参考片段已生成（各13秒、1080p），含审片页、空白标注表与采集清单。没有替代 POV 渲染，没有人工画面评分，D 未完成。原生多 POV 需可运行 CS2 的回放/录屏机器。
+- 本轮未 commit/push/发布，未调用付费模型，未下载新 demo；本地变更待用户查看。
+
+
+### 2026-10-03 · D 官方参考画面第一轮 AI 初审
+
+User: “那你继续吧”
+
+- 主代理查看12张接触表（144张采样帧）及6张单独1080p原帧；另由子代理完成机械抽帧和本地demo事件核对。没有连续播放、音频判断或真人验收，本轮非盲评。
+- AI意见单存 docs/visual-eval-v0/ai-review-v0.json/.md：2 good / 5 acceptable / 4 bad / 1 unclear，只评价官方转播对选定锚点的表达；不计算成功率，不推断算法收益。原 annotations.csv 与 manifest.visual_rating 留空。
+- 事件审计归档 demo-event-audit.md/.json：五个目标簇本体完整；四对片段重叠，两条更早伤害在片外，CL6邻事件前情名义窗口少1tick。VOD±0.4s不支持像素级截断或微小提前量结论。
+- 审片页 review.html 可播放原片并展开采样证据。评价规则草案区分参与者与真实可见动作、允许victim及无击杀的战术准备、逐事件记多杀簇覆盖；没有冻结为新决策。
+- 真人评分、连续画面与原生Rule/learned POV对照待验，D未完成。没有新demo、付费调用、默认策略改动或外向发布。
+
+
+### 2026-10-03 · 机器存在、暂不启用；D继续本机校准
+
+User: “我有，但是我懒得去打开。”
+
+- 机器存在为用户报告事实；当前不启用，不等于项目暂停。OS、连接方式、客户端与demo兼容性未验证，不宣称具备自动唤醒或录屏能力。
+- 主代理完成5例锚点附近的105帧加密复查（每0.1s，clip4–6s），另核看R5的4张1080p原帧；R5由unclear改为暂定bad。当前12案例2good/5acceptable/5bad，v0意见与真人评分留存不变。仍非连续审片、非真人验收、无算法效果结论。
+- build_native_probe.py生成一例Grim/Jorko双POV试录请求，源demo/事件/ticks指纹、SteamID、起点存活状态、13秒同窗与两个同步锚点均验证。仅请求，actual null/not_run；没有CS2执行入口，未连接其他机器。
+- 新媒体105原帧/10接触表的SHA与尺寸验证；审片页68个引用/46个唯一文件存在；两个新工具与审片页工具编译检查通过。没有产品默认策略修改，不重复已通过的产品测试。
+- 当前先本机工作，机器可用后先验证单例再批量。D仍未完成；未下载新demo、额外付费调用或对外发布。
+
+
+### 2026-10-03 · Hermes批处理与Codex素材验收
+
+User: “你有啥需要批量处理的让hermes处理”
+
+User: “我出门了，你自己处理吧，有问题通过dots通知我”
+
+- Hermes eni独立会话（运行时deepseek-flash）按固定清单生成8组上下文视频、200原帧与21接触表，保留12 case身份。两处首伤补2秒前文、CL6补入前序首杀；四对重叠片归组，仍不作为独立样本。
+- Hermes达到本次20工具调用上限，退出码1，资产已产生但收尾不全。Codex经ZCode补文档/回执，保留旧收尾文件，随后独立回读7来源指纹、8段7932解码帧、200 PNG像素、200接触表图像格、52格补黑；全部通过。不是仅按发送或PASS文本判完成。
+- 原review.html加入8组上下文入口；主代理抽看新增前情的2张接触表（24采样帧），未改评分。human blank、native not_rendered、D incomplete；不请求用户开启机器。
+- 本聊天原生问题跟进已配置；当前无须用户输入，批次验收后停止自动重复检查。具体Your dot/手机投递仍未实证。
+- 详见docs/visual-eval-v0/hermes-context-batch.md与项目内回执。没有commit/push、对外发布、新demo或额外视觉服务。
+
+
+### 2026-10-03–04 · 算法采集输入冻结与Hermes打包验收
+
+User: “那就做吧”
+
+- 当前Rule baseline重新运行，3,902个T及实际KEEP／SWITCH、参数、源码、生成器与demo指纹落盘；默认策略未改。
+- 只读明确20场train，既定H1 GBDT recipe重新冻结：149,534行、18,872组，目标30,500分数／3,902个T完整保留，3338零信号与48无特征T未按未来筛掉。20原始demo共10,158,409,745字节SHA复核，与目标raw demo无重叠；未读validation／confirmation payload。不是历史60.6%模型二进制恢复。
+- 四类各3的12个同demo诊断例、35采集请求准备完成。原始death事件补足8tick采样间隙；旧首稿6条／4个源事件的Rule存活元数据修正，原决策不改。全部候选、事后标签、时间截窗、事件去重、重叠组与空白真人评价保留，v1为当前权威输入。
+- Hermes eni（实际deepseek-flash，会话20261003_234725_e9a0ad）完成52文件／340,803,694字节包，exit 0／15项机械校验通过；Codex经ZCode独立比对全部原件与包SHA／字节，身份、死亡边界、原序列、35请求／39角色6项验收通过。保存模型＋特征独立复算30,500分数，最大误差0。
+- 新增39测试，最终386 passed／2 skipped／0 failed。详见docs/visual-eval-v0/algorithm-inputs-v0.md与4份验收回执。原生录屏未运行、human blank、D incomplete；下一步机器可用后先完成既有13秒双POV探针。目前无用户输入需要，问题跟进验收后暂停。未提交／推送／发布，未连接或要求启用CS2机器。
+
+
+### 2026-10-04: Session Progress
+
+- **What happened:** - Candidate decisions pending review: 1
+- Extraction: Codex本地补全明确用户约束；无远程模型调用
+- Risks requiring attention: 0
+- Open questions captured: 1
+- Suggested next actions captured: 0
+- **What was produced:** Closeout patch generated
+- **What was modified:** Pending patches updated
+- **What problems arose:** (none identified)
+- **Next step:** Review pending patches and continue
+
+
+
+### 2026-10-04 · 不向用户分派录制，转用现成素材推进
+
+User: “我不可能额外去录制”
+
+- 原话与 Assistant 回应单独保存为 `.flg/sessions/2026-10-04-no-owner-recording-raw.md`，FLG后台review／merge后D-023 confirmed，保留User来源。无远程LLM发送。采集工序不安排用户额外录制；Agent自动采集能力仍未验证。
+- 已有本地官方VOD全部覆盖12个新算法诊断例，原视频名义区间02:37.62–06:39.92；本机ffprobe／源大小mtime／SHA、标定和12行JSON／CSV回读通过。对应表在docs/visual-eval-v0/existing-vod-case-map.md。
+- 只完成时间与来源映射，未新观看／评分该12窗口；官方未播视角与原生固定对照仍unknown。无新录制、下载、机器连接或默认策略改动；旧输入包保持不变。
+
+
+### 2026-10-04 · FLG 快照刷新恢复
+
+- D-023 merge 的 snapshot refresh 将详细快照替换为简版模板。已保存该模板，采用文档同步代理重建的完整来源并补回此后 golden 修复、D 官方素材、双 POV 请求、算法输入冻结／Hermes 验收及本轮采集责任更新。恢复来源、逐项替换与恢复后 SHA 保存在 shared/snapshot-recovery.json；未修改决策或已验收的算法／素材包。
+
+
+### 2026-10-04 · 12个新算法例的现成VOD采样初审完成
+
+User: “来吧”
+
+- Hermes eni独立会话20261004_023336_927253（实际deepseek-flash）达到30工具调用上限，exit 1，仅完成导出初稿与探针，尚无媒体。Codex经ZCode接手修正并执行，原失败脚本与日志保留；不把派发或Hermes退出来报完成。
+- 12短片／192原视频PNG／24接触表完成。Codex独立重新解码验证192源像素相同、192接触表格关联、尺寸／音轨／时长／SHA及时间请求匹配；case10按未舍入请求修正验收边界后通过，原失败检查日志留存。素材验收不等于算法效果验收。
+- Codex查看全部24接触表（192采样帧），另单独核看其中18张原生1080p帧，非新增样本。12例名义T的官方身份／相机类型及目标动作分别记录于docs/visual-eval-v0/existing-vod-ai-review-v1.md与JSON，AI意见单独保存，原映射／冻结cases／事件表／真人字段未改。
+- 05／09／10／11的指定目标动作在已审采样中主要只见HUD；03名义T为Jorko第三人称下包而非玩家第一人称。受害者POV也可表达受击／死亡；官方与模型选人相同不直接证明改善。02／04／06／09／10的T到锚点小于±0.4s标定误差，不判提前量。
+- 单场、窗口重叠、事后案例选择、非盲评／非连续播放、无音频判断，不能计算模型观感胜率。原生替代POV unknown、human blank、D incomplete；默认策略和原12例／35请求保留。
+- 现成素材读取已完成；下一步由Agent推进自动POV获取与连续表达验证，先验证单例接线。缺失视角优先05／09／10／11是候选排查顺序，07／06／08作比较参照，未形成新正式决策。自动录屏入口仍未验证，不要求用户录制（D-023），本轮没有机器连接或新增录制。分析台未修改，无commit／push／发布。
+- docs索引、D实施方案与SNAPSHOT已同步；文档／JSON／路径与输入指纹回读通过。本轮仅素材及观察文档，不重复此前386 passed／2 skipped的产品测试。
+
+
+### 2026-10-04 · 受控连续回放及114例采集输入验收
+
+User: “把这些干完吧”
+
+- 本轮授权及原五步计划来源保存在 `.flg/sessions/2026-10-04-execute-remaining-plan-raw.md`；先推进可本机完成的连续回放、诊断输入扩展与原生入口核实。没有分析台改动。
+- 新增研究用冻结排序引擎、独立状态连续回放和事件评测工具；原Rule的3,902个T、10个字段完全复现。加入同原始死亡事件状态的Rule对照，各研究／对照臂独立相机历史，共同146个事件分母。最初三臂结果存在存活状态混杂，四臂最终报告作为当前依据。
+- predict／pass_by／react／miss分别为：原Rule 80／22／8／36；同存活状态Rule 44／59／6／37；冻结参考菜单54／70／10／12；自身菜单41／81／10／14。切换分别423／434／697／650。仅参与者命中代理，不能证明动作可见或观感改善；无单场显著性结论。
+- 对照／研究臂在128个T修正采样存活滞后，原Rule日志41个T仍指向已死亡玩家。死亡峰值时点敏感性、模型目标继承无关Rule事件的P0优先级／guard问题单独记录；不接受为完整learned策略、不改变默认策略。
+- Hermes eni（实际deepseek-flash，会话20261004_033124_d4edee）生成工具exit0、CLI exit1，CLI退出原因未确认。Codex独立验收114例、319采集请求、372个case-role关联、13来源SHA和3,264条Rule序列；loss桶缺6例如实保留。原12例／35请求不变。114例是输入，尚无原生媒体或高价值真人评分。
+- 47个新增测试；完整测试433 passed／2 skipped／0 failed。报告、JSON与主验收回执见 `docs/visual-eval-v0/continuous-policy-v0.md`。
+- 原生入口核实：本机无Steam／CS2、SSH无alias配置、Tailscale NeedsLogin无peer；UU远程实际UI仅列本机Mac及iPhone，服务报2003，未发现CS2机器入口。现成机器系统／远程入口的异步问题待回答，不要求用户录制。没有远程连接、账号登录、网络设置更改或安装下载。
+- 双POV单例、原35次录制、真实替代POV连续／盲评、100–200条已录且真人评过的D素材仍未完成。human blank、native not_run、D incomplete；没有commit／push／发布。
+
+### 2026-10-04 · 停用ZCode执行通道
+
+User: “以后都不用zcode了”
+
+- 用户明确停用ZCode，优先于既有宿主分工。此后本聊天常规开发与验收直接执行，已授权批量／长期任务仍可交Hermes；历史执行证据保留。不卸载工具、不修改其他聊天或全局配置。
+
+
+### 2026-10-04 · P0事件绑定修正与同条件连续回放完成
+
+User: “那就做1和2”
+
+- 来源保存在 `.flg/sessions/2026-10-04-p0-fix-raw.md`。直接执行，无ZCode；既有改动、冻结模型／阈值、原12例／35请求、默认策略与分析台保留。
+- 研究event_preserving完整保留P0／clear_p0／contact_override选择。普通目标绑定本臂有效、明确P1事件primary或pov_option，使用该目标自身score／expression；拒绝空／未知unit、participants-only及不合法分数。legacy策略保留作回归，未注册新默认引擎。
+- 输入story保持原实际镜头；输出story按最终目标同步。只在新story时commit，修复合法0起点重复commit被重置的研究边界，共享默认代码未改。
+- 两种菜单各4臂×3,902T／146事件回放验收；原baseline与同死亡状态Rule输出与v1逐字节相同，原25份默认源码SHA保持，所有绑定来源／score／flags／独立历史／死亡边界／源与输出SHA核对通过。
+- 主比较pid：旧冻结／自身切镜697／650降434；来回跳镜107／75降25／24；动作窗提前离开事件32／27降3／3。miss12／14升37／37，旧错配带来的命中不当作收益。自身pid普通替换0，目标／动作等同Rule；冻结pid有99个绑定T，1次实际绑定SWITCH，7个T目标不同。
+- 单独engine菜单诊断：386个T普通绑定、69次实际绑定SWITCH，净切镜465对Rule434；predict46对44，全程动作窗参与者在场69对70，提前离开3对3。模型在发挥作用，但尚无连续观感优势证据；不混作旧pid同条件收益。
+- 模型造成的受保护P0选择替换0；252／284个T最终不同于P0建议来自原非clear P0软守卫KEEP，单列。动作窗定义为[event_start,death)，死亡当刻切镜另计，不替换Contract v1、不证明动作可见。死亡前1tick参与者数89、当刻切镜55与同存活Rule一致。
+- 新增43项测试；全仓476 passed／2 skipped／0 failed。子代理只读审查及6份DU旧源／显式legacy非trace字段回归通过；主代理负责完整回放及验收。开发中v2产物留存，最终v3及评测为当前依据。
+- 报告／结构化结果／回执见 `docs/visual-eval-v0/p0-event-binding-v1.md`；before及v2源码／执行日志／独立验证在 `/Volumes/ORICO/Workspace/shared/agentob-p0-fix-20261004/`。新旧评测均使用同一当前评测器；旧报告原数值保留。
+- 本轮步骤1／2的本机修正和比较已完成。原生双POV单例、35次录制、真实盲评与D未完成，机器入口仍待补；不要求用户录制。没有commit／push／发布、远程连接或新增媒体。
+
+
+### 2026-10-04 · 本地2D双栏对照与四段AI采样初审完成
+
+User: “我们用我们的播放底座就能验证吧”“那开始吧”
+
+- 复用现有播放器渲染器，新增同源双iframe共享时钟、两类策略比较、23回合、速度／播放／拖动与逐tick定位、分歧／事件锚点及三类导航；分析台保留。原始授权来源 `.flg/sessions/2026-10-04-player-comparison-raw.md`，直接执行，无ZCode。
+- 导出器验同demo、四轨各3,902T、146共同事件、冻结源grid、旧代码历史SHA及玩家SteamID；10,889原世界帧／762,230玩家字段／146kill关联核对。主代理独立回读48项指纹、最终构建SHA及17个暂停UI定位与日志选人一致。冻结期本回合无决策时显示覆盖外；原始死亡tick叠加，两类菜单结果分开。
+- 四诊断窗口1倍速从起点播放到终点，主时钟每次绘制检查两侧tick／回合／策略；保存35张播放截图、全四接触表审看，并核看暂停锚点。实际采样约2秒、非逐帧连续视觉观察；播放中截图前metadata不当精确像素tick，截图内时钟为准。
+- R3窗口切镜14→1，修正版保持Grim；R2保留受害者Jorko至死亡，旧接入更早转击杀者，代理predict损失不能直接判观感退步。R11模型虽react→predict，但先看后离开再回来，双方动作期间参与者覆盖均51/131tick；R8击杀命中相同，差异发生后续推进。AI观察单独叠加，human blank／native not_run／D incomplete。
+- 29项新增测试；全仓505 passed／2 skipped／0 failed。普通播放器另外构建并验播放暂停。输入v0留存、v1为最终依据，四例镜头／动作／unit／窗口／摘要一致回读通过。报告 `docs/visual-eval-v0/player-comparison-v1.md`／JSON；输入与build回执 `data/derived/player-comparison-v1/`；主验收与截图在 `/Volumes/ORICO/Workspace/shared/agentob-player-comparison-20261004/`。
+- 页面已保留为浏览器交付物：`http://127.0.0.1:8796/player/comparison.html`。原生入口已不阻塞本机2D对照；用户无需额外录制。本轮没有commit／push／发布、远程连接、新录制、模型调参或默认策略改动。
+
+### 2026-10-04 · 单画面2D自动导播整场跑通
+
+User: “能不能用现在的底座实现，我们先不打开cs2客户端”
+
+- 复用同demo世界轨迹及独立策略日志，新增单画面自动导播入口 `http://127.0.0.1:8796/player/director.html`。默认规则策略，实验模型可选；播放时自动换人并放大／移动2D地图跟随选手。支持23回合自动接续、无轨迹间隙跳过、暂停／前后5秒／全场拖动／回合定位／0.5–16倍速与结束后重播。
+- 默认规则策略以16倍速从R1/tick1360完整跑到R23/tick174161并停止，24,229次运行时同步检查未触发失败停止。主代理17项暂停UI检查独立按原日志核对父子tick／回合／目标／轨道／相机；模型4倍速跨R1→R2、冻结期无继承目标、暂停保持与同位置策略切换通过。运行时检查和加速跑通不等于逐帧视觉审片。
+- 共享渲染器增加嵌入跟随模式，修正正方形画布适配；双栏R3锚点及普通播放器播放暂停回归通过。25项新时钟测试；全仓530 passed／2 skipped。25份默认源码SHA保留，19项构建文件SHA回读匹配；浏览器工具的既有MutationObserver异常日志原样保留，未将日志说成完全无异常。
+- 报告 `docs/visual-eval-v0/director-player-v0.md`；构建输入／回执 `data/derived/player-comparison-v1/`；before、全场采样、UI验收与截图在 `/Volumes/ORICO/Workspace/shared/agentob-director-player-20261004/`。子代理仅负责跨回合纯时钟与25测试，主代理实现接线、构建与运行验收。
+- 当前仅接已解析并核对的这场demo；任意原始dem网页导入、第一人称渲染及D／真人未完成。没有打开CS2、新增录制、默认模型切换、分析台修改、commit／push／发布或ZCode执行。
+
+### 2026-10-04 · 自动导播结果侧栏与局部人类参照
+
+User: “侧面能否显示结果啊，我们有一个人类导播的尺子吗？比如漏掉击杀啥的，或者乒乓啥的”
+
+- 侧栏新增截至播放位置／整场的结果与异常定位，按既有源CSV读取，未重评分或重跑引擎。规则／模型同146事件，miss37／37、死亡前1tick未对准57／57、2秒重复目标24／24、交火内提前退出事件3／3，SWITCH434／465。提前退出也在对应击杀已发生后才计入播放累计，避免未来关系被显示为实时检测。
+- 只读代理核实同场官方R1–R6局部参照与真人评分缺失。六首杀离散点：死亡前3秒1/5可读另1不清、前2秒0/6、前1秒2/6。侧栏读取官方CSV计算并展开口径；无全场连续官方切镜序列，不补算全场漏交战／乒乓，不把局部点与146事件四态直接比较。真人评分仍空。
+- 数据模块代理负责29项拒绝／真实加载测试；主代理负责UI、构建和15个最终浏览器状态按源CSV与导航独立核算。全仓559 passed／2 skipped；16项构建指纹与25份默认代码SHA核对通过。初次UI采样保存为空，失效回执标记保留，重新采样的15项为有效证据。
+- 报告 `docs/visual-eval-v0/director-results-v0.md`；验收与before／截图在 `/Volumes/ORICO/Workspace/shared/agentob-director-results-20261004/`。没有打开CS2、新录制、分析台修改、默认模型切换、commit／push／发布或ZCode执行。
+
+
+### 2026-10-04 · 三方评审后的待审阅计划
+
+User: “来做后续的计划吧”
+
+- 新增 `docs/next-stage-directing-plan-v1.md`：诊断损失与第二个已有demo自动接入两条先行线；策略改动按诊断选一个，跨场确认在模型／配置／指标冻结后进行，2D与原生质量边界分开。
+- 只读现有日志筛查：两臂共同miss36、各自独有1；模型37个miss中双方曾入菜单37、曾有普通来源32、来源与未保护选择同刻出现3、希望看参与者但未执行4。窗口为死亡前6秒内决策时点，不构成独占因果归因、可见性或可修收益。JSON保留输入SHA与37例明细。
+- 原生画面／真人评分不可用时保持未知，不要求用户录制；先用预计算实现已有demo随播放切镜，在线执行后置。外部反馈作为建议，未写入DECISIONS或改变默认策略。
+- Opus附件原文保留到 `docs/review-feedback/2026-10-04-ops55-high.md`，授权及来源定位在 `.flg/sessions/2026-10-04-followup-plan-raw.md`。本轮只完成计划与证据整理，未启动实施、策略回放、重训、CS2、新录制、外部发送或commit／push。
+## 2026-10-04 · 后续计划实施，A／B及C有限校准完成
+
+User: “实施这份计划”。原目标与授权边界保存在 `.flg/sessions/2026-10-04-implement-directing-plan-raw.md`；执行方案 `docs/next-stage-directing-plan-v1.md`。
+
+- 37例模型miss逐时点诊断完成，530个时点关联、146事件配对、源行／SHA与播放器入口。动作窗23例有资格但均受保护，未保护机会0；守卫挡住desired参与者的动作窗2例另列。选择一个隔离影子诊断，40唯一engagement_lock时点均有<=T原始支持、过期0，不改策略。20+13项针对性测试通过。
+- 本地demo库、异步状态、六阶段缓存／恢复与通用2D页完成。Liquid两臂3,902T逐JSON对象复现旧v3-engine；预登记MOUZ新stride8为21回合、3,958T、127／128共同事件。主代理实际从库打开两场、MOUZ自然播放21回合至终点，暂停／回合／时间轴／速度／策略／侧栏与源核验通过。新场装饰图层未导出且明示。Focused131项通过；冻结模型推理8项、批次7项通过；全仓655 passed／2 skipped。
+- 现成六首杀点与当前日志重新对齐，另核看两张官方原帧并验SHA；参与者身份不替代动作可见性，算法原生POV未知、human blank，不做观感胜负。报告 `docs/visual-eval-v0/existing-material-calibration-v2.md`。
+- 新增可恢复冻结批次工具；旧stride32前三场机制预验原件保留，正式验证统一本地库stride8新解析。10场validation全部完成，主代理独立验全部阶段SHA、原件时钟、同模型精确分数复现、原baseline、P0／存活、CSV共同身份和比赛级bootstrap。模型每场均多切镜；覆盖／留镜差异区间含零，不替换Rule。21场历史holdout-v2同版本确认交Hermes，完成后仍须主代理验收，当前不计完成。
+- 更正PROJECT／SNAPSHOT的“无队伍重叠”：原件／ID划分不重叠，队伍有重叠；历史留出有先前使用，不能称全新盲测。不存在的holdout-v3素材不承诺。
+- 21场首次调用受Hermes terminal的420秒单次命令上限终止，3场完成／2场在途，未汇总；主代理核实原进程及子进程均已退出后，Hermes以start_new_session独立长进程恢复同批次，PID7207，既有源／配置与完成阶段保留并校验。CLI启动回执已落盘，仍须等待整批结果再验收。
+- 直接执行，无ZCode。Hermes只批量运行，未改源码／模型。没有fit、默认策略切换、CS2、新录制、外传、commit／push／发布。第一人称／真人／D仍开放，A／B工程验收不能代替它们。
+
+### 2026-10-04 · 全21场冻结确认与本轮计划验收完成
+
+- Hermes独立长进程PID7207在12:02:53 UTC实际结束，21／21 complete，无失败场；初次受420秒命令上限中断的目录与恢复证据保留，已完成阶段验SHA复用。没有重新选择确认样本或调整参数。
+- Codex全21场主验通过：全部阶段SHA、原件绑定、实测64tick时钟、冻结模型逐分数精确复现、无fit／posthoc推理读入、原baseline、同死亡状态、合法目标与P0保持、共同事件身份、比赛级bootstrap独立复算。31场实际守卫配置相同，MOUZ正式批次与库两臂各3,958条10语义字段完全一致。
+- 21场共同事件3,109／源死亡3,114；两笔比赛结束后本人world死亡、三笔首个可播回合前死亡明确排除并保留原始边界。Rule／模型predict985／981、miss657／652、死亡前1tick覆盖2002／2006、全程留镜1476／1474、切镜9358／9835、乒乓471／476。21场全部多切镜；覆盖／留镜差异95%比赛重采样区间含零，区间含零不证明无效或等价。
+- 逐事件差集补回miss25／新增20，predict新增20／丢失24，全程留镜新增14／丢失16；同tick不同死亡和窗口取舍单列，不仅看净变化。原始配对与主验回执在 `data/derived/continuous-validation-v2/confirmation/`。
+- 完成既定计划A诊断、B两场接入与2D浏览器实跑、C现成材料有限校准／10场验证／21场冻结确认。最终工程判断：保持Rule默认、GBDT实验，停止围绕这版追加调参，未满足预冻结的稳定性不退化采纳条件；没有永久否定预测排序或宣称职业导播胜负。
+- 最终报告 `docs/visual-eval-v0/continuous-cohort-v2.md`，逐项完成审计 `docs/visual-eval-v0/plan-implementation-acceptance-v1.md`，计划与索引／SNAPSHOT已同步。完整测试原实际执行655 passed／2 skipped、exit0证据已保存，未为文档重复运行测试。
+- 原生第一人称、真人质量、完整官方时间线与在线模型在原计划中为后置项目，仍未知／未实现；本轮完成不等于整个AgentOB或D完成。不打开CS2、不要求用户录制、不外传或发布，没有默认模型切换。
+
+### 2026-10-04 · 2D战局补全与完整播放验收
+
+User明确2D足够验收选人与切镜逻辑，继续此前三个事项（D-024）。通用demo自动提取烟闪雷火、投掷轨迹、C4状态与开局装备；两个真实比赛新旧两臂决策逐JSON对象一致，默认Rule／GBDT实验不变。MOUZ增强页16倍速自然整场21回合结束，24,853次镜头同步检查通过；两场11个UI状态独立对源、拖动／跨回合／装备／暂停验收通过。667 passed／2 skipped。历史诊断测试改为冻结输入重算并逐例核对归档，不改写历史报告。交付 `docs/playback-context-v1/acceptance.md`。未CS2、新录制、fit、调参或对外发布。
+
+### 2026-10-04 · 规则导播五例2D审查与未采纳实验
+
+User：“那你继续？”；承接具体漏交战/提前离开/回跳检查。主代理核对五个2D状态及源日志；只读子代理核对四条轨迹无历史失配、无无解释绕过PING_PONG。回跳多数local_anchor主动clear_p0，区分同一故事换边与不同接触竞争；极短首枪窗无决策点不承诺可救回。
+
+确认MOUZ3840用3715投闪作为枪击锁镜证据。完成单进程隔离修正，保持同网格/≤T存活/守卫/评测标签，两场共多33切镜、少5完整跟随、多5回跳；未采纳默认，修正只保留离线工具。生产Rule源码保持原字节、两场默认回放与原日志逐JSON对象一致，冻结权重不变。20项新增机制验证；最终全仓687 passed／2 skipped。初轮实验失败输出保留，未改写历史报告。报告 `docs/playback-context-v1/rule-case-review.md`，证据 `data/derived/rule-2d-case-review-v1/`。
+
+下一候选为local_anchor同一故事连续性，尚未实现或证明收益。没有新增POV录制、CS2、死后切走指标、GBDT调参、默认替换、commit／push或外传。
+
+## 2026-10-04 · 分析台修正与验收完成
+
+User: “那你要不要顺手把那个分析台也调整一下，看看有什么问题不。”
+
+- 修正敌方实际掉血代理、冻结结束装备、正式round_end战绩边界；146回放击杀保留，145战斗击杀与23回合摘要一致，malbsMd ADR代理108.8。来源指纹逐文件验真，错配摘要拒绝构建。
+- 页面修正进度比分、半场阵营、多demo来源、未知旧ADR、重复击杀跳转与导出转义。实际浏览器核对Liquid R1/R6/R13及FACEIT，真实模板两场JSON/CSV验证通过。
+- 全仓703 passed/2 skipped；报告 docs/playback-context-v1/analysis-desk-audit.md，主验回执 data/derived/analysis-desk-audit-v1/acceptance.json。默认导播和GBDT不变，不计策略收益。FACEIT原件和旧战绩边界仍未知；无CS2、新录制、外传或提交。

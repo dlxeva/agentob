@@ -1,0 +1,7027 @@
+{
+  "kind": "demo_event_reference_clip_audit",
+  "created_at": "2026-10-03T14:33:37.969944+08:00",
+  "status": "read_only_event_evidence_audit",
+  "boundary": "No visual judgment. No first-visibility annotation. Official reference clips only; no Rule/learned native POV comparison.",
+  "sources": {
+    "reference_cases": {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/reference-cases.json",
+      "sha256": "b840a750fe7a169e11a11c722028387ab237c4d432b33ff3f286fbc173418a6a"
+    },
+    "legacy_event_manifest": {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/vod-eval-r1r6/deliverable_A_events.jsonl",
+      "sha256": "eca37e7c2030645b6efc6916ecfb2faf85d083e774e31144daac35a4de7e0700"
+    },
+    "events": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/events.parquet",
+      "sha256": "c1b42843bfe74b5c0277393313d44716de406255b6d910e6ee3e023149bf9afd",
+      "rows": 3768
+    },
+    "ticks": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/ticks.parquet",
+      "sha256": "24f420baef3d62ac3c7afde3fea8f36265936825da4a1a45ac729d5bee6c9656",
+      "rows": 217780,
+      "sampling_stride_ticks": 8
+    },
+    "raw_demo": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/demos/liquid-vs-nrg-m2-mirage.dem",
+      "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+      "bytes": 316605633,
+      "reparsed_in_this_audit": false
+    }
+  },
+  "method": {
+    "tick_rate": 64,
+    "window_seconds": [
+      -5,
+      8
+    ],
+    "event_types": [
+      "weapon_fire",
+      "player_hurt",
+      "player_death"
+    ],
+    "participant_filter": "user_name or attacker_name is a named case participant",
+    "first_damage_definition": "earliest bilateral player_hurt for the named pair from this round's first recorded snapshot through the clip end",
+    "weapon_fire_limitation": "A weapon_fire event identifies the firing player and weapon; it does not identify the intended target. Knife and utility events are kept separately.",
+    "same_tick_limitation": "Source row order at a shared tick does not establish sub-tick causal order.",
+    "vod_calibration_uncertainty_s": 0.4
+  },
+  "limitations": [
+    "First damage is not first visibility.",
+    "The 12 clips are curated reference cases, not independent statistical samples.",
+    "Four pairs of nominal clip windows overlap.",
+    "Cached parquet events were audited; the raw demo hash was checked but the demo was not reparsed.",
+    "CL6 has a one-tick local demo boundary gap before the preceding first blood; VOD +/-0.4s uncertainty prevents a pixel-exact omission assertion.",
+    "No conclusion about visible contact, occlusion, tension, official POV accuracy, or viewing quality is made."
+  ],
+  "cases": [
+    {
+      "case_id": "FB_R1_3628_nitr0",
+      "round": 1,
+      "event_type": "first_blood",
+      "anchor_tick": 3628,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 3308,
+        "end_tick": 4140,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "NAF",
+        "nitr0"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "nitr0",
+          "weapon": "weapon_usp_silencer",
+          "kind": "gunfire",
+          "count": 4,
+          "first_tick": 3335,
+          "last_tick": 4078,
+          "first_relative_s": -4.578125,
+          "last_relative_s": 7.03125,
+          "ticks": [
+            3335,
+            3628,
+            3887,
+            4078
+          ],
+          "relative_s": [
+            -4.578125,
+            0.0,
+            4.046875,
+            7.03125
+          ]
+        },
+        {
+          "player": "NAF",
+          "weapon": "weapon_glock",
+          "kind": "gunfire",
+          "count": 2,
+          "first_tick": 3346,
+          "last_tick": 3618,
+          "first_relative_s": -4.40625,
+          "last_relative_s": -0.15625,
+          "ticks": [
+            3346,
+            3618
+          ],
+          "relative_s": [
+            -4.40625,
+            -0.15625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "nitr0",
+            "NAF"
+          ],
+          "target_killer": "nitr0",
+          "target_victim": "NAF",
+          "first_damage_in_round": {
+            "tick": 3179,
+            "relative_s": -7.015625,
+            "event_name": "player_hurt",
+            "actor": "nitr0",
+            "victim": "NAF",
+            "weapon": "hkp2000",
+            "damage_health": 14,
+            "health_after": 86
+          },
+          "first_damage_in_clip": {
+            "tick": 3628,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "nitr0",
+            "victim": "NAF",
+            "weapon": "hkp2000",
+            "damage_health": 116,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": true,
+          "pair_damage_timeline": [
+            {
+              "tick": 3179,
+              "relative_s": -7.015625,
+              "event_name": "player_hurt",
+              "actor": "nitr0",
+              "victim": "NAF",
+              "weapon": "hkp2000",
+              "damage_health": 14,
+              "health_after": 86
+            },
+            {
+              "tick": 3210,
+              "relative_s": -6.53125,
+              "event_name": "player_hurt",
+              "actor": "nitr0",
+              "victim": "NAF",
+              "weapon": "hkp2000",
+              "damage_health": 14,
+              "health_after": 71
+            },
+            {
+              "tick": 3628,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "nitr0",
+              "victim": "NAF",
+              "weapon": "hkp2000",
+              "damage_health": 116,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            3628
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 3628,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "nitr0",
+          "victim": "NAF",
+          "weapon": "usp_silencer",
+          "damage_health": 116,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 3335,
+          "relative_s": -4.578125,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 3346,
+          "relative_s": -4.40625,
+          "event_name": "weapon_fire",
+          "actor": "NAF",
+          "victim": null,
+          "weapon": "weapon_glock",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 3618,
+          "relative_s": -0.15625,
+          "event_name": "weapon_fire",
+          "actor": "NAF",
+          "victim": null,
+          "weapon": "weapon_glock",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 3628,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "nitr0",
+          "victim": "NAF",
+          "weapon": "usp_silencer",
+          "damage_health": 116,
+          "health_after": null
+        },
+        {
+          "tick": 3628,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "nitr0",
+          "victim": "NAF",
+          "weapon": "hkp2000",
+          "damage_health": 116,
+          "health_after": 0
+        },
+        {
+          "tick": 3628,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 3887,
+          "relative_s": 4.046875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4078,
+          "relative_s": 7.03125,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 3628,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "nitr0",
+          "victim": "NAF",
+          "weapon": "usp_silencer",
+          "damage_health": 116,
+          "health_after": null
+        },
+        {
+          "tick": 3693,
+          "relative_s": 1.015625,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "glock",
+          "damage_health": 84,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 22,
+        "player_hurt": 3,
+        "player_death": 2
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [
+        {
+          "kind": "earlier_pair_damage_outside_clip",
+          "players": [
+            "nitr0",
+            "NAF"
+          ],
+          "tick": 3179,
+          "relative_s": -7.015625,
+          "seconds_before_clip_start": 2.015625,
+          "limitation": "The clip does not include this round's first damaging interaction for the pair; damage is not first visibility."
+        }
+      ],
+      "overlapping_cases": [
+        {
+          "case_id": "CL2_t4172",
+          "overlap_duration_s": 4.5
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "CL2_t4172",
+      "round": 1,
+      "event_type": "multi_kill_cluster",
+      "anchor_tick": 4172,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 3852,
+        "end_tick": 4684,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "Sonic",
+        "malbsMd",
+        "nitr0"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "nitr0",
+          "weapon": "weapon_usp_silencer",
+          "kind": "gunfire",
+          "count": 3,
+          "first_tick": 3887,
+          "last_tick": 4159,
+          "first_relative_s": -4.453125,
+          "last_relative_s": -0.203125,
+          "ticks": [
+            3887,
+            4078,
+            4159
+          ],
+          "relative_s": [
+            -4.453125,
+            -1.46875,
+            -0.203125
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_p250",
+          "kind": "gunfire",
+          "count": 2,
+          "first_tick": 4172,
+          "last_tick": 4486,
+          "first_relative_s": 0.0,
+          "last_relative_s": 4.90625,
+          "ticks": [
+            4172,
+            4486
+          ],
+          "relative_s": [
+            0.0,
+            4.90625
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_usp_silencer",
+          "kind": "gunfire",
+          "count": 1,
+          "first_tick": 4215,
+          "last_tick": 4215,
+          "first_relative_s": 0.671875,
+          "last_relative_s": 0.671875,
+          "ticks": [
+            4215
+          ],
+          "relative_s": [
+            0.671875
+          ]
+        },
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_glock",
+          "kind": "gunfire",
+          "count": 2,
+          "first_tick": 4219,
+          "last_tick": 4229,
+          "first_relative_s": 0.734375,
+          "last_relative_s": 0.890625,
+          "ticks": [
+            4219,
+            4229
+          ],
+          "relative_s": [
+            0.734375,
+            0.890625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "EliGE",
+            "nitr0"
+          ],
+          "target_killer": "EliGE",
+          "target_victim": "nitr0",
+          "first_damage_in_round": {
+            "tick": 4172,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "nitr0",
+            "weapon": "p250",
+            "damage_health": 116,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 4172,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "nitr0",
+            "weapon": "p250",
+            "damage_health": 116,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 4172,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "nitr0",
+              "weapon": "p250",
+              "damage_health": 116,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            4172
+          ]
+        },
+        {
+          "players": [
+            "malbsMd",
+            "Sonic"
+          ],
+          "target_killer": "malbsMd",
+          "target_victim": "Sonic",
+          "first_damage_in_round": {
+            "tick": 4219,
+            "relative_s": 0.734375,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "glock",
+            "damage_health": 108,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 4219,
+            "relative_s": 0.734375,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "glock",
+            "damage_health": 108,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 4219,
+              "relative_s": 0.734375,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "Sonic",
+              "weapon": "glock",
+              "damage_health": 108,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            4219
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 4172,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "p250",
+          "damage_health": 116,
+          "health_after": null
+        },
+        {
+          "tick": 4219,
+          "relative_s": 0.734375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 108,
+          "health_after": null
+        }
+      ],
+      "target_cluster": {
+        "declared_kill_count": 2,
+        "matched_kill_count": 2,
+        "declared_span_s_rounded": 0.73,
+        "first_tick": 4172,
+        "last_tick": 4219,
+        "span_ticks": 47,
+        "span_s": 0.734375,
+        "all_declared_target_kills_in_clip": true,
+        "target_body_truncated": false
+      },
+      "participant_event_timeline": [
+        {
+          "tick": 3887,
+          "relative_s": -4.453125,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4078,
+          "relative_s": -1.46875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4159,
+          "relative_s": -0.203125,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4172,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "p250",
+          "damage_health": 116,
+          "health_after": null
+        },
+        {
+          "tick": 4172,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "p250",
+          "damage_health": 116,
+          "health_after": 0
+        },
+        {
+          "tick": 4172,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4215,
+          "relative_s": 0.671875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_usp_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4219,
+          "relative_s": 0.734375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 108,
+          "health_after": null
+        },
+        {
+          "tick": 4219,
+          "relative_s": 0.734375,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 108,
+          "health_after": 0
+        },
+        {
+          "tick": 4219,
+          "relative_s": 0.734375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_glock",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4229,
+          "relative_s": 0.890625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_glock",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 4486,
+          "relative_s": 4.90625,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "p250",
+          "damage_health": 129,
+          "health_after": null
+        },
+        {
+          "tick": 4486,
+          "relative_s": 4.90625,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "p250",
+          "damage_health": 129,
+          "health_after": 0
+        },
+        {
+          "tick": 4486,
+          "relative_s": 4.90625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 4172,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "p250",
+          "damage_health": 116,
+          "health_after": null
+        },
+        {
+          "tick": 4219,
+          "relative_s": 0.734375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 108,
+          "health_after": null
+        },
+        {
+          "tick": 4486,
+          "relative_s": 4.90625,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "p250",
+          "damage_health": 129,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 22,
+        "player_hurt": 3,
+        "player_death": 3
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "FB_R1_3628_nitr0",
+          "overlap_duration_s": 4.5
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "FB_R2_9841_Grim",
+      "round": 2,
+      "event_type": "first_blood",
+      "anchor_tick": 9841,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 9521,
+        "end_tick": 10353,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "Grim",
+        "Jorko"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "Jorko",
+          "weapon": "weapon_galilar",
+          "kind": "gunfire",
+          "count": 15,
+          "first_tick": 9712,
+          "last_tick": 9837,
+          "first_relative_s": -2.015625,
+          "last_relative_s": -0.0625,
+          "ticks": [
+            9712,
+            9718,
+            9723,
+            9729,
+            9735,
+            9741,
+            9746,
+            9771,
+            9777,
+            9783,
+            9788,
+            9820,
+            9826,
+            9832,
+            9837
+          ],
+          "relative_s": [
+            -2.015625,
+            -1.921875,
+            -1.84375,
+            -1.75,
+            -1.65625,
+            -1.5625,
+            -1.484375,
+            -1.09375,
+            -1.0,
+            -0.90625,
+            -0.828125,
+            -0.328125,
+            -0.234375,
+            -0.140625,
+            -0.0625
+          ]
+        },
+        {
+          "player": "Grim",
+          "weapon": "weapon_famas",
+          "kind": "gunfire",
+          "count": 18,
+          "first_tick": 9750,
+          "last_tick": 9971,
+          "first_relative_s": -1.421875,
+          "last_relative_s": 2.03125,
+          "ticks": [
+            9750,
+            9755,
+            9761,
+            9767,
+            9773,
+            9829,
+            9835,
+            9841,
+            9847,
+            9853,
+            9858,
+            9864,
+            9942,
+            9948,
+            9954,
+            9959,
+            9965,
+            9971
+          ],
+          "relative_s": [
+            -1.421875,
+            -1.34375,
+            -1.25,
+            -1.15625,
+            -1.0625,
+            -0.1875,
+            -0.09375,
+            0.0,
+            0.09375,
+            0.1875,
+            0.265625,
+            0.359375,
+            1.578125,
+            1.671875,
+            1.765625,
+            1.84375,
+            1.9375,
+            2.03125
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "Grim",
+            "Jorko"
+          ],
+          "target_killer": "Grim",
+          "target_victim": "Jorko",
+          "first_damage_in_round": {
+            "tick": 9755,
+            "relative_s": -1.34375,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "Jorko",
+            "weapon": "famas",
+            "damage_health": 24,
+            "health_after": 76
+          },
+          "first_damage_in_clip": {
+            "tick": 9755,
+            "relative_s": -1.34375,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "Jorko",
+            "weapon": "famas",
+            "damage_health": 24,
+            "health_after": 76
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 9755,
+              "relative_s": -1.34375,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "Jorko",
+              "weapon": "famas",
+              "damage_health": 24,
+              "health_after": 76
+            },
+            {
+              "tick": 9767,
+              "relative_s": -1.15625,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "Jorko",
+              "weapon": "famas",
+              "damage_health": 24,
+              "health_after": 51
+            },
+            {
+              "tick": 9829,
+              "relative_s": -0.1875,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "Jorko",
+              "weapon": "famas",
+              "damage_health": 19,
+              "health_after": 32
+            },
+            {
+              "tick": 9832,
+              "relative_s": -0.140625,
+              "event_name": "player_hurt",
+              "actor": "Jorko",
+              "victim": "Grim",
+              "weapon": "galilar",
+              "damage_health": 22,
+              "health_after": 78
+            },
+            {
+              "tick": 9835,
+              "relative_s": -0.09375,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "Jorko",
+              "weapon": "famas",
+              "damage_health": 19,
+              "health_after": 12
+            },
+            {
+              "tick": 9837,
+              "relative_s": -0.0625,
+              "event_name": "player_hurt",
+              "actor": "Jorko",
+              "victim": "Grim",
+              "weapon": "galilar",
+              "damage_health": 22,
+              "health_after": 56
+            },
+            {
+              "tick": 9841,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "Jorko",
+              "weapon": "famas",
+              "damage_health": 19,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            9841
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 9841,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 9712,
+          "relative_s": -2.015625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9718,
+          "relative_s": -1.921875,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9723,
+          "relative_s": -1.84375,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9729,
+          "relative_s": -1.75,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9735,
+          "relative_s": -1.65625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9741,
+          "relative_s": -1.5625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9746,
+          "relative_s": -1.484375,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "hallzerk",
+          "weapon": "galilar",
+          "damage_health": 4,
+          "health_after": 96
+        },
+        {
+          "tick": 9746,
+          "relative_s": -1.484375,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9750,
+          "relative_s": -1.421875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9755,
+          "relative_s": -1.34375,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 24,
+          "health_after": 76
+        },
+        {
+          "tick": 9755,
+          "relative_s": -1.34375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9761,
+          "relative_s": -1.25,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9767,
+          "relative_s": -1.15625,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 24,
+          "health_after": 51
+        },
+        {
+          "tick": 9767,
+          "relative_s": -1.15625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9771,
+          "relative_s": -1.09375,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9773,
+          "relative_s": -1.0625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9777,
+          "relative_s": -1.0,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9783,
+          "relative_s": -0.90625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9788,
+          "relative_s": -0.828125,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9820,
+          "relative_s": -0.328125,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9826,
+          "relative_s": -0.234375,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9829,
+          "relative_s": -0.1875,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": 32
+        },
+        {
+          "tick": 9829,
+          "relative_s": -0.1875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9832,
+          "relative_s": -0.140625,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "Grim",
+          "weapon": "galilar",
+          "damage_health": 22,
+          "health_after": 78
+        },
+        {
+          "tick": 9832,
+          "relative_s": -0.140625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9835,
+          "relative_s": -0.09375,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": 12
+        },
+        {
+          "tick": 9835,
+          "relative_s": -0.09375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9837,
+          "relative_s": -0.0625,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "Grim",
+          "weapon": "galilar",
+          "damage_health": 22,
+          "health_after": 56
+        },
+        {
+          "tick": 9837,
+          "relative_s": -0.0625,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9841,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        },
+        {
+          "tick": 9841,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": 0
+        },
+        {
+          "tick": 9841,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9847,
+          "relative_s": 0.09375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9853,
+          "relative_s": 0.1875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9858,
+          "relative_s": 0.265625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9864,
+          "relative_s": 0.359375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9942,
+          "relative_s": 1.578125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9948,
+          "relative_s": 1.671875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9954,
+          "relative_s": 1.765625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9959,
+          "relative_s": 1.84375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9965,
+          "relative_s": 1.9375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 9971,
+          "relative_s": 2.03125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 9841,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "Jorko",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 48,
+        "player_hurt": 8,
+        "player_death": 1
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "CL3_t11051",
+      "round": 2,
+      "event_type": "multi_kill_cluster",
+      "anchor_tick": 11051,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 10731,
+        "end_tick": 11563,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "Grim",
+        "JT",
+        "Sonic",
+        "malbsMd"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_molotov",
+          "kind": "utility",
+          "count": 1,
+          "first_tick": 10758,
+          "last_tick": 10758,
+          "first_relative_s": -4.578125,
+          "last_relative_s": -4.578125,
+          "ticks": [
+            10758
+          ],
+          "relative_s": [
+            -4.578125
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 5,
+          "first_tick": 10873,
+          "last_tick": 10899,
+          "first_relative_s": -2.78125,
+          "last_relative_s": -2.375,
+          "ticks": [
+            10873,
+            10879,
+            10886,
+            10892,
+            10899
+          ],
+          "relative_s": [
+            -2.78125,
+            -2.6875,
+            -2.578125,
+            -2.484375,
+            -2.375
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_p250",
+          "kind": "gunfire",
+          "count": 8,
+          "first_tick": 10991,
+          "last_tick": 11121,
+          "first_relative_s": -0.9375,
+          "last_relative_s": 1.09375,
+          "ticks": [
+            10991,
+            11004,
+            11022,
+            11080,
+            11092,
+            11102,
+            11111,
+            11121
+          ],
+          "relative_s": [
+            -0.9375,
+            -0.734375,
+            -0.453125,
+            0.453125,
+            0.640625,
+            0.796875,
+            0.9375,
+            1.09375
+          ]
+        },
+        {
+          "player": "Grim",
+          "weapon": "weapon_famas",
+          "kind": "gunfire",
+          "count": 16,
+          "first_tick": 11039,
+          "last_tick": 11174,
+          "first_relative_s": -0.1875,
+          "last_relative_s": 1.921875,
+          "ticks": [
+            11039,
+            11045,
+            11051,
+            11056,
+            11062,
+            11068,
+            11122,
+            11127,
+            11133,
+            11139,
+            11145,
+            11151,
+            11156,
+            11162,
+            11168,
+            11174
+          ],
+          "relative_s": [
+            -0.1875,
+            -0.09375,
+            0.0,
+            0.078125,
+            0.171875,
+            0.265625,
+            1.109375,
+            1.1875,
+            1.28125,
+            1.375,
+            1.46875,
+            1.5625,
+            1.640625,
+            1.734375,
+            1.828125,
+            1.921875
+          ]
+        },
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 12,
+          "first_tick": 11087,
+          "last_tick": 11253,
+          "first_relative_s": 0.5625,
+          "last_relative_s": 3.15625,
+          "ticks": [
+            11087,
+            11093,
+            11100,
+            11106,
+            11113,
+            11119,
+            11125,
+            11132,
+            11138,
+            11240,
+            11247,
+            11253
+          ],
+          "relative_s": [
+            0.5625,
+            0.65625,
+            0.765625,
+            0.859375,
+            0.96875,
+            1.0625,
+            1.15625,
+            1.265625,
+            1.359375,
+            2.953125,
+            3.0625,
+            3.15625
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_flashbang",
+          "kind": "utility",
+          "count": 1,
+          "first_tick": 11100,
+          "last_tick": 11100,
+          "first_relative_s": 0.765625,
+          "last_relative_s": 0.765625,
+          "ticks": [
+            11100
+          ],
+          "relative_s": [
+            0.765625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [
+        "JT"
+      ],
+      "pair_anchors": [
+        {
+          "players": [
+            "Grim",
+            "JT"
+          ],
+          "target_killer": "Grim",
+          "target_victim": "JT",
+          "first_damage_in_round": {
+            "tick": 10546,
+            "relative_s": -7.890625,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "JT",
+            "weapon": "famas",
+            "damage_health": 9,
+            "health_after": 91
+          },
+          "first_damage_in_clip": {
+            "tick": 11039,
+            "relative_s": -0.1875,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "JT",
+            "weapon": "famas",
+            "damage_health": 79,
+            "health_after": 12
+          },
+          "first_damage_precedes_clip": true,
+          "pair_damage_timeline": [
+            {
+              "tick": 10546,
+              "relative_s": -7.890625,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "JT",
+              "weapon": "famas",
+              "damage_health": 9,
+              "health_after": 91
+            },
+            {
+              "tick": 11039,
+              "relative_s": -0.1875,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "JT",
+              "weapon": "famas",
+              "damage_health": 79,
+              "health_after": 12
+            },
+            {
+              "tick": 11051,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "JT",
+              "weapon": "famas",
+              "damage_health": 19,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            11051
+          ]
+        },
+        {
+          "players": [
+            "Sonic",
+            "EliGE"
+          ],
+          "target_killer": "Sonic",
+          "target_victim": "EliGE",
+          "first_damage_in_round": {
+            "tick": 11080,
+            "relative_s": 0.453125,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "p250",
+            "damage_health": 21,
+            "health_after": 79
+          },
+          "first_damage_in_clip": {
+            "tick": 11080,
+            "relative_s": 0.453125,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "p250",
+            "damage_health": 21,
+            "health_after": 79
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 11080,
+              "relative_s": 0.453125,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "p250",
+              "damage_health": 21,
+              "health_after": 79
+            },
+            {
+              "tick": 11102,
+              "relative_s": 0.796875,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "p250",
+              "damage_health": 21,
+              "health_after": 58
+            },
+            {
+              "tick": 11111,
+              "relative_s": 0.9375,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "p250",
+              "damage_health": 20,
+              "health_after": 37
+            },
+            {
+              "tick": 11121,
+              "relative_s": 1.09375,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "p250",
+              "damage_health": 83,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            11121
+          ]
+        },
+        {
+          "players": [
+            "malbsMd",
+            "Sonic"
+          ],
+          "target_killer": "malbsMd",
+          "target_victim": "Sonic",
+          "first_damage_in_round": {
+            "tick": 11100,
+            "relative_s": 0.765625,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "ak47",
+            "damage_health": 27,
+            "health_after": 73
+          },
+          "first_damage_in_clip": {
+            "tick": 11100,
+            "relative_s": 0.765625,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "ak47",
+            "damage_health": 27,
+            "health_after": 73
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 11100,
+              "relative_s": 0.765625,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 27,
+              "health_after": 73
+            },
+            {
+              "tick": 11119,
+              "relative_s": 1.0625,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 27,
+              "health_after": 46
+            },
+            {
+              "tick": 11125,
+              "relative_s": 1.15625,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 109,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            11125
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 11051,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        },
+        {
+          "tick": 11121,
+          "relative_s": 1.09375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 83,
+          "health_after": null
+        },
+        {
+          "tick": 11125,
+          "relative_s": 1.15625,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 109,
+          "health_after": null
+        }
+      ],
+      "target_cluster": {
+        "declared_kill_count": 3,
+        "matched_kill_count": 3,
+        "declared_span_s_rounded": 1.16,
+        "first_tick": 11051,
+        "last_tick": 11125,
+        "span_ticks": 74,
+        "span_s": 1.15625,
+        "all_declared_target_kills_in_clip": true,
+        "target_body_truncated": false
+      },
+      "participant_event_timeline": [
+        {
+          "tick": 10758,
+          "relative_s": -4.578125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_molotov",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10873,
+          "relative_s": -2.78125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10879,
+          "relative_s": -2.6875,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 139,
+          "health_after": null
+        },
+        {
+          "tick": 10879,
+          "relative_s": -2.6875,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 139,
+          "health_after": 0
+        },
+        {
+          "tick": 10879,
+          "relative_s": -2.6875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10886,
+          "relative_s": -2.578125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10892,
+          "relative_s": -2.484375,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10899,
+          "relative_s": -2.375,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 10991,
+          "relative_s": -0.9375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11004,
+          "relative_s": -0.734375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "NAF",
+          "weapon": "p250",
+          "damage_health": 22,
+          "health_after": 78
+        },
+        {
+          "tick": 11004,
+          "relative_s": -0.734375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11022,
+          "relative_s": -0.453125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11039,
+          "relative_s": -0.1875,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "famas",
+          "damage_health": 79,
+          "health_after": 12
+        },
+        {
+          "tick": 11039,
+          "relative_s": -0.1875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11045,
+          "relative_s": -0.09375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11051,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        },
+        {
+          "tick": 11051,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": 0
+        },
+        {
+          "tick": 11051,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11056,
+          "relative_s": 0.078125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11062,
+          "relative_s": 0.171875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11068,
+          "relative_s": 0.265625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11080,
+          "relative_s": 0.453125,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 21,
+          "health_after": 79
+        },
+        {
+          "tick": 11080,
+          "relative_s": 0.453125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11087,
+          "relative_s": 0.5625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11092,
+          "relative_s": 0.640625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11093,
+          "relative_s": 0.65625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11100,
+          "relative_s": 0.765625,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 27,
+          "health_after": 73
+        },
+        {
+          "tick": 11100,
+          "relative_s": 0.765625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11100,
+          "relative_s": 0.765625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_flashbang",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11102,
+          "relative_s": 0.796875,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 21,
+          "health_after": 58
+        },
+        {
+          "tick": 11102,
+          "relative_s": 0.796875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11106,
+          "relative_s": 0.859375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11111,
+          "relative_s": 0.9375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 20,
+          "health_after": 37
+        },
+        {
+          "tick": 11111,
+          "relative_s": 0.9375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11113,
+          "relative_s": 0.96875,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11119,
+          "relative_s": 1.0625,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 27,
+          "health_after": 46
+        },
+        {
+          "tick": 11119,
+          "relative_s": 1.0625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11121,
+          "relative_s": 1.09375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 83,
+          "health_after": null
+        },
+        {
+          "tick": 11121,
+          "relative_s": 1.09375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 83,
+          "health_after": 0
+        },
+        {
+          "tick": 11121,
+          "relative_s": 1.09375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_p250",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11122,
+          "relative_s": 1.109375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11125,
+          "relative_s": 1.15625,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 109,
+          "health_after": null
+        },
+        {
+          "tick": 11125,
+          "relative_s": 1.15625,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 109,
+          "health_after": 0
+        },
+        {
+          "tick": 11125,
+          "relative_s": 1.15625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11127,
+          "relative_s": 1.1875,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "famas",
+          "damage_health": 24,
+          "health_after": 54
+        },
+        {
+          "tick": 11127,
+          "relative_s": 1.1875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11132,
+          "relative_s": 1.265625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11133,
+          "relative_s": 1.28125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11138,
+          "relative_s": 1.359375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11139,
+          "relative_s": 1.375,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": 35
+        },
+        {
+          "tick": 11139,
+          "relative_s": 1.375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11145,
+          "relative_s": 1.46875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11151,
+          "relative_s": 1.5625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11156,
+          "relative_s": 1.640625,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "famas",
+          "damage_health": 13,
+          "health_after": 21
+        },
+        {
+          "tick": 11156,
+          "relative_s": 1.640625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11162,
+          "relative_s": 1.734375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11168,
+          "relative_s": 1.828125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11174,
+          "relative_s": 1.921875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_famas",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11240,
+          "relative_s": 2.953125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11247,
+          "relative_s": 3.0625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 11253,
+          "relative_s": 3.15625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 10879,
+          "relative_s": -2.6875,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 139,
+          "health_after": null
+        },
+        {
+          "tick": 11051,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "famas",
+          "damage_health": 19,
+          "health_after": null
+        },
+        {
+          "tick": 11121,
+          "relative_s": 1.09375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "p250",
+          "damage_health": 83,
+          "health_after": null
+        },
+        {
+          "tick": 11125,
+          "relative_s": 1.15625,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 109,
+          "health_after": null
+        },
+        {
+          "tick": 11269,
+          "relative_s": 3.40625,
+          "event_name": "player_death",
+          "actor": "nitr0",
+          "victim": "NAF",
+          "weapon": "deagle",
+          "damage_health": 139,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 58,
+        "player_hurt": 15,
+        "player_death": 5
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [
+        {
+          "kind": "earlier_pair_damage_outside_clip",
+          "players": [
+            "Grim",
+            "JT"
+          ],
+          "tick": 10546,
+          "relative_s": -7.890625,
+          "seconds_before_clip_start": 2.890625,
+          "limitation": "The clip does not include this round's first damaging interaction for the pair; damage is not first visibility."
+        }
+      ],
+      "overlapping_cases": [],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "FB_R3_17615_EliGE",
+      "round": 3,
+      "event_type": "first_blood",
+      "anchor_tick": 17615,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 17295,
+        "end_tick": 18127,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "nitr0"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "nitr0",
+          "weapon": "weapon_galilar",
+          "kind": "gunfire",
+          "count": 11,
+          "first_tick": 17408,
+          "last_tick": 17500,
+          "first_relative_s": -3.234375,
+          "last_relative_s": -1.796875,
+          "ticks": [
+            17408,
+            17413,
+            17419,
+            17425,
+            17431,
+            17436,
+            17442,
+            17483,
+            17489,
+            17494,
+            17500
+          ],
+          "relative_s": [
+            -3.234375,
+            -3.15625,
+            -3.0625,
+            -2.96875,
+            -2.875,
+            -2.796875,
+            -2.703125,
+            -2.0625,
+            -1.96875,
+            -1.890625,
+            -1.796875
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_deagle",
+          "kind": "gunfire",
+          "count": 1,
+          "first_tick": 17615,
+          "last_tick": 17615,
+          "first_relative_s": 0.0,
+          "last_relative_s": 0.0,
+          "ticks": [
+            17615
+          ],
+          "relative_s": [
+            0.0
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "EliGE",
+            "nitr0"
+          ],
+          "target_killer": "EliGE",
+          "target_victim": "nitr0",
+          "first_damage_in_round": {
+            "tick": 17615,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "nitr0",
+            "weapon": "deagle",
+            "damage_health": 152,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 17615,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "nitr0",
+            "weapon": "deagle",
+            "damage_health": 152,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 17615,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "nitr0",
+              "weapon": "deagle",
+              "damage_health": 152,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            17615
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 17615,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "deagle",
+          "damage_health": 152,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 17408,
+          "relative_s": -3.234375,
+          "event_name": "player_hurt",
+          "actor": "nitr0",
+          "victim": "malbsMd",
+          "weapon": "galilar",
+          "damage_health": 22,
+          "health_after": 78
+        },
+        {
+          "tick": 17408,
+          "relative_s": -3.234375,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17413,
+          "relative_s": -3.15625,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17419,
+          "relative_s": -3.0625,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17425,
+          "relative_s": -2.96875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17431,
+          "relative_s": -2.875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17436,
+          "relative_s": -2.796875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17442,
+          "relative_s": -2.703125,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17483,
+          "relative_s": -2.0625,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17489,
+          "relative_s": -1.96875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17494,
+          "relative_s": -1.890625,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17500,
+          "relative_s": -1.796875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_galilar",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17615,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "deagle",
+          "damage_health": 152,
+          "health_after": null
+        },
+        {
+          "tick": 17615,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "deagle",
+          "damage_health": 152,
+          "health_after": 0
+        },
+        {
+          "tick": 17615,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17617,
+          "relative_s": 0.03125,
+          "event_name": "player_hurt",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 11
+        },
+        {
+          "tick": 17630,
+          "relative_s": 0.234375,
+          "event_name": "player_death",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 17630,
+          "relative_s": 0.234375,
+          "event_name": "player_hurt",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 0
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 17615,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "nitr0",
+          "weapon": "deagle",
+          "damage_health": 152,
+          "health_after": null
+        },
+        {
+          "tick": 17616,
+          "relative_s": 0.015625,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 124,
+          "health_after": null
+        },
+        {
+          "tick": 17630,
+          "relative_s": 0.234375,
+          "event_name": "player_death",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 17739,
+          "relative_s": 1.9375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "Jorko",
+          "weapon": "m4a1_silencer",
+          "damage_health": 23,
+          "health_after": null
+        },
+        {
+          "tick": 17936,
+          "relative_s": 5.015625,
+          "event_name": "player_death",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 28,
+          "health_after": null
+        },
+        {
+          "tick": 17957,
+          "relative_s": 5.34375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 168,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 86,
+        "player_hurt": 18,
+        "player_death": 6
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "CL6_t17936",
+          "overlap_duration_s": 7.984375
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "CL6_t17936",
+      "round": 3,
+      "event_type": "multi_kill_cluster",
+      "anchor_tick": 17936,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 17616,
+        "end_tick": 18448,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "Grim",
+        "JT",
+        "jeorge",
+        "malbsMd"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "Grim",
+          "weapon": "weapon_m4a1",
+          "kind": "gunfire",
+          "count": 5,
+          "first_tick": 17616,
+          "last_tick": 17639,
+          "first_relative_s": -5.0,
+          "last_relative_s": -4.640625,
+          "ticks": [
+            17616,
+            17621,
+            17627,
+            17633,
+            17639
+          ],
+          "relative_s": [
+            -5.0,
+            -4.921875,
+            -4.828125,
+            -4.734375,
+            -4.640625
+          ]
+        },
+        {
+          "player": "jeorge",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 17,
+          "first_tick": 17617,
+          "last_tick": 17890,
+          "first_relative_s": -4.984375,
+          "last_relative_s": -0.71875,
+          "ticks": [
+            17617,
+            17624,
+            17630,
+            17637,
+            17643,
+            17649,
+            17799,
+            17805,
+            17839,
+            17845,
+            17852,
+            17858,
+            17864,
+            17871,
+            17877,
+            17884,
+            17890
+          ],
+          "relative_s": [
+            -4.984375,
+            -4.875,
+            -4.78125,
+            -4.671875,
+            -4.578125,
+            -4.484375,
+            -2.140625,
+            -2.046875,
+            -1.515625,
+            -1.421875,
+            -1.3125,
+            -1.21875,
+            -1.125,
+            -1.015625,
+            -0.921875,
+            -0.8125,
+            -0.71875
+          ]
+        },
+        {
+          "player": "JT",
+          "weapon": "weapon_tec9",
+          "kind": "gunfire",
+          "count": 12,
+          "first_tick": 17846,
+          "last_tick": 17955,
+          "first_relative_s": -1.40625,
+          "last_relative_s": 0.296875,
+          "ticks": [
+            17846,
+            17854,
+            17862,
+            17872,
+            17887,
+            17894,
+            17905,
+            17914,
+            17927,
+            17936,
+            17947,
+            17955
+          ],
+          "relative_s": [
+            -1.40625,
+            -1.28125,
+            -1.15625,
+            -1.0,
+            -0.765625,
+            -0.65625,
+            -0.484375,
+            -0.34375,
+            -0.140625,
+            0.0,
+            0.171875,
+            0.296875
+          ]
+        },
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_deagle",
+          "kind": "gunfire",
+          "count": 3,
+          "first_tick": 17957,
+          "last_tick": 18360,
+          "first_relative_s": 0.328125,
+          "last_relative_s": 6.625,
+          "ticks": [
+            17957,
+            18345,
+            18360
+          ],
+          "relative_s": [
+            0.328125,
+            6.390625,
+            6.625
+          ]
+        },
+        {
+          "player": "JT",
+          "weapon": "weapon_m4a1",
+          "kind": "gunfire",
+          "count": 6,
+          "first_tick": 18138,
+          "last_tick": 18433,
+          "first_relative_s": 3.15625,
+          "last_relative_s": 7.765625,
+          "ticks": [
+            18138,
+            18144,
+            18150,
+            18421,
+            18427,
+            18433
+          ],
+          "relative_s": [
+            3.15625,
+            3.25,
+            3.34375,
+            7.578125,
+            7.671875,
+            7.765625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "JT",
+            "Grim"
+          ],
+          "target_killer": "JT",
+          "target_victim": "Grim",
+          "first_damage_in_round": {
+            "tick": 17854,
+            "relative_s": -1.28125,
+            "event_name": "player_hurt",
+            "actor": "JT",
+            "victim": "Grim",
+            "weapon": "tec9",
+            "damage_health": 26,
+            "health_after": 38
+          },
+          "first_damage_in_clip": {
+            "tick": 17854,
+            "relative_s": -1.28125,
+            "event_name": "player_hurt",
+            "actor": "JT",
+            "victim": "Grim",
+            "weapon": "tec9",
+            "damage_health": 26,
+            "health_after": 38
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 17854,
+              "relative_s": -1.28125,
+              "event_name": "player_hurt",
+              "actor": "JT",
+              "victim": "Grim",
+              "weapon": "tec9",
+              "damage_health": 26,
+              "health_after": 38
+            },
+            {
+              "tick": 17887,
+              "relative_s": -0.765625,
+              "event_name": "player_hurt",
+              "actor": "JT",
+              "victim": "Grim",
+              "weapon": "tec9",
+              "damage_health": 27,
+              "health_after": 11
+            },
+            {
+              "tick": 17914,
+              "relative_s": -0.34375,
+              "event_name": "player_hurt",
+              "actor": "JT",
+              "victim": "Grim",
+              "weapon": "tec9",
+              "damage_health": 10,
+              "health_after": 1
+            },
+            {
+              "tick": 17936,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "JT",
+              "victim": "Grim",
+              "weapon": "tec9",
+              "damage_health": 28,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            17936
+          ]
+        },
+        {
+          "players": [
+            "malbsMd",
+            "jeorge"
+          ],
+          "target_killer": "malbsMd",
+          "target_victim": "jeorge",
+          "first_damage_in_round": {
+            "tick": 17805,
+            "relative_s": -2.046875,
+            "event_name": "player_hurt",
+            "actor": "jeorge",
+            "victim": "malbsMd",
+            "weapon": "ak47",
+            "damage_health": 27,
+            "health_after": 51
+          },
+          "first_damage_in_clip": {
+            "tick": 17805,
+            "relative_s": -2.046875,
+            "event_name": "player_hurt",
+            "actor": "jeorge",
+            "victim": "malbsMd",
+            "weapon": "ak47",
+            "damage_health": 27,
+            "health_after": 51
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 17805,
+              "relative_s": -2.046875,
+              "event_name": "player_hurt",
+              "actor": "jeorge",
+              "victim": "malbsMd",
+              "weapon": "ak47",
+              "damage_health": 27,
+              "health_after": 51
+            },
+            {
+              "tick": 17957,
+              "relative_s": 0.328125,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "jeorge",
+              "weapon": "deagle",
+              "damage_health": 168,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            17957
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 17936,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 28,
+          "health_after": null
+        },
+        {
+          "tick": 17957,
+          "relative_s": 0.328125,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 168,
+          "health_after": null
+        }
+      ],
+      "target_cluster": {
+        "declared_kill_count": 2,
+        "matched_kill_count": 2,
+        "declared_span_s_rounded": 0.33,
+        "first_tick": 17936,
+        "last_tick": 17957,
+        "span_ticks": 21,
+        "span_s": 0.328125,
+        "all_declared_target_kills_in_clip": true,
+        "target_body_truncated": false
+      },
+      "participant_event_timeline": [
+        {
+          "tick": 17616,
+          "relative_s": -5.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 124,
+          "health_after": null
+        },
+        {
+          "tick": 17616,
+          "relative_s": -5.0,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 124,
+          "health_after": 0
+        },
+        {
+          "tick": 17616,
+          "relative_s": -5.0,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17617,
+          "relative_s": -4.984375,
+          "event_name": "player_hurt",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 11
+        },
+        {
+          "tick": 17617,
+          "relative_s": -4.984375,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17621,
+          "relative_s": -4.921875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17624,
+          "relative_s": -4.875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17627,
+          "relative_s": -4.828125,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17630,
+          "relative_s": -4.78125,
+          "event_name": "player_death",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 17630,
+          "relative_s": -4.78125,
+          "event_name": "player_hurt",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 0
+        },
+        {
+          "tick": 17630,
+          "relative_s": -4.78125,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17633,
+          "relative_s": -4.734375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17637,
+          "relative_s": -4.671875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17639,
+          "relative_s": -4.640625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17643,
+          "relative_s": -4.578125,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17649,
+          "relative_s": -4.484375,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17799,
+          "relative_s": -2.140625,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17805,
+          "relative_s": -2.046875,
+          "event_name": "player_hurt",
+          "actor": "jeorge",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 27,
+          "health_after": 51
+        },
+        {
+          "tick": 17805,
+          "relative_s": -2.046875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17839,
+          "relative_s": -1.515625,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17845,
+          "relative_s": -1.421875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17846,
+          "relative_s": -1.40625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17852,
+          "relative_s": -1.3125,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17854,
+          "relative_s": -1.28125,
+          "event_name": "player_hurt",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 26,
+          "health_after": 38
+        },
+        {
+          "tick": 17854,
+          "relative_s": -1.28125,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17858,
+          "relative_s": -1.21875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17862,
+          "relative_s": -1.15625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17864,
+          "relative_s": -1.125,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17871,
+          "relative_s": -1.015625,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17872,
+          "relative_s": -1.0,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17877,
+          "relative_s": -0.921875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17884,
+          "relative_s": -0.8125,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17887,
+          "relative_s": -0.765625,
+          "event_name": "player_hurt",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 27,
+          "health_after": 11
+        },
+        {
+          "tick": 17887,
+          "relative_s": -0.765625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17890,
+          "relative_s": -0.71875,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17894,
+          "relative_s": -0.65625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17905,
+          "relative_s": -0.484375,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17914,
+          "relative_s": -0.34375,
+          "event_name": "player_hurt",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 10,
+          "health_after": 1
+        },
+        {
+          "tick": 17914,
+          "relative_s": -0.34375,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17927,
+          "relative_s": -0.140625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17936,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 28,
+          "health_after": null
+        },
+        {
+          "tick": 17936,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 28,
+          "health_after": 0
+        },
+        {
+          "tick": 17936,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17947,
+          "relative_s": 0.171875,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17955,
+          "relative_s": 0.296875,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_tec9",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 17957,
+          "relative_s": 0.328125,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 168,
+          "health_after": null
+        },
+        {
+          "tick": 17957,
+          "relative_s": 0.328125,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 168,
+          "health_after": 0
+        },
+        {
+          "tick": 17957,
+          "relative_s": 0.328125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18138,
+          "relative_s": 3.15625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18144,
+          "relative_s": 3.25,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18150,
+          "relative_s": 3.34375,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18336,
+          "relative_s": 6.25,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "m4a1",
+          "damage_health": 25,
+          "health_after": 25
+        },
+        {
+          "tick": 18345,
+          "relative_s": 6.390625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18360,
+          "relative_s": 6.625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18361,
+          "relative_s": 6.640625,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "m4a1",
+          "damage_health": 10,
+          "health_after": 15
+        },
+        {
+          "tick": 18374,
+          "relative_s": 6.84375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "m4a1_silencer",
+          "damage_health": 88,
+          "health_after": null
+        },
+        {
+          "tick": 18374,
+          "relative_s": 6.84375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "m4a1",
+          "damage_health": 88,
+          "health_after": 0
+        },
+        {
+          "tick": 18421,
+          "relative_s": 7.578125,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18427,
+          "relative_s": 7.671875,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 18433,
+          "relative_s": 7.765625,
+          "event_name": "weapon_fire",
+          "actor": "JT",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 17616,
+          "relative_s": -5.0,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 124,
+          "health_after": null
+        },
+        {
+          "tick": 17630,
+          "relative_s": -4.78125,
+          "event_name": "player_death",
+          "actor": "jeorge",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 17739,
+          "relative_s": -3.078125,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "Jorko",
+          "weapon": "m4a1_silencer",
+          "damage_health": 23,
+          "health_after": null
+        },
+        {
+          "tick": 17936,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "JT",
+          "victim": "Grim",
+          "weapon": "tec9",
+          "damage_health": 28,
+          "health_after": null
+        },
+        {
+          "tick": 17957,
+          "relative_s": 0.328125,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 168,
+          "health_after": null
+        },
+        {
+          "tick": 18374,
+          "relative_s": 6.84375,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "m4a1_silencer",
+          "damage_health": 88,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 74,
+        "player_hurt": 17,
+        "player_death": 6
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [
+        {
+          "kind": "preceding_first_blood_just_outside_nominal_demo_window",
+          "event": {
+            "tick": 17615,
+            "relative_s": -5.015625,
+            "event_name": "player_death",
+            "actor": "EliGE",
+            "victim": "nitr0",
+            "weapon": "deagle",
+            "damage_health": 152,
+            "health_after": null
+          },
+          "clip_start_tick": 17616,
+          "tick_gap": 1,
+          "seconds_gap": 0.015625,
+          "limitation": "This is a local demo timeline boundary fact. VOD alignment uncertainty is +/-0.4s, so it does not establish a pixel-exact omission in the rendered clip."
+        }
+      ],
+      "overlapping_cases": [
+        {
+          "case_id": "FB_R3_17615_EliGE",
+          "overlap_duration_s": 7.984375
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "R4_EMPTYWAIT_21080",
+      "round": 4,
+      "event_type": "proximity_false_contact",
+      "anchor_tick": 21080,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 20760,
+        "end_tick": 21592,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "Grim",
+        "NAF"
+      ],
+      "participant_fire_summaries": [],
+      "participants_with_no_weapon_fire": [
+        "Grim",
+        "NAF"
+      ],
+      "pair_anchors": [
+        {
+          "players": [
+            "NAF",
+            "Grim"
+          ],
+          "target_killer": null,
+          "target_victim": null,
+          "first_damage_in_round": null,
+          "first_damage_in_clip": null,
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [],
+          "target_death_ticks": []
+        }
+      ],
+      "target_kills": [],
+      "target_cluster": null,
+      "participant_event_timeline": [],
+      "all_deaths_in_clip": [],
+      "global_window_event_counts": {
+        "weapon_fire": 7,
+        "player_hurt": 0,
+        "player_death": 0
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [],
+      "visual_judgment": null,
+      "proximity_snapshot": {
+        "tick": 21080,
+        "players": [
+          {
+            "name": "Grim",
+            "team_name": "CT",
+            "is_alive": true,
+            "health": 100,
+            "active_weapon_name": "M4A4",
+            "X": -522.6552124023438,
+            "Y": -1463.8360595703125,
+            "Z": -57.691162109375
+          },
+          {
+            "name": "NAF",
+            "team_name": "TERRORIST",
+            "is_alive": true,
+            "health": 100,
+            "active_weapon_name": "Skeleton Knife",
+            "X": 411.086181640625,
+            "Y": -2033.390380859375,
+            "Z": -39.96875
+          }
+        ],
+        "distance_2d_units": 1093.7390529044628,
+        "distance_3d_units": 1093.882626125548,
+        "limitation": "Geometry and absence of recorded damage do not determine visibility, occlusion, tension, or viewing quality."
+      },
+      "global_weapon_fire_timeline": [
+        {
+          "tick": 20827,
+          "relative_s": -3.953125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_knife_karambit",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 20851,
+          "relative_s": -3.578125,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_hegrenade",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21014,
+          "relative_s": -1.03125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_flashbang",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21160,
+          "relative_s": 1.25,
+          "event_name": "weapon_fire",
+          "actor": "Jorko",
+          "victim": null,
+          "weapon": "weapon_knife_widowmaker",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21203,
+          "relative_s": 1.921875,
+          "event_name": "weapon_fire",
+          "actor": "nitr0",
+          "victim": null,
+          "weapon": "weapon_smokegrenade",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21358,
+          "relative_s": 4.34375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_smokegrenade",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21524,
+          "relative_s": 6.9375,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_knife_butterfly",
+          "damage_health": null,
+          "health_after": null
+        }
+      ]
+    },
+    {
+      "case_id": "FB_R4_21977_EliGE",
+      "round": 4,
+      "event_type": "first_blood",
+      "anchor_tick": 21977,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 21657,
+        "end_tick": 22489,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "Grim"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "Grim",
+          "weapon": "weapon_m4a1",
+          "kind": "gunfire",
+          "count": 1,
+          "first_tick": 21974,
+          "last_tick": 21974,
+          "first_relative_s": -0.046875,
+          "last_relative_s": -0.046875,
+          "ticks": [
+            21974
+          ],
+          "relative_s": [
+            -0.046875
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_deagle",
+          "kind": "gunfire",
+          "count": 3,
+          "first_tick": 21977,
+          "last_tick": 22179,
+          "first_relative_s": 0.0,
+          "last_relative_s": 3.15625,
+          "ticks": [
+            21977,
+            22149,
+            22179
+          ],
+          "relative_s": [
+            0.0,
+            2.6875,
+            3.15625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "EliGE",
+            "Grim"
+          ],
+          "target_killer": "EliGE",
+          "target_victim": "Grim",
+          "first_damage_in_round": {
+            "tick": 21977,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "Grim",
+            "weapon": "deagle",
+            "damage_health": 120,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 21977,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "Grim",
+            "weapon": "deagle",
+            "damage_health": 120,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 21977,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "Grim",
+              "weapon": "deagle",
+              "damage_health": 120,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            21977
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 21977,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 21974,
+          "relative_s": -0.046875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 21977,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": null
+        },
+        {
+          "tick": 21977,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": 0
+        },
+        {
+          "tick": 21977,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22149,
+          "relative_s": 2.6875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22150,
+          "relative_s": 2.703125,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 66
+        },
+        {
+          "tick": 22179,
+          "relative_s": 3.15625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22182,
+          "relative_s": 3.203125,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 32
+        },
+        {
+          "tick": 22189,
+          "relative_s": 3.3125,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": null
+        },
+        {
+          "tick": 22189,
+          "relative_s": 3.3125,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 0
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 21977,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": null
+        },
+        {
+          "tick": 22189,
+          "relative_s": 3.3125,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": null
+        },
+        {
+          "tick": 22221,
+          "relative_s": 3.8125,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 137,
+          "health_after": null
+        },
+        {
+          "tick": 22440,
+          "relative_s": 7.234375,
+          "event_name": "player_death",
+          "actor": "hallzerk",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 125,
+          "health_after": null
+        },
+        {
+          "tick": 22478,
+          "relative_s": 7.828125,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 135,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 47,
+        "player_hurt": 13,
+        "player_death": 5
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "CL8_t22189",
+          "overlap_duration_s": 9.6875
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "CL8_t22189",
+      "round": 4,
+      "event_type": "multi_kill_cluster",
+      "anchor_tick": 22189,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 21869,
+        "end_tick": 22701,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "Sonic",
+        "malbsMd"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "EliGE",
+          "weapon": "weapon_deagle",
+          "kind": "gunfire",
+          "count": 3,
+          "first_tick": 21977,
+          "last_tick": 22179,
+          "first_relative_s": -3.3125,
+          "last_relative_s": -0.15625,
+          "ticks": [
+            21977,
+            22149,
+            22179
+          ],
+          "relative_s": [
+            -3.3125,
+            -0.625,
+            -0.15625
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 27,
+          "first_tick": 22006,
+          "last_tick": 22504,
+          "first_relative_s": -2.859375,
+          "last_relative_s": 4.921875,
+          "ticks": [
+            22006,
+            22026,
+            22150,
+            22157,
+            22163,
+            22170,
+            22176,
+            22182,
+            22189,
+            22195,
+            22202,
+            22208,
+            22214,
+            22221,
+            22227,
+            22234,
+            22240,
+            22246,
+            22253,
+            22440,
+            22447,
+            22472,
+            22478,
+            22485,
+            22491,
+            22498,
+            22504
+          ],
+          "relative_s": [
+            -2.859375,
+            -2.546875,
+            -0.609375,
+            -0.5,
+            -0.40625,
+            -0.296875,
+            -0.203125,
+            -0.109375,
+            0.0,
+            0.09375,
+            0.203125,
+            0.296875,
+            0.390625,
+            0.5,
+            0.59375,
+            0.703125,
+            0.796875,
+            0.890625,
+            1.0,
+            3.921875,
+            4.03125,
+            4.421875,
+            4.515625,
+            4.625,
+            4.71875,
+            4.828125,
+            4.921875
+          ]
+        },
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_glock",
+          "kind": "gunfire",
+          "count": 1,
+          "first_tick": 22213,
+          "last_tick": 22213,
+          "first_relative_s": 0.375,
+          "last_relative_s": 0.375,
+          "ticks": [
+            22213
+          ],
+          "relative_s": [
+            0.375
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_flashbang",
+          "kind": "utility",
+          "count": 1,
+          "first_tick": 22352,
+          "last_tick": 22352,
+          "first_relative_s": 2.546875,
+          "last_relative_s": 2.546875,
+          "ticks": [
+            22352
+          ],
+          "relative_s": [
+            2.546875
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "Sonic",
+            "EliGE"
+          ],
+          "target_killer": "Sonic",
+          "target_victim": "EliGE",
+          "first_damage_in_round": {
+            "tick": 22150,
+            "relative_s": -0.609375,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "ak47",
+            "damage_health": 34,
+            "health_after": 66
+          },
+          "first_damage_in_clip": {
+            "tick": 22150,
+            "relative_s": -0.609375,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "ak47",
+            "damage_health": 34,
+            "health_after": 66
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 22150,
+              "relative_s": -0.609375,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "ak47",
+              "damage_health": 34,
+              "health_after": 66
+            },
+            {
+              "tick": 22182,
+              "relative_s": -0.109375,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "ak47",
+              "damage_health": 34,
+              "health_after": 32
+            },
+            {
+              "tick": 22189,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "ak47",
+              "damage_health": 34,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            22189
+          ]
+        },
+        {
+          "players": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "target_killer": "Sonic",
+          "target_victim": "malbsMd",
+          "first_damage_in_round": {
+            "tick": 22213,
+            "relative_s": 0.375,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "glock",
+            "damage_health": 9,
+            "health_after": 91
+          },
+          "first_damage_in_clip": {
+            "tick": 22213,
+            "relative_s": 0.375,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "Sonic",
+            "weapon": "glock",
+            "damage_health": 9,
+            "health_after": 91
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 22213,
+              "relative_s": 0.375,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "Sonic",
+              "weapon": "glock",
+              "damage_health": 9,
+              "health_after": 91
+            },
+            {
+              "tick": 22221,
+              "relative_s": 0.5,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "malbsMd",
+              "weapon": "ak47",
+              "damage_health": 137,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            22221
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 22189,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": null
+        },
+        {
+          "tick": 22221,
+          "relative_s": 0.5,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 137,
+          "health_after": null
+        }
+      ],
+      "target_cluster": {
+        "declared_kill_count": 2,
+        "matched_kill_count": 2,
+        "declared_span_s_rounded": 0.5,
+        "first_tick": 22189,
+        "last_tick": 22221,
+        "span_ticks": 32,
+        "span_s": 0.5,
+        "all_declared_target_kills_in_clip": true,
+        "target_body_truncated": false
+      },
+      "participant_event_timeline": [
+        {
+          "tick": 21977,
+          "relative_s": -3.3125,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": null
+        },
+        {
+          "tick": 21977,
+          "relative_s": -3.3125,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": 0
+        },
+        {
+          "tick": 21977,
+          "relative_s": -3.3125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22006,
+          "relative_s": -2.859375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22026,
+          "relative_s": -2.546875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22149,
+          "relative_s": -0.625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22150,
+          "relative_s": -0.609375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 66
+        },
+        {
+          "tick": 22150,
+          "relative_s": -0.609375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22157,
+          "relative_s": -0.5,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22163,
+          "relative_s": -0.40625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22170,
+          "relative_s": -0.296875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22176,
+          "relative_s": -0.203125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22179,
+          "relative_s": -0.15625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22182,
+          "relative_s": -0.109375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 32
+        },
+        {
+          "tick": 22182,
+          "relative_s": -0.109375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22189,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": null
+        },
+        {
+          "tick": 22189,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": 0
+        },
+        {
+          "tick": 22189,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22195,
+          "relative_s": 0.09375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22202,
+          "relative_s": 0.203125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22208,
+          "relative_s": 0.296875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22213,
+          "relative_s": 0.375,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 9,
+          "health_after": 91
+        },
+        {
+          "tick": 22213,
+          "relative_s": 0.375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_glock",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22214,
+          "relative_s": 0.390625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22219,
+          "relative_s": 0.46875,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 9,
+          "health_after": 81
+        },
+        {
+          "tick": 22221,
+          "relative_s": 0.5,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 137,
+          "health_after": null
+        },
+        {
+          "tick": 22221,
+          "relative_s": 0.5,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 137,
+          "health_after": 0
+        },
+        {
+          "tick": 22221,
+          "relative_s": 0.5,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22227,
+          "relative_s": 0.59375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22234,
+          "relative_s": 0.703125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22240,
+          "relative_s": 0.796875,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 15,
+          "health_after": 66
+        },
+        {
+          "tick": 22240,
+          "relative_s": 0.796875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22246,
+          "relative_s": 0.890625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22253,
+          "relative_s": 1.0,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 33,
+          "health_after": 67
+        },
+        {
+          "tick": 22253,
+          "relative_s": 1.0,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22254,
+          "relative_s": 1.015625,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "Sonic",
+          "weapon": "glock",
+          "damage_health": 15,
+          "health_after": 51
+        },
+        {
+          "tick": 22352,
+          "relative_s": 2.546875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_flashbang",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22440,
+          "relative_s": 3.921875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22447,
+          "relative_s": 4.03125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22472,
+          "relative_s": 4.421875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22474,
+          "relative_s": 4.453125,
+          "event_name": "player_hurt",
+          "actor": "JT",
+          "victim": "Sonic",
+          "weapon": "deagle",
+          "damage_health": 31,
+          "health_after": 20
+        },
+        {
+          "tick": 22478,
+          "relative_s": 4.515625,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 135,
+          "health_after": null
+        },
+        {
+          "tick": 22478,
+          "relative_s": 4.515625,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 135,
+          "health_after": 0
+        },
+        {
+          "tick": 22478,
+          "relative_s": 4.515625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22485,
+          "relative_s": 4.625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22491,
+          "relative_s": 4.71875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22498,
+          "relative_s": 4.828125,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 22504,
+          "relative_s": 4.921875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 21977,
+          "relative_s": -3.3125,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 120,
+          "health_after": null
+        },
+        {
+          "tick": 22189,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "ak47",
+          "damage_health": 34,
+          "health_after": null
+        },
+        {
+          "tick": 22221,
+          "relative_s": 0.5,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 137,
+          "health_after": null
+        },
+        {
+          "tick": 22440,
+          "relative_s": 3.921875,
+          "event_name": "player_death",
+          "actor": "hallzerk",
+          "victim": "NAF",
+          "weapon": "m4a1",
+          "damage_health": 125,
+          "health_after": null
+        },
+        {
+          "tick": 22478,
+          "relative_s": 4.515625,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 135,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 51,
+        "player_hurt": 13,
+        "player_death": 5
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "FB_R4_21977_EliGE",
+          "overlap_duration_s": 9.6875
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "FB_R5_25668_malbsMd",
+      "round": 5,
+      "event_type": "first_blood",
+      "anchor_tick": 25668,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 25348,
+        "end_tick": 26180,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "hallzerk",
+        "malbsMd"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "hallzerk",
+          "weapon": "weapon_m4a1",
+          "kind": "gunfire",
+          "count": 10,
+          "first_tick": 25492,
+          "last_tick": 25590,
+          "first_relative_s": -2.75,
+          "last_relative_s": -1.21875,
+          "ticks": [
+            25492,
+            25498,
+            25503,
+            25509,
+            25515,
+            25548,
+            25554,
+            25578,
+            25584,
+            25590
+          ],
+          "relative_s": [
+            -2.75,
+            -2.65625,
+            -2.578125,
+            -2.484375,
+            -2.390625,
+            -1.875,
+            -1.78125,
+            -1.40625,
+            -1.3125,
+            -1.21875
+          ]
+        },
+        {
+          "player": "malbsMd",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 23,
+          "first_tick": 25552,
+          "last_tick": 25693,
+          "first_relative_s": -1.8125,
+          "last_relative_s": 0.390625,
+          "ticks": [
+            25552,
+            25559,
+            25565,
+            25572,
+            25578,
+            25584,
+            25591,
+            25597,
+            25604,
+            25610,
+            25616,
+            25623,
+            25629,
+            25636,
+            25642,
+            25648,
+            25655,
+            25661,
+            25668,
+            25674,
+            25680,
+            25687,
+            25693
+          ],
+          "relative_s": [
+            -1.8125,
+            -1.703125,
+            -1.609375,
+            -1.5,
+            -1.40625,
+            -1.3125,
+            -1.203125,
+            -1.109375,
+            -1.0,
+            -0.90625,
+            -0.8125,
+            -0.703125,
+            -0.609375,
+            -0.5,
+            -0.40625,
+            -0.3125,
+            -0.203125,
+            -0.109375,
+            0.0,
+            0.09375,
+            0.1875,
+            0.296875,
+            0.390625
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "malbsMd",
+            "hallzerk"
+          ],
+          "target_killer": "malbsMd",
+          "target_victim": "hallzerk",
+          "first_damage_in_round": {
+            "tick": 25572,
+            "relative_s": -1.5,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "hallzerk",
+            "weapon": "ak47",
+            "damage_health": 26,
+            "health_after": 74
+          },
+          "first_damage_in_clip": {
+            "tick": 25572,
+            "relative_s": -1.5,
+            "event_name": "player_hurt",
+            "actor": "malbsMd",
+            "victim": "hallzerk",
+            "weapon": "ak47",
+            "damage_health": 26,
+            "health_after": 74
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 25572,
+              "relative_s": -1.5,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "hallzerk",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 74
+            },
+            {
+              "tick": 25578,
+              "relative_s": -1.40625,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "hallzerk",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 48
+            },
+            {
+              "tick": 25610,
+              "relative_s": -0.90625,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "hallzerk",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 21
+            },
+            {
+              "tick": 25668,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "malbsMd",
+              "victim": "hallzerk",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            25668
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 25668,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 25392,
+          "relative_s": -4.3125,
+          "event_name": "player_hurt",
+          "actor": "hallzerk",
+          "victim": "JT",
+          "weapon": "inferno",
+          "damage_health": 3,
+          "health_after": 97
+        },
+        {
+          "tick": 25404,
+          "relative_s": -4.125,
+          "event_name": "player_hurt",
+          "actor": "hallzerk",
+          "victim": "JT",
+          "weapon": "inferno",
+          "damage_health": 4,
+          "health_after": 93
+        },
+        {
+          "tick": 25417,
+          "relative_s": -3.921875,
+          "event_name": "player_hurt",
+          "actor": "hallzerk",
+          "victim": "JT",
+          "weapon": "inferno",
+          "damage_health": 4,
+          "health_after": 88
+        },
+        {
+          "tick": 25430,
+          "relative_s": -3.71875,
+          "event_name": "player_hurt",
+          "actor": "hallzerk",
+          "victim": "JT",
+          "weapon": "inferno",
+          "damage_health": 5,
+          "health_after": 83
+        },
+        {
+          "tick": 25443,
+          "relative_s": -3.515625,
+          "event_name": "player_hurt",
+          "actor": "hallzerk",
+          "victim": "JT",
+          "weapon": "inferno",
+          "damage_health": 6,
+          "health_after": 76
+        },
+        {
+          "tick": 25492,
+          "relative_s": -2.75,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25498,
+          "relative_s": -2.65625,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25503,
+          "relative_s": -2.578125,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25509,
+          "relative_s": -2.484375,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25515,
+          "relative_s": -2.390625,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25548,
+          "relative_s": -1.875,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25552,
+          "relative_s": -1.8125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25554,
+          "relative_s": -1.78125,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25559,
+          "relative_s": -1.703125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25565,
+          "relative_s": -1.609375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25572,
+          "relative_s": -1.5,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 74
+        },
+        {
+          "tick": 25572,
+          "relative_s": -1.5,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25578,
+          "relative_s": -1.40625,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 48
+        },
+        {
+          "tick": 25578,
+          "relative_s": -1.40625,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25578,
+          "relative_s": -1.40625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25584,
+          "relative_s": -1.3125,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25584,
+          "relative_s": -1.3125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25590,
+          "relative_s": -1.21875,
+          "event_name": "weapon_fire",
+          "actor": "hallzerk",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25591,
+          "relative_s": -1.203125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25597,
+          "relative_s": -1.109375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25604,
+          "relative_s": -1.0,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25610,
+          "relative_s": -0.90625,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 21
+        },
+        {
+          "tick": 25610,
+          "relative_s": -0.90625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25616,
+          "relative_s": -0.8125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25623,
+          "relative_s": -0.703125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25629,
+          "relative_s": -0.609375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25636,
+          "relative_s": -0.5,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25642,
+          "relative_s": -0.40625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25648,
+          "relative_s": -0.3125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25655,
+          "relative_s": -0.203125,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25661,
+          "relative_s": -0.109375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25668,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25668,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 0
+        },
+        {
+          "tick": 25668,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25674,
+          "relative_s": 0.09375,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25680,
+          "relative_s": 0.1875,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25687,
+          "relative_s": 0.296875,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25693,
+          "relative_s": 0.390625,
+          "event_name": "weapon_fire",
+          "actor": "malbsMd",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 26004,
+          "relative_s": 5.25,
+          "event_name": "player_hurt",
+          "actor": "Jorko",
+          "victim": "malbsMd",
+          "weapon": "ak47",
+          "damage_health": 9,
+          "health_after": 91
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 25668,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25837,
+          "relative_s": 2.640625,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25904,
+          "relative_s": 3.6875,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "EliGE",
+          "weapon": "m4a1_silencer",
+          "damage_health": 24,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 137,
+        "player_hurt": 22,
+        "player_death": 3
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "CL10_t25837",
+          "overlap_duration_s": 10.359375
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "CL10_t25837",
+      "round": 5,
+      "event_type": "multi_kill_cluster",
+      "anchor_tick": 25837,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 25517,
+        "end_tick": 26349,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "Grim",
+        "Sonic"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "Sonic",
+          "weapon": "weapon_hegrenade",
+          "kind": "utility",
+          "count": 1,
+          "first_tick": 25523,
+          "last_tick": 25523,
+          "first_relative_s": -4.90625,
+          "last_relative_s": -4.90625,
+          "ticks": [
+            25523
+          ],
+          "relative_s": [
+            -4.90625
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_incgrenade",
+          "kind": "utility",
+          "count": 1,
+          "first_tick": 25603,
+          "last_tick": 25603,
+          "first_relative_s": -3.65625,
+          "last_relative_s": -3.65625,
+          "ticks": [
+            25603
+          ],
+          "relative_s": [
+            -3.65625
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_ak47",
+          "kind": "gunfire",
+          "count": 13,
+          "first_tick": 25786,
+          "last_tick": 25863,
+          "first_relative_s": -0.796875,
+          "last_relative_s": 0.40625,
+          "ticks": [
+            25786,
+            25792,
+            25799,
+            25805,
+            25811,
+            25818,
+            25824,
+            25831,
+            25837,
+            25843,
+            25850,
+            25856,
+            25863
+          ],
+          "relative_s": [
+            -0.796875,
+            -0.703125,
+            -0.59375,
+            -0.5,
+            -0.40625,
+            -0.296875,
+            -0.203125,
+            -0.09375,
+            0.0,
+            0.09375,
+            0.203125,
+            0.296875,
+            0.40625
+          ]
+        },
+        {
+          "player": "Sonic",
+          "weapon": "weapon_m4a1_silencer",
+          "kind": "gunfire",
+          "count": 7,
+          "first_tick": 25794,
+          "last_tick": 25833,
+          "first_relative_s": -0.671875,
+          "last_relative_s": -0.0625,
+          "ticks": [
+            25794,
+            25801,
+            25807,
+            25814,
+            25820,
+            25826,
+            25833
+          ],
+          "relative_s": [
+            -0.671875,
+            -0.5625,
+            -0.46875,
+            -0.359375,
+            -0.265625,
+            -0.171875,
+            -0.0625
+          ]
+        },
+        {
+          "player": "Grim",
+          "weapon": "weapon_m4a1_silencer",
+          "kind": "gunfire",
+          "count": 5,
+          "first_tick": 25904,
+          "last_tick": 25929,
+          "first_relative_s": 1.046875,
+          "last_relative_s": 1.4375,
+          "ticks": [
+            25904,
+            25910,
+            25917,
+            25923,
+            25929
+          ],
+          "relative_s": [
+            1.046875,
+            1.140625,
+            1.25,
+            1.34375,
+            1.4375
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "EliGE",
+            "Sonic"
+          ],
+          "target_killer": "EliGE",
+          "target_victim": "Sonic",
+          "first_damage_in_round": {
+            "tick": 25801,
+            "relative_s": -0.5625,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "m4a1",
+            "damage_health": 3,
+            "health_after": 97
+          },
+          "first_damage_in_clip": {
+            "tick": 25801,
+            "relative_s": -0.5625,
+            "event_name": "player_hurt",
+            "actor": "Sonic",
+            "victim": "EliGE",
+            "weapon": "m4a1",
+            "damage_health": 3,
+            "health_after": 97
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 25801,
+              "relative_s": -0.5625,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "m4a1",
+              "damage_health": 3,
+              "health_after": 97
+            },
+            {
+              "tick": 25805,
+              "relative_s": -0.5,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 33,
+              "health_after": 67
+            },
+            {
+              "tick": 25814,
+              "relative_s": -0.359375,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "m4a1",
+              "damage_health": 29,
+              "health_after": 67
+            },
+            {
+              "tick": 25820,
+              "relative_s": -0.265625,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "m4a1",
+              "damage_health": 30,
+              "health_after": 37
+            },
+            {
+              "tick": 25824,
+              "relative_s": -0.203125,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 33,
+              "health_after": 33
+            },
+            {
+              "tick": 25826,
+              "relative_s": -0.171875,
+              "event_name": "player_hurt",
+              "actor": "Sonic",
+              "victim": "EliGE",
+              "weapon": "m4a1",
+              "damage_health": 25,
+              "health_after": 11
+            },
+            {
+              "tick": 25831,
+              "relative_s": -0.09375,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 6
+            },
+            {
+              "tick": 25837,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "Sonic",
+              "weapon": "ak47",
+              "damage_health": 26,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            25837
+          ]
+        },
+        {
+          "players": [
+            "Grim",
+            "EliGE"
+          ],
+          "target_killer": "Grim",
+          "target_victim": "EliGE",
+          "first_damage_in_round": {
+            "tick": 25904,
+            "relative_s": 1.046875,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "EliGE",
+            "weapon": "m4a1",
+            "damage_health": 24,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 25904,
+            "relative_s": 1.046875,
+            "event_name": "player_hurt",
+            "actor": "Grim",
+            "victim": "EliGE",
+            "weapon": "m4a1",
+            "damage_health": 24,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 25904,
+              "relative_s": 1.046875,
+              "event_name": "player_hurt",
+              "actor": "Grim",
+              "victim": "EliGE",
+              "weapon": "m4a1",
+              "damage_health": 24,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            25904
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 25837,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25904,
+          "relative_s": 1.046875,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "EliGE",
+          "weapon": "m4a1_silencer",
+          "damage_health": 24,
+          "health_after": null
+        }
+      ],
+      "target_cluster": {
+        "declared_kill_count": 2,
+        "matched_kill_count": 2,
+        "declared_span_s_rounded": 1.05,
+        "first_tick": 25837,
+        "last_tick": 25904,
+        "span_ticks": 67,
+        "span_s": 1.046875,
+        "all_declared_target_kills_in_clip": true,
+        "target_body_truncated": false
+      },
+      "participant_event_timeline": [
+        {
+          "tick": 25523,
+          "relative_s": -4.90625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_hegrenade",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25603,
+          "relative_s": -3.65625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_incgrenade",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25786,
+          "relative_s": -0.796875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25792,
+          "relative_s": -0.703125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25794,
+          "relative_s": -0.671875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25799,
+          "relative_s": -0.59375,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25801,
+          "relative_s": -0.5625,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "m4a1",
+          "damage_health": 3,
+          "health_after": 97
+        },
+        {
+          "tick": 25801,
+          "relative_s": -0.5625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25805,
+          "relative_s": -0.5,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 33,
+          "health_after": 67
+        },
+        {
+          "tick": 25805,
+          "relative_s": -0.5,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25807,
+          "relative_s": -0.46875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25811,
+          "relative_s": -0.40625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25814,
+          "relative_s": -0.359375,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "m4a1",
+          "damage_health": 29,
+          "health_after": 67
+        },
+        {
+          "tick": 25814,
+          "relative_s": -0.359375,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25818,
+          "relative_s": -0.296875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25820,
+          "relative_s": -0.265625,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "m4a1",
+          "damage_health": 30,
+          "health_after": 37
+        },
+        {
+          "tick": 25820,
+          "relative_s": -0.265625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25824,
+          "relative_s": -0.203125,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 33,
+          "health_after": 33
+        },
+        {
+          "tick": 25824,
+          "relative_s": -0.203125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25826,
+          "relative_s": -0.171875,
+          "event_name": "player_hurt",
+          "actor": "Sonic",
+          "victim": "EliGE",
+          "weapon": "m4a1",
+          "damage_health": 25,
+          "health_after": 11
+        },
+        {
+          "tick": 25826,
+          "relative_s": -0.171875,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25831,
+          "relative_s": -0.09375,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 6
+        },
+        {
+          "tick": 25831,
+          "relative_s": -0.09375,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25833,
+          "relative_s": -0.0625,
+          "event_name": "weapon_fire",
+          "actor": "Sonic",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25837,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25837,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": 0
+        },
+        {
+          "tick": 25837,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25843,
+          "relative_s": 0.09375,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25850,
+          "relative_s": 0.203125,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25856,
+          "relative_s": 0.296875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25863,
+          "relative_s": 0.40625,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_ak47",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25904,
+          "relative_s": 1.046875,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "EliGE",
+          "weapon": "m4a1_silencer",
+          "damage_health": 24,
+          "health_after": null
+        },
+        {
+          "tick": 25904,
+          "relative_s": 1.046875,
+          "event_name": "player_hurt",
+          "actor": "Grim",
+          "victim": "EliGE",
+          "weapon": "m4a1",
+          "damage_health": 24,
+          "health_after": 0
+        },
+        {
+          "tick": 25904,
+          "relative_s": 1.046875,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25910,
+          "relative_s": 1.140625,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25917,
+          "relative_s": 1.25,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25923,
+          "relative_s": 1.34375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 25929,
+          "relative_s": 1.4375,
+          "event_name": "weapon_fire",
+          "actor": "Grim",
+          "victim": null,
+          "weapon": "weapon_m4a1_silencer",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 25668,
+          "relative_s": -2.640625,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "hallzerk",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25837,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "Sonic",
+          "weapon": "ak47",
+          "damage_health": 26,
+          "health_after": null
+        },
+        {
+          "tick": 25904,
+          "relative_s": 1.046875,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "EliGE",
+          "weapon": "m4a1_silencer",
+          "damage_health": 24,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 124,
+        "player_hurt": 17,
+        "player_death": 3
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [
+        {
+          "case_id": "FB_R5_25668_malbsMd",
+          "overlap_duration_s": 10.359375
+        }
+      ],
+      "visual_judgment": null
+    },
+    {
+      "case_id": "FB_R6_35930_EliGE",
+      "round": 6,
+      "event_type": "first_blood",
+      "anchor_tick": 35930,
+      "anchor_semantics": "kill or cluster start; not first visibility",
+      "demo_window": {
+        "start_tick": 35610,
+        "end_tick": 36442,
+        "start_relative_s": -5.0,
+        "end_relative_s": 8.0,
+        "bounds": "inclusive"
+      },
+      "participants": [
+        "EliGE",
+        "jeorge"
+      ],
+      "participant_fire_summaries": [
+        {
+          "player": "EliGE",
+          "weapon": "weapon_flashbang",
+          "kind": "utility",
+          "count": 2,
+          "first_tick": 35639,
+          "last_tick": 35751,
+          "first_relative_s": -4.546875,
+          "last_relative_s": -2.796875,
+          "ticks": [
+            35639,
+            35751
+          ],
+          "relative_s": [
+            -4.546875,
+            -2.796875
+          ]
+        },
+        {
+          "player": "jeorge",
+          "weapon": "weapon_m4a1",
+          "kind": "gunfire",
+          "count": 2,
+          "first_tick": 35827,
+          "last_tick": 35833,
+          "first_relative_s": -1.609375,
+          "last_relative_s": -1.515625,
+          "ticks": [
+            35827,
+            35833
+          ],
+          "relative_s": [
+            -1.609375,
+            -1.515625
+          ]
+        },
+        {
+          "player": "EliGE",
+          "weapon": "weapon_deagle",
+          "kind": "gunfire",
+          "count": 1,
+          "first_tick": 35930,
+          "last_tick": 35930,
+          "first_relative_s": 0.0,
+          "last_relative_s": 0.0,
+          "ticks": [
+            35930
+          ],
+          "relative_s": [
+            0.0
+          ]
+        }
+      ],
+      "participants_with_no_weapon_fire": [],
+      "pair_anchors": [
+        {
+          "players": [
+            "EliGE",
+            "jeorge"
+          ],
+          "target_killer": "EliGE",
+          "target_victim": "jeorge",
+          "first_damage_in_round": {
+            "tick": 35930,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "jeorge",
+            "weapon": "deagle",
+            "damage_health": 156,
+            "health_after": 0
+          },
+          "first_damage_in_clip": {
+            "tick": 35930,
+            "relative_s": 0.0,
+            "event_name": "player_hurt",
+            "actor": "EliGE",
+            "victim": "jeorge",
+            "weapon": "deagle",
+            "damage_health": 156,
+            "health_after": 0
+          },
+          "first_damage_precedes_clip": false,
+          "pair_damage_timeline": [
+            {
+              "tick": 35930,
+              "relative_s": 0.0,
+              "event_name": "player_hurt",
+              "actor": "EliGE",
+              "victim": "jeorge",
+              "weapon": "deagle",
+              "damage_health": 156,
+              "health_after": 0
+            }
+          ],
+          "target_death_ticks": [
+            35930
+          ]
+        }
+      ],
+      "target_kills": [
+        {
+          "tick": 35930,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 156,
+          "health_after": null
+        }
+      ],
+      "target_cluster": null,
+      "participant_event_timeline": [
+        {
+          "tick": 35639,
+          "relative_s": -4.546875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_flashbang",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 35751,
+          "relative_s": -2.796875,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_flashbang",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 35827,
+          "relative_s": -1.609375,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 35833,
+          "relative_s": -1.515625,
+          "event_name": "weapon_fire",
+          "actor": "jeorge",
+          "victim": null,
+          "weapon": "weapon_m4a1",
+          "damage_health": null,
+          "health_after": null
+        },
+        {
+          "tick": 35930,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 156,
+          "health_after": null
+        },
+        {
+          "tick": 35930,
+          "relative_s": 0.0,
+          "event_name": "player_hurt",
+          "actor": "EliGE",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 156,
+          "health_after": 0
+        },
+        {
+          "tick": 35930,
+          "relative_s": 0.0,
+          "event_name": "weapon_fire",
+          "actor": "EliGE",
+          "victim": null,
+          "weapon": "weapon_deagle",
+          "damage_health": null,
+          "health_after": null
+        }
+      ],
+      "all_deaths_in_clip": [
+        {
+          "tick": 35930,
+          "relative_s": 0.0,
+          "event_name": "player_death",
+          "actor": "EliGE",
+          "victim": "jeorge",
+          "weapon": "deagle",
+          "damage_health": 156,
+          "health_after": null
+        },
+        {
+          "tick": 35978,
+          "relative_s": 0.75,
+          "event_name": "player_death",
+          "actor": "Grim",
+          "victim": "JT",
+          "weapon": "ak47",
+          "damage_health": 142,
+          "health_after": null
+        },
+        {
+          "tick": 36107,
+          "relative_s": 2.765625,
+          "event_name": "player_death",
+          "actor": "NAF",
+          "victim": "hallzerk",
+          "weapon": "tec9",
+          "damage_health": 18,
+          "health_after": null
+        },
+        {
+          "tick": 36134,
+          "relative_s": 3.1875,
+          "event_name": "player_death",
+          "actor": "Sonic",
+          "victim": "NAF",
+          "weapon": "m4a1_silencer",
+          "damage_health": 23,
+          "health_after": null
+        },
+        {
+          "tick": 36201,
+          "relative_s": 4.234375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Grim",
+          "weapon": "deagle",
+          "damage_health": 175,
+          "health_after": null
+        },
+        {
+          "tick": 36377,
+          "relative_s": 6.984375,
+          "event_name": "player_death",
+          "actor": "malbsMd",
+          "victim": "Sonic",
+          "weapon": "deagle",
+          "damage_health": 116,
+          "health_after": null
+        }
+      ],
+      "global_window_event_counts": {
+        "weapon_fire": 58,
+        "player_hurt": 17,
+        "player_death": 6
+      },
+      "round_boundaries_in_clip": [],
+      "neighbor_context_truncation": [],
+      "overlapping_cases": [],
+      "visual_judgment": null
+    }
+  ],
+  "overlapping_clip_pairs": [
+    {
+      "case_ids": [
+        "FB_R1_3628_nitr0",
+        "CL2_t4172"
+      ],
+      "overlap_start_tick": 3852,
+      "overlap_end_tick": 4140,
+      "overlap_span_ticks": 288,
+      "overlap_duration_s": 4.5,
+      "duration_semantics": "continuous time span; inclusive endpoint count is not used as duration"
+    },
+    {
+      "case_ids": [
+        "FB_R3_17615_EliGE",
+        "CL6_t17936"
+      ],
+      "overlap_start_tick": 17616,
+      "overlap_end_tick": 18127,
+      "overlap_span_ticks": 511,
+      "overlap_duration_s": 7.984375,
+      "duration_semantics": "continuous time span; inclusive endpoint count is not used as duration"
+    },
+    {
+      "case_ids": [
+        "FB_R4_21977_EliGE",
+        "CL8_t22189"
+      ],
+      "overlap_start_tick": 21869,
+      "overlap_end_tick": 22489,
+      "overlap_span_ticks": 620,
+      "overlap_duration_s": 9.6875,
+      "duration_semantics": "continuous time span; inclusive endpoint count is not used as duration"
+    },
+    {
+      "case_ids": [
+        "FB_R5_25668_malbsMd",
+        "CL10_t25837"
+      ],
+      "overlap_start_tick": 25517,
+      "overlap_end_tick": 26180,
+      "overlap_span_ticks": 663,
+      "overlap_duration_s": 10.359375,
+      "duration_semantics": "continuous time span; inclusive endpoint count is not used as duration"
+    }
+  ]
+}

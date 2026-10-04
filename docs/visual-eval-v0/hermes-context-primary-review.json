@@ -1,0 +1,87 @@
+{
+  "kind": "codex_independent_material_acceptance",
+  "job_id": "agentob-context-20261003",
+  "verified_at": "2026-10-03T08:23:46.223366+00:00",
+  "mechanical_acceptance": "passed",
+  "checks": {
+    "sources": 7,
+    "clips": 8,
+    "case_count": 12,
+    "png_rgb_matches": 200,
+    "contact_image_cells_match": 200,
+    "contact_sheets": 21,
+    "padding_cells": 52,
+    "decoded_frame_count": 7932,
+    "max_frame_request_error_s": 0.008183000000000717
+  },
+  "method": "Re-read source/output hashes; decode all clip frames; match stored PTS by frame index and nearest request; stream selected RGB frames and compare all PNG pixels; compare all occupied contact cells and black padding.",
+  "groups": [
+    {
+      "group_id": "CTX01_R1",
+      "decoded_frame_count": 1530,
+      "png_rgb_matches": 36,
+      "contact_cells_match": 36
+    },
+    {
+      "group_id": "CTX02_R2",
+      "decoded_frame_count": 779,
+      "png_rgb_matches": 17,
+      "contact_cells_match": 17
+    },
+    {
+      "group_id": "CTX03_R2",
+      "decoded_frame_count": 1072,
+      "png_rgb_matches": 34,
+      "contact_cells_match": 34
+    },
+    {
+      "group_id": "CTX04_R3",
+      "decoded_frame_count": 1079,
+      "png_rgb_matches": 31,
+      "contact_cells_match": 31
+    },
+    {
+      "group_id": "CTX05_R4",
+      "decoded_frame_count": 779,
+      "png_rgb_matches": 13,
+      "contact_cells_match": 13
+    },
+    {
+      "group_id": "CTX06_R4",
+      "decoded_frame_count": 977,
+      "png_rgb_matches": 27,
+      "contact_cells_match": 27
+    },
+    {
+      "group_id": "CTX07_R5",
+      "decoded_frame_count": 937,
+      "png_rgb_matches": 28,
+      "contact_cells_match": 28
+    },
+    {
+      "group_id": "CTX08_R6",
+      "decoded_frame_count": 779,
+      "png_rgb_matches": 14,
+      "contact_cells_match": 14
+    }
+  ],
+  "manifest_sha256": "3a05b39ac6c1fdd0c2aba1acdceebc13801fda597e3490ad5ee3b1df3aa50346",
+  "verification_sha256": "d73bfd8a019fb6cebc45379d13426d147dba63b5ce3235efc3cd7c592beb9c81",
+  "human_annotation_status": "blank",
+  "native_pov_comparison_status": "not_rendered",
+  "D_status": "incomplete",
+  "visual_quality_acceptance": "not_assessed",
+  "round_boundary_limitation": "CTX04 ends 2 ticks before demo round_end; VOD +/-0.4s prevents pixel-exact within-round claim.",
+  "visual_spot_check": {
+    "method": "Primary agent viewed two contact sheets (24 sampled frames), not continuous playback or human review.",
+    "paths": [
+      "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output/sheets/CTX01_R1_sheet_01.png",
+      "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output/sheets/CTX03_R2_sheet_01.png"
+    ],
+    "findings": [
+      "Both sheets include the earlier context absent from the corresponding v0 clip.",
+      "R1 NAF HUD health drop appears in the added context; selected first-blood anchor remains on another POV in the sampled frame.",
+      "No visual rating, first-visibility time, exact switch time or algorithm gain was inferred."
+    ]
+  }
+}

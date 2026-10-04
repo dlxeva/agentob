@@ -192,7 +192,8 @@ for H in 1 3; do
   .venv/bin/python tools/oracle/learned_value.py --root $C \
     --subdir ab-povopt --arm baseline \
     --split /Volumes/ORICO/Projects/agentob-corpus/hf-selection-v2.json \
-    --horizon $H --stride 4 --model both --out /tmp/three-h$H.json
+    --horizon $H --stride 4 --model both \
+    --out data/derived/future-value-rerun/engine-reach-h$H.json
 done
 ```
 
@@ -200,3 +201,8 @@ done
 - `分母检查 · oracle_mean 取值 [...]` —— 只能有**一个**值
 - `方向检查 · oracle 逐层上限 ... 单调不降 ✓`
 - `自查 · ... 真包含 True  合计==n ✓`
+
+
+## 10. 稳定归档（2026-10-03）
+
+最终 H1/H3 汇总已归档至 `docs/real-mirage-corpus/data/future-value-v0/`，含结果 SHA256、来源与 split 指纹。修复前 `/tmp/three-h*.json` 不作为有效结果。此归档仅验证已有输出自洽并回读核对，本轮未重新训练。复跑命令写入独立常驻目录，不覆盖历史归档。

@@ -1,0 +1,756 @@
+{
+  "kind": "p0_event_binding_steps_1_2",
+  "status": "complete_offline_fix_and_controlled_comparison",
+  "authorization_source": "/Volumes/ORICO/Projects/agentob/.flg/sessions/2026-10-04-p0-fix-raw.md",
+  "selection_policy": "event_preserving",
+  "primary_menu_level": "pid",
+  "supplemental_menu_level": "engine",
+  "original_baseline_and_liveness_control_byte_identical": true,
+  "test_result": {
+    "passed": 476,
+    "skipped": 2,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "comparisons": {
+    "pid": {
+      "baseline": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 80,
+          "pass_by": 22,
+          "react": 8,
+          "miss": 36
+        },
+        "state_rates": {
+          "predict": 0.547945205479452,
+          "pass_by": 0.1506849315068493,
+          "react": 0.0547945205479452,
+          "miss": 0.2465753424657534
+        },
+        "fixed_timepoint_hits": {
+          "t3": 56,
+          "t2": 62,
+          "t1": 77,
+          "t05": 77,
+          "t0": 79
+        },
+        "lead_time_capped_count": 60,
+        "lead_time_capped_fraction_all_events": 0.410958904109589,
+        "left_before_peak_count": 43,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 69,
+          "events_with_participant_exit_count": 2,
+          "participant_exit_count": 2,
+          "participant_ticks": 6894,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 9,
+          "victim_left_exactly_at_peak_count": 3,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 423,
+        "action_counts": {
+          "SWITCH": 423,
+          "KEEP": 3479
+        },
+        "ping_pong": {
+          "switches": 423,
+          "ping_pong_pairs": 24,
+          "rate": 0.05673758865248227
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 408.51536643026003,
+          "median_ticks": 192.0,
+          "min_ticks": 2,
+          "max_ticks": 15544,
+          "n_segments": 423
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "rule_liveness_control": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 44,
+          "pass_by": 59,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3013698630136986,
+          "pass_by": 0.4041095890410959,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 75
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 70,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6988,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 24,
+          "rate": 0.055299539170506916
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "frozen_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 45,
+          "pass_by": 58,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3082191780821918,
+          "pass_by": 0.3972602739726027,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 76
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 69,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 70,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6988,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 37,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 25,
+          "rate": 0.0576036866359447
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "own_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 44,
+          "pass_by": 59,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3013698630136986,
+          "pass_by": 0.4041095890410959,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 75
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 70,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6988,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 24,
+          "rate": 0.055299539170506916
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      }
+    },
+    "legacy_pid": {
+      "baseline": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 80,
+          "pass_by": 22,
+          "react": 8,
+          "miss": 36
+        },
+        "state_rates": {
+          "predict": 0.547945205479452,
+          "pass_by": 0.1506849315068493,
+          "react": 0.0547945205479452,
+          "miss": 0.2465753424657534
+        },
+        "fixed_timepoint_hits": {
+          "t3": 56,
+          "t2": 62,
+          "t1": 77,
+          "t05": 77,
+          "t0": 79
+        },
+        "lead_time_capped_count": 60,
+        "lead_time_capped_fraction_all_events": 0.410958904109589,
+        "left_before_peak_count": 43,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 69,
+          "events_with_participant_exit_count": 2,
+          "participant_exit_count": 2,
+          "participant_ticks": 6894,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 9,
+          "victim_left_exactly_at_peak_count": 3,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 423,
+        "action_counts": {
+          "SWITCH": 423,
+          "KEEP": 3479
+        },
+        "ping_pong": {
+          "switches": 423,
+          "ping_pong_pairs": 24,
+          "rate": 0.05673758865248227
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 408.51536643026003,
+          "median_ticks": 192.0,
+          "min_ticks": 2,
+          "max_ticks": 15544,
+          "n_segments": 423
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "rule_liveness_control": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 44,
+          "pass_by": 59,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3013698630136986,
+          "pass_by": 0.4041095890410959,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 75
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 70,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6988,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 24,
+          "rate": 0.055299539170506916
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "frozen_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 54,
+          "pass_by": 70,
+          "react": 10,
+          "miss": 12
+        },
+        "state_rates": {
+          "predict": 0.3698630136986301,
+          "pass_by": 0.4794520547945205,
+          "react": 0.0684931506849315,
+          "miss": 0.0821917808219178
+        },
+        "fixed_timepoint_hits": {
+          "t3": 68,
+          "t2": 65,
+          "t1": 73,
+          "t05": 83,
+          "t0": 90
+        },
+        "lead_time_capped_count": 64,
+        "lead_time_capped_fraction_all_events": 0.4383561643835616,
+        "left_before_peak_count": 103,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 59,
+          "events_with_participant_exit_count": 32,
+          "participant_exit_count": 34,
+          "participant_ticks": 7323,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 92,
+          "camera_changed_exactly_at_peak_count": 70,
+          "victim_left_exactly_at_peak_count": 25,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 697,
+        "action_counts": {
+          "SWITCH": 697,
+          "KEEP": 3205
+        },
+        "ping_pong": {
+          "switches": 697,
+          "ping_pong_pairs": 107,
+          "rate": 0.15351506456241032
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 247.92252510760403,
+          "median_ticks": 96.0,
+          "min_ticks": 1,
+          "max_ticks": 15352,
+          "n_segments": 697
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "own_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 41,
+          "pass_by": 81,
+          "react": 10,
+          "miss": 14
+        },
+        "state_rates": {
+          "predict": 0.2808219178082192,
+          "pass_by": 0.5547945205479452,
+          "react": 0.0684931506849315,
+          "miss": 0.0958904109589041
+        },
+        "fixed_timepoint_hits": {
+          "t3": 66,
+          "t2": 64,
+          "t1": 69,
+          "t05": 79,
+          "t0": 83
+        },
+        "lead_time_capped_count": 65,
+        "lead_time_capped_fraction_all_events": 0.4452054794520548,
+        "left_before_peak_count": 105,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 59,
+          "events_with_participant_exit_count": 27,
+          "participant_exit_count": 27,
+          "participant_ticks": 6984,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 95,
+          "camera_changed_exactly_at_peak_count": 68,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 650,
+        "action_counts": {
+          "SWITCH": 650,
+          "KEEP": 3252
+        },
+        "ping_pong": {
+          "switches": 650,
+          "ping_pong_pairs": 75,
+          "rate": 0.11538461538461539
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 265.84923076923076,
+          "median_ticks": 128.0,
+          "min_ticks": 1,
+          "max_ticks": 15352,
+          "n_segments": 650
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      }
+    },
+    "engine": {
+      "baseline": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 80,
+          "pass_by": 22,
+          "react": 8,
+          "miss": 36
+        },
+        "state_rates": {
+          "predict": 0.547945205479452,
+          "pass_by": 0.1506849315068493,
+          "react": 0.0547945205479452,
+          "miss": 0.2465753424657534
+        },
+        "fixed_timepoint_hits": {
+          "t3": 56,
+          "t2": 62,
+          "t1": 77,
+          "t05": 77,
+          "t0": 79
+        },
+        "lead_time_capped_count": 60,
+        "lead_time_capped_fraction_all_events": 0.410958904109589,
+        "left_before_peak_count": 43,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 69,
+          "events_with_participant_exit_count": 2,
+          "participant_exit_count": 2,
+          "participant_ticks": 6894,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 9,
+          "victim_left_exactly_at_peak_count": 3,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 423,
+        "action_counts": {
+          "SWITCH": 423,
+          "KEEP": 3479
+        },
+        "ping_pong": {
+          "switches": 423,
+          "ping_pong_pairs": 24,
+          "rate": 0.05673758865248227
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 408.51536643026003,
+          "median_ticks": 192.0,
+          "min_ticks": 2,
+          "max_ticks": 15544,
+          "n_segments": 423
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "rule_liveness_control": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 44,
+          "pass_by": 59,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3013698630136986,
+          "pass_by": 0.4041095890410959,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 75
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 70,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6988,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 24,
+          "rate": 0.055299539170506916
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "frozen_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 46,
+          "pass_by": 58,
+          "react": 5,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3150684931506849,
+          "pass_by": 0.3972602739726027,
+          "react": 0.03424657534246575,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 74,
+          "t05": 78,
+          "t0": 75
+        },
+        "lead_time_capped_count": 59,
+        "lead_time_capped_fraction_all_events": 0.4041095890410959,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 69,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6983,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 37,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 465,
+        "action_counts": {
+          "SWITCH": 465,
+          "KEEP": 3437
+        },
+        "ping_pong": {
+          "switches": 465,
+          "ping_pong_pairs": 24,
+          "rate": 0.05161290322580645
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 371.6172043010753,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 465
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "own_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 46,
+          "pass_by": 58,
+          "react": 5,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3150684931506849,
+          "pass_by": 0.3972602739726027,
+          "react": 0.03424657534246575,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 74,
+          "t05": 78,
+          "t0": 75
+        },
+        "lead_time_capped_count": 59,
+        "lead_time_capped_fraction_all_events": 0.4041095890410959,
+        "left_before_peak_count": 70,
+        "action_window_continuity": {
+          "participant_held_entire_action_count": 69,
+          "events_with_participant_exit_count": 3,
+          "participant_exit_count": 3,
+          "participant_ticks": 6983,
+          "window_ticks": 11197,
+          "clipped_start_count": 0,
+          "boundary": "Participant membership over [event_start,death), excluding death-tick switches; not action visibility or Contract v1 replacement."
+        },
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 37,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 465,
+        "action_counts": {
+          "SWITCH": 465,
+          "KEEP": 3437
+        },
+        "ping_pong": {
+          "switches": 465,
+          "ping_pong_pairs": 24,
+          "rate": 0.05161290322580645
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 371.6172043010753,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 465
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      }
+    }
+  },
+  "acceptance": {
+    "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/p0-event-binding-primary-acceptance.json",
+    "sha256": "01ae481be104d45c144d05d4151c9390938eae24154be1f03ecff8bf4492422a"
+  },
+  "source_evaluations": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v1-eval-p0-final/summary.json",
+      "sha256": "875f78908a6b4cfce4bbcb57319747a0ea70136b9770ed27d65f7ce60dd3cddb"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-eval/summary.json",
+      "sha256": "1611c946239118a362982a6e8ca3b07f618cfe1f199a6aa95729809208b661b9"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine-eval/summary.json",
+      "sha256": "6966b4ed9a6c104f34cf4731fa64a2500cc1c6774981b443f4ed00a2b5be514e"
+    }
+  ],
+  "interpretation": "P0 target ownership fixed. Reduced churn in same-menu comparison; own pid matches Rule and full menu lacks demonstrated advantage. No picture-quality claim.",
+  "default_policy_changed": false,
+  "model_or_threshold_changed": false,
+  "zcode_used": false,
+  "native": "not_run",
+  "human": "blank",
+  "D": "incomplete"
+}

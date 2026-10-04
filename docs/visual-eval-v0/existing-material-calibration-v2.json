@@ -1,0 +1,509 @@
+{
+  "kind": "limited_existing_material_calibration",
+  "status": "completed_bounded_review",
+  "alignment_uncertainty_seconds": 0.4,
+  "first_blood_cases": [
+    {
+      "event_id": "FB_R1_3628_nitr0",
+      "round": "1",
+      "demo_tick": "3628",
+      "killer": "nitr0",
+      "victim": "NAF",
+      "offsets": {
+        "t3": {
+          "tick": 3436,
+          "official": {
+            "name": "NAF",
+            "confidence": "high",
+            "hit": true
+          },
+          "rule_liveness_control": {
+            "source_tick": 3408,
+            "target": "Jorko",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 3408,
+            "target": "Jorko",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 3500,
+          "official": {
+            "name": "jeorge",
+            "confidence": "high",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 3472,
+            "target": "Sonic",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 3472,
+            "target": "Sonic",
+            "hit": false
+          }
+        },
+        "t1": {
+          "tick": 3564,
+          "official": {
+            "name": "jeorge",
+            "confidence": "high",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 3536,
+            "target": "Sonic",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 3536,
+            "target": "Sonic",
+            "hit": false
+          }
+        }
+      }
+    },
+    {
+      "event_id": "FB_R2_9841_Grim",
+      "round": "2",
+      "demo_tick": "9841",
+      "killer": "Grim",
+      "victim": "Jorko",
+      "offsets": {
+        "t3": {
+          "tick": 9649,
+          "official": {
+            "name": "EliGE",
+            "confidence": "low",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 9624,
+            "target": "malbsMd",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 9624,
+            "target": "EliGE",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 9713,
+          "official": {
+            "name": "EliGE",
+            "confidence": "low",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 9688,
+            "target": "Jorko",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 9688,
+            "target": "Jorko",
+            "hit": true
+          }
+        },
+        "t1": {
+          "tick": 9777,
+          "official": {
+            "name": "Grim",
+            "confidence": "high",
+            "hit": true
+          },
+          "rule_liveness_control": {
+            "source_tick": 9752,
+            "target": "Jorko",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 9752,
+            "target": "Jorko",
+            "hit": true
+          }
+        }
+      }
+    },
+    {
+      "event_id": "FB_R3_17615_EliGE",
+      "round": "3",
+      "demo_tick": "17615",
+      "killer": "EliGE",
+      "victim": "nitr0",
+      "offsets": {
+        "t3": {
+          "tick": 17423,
+          "official": {
+            "name": "Grim",
+            "confidence": "high",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 17416,
+            "target": "Grim",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 17416,
+            "target": "Grim",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 17487,
+          "official": {
+            "name": "Grim",
+            "confidence": "low",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 17480,
+            "target": "Grim",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 17480,
+            "target": "Grim",
+            "hit": false
+          }
+        },
+        "t1": {
+          "tick": 17551,
+          "official": {
+            "name": "jorko",
+            "confidence": "high",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 17544,
+            "target": "Grim",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 17544,
+            "target": "Grim",
+            "hit": false
+          }
+        }
+      }
+    },
+    {
+      "event_id": "FB_R4_21977_EliGE",
+      "round": "4",
+      "demo_tick": "21977",
+      "killer": "EliGE",
+      "victim": "Grim",
+      "offsets": {
+        "t3": {
+          "tick": 21785,
+          "official": {
+            "name": "JT",
+            "confidence": "medium",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 21784,
+            "target": "malbsMd",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 21784,
+            "target": "malbsMd",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 21849,
+          "official": {
+            "name": "JT",
+            "confidence": "low",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 21848,
+            "target": "malbsMd",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 21848,
+            "target": "malbsMd",
+            "hit": false
+          }
+        },
+        "t1": {
+          "tick": 21913,
+          "official": {
+            "name": "jorko",
+            "confidence": "low",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 21912,
+            "target": "Jorko",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 21912,
+            "target": "Jorko",
+            "hit": false
+          }
+        }
+      }
+    },
+    {
+      "event_id": "FB_R5_25668_malbsMd",
+      "round": "5",
+      "demo_tick": "25668",
+      "killer": "malbsMd",
+      "victim": "hallzerk",
+      "offsets": {
+        "t3": {
+          "tick": 25476,
+          "official": {
+            "name": "unclear",
+            "confidence": "none",
+            "hit": null
+          },
+          "rule_liveness_control": {
+            "source_tick": 25448,
+            "target": "Sonic",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 25448,
+            "target": "Sonic",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 25540,
+          "official": {
+            "name": "JT",
+            "confidence": "medium",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 25512,
+            "target": "malbsMd",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 25512,
+            "target": "malbsMd",
+            "hit": true
+          }
+        },
+        "t1": {
+          "tick": 25604,
+          "official": {
+            "name": "hallzerk",
+            "confidence": "high",
+            "hit": true
+          },
+          "rule_liveness_control": {
+            "source_tick": 25576,
+            "target": "malbsMd",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 25576,
+            "target": "malbsMd",
+            "hit": true
+          }
+        }
+      }
+    },
+    {
+      "event_id": "FB_R6_35930_EliGE",
+      "round": "6",
+      "demo_tick": "35930",
+      "killer": "EliGE",
+      "victim": "jeorge",
+      "offsets": {
+        "t3": {
+          "tick": 35738,
+          "official": {
+            "name": "JT",
+            "confidence": "medium",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 35728,
+            "target": "JT",
+            "hit": false
+          },
+          "own_menu_guarded": {
+            "source_tick": 35728,
+            "target": "JT",
+            "hit": false
+          }
+        },
+        "t2": {
+          "tick": 35802,
+          "official": {
+            "name": "JT",
+            "confidence": "medium",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 35792,
+            "target": "jeorge",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 35792,
+            "target": "jeorge",
+            "hit": true
+          }
+        },
+        "t1": {
+          "tick": 35866,
+          "official": {
+            "name": "JT",
+            "confidence": "medium",
+            "hit": false
+          },
+          "rule_liveness_control": {
+            "source_tick": 35856,
+            "target": "jeorge",
+            "hit": true
+          },
+          "own_menu_guarded": {
+            "source_tick": 35856,
+            "target": "jeorge",
+            "hit": true
+          }
+        }
+      }
+    }
+  ],
+  "first_blood_participant_proxy_summary": {
+    "t3": {
+      "official": {
+        "hits": 1,
+        "readable": 5
+      },
+      "rule_liveness_control": {
+        "hits": 0,
+        "readable": 6
+      },
+      "own_menu_guarded": {
+        "hits": 0,
+        "readable": 6
+      }
+    },
+    "t2": {
+      "official": {
+        "hits": 0,
+        "readable": 6
+      },
+      "rule_liveness_control": {
+        "hits": 3,
+        "readable": 6
+      },
+      "own_menu_guarded": {
+        "hits": 3,
+        "readable": 6
+      }
+    },
+    "t1": {
+      "official": {
+        "hits": 2,
+        "readable": 6
+      },
+      "rule_liveness_control": {
+        "hits": 3,
+        "readable": 6
+      },
+      "own_menu_guarded": {
+        "hits": 3,
+        "readable": 6
+      }
+    }
+  },
+  "ai_frame_observations": [
+    {
+      "case_id": "case-08-t3632-menu_expansion_change",
+      "nominal_tick": 3632,
+      "source_frame": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_05_event-T_169.7030s.png",
+        "bytes": 1944191,
+        "sha256": "9ee559ffa0bf2bd7e70b5242330e74f0b55267bac4e29091f4b536a2a76df9c1"
+      },
+      "source_pts": 169.703,
+      "official_pov": "jeorge",
+      "official_hp": 16,
+      "current_continuous_selected": {
+        "rule_liveness_control": "Sonic",
+        "own_menu_guarded": "Sonic"
+      },
+      "ai_observation": "HUD shows prior 84 damage and 16 HP; spectator outlines visible. This frame is before the 3693 death, not the lethal action frame.",
+      "reviewer": "Codex AI",
+      "blind": false,
+      "human_rating": null,
+      "algorithm_native_visibility": null
+    },
+    {
+      "case_id": "case-12-t4432-menu_expansion_change",
+      "nominal_tick": 4432,
+      "source_frame": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_05_event-T_182.2150s.png",
+        "bytes": 1531431,
+        "sha256": "2b5975d2fdc7ab3a258db08e545b4bf76e4f37770a2e04162a38932240400b94"
+      },
+      "source_pts": 182.215,
+      "official_pov": "hallzerk",
+      "official_hp": 100,
+      "current_continuous_selected": {
+        "rule_liveness_control": "Grim",
+        "own_menu_guarded": "Grim"
+      },
+      "ai_observation": "Market doorway/wall and spectator outlines visible. This frame is before the 4486 death; outlines do not establish player-visible opponents.",
+      "reviewer": "Codex AI",
+      "blind": false,
+      "human_rating": null,
+      "algorithm_native_visibility": null
+    }
+  ],
+  "sources": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/vod-eval-r1r6/deliverable_A_events.csv",
+      "bytes": 5259,
+      "sha256": "c0bc041b661ba108737adc4f61691def485939a67b271e64a2be46b8ab3638ee"
+    },
+    {
+      "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/manifest.json",
+      "bytes": 265714,
+      "sha256": "8b846d159638c4deb801db488f64d6eeff1a5f3c03ebfd3436b223c374327266"
+    },
+    {
+      "path": "/Volumes/ORICO/Media/agentob-vod/map2_r1r6_1080.mp4",
+      "bytes": 1027353319,
+      "sha256": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine/decisions_rule_liveness_control.jsonl",
+      "bytes": 30608505,
+      "sha256": "3dbb788d2ff63c77baa24f5338233643c34d597c014b5f1de3bdc91570c9aada"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine/decisions_own_menu_guarded.jsonl",
+      "bytes": 38665330,
+      "sha256": "80f54b195fa6e95a3ae1099b16359d42ce442236943bfd3b4dd133c46a0bfa66"
+    },
+    {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-director-library-ui-20261004/calibrate_existing_material.py",
+      "bytes": 4032,
+      "sha256": "ca4fce03964507919fb563f2cc79a96c2a609cda1ba1fa64f4154eb3ce3beac0"
+    }
+  ],
+  "human_rating": null,
+  "native_algorithm_pov_status": "unknown",
+  "proxy_quality_correlation": "unestimated",
+  "boundary": "Six sparse official first-blood observations from one match plus two preselected source frames; not continuous official timeline, independent samples, blinded preference, or algorithm first-person comparison."
+}

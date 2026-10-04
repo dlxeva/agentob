@@ -1,0 +1,872 @@
+{
+  "kind": "official_broadcast_sampled_frame_calibration_review",
+  "reviewed_on": "2026-10-03",
+  "reviewer": "Codex primary agent",
+  "status": "ai_preliminary_review_complete_human_review_pending",
+  "evidence_type": "official_broadcast_reference_only",
+  "method": {
+    "contact_sheets_reviewed": 12,
+    "sampled_frames_reviewed_via_sheets": 144,
+    "individual_native_frames_reviewed": 6,
+    "continuous_playback_reviewed": false,
+    "audio_reviewed": false,
+    "blind": false,
+    "blind_note": "Case events and legacy POV metadata were available before this review. This is calibration, not a blind comparison."
+  },
+  "boundary": "AI sampled-frame opinions on the broadcast's expression of each selected anchor. No Rule/learned alternate POV is rendered; no algorithm effect or whole-match observer quality is established.",
+  "human_annotation_policy": "Human annotations.csv and manifest.visual_rating remain blank. AI opinions are stored only in this separate artifact.",
+  "first_visibility_policy": "No precise first visibility, first shot, switch timing, or lead-time score is assigned. X-ray outlines behind walls/smoke do not establish physical line of sight.",
+  "calibration_uncertainty_s": 0.4,
+  "rubric_version": "pilot-draft-1",
+  "rubric": {
+    "good": "采样帧清楚呈现锚点交火的对手、动作或结果，叙事方向明确；仍需连续回放验收。",
+    "acceptable": "能讲清部分交火或战术准备，但簇内事件覆盖、遮挡或切镜连续性存在缺口。",
+    "bad": "锚点附近采样画面主要在别处或被遮挡，未清楚表达该锚点；只用于定位复查。",
+    "unclear": "现有稀疏采样不足以在可接受与差之间作出可靠判断。"
+  },
+  "cohort": {
+    "case_count": 12,
+    "overlap_pair_count": 4,
+    "independent_sample_count": null,
+    "statistical_effect_estimate": null,
+    "note": "事件驱动的小型校准包；四对片段重叠，所有素材来自同一场R1-R6，不计算优劣百分比。"
+  },
+  "cases": [
+    {
+      "case_id": "FB_R1_3628_nitr0",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        6
+      ],
+      "observations": [
+        "clip 0.5/2s 为 NAF 的走廊视角；3–6s 采样已转到 jeorge 的另一处交火。",
+        "5s 原帧显示 jeorge 受伤至16HP；目标事件是 nitr0→NAF，NAF随后在HUD变为死亡。",
+        "目标双方更早伤害在事件前7.016s，位于片外，不能评价首次接触提前量。"
+      ],
+      "judgment": "锚点附近主要讲的是另一处交火；暂列目标事件表达差，需连续回放排除采样间隙里的短切镜。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples",
+        "earlier_contact_context_truncated"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R1_3628_nitr0/contact_4x3.jpg",
+        "sha256": "90de625656667bae7f0fd6cf91e5c9c8778b212569c598a4609defcf087801c6",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 6,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R1_3628_nitr0/frame_06.jpg",
+          "sha256": "60651493ca65be0eb426eb35dabef4a7c6229ba50a155336fdc6660ab803d96a",
+          "requested_clip_time_s": 5.0,
+          "actual_clip_pts_s": 5.004317,
+          "request_to_frame_offset_s": 0.004317000000000348,
+          "requested_event_relative_s": 0.0,
+          "actual_event_relative_s": 0.004317000000000348,
+          "source_decoded_frame_index": 299,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "CL2_t4172",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 0.5–6s 的采样为 Jorko 走廊视角，包含墙后蓝色X-ray轮廓、探角及开火。",
+        "目标簇为 EliGE→nitr0 和 malbsMd→Sonic；对应交火未在这些采样画面的主体中清楚呈现。",
+        "后续7/8s 转向 hallzerk，10s转 EliGE；这说明片段包含其他故事，不能当成整个目标簇已覆盖。"
+      ],
+      "judgment": "采样中的走廊动作有内容，但与选定多杀簇的核心表达不匹配，暂列 bad。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL2_t4172/contact_4x3.jpg",
+        "sha256": "3d8a8e60e247bcaf312a31bba0469bb964db09d468956635120e17f3a3ce3aad",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5005,
+        2.002,
+        3.003,
+        4.004,
+        4.5045,
+        5.005,
+        5.5055,
+        6.006,
+        7.007,
+        8.008,
+        10.01,
+        12.012
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "FB_R2_9841_Grim",
+      "provisional_rating": "acceptable",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        6
+      ],
+      "observations": [
+        "clip 0.5–3s 采样为 EliGE 经过烟雾的推进；4–6s 已是 Grim 的中路交火视角。",
+        "5s原帧可见准星前方的对手、子弹弹壳、双方掉血；闪光显著降低清晰度。",
+        "6s HUD中Jorko已死亡；7/8s采样又转到烟雾中的EliGE。"
+      ],
+      "judgment": "主要对枪可辨认，暂可接受；闪光与随后切镜使完整动作、精确到场/离开时点仍待回放。",
+      "failure_reasons": [
+        "flash_reduces_readability",
+        "continuous_timing_unverified"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R2_9841_Grim/contact_4x3.jpg",
+        "sha256": "93c83c6f77e8420648b0f7a4e1761da9ffefdb1eb60583a06edd5f439a1c25d1",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 6,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R2_9841_Grim/frame_06.jpg",
+          "sha256": "19098f452f0847f8120911c5ff662a76d9bc21bbe7242cbfecc2247c8e5dd3f3",
+          "requested_clip_time_s": 5.0,
+          "actual_clip_pts_s": 5.004317,
+          "request_to_frame_offset_s": 0.004317000000000348,
+          "requested_event_relative_s": 0.0,
+          "actual_event_relative_s": 0.004317000000000348,
+          "source_decoded_frame_index": 299,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "CL3_t11051",
+      "provisional_rating": "acceptable",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 2–6s 采样主要为 Sonic 的A点视角，可见目标方向、对手轮廓及受伤反馈。",
+        "目标簇包含 Grim→JT、Sonic→EliGE、malbsMd→Sonic；采样主要表达Sonic这条线，不能宣称三杀簇完整捕获。",
+        "clip 7/8s转 NAF；Grim与JT更早伤害发生于事件前7.891s，位于片外。"
+      ],
+      "judgment": "能表达多点交火中的一条线，暂可接受；保留簇内部分覆盖与片前接触缺口。",
+      "failure_reasons": [
+        "partial_cluster_expression",
+        "earlier_contact_context_truncated"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL3_t11051/contact_4x3.jpg",
+        "sha256": "b3f5eb5fcf56e5b2e834dc6b642092d1f64ea625f84e8cddeaf8a8fc73b2b2c2",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5005,
+        2.002,
+        3.003,
+        4.004,
+        4.5045,
+        5.005,
+        5.5055,
+        6.006,
+        7.007,
+        8.008,
+        10.01,
+        12.012
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "FB_R3_17615_EliGE",
+      "provisional_rating": "good",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        6
+      ],
+      "observations": [
+        "clip 0.5–3s 采样为 Grim 守烟；4/4.5/5s切至 nitr0 在B点掩体后迎敌。",
+        "5s原帧能看到 nitr0视角中从箱子旁露出的EliGE实体模型；墙后另一人的X-ray轮廓另列，不混为可见敌人。",
+        "5.5/6s采样转 jeorge 开火，HUD与击杀提示呈现后续反杀；首杀与反杀在demo中仅相隔0.234s。"
+      ],
+      "judgment": "从受害者迎敌到队友反击，采样叙事清楚，暂列 good；确切死亡帧及连续切镜仍需回放。",
+      "failure_reasons": [
+        "continuous_timing_unverified"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R3_17615_EliGE/contact_4x3.jpg",
+        "sha256": "3d9779fb01c5296737ed3b4dda064ed5108857f908cd554c8edb3e2f71e26b18",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 6,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R3_17615_EliGE/frame_06.jpg",
+          "sha256": "1de837e2b2f58ad0a11dd5206b010326781f0746bfae6645f6debf72f4c5d904",
+          "requested_clip_time_s": 5.0,
+          "actual_clip_pts_s": 5.004317,
+          "request_to_frame_offset_s": 0.004317000000000348,
+          "requested_event_relative_s": 0.0,
+          "actual_event_relative_s": 0.004317000000000348,
+          "source_decoded_frame_index": 299,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "CL6_t17936",
+      "provisional_rating": "acceptable",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip前段采样延续jeorge交火；4–7s转 malbsMd，5.5s能见拐角对手和Deagle射击姿态。",
+        "目标簇为 JT→Grim 与 malbsMd→jeorge；采样主要表达malbs这条线，JT的击杀不能仅凭HUD当成画面捕获。",
+        "本地demo窗口起点17616，比前一首杀17615晚1tick；VOD同步另有±0.4s，不能据此断言像素级漏帧。"
+      ],
+      "judgment": "malbs这条反击线可读，暂可接受；簇内覆盖不全，邻事件前情也被截断。",
+      "failure_reasons": [
+        "partial_cluster_expression",
+        "neighbor_event_context_truncated"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL6_t17936/contact_4x3.jpg",
+        "sha256": "0c1e6742236890743ed8c47949eaad8b5e4dce3a325fb94d41be4f12b813d089",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5005,
+        2.002,
+        3.003,
+        4.004,
+        4.5045,
+        5.005,
+        5.5055,
+        6.006,
+        7.007,
+        8.008,
+        10.01,
+        12.012
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "R4_EMPTYWAIT_21080",
+      "provisional_rating": "acceptable",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "采样依次呈现Grim守连接、Sonic在A点调整位置与投掷动作、Grim架枪及后段俯视多人向楼梯推进。",
+        "画面有烟雾、投掷物轨迹和队伍站位变化；该窗口demo全场无伤害/击杀。",
+        "NAF/Grim几何接近并不能证明他们互相可见，墙后轮廓也不能当真实交战视线。"
+      ],
+      "judgment": "可作为战术准备镜头，暂可接受；无击杀不能直接判为低价值。等待是否过长仍需连续播放与声音判断。",
+      "failure_reasons": [
+        "waiting_duration_unverified"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/R4_EMPTYWAIT_21080/contact_4x3.jpg",
+        "sha256": "e148e1b7c89e88abc7f2b03b05428ec100a66570e4a877db4c60fcbe732a77b0",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "FB_R4_21977_EliGE",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 0.5/2s采样为推进队伍的俯视，3–5s主要看烟雾和火焰，目标对枪不可读。",
+        "5.5s出现Grim视角但HUD已为0HP，6/7s采样转 jeorge。",
+        "后段Sonic的开火有价值，但属于后续交火，不能补作EliGE→Grim首杀的捕获证据。"
+      ],
+      "judgment": "锚点附近被俯视烟雾和切镜遮掉核心动作，暂列 bad；保留采样间隙不确定性。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples",
+        "smoke_obscures_anchor"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R4_21977_EliGE/contact_4x3.jpg",
+        "sha256": "49f205b1d9d22afee6e92f25905cb891086b2bce30caeb685ad9ee941b420855",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "CL8_t22189",
+      "provisional_rating": "good",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        7
+      ],
+      "observations": [
+        "clip 4–6s采样为Sonic在连接门口持续对向开火，画面中可见门外实体对手与弹道。",
+        "5.5s原帧显示EliGE死亡提示、malbsMd仍在门外；6s采样又见malbsMd死亡提示。",
+        "7/8s才转到jeorge另一处交火；不能从稀疏帧给出精确切镜代价。"
+      ],
+      "judgment": "目标连续两杀的方向、交火与结果在采样中清楚，暂列 good；完整连续捕获仍待播放验收。",
+      "failure_reasons": [
+        "continuous_timing_unverified"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL8_t22189/contact_4x3.jpg",
+        "sha256": "cb09c9284329aa6b8ea3daec9d7121eb6b6bac54051599a4c835791f6941abc4",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5005,
+        2.002,
+        3.003,
+        4.004,
+        4.5045,
+        5.005,
+        5.5055,
+        6.006,
+        7.007,
+        8.008,
+        10.01,
+        12.012
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 7,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL8_t22189/frame_07.jpg",
+          "sha256": "8aa1c1c6dc66189fb650371cea5d5041771dcf617415ece0eda8b30eeeeb0ef6",
+          "requested_clip_time_s": 5.5,
+          "actual_clip_pts_s": 5.5055,
+          "request_to_frame_offset_s": 0.005499999999999616,
+          "requested_event_relative_s": 0.5,
+          "actual_event_relative_s": 0.5054999999999996,
+          "source_decoded_frame_index": 330,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "FB_R5_25668_malbsMd",
+      "provisional_rating": "unclear",
+      "confidence": "low",
+      "full_resolution_frames_inspected": [
+        5
+      ],
+      "observations": [
+        "clip 0.5/2s俯视投掷物和推进，3s为JT，4/4.5s为烟雾里的hallzerk。",
+        "4.5s原帧为hallzerk 21HP；画面主体被烟挡住，能见的蓝色轮廓是队友X-ray，不能充当敌人可见证据。",
+        "5s采样已经转Sonic而hallzerk仍21HP，5.5sHUD才显示死亡；采样不足以判断烟中实际动作和切走时机。"
+      ],
+      "judgment": "准备过程有内容，但首杀核心表达与切镜时机难以凭稀疏帧分级，保留 unclear，优先连续复查。",
+      "failure_reasons": [
+        "smoke_obscures_anchor",
+        "sample_gap_prevents_judgment"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R5_25668_malbsMd/contact_4x3.jpg",
+        "sha256": "072d8f17921d220d4cf920bbaadc26012482c9a5f8127ab69729fd6cc1802b40",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 5,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R5_25668_malbsMd/frame_05.jpg",
+          "sha256": "1ade1418a614d60ab0354a2d97b358b3178b0b47d32c56215e47a2f847cee0b5",
+          "requested_clip_time_s": 4.5,
+          "actual_clip_pts_s": 4.503817,
+          "request_to_frame_offset_s": 0.0038169999999997373,
+          "requested_event_relative_s": -0.5,
+          "actual_event_relative_s": -0.49618300000000026,
+          "source_decoded_frame_index": 269,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "CL10_t25837",
+      "provisional_rating": "acceptable",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        6
+      ],
+      "observations": [
+        "clip 3–5s采样为Sonic在连接内的迎敌视角；5s原帧能看到门外EliGE实体、Sonic受伤及队友Grim站位。",
+        "5.5/6s呈现Sonic死亡后画面；7s转Grim的后续方向，目标簇为EliGE→Sonic后Grim→EliGE。",
+        "死亡视角可以表达进攻，不能因选到victim直接判失败；但反杀全过程未在稀疏帧中完整呈现。"
+      ],
+      "judgment": "首个对枪从受害者一侧讲清，暂可接受；反杀衔接仍待连续复查。",
+      "failure_reasons": [
+        "partial_cluster_expression",
+        "continuous_timing_unverified"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL10_t25837/contact_4x3.jpg",
+        "sha256": "37ff4595107e6203a6ec45426bfe2b621eb421aa8efac9e1104442e8bdd2f4bd",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5005,
+        2.002,
+        3.003,
+        4.004,
+        4.5045,
+        5.005,
+        5.5055,
+        6.006,
+        7.007,
+        8.008,
+        10.01,
+        12.012
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 6,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/CL10_t25837/frame_06.jpg",
+          "sha256": "ed52033943b8e200782891d7855daf4ce15ee5212b43ab474faea93a128d12e8",
+          "requested_clip_time_s": 5.0,
+          "actual_clip_pts_s": 5.005,
+          "request_to_frame_offset_s": 0.004999999999999893,
+          "requested_event_relative_s": 0.0,
+          "actual_event_relative_s": 0.004999999999999893,
+          "source_decoded_frame_index": 299,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    },
+    {
+      "case_id": "FB_R6_35930_EliGE",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 0.5–5s采样主要为JT从中路走到连接；5.5/6s呈现JT自身的另一场死亡。",
+        "锚点事件为EliGE→jeorge，采样在该锚点附近没有清楚表达这组对枪。",
+        "7s以后转到Grim/EliGE/NAF的后续交火；本窗口还包含五个后续击杀，不能混作首杀成功。"
+      ],
+      "judgment": "采样叙事跟随另一条线，暂列首杀表达 bad；这不评价整段后续交火或整场官方导播。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples",
+        "other_event_in_foreground"
+      ],
+      "contact_sheet_reviewed": {
+        "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/frames/FB_R6_35930_EliGE/contact_4x3.jpg",
+        "sha256": "377107f1b34de7d49b07c81a47b9872eb68c1e2a7277877879cac206c778244a",
+        "width": 2560,
+        "height": 1080,
+        "columns": 4,
+        "rows": 3,
+        "cell_width": 640,
+        "cell_height": 360,
+        "frame_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+      },
+      "sampled_clip_times_s": [
+        0.5165,
+        2.001317,
+        3.002317,
+        4.003317,
+        4.503817,
+        5.004317,
+        5.504817,
+        6.005317,
+        7.006317,
+        8.007317,
+        10.009317,
+        12.011317
+      ],
+      "native_frame_evidence": [],
+      "first_visibility_clip_s": null,
+      "first_shot_clip_s": null,
+      "exact_switch_times_clip_s": null,
+      "human_rating": null,
+      "learned_pov_rendered": false
+    }
+  ],
+  "source_manifest_sha256": "b840a750fe7a169e11a11c722028387ab237c4d432b33ff3f286fbc173418a6a",
+  "frame_manifest_sha256": "6d5ac817c65ccecf8be27ff2f2194ed03125a6b95f45118302f1cac1c3c4ad0f",
+  "source_demo": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/demos/liquid-vs-nrg-m2-mirage.dem",
+    "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f"
+  },
+  "provisional_case_counts": {
+    "bad": 4,
+    "acceptable": 5,
+    "good": 2,
+    "unclear": 1
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "job_id": "agentob-algorithm-inputs-20261003",
+  "job_sha256": "6a9a4ebaf8624b109633ef9f7f4e92f108038c14e4da1d6026befac0a09e0005",
+  "status": "completed_by_hermes_pending_primary_review",
+  "started_at": "2026-10-03T15:47:55.721138+00:00",
+  "primary_acceptance": "pending",
+  "finished_at": "2026-10-03T15:51:11.597173+00:00",
+  "executor": {
+    "profile": "eni",
+    "runtime": "hermes",
+    "python": "/Volumes/ORICO/Projects/agentob/.venv/bin/python"
+  },
+  "output": {
+    "workspace": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003",
+    "output_dir": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output",
+    "bundle_dir": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/bundle",
+    "readme": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/README.md",
+    "package_manifest": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/package-manifest.json",
+    "package_manifest_sha256": "c163e92ae6bb3e660c0f9e43127e24afb8807fbe85d626c07d3c289281b7c1eb",
+    "verification": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/verification.json",
+    "verification_sha256": "0479c38d7605ffdb1e34af00d8f1debbf2c1e31ee49950500e610d65ded53502",
+    "verification_status": "PASS",
+    "output_top_level": [
+      "README.md",
+      "bundle/",
+      "package-manifest.json",
+      "verification.json"
+    ],
+    "zip_archive": null
+  },
+  "measured_counts": {
+    "source_files": 52,
+    "bundle_files": 52,
+    "source_bytes_total": 340803694,
+    "bundle_bytes_total": 340803694,
+    "rule_unique_T": 3902,
+    "prediction_records": 3902,
+    "feature_rows": 30500,
+    "prediction_rows": 30500,
+    "train_rows": 149534,
+    "training_matches": 20,
+    "diagnostic_cases": 12,
+    "bucket_counts": {
+      "same_menu_gain": 3,
+      "same_menu_loss": 3,
+      "same_pick": 3,
+      "menu_expansion_change": 3
+    },
+    "capture_jobs": 35,
+    "capture_jobs_fixed_pov": 23,
+    "capture_jobs_rule_sequence": 12,
+    "capture_roles_total": 39,
+    "players_name_steamid_bijection": 10
+  },
+  "checks": {
+    "passed": 15,
+    "total": 15,
+    "failed": 0
+  },
+  "failures": [],
+  "retry_log": [
+    "No source-file or bundle-fidelity failure. All 52 sources verified on first pass (SHA256+bytes); all 52 bundle copies matched the manifest exactly.",
+    "Verification harness self-corrected over 3 passes against ground truth (check assumptions, not data defects): (a) training_rows label columns = y/oracle_top/oracle_top_player/is_oracle_top/has_signal (no rule_pov); (b) round_freeze_end events carry no round id so they are paired by tick order against round_end rounds; (c) capture queue has two job shapes: 23 fixed_first_person (with POV player) + 12 rule_actual_sequence (no player, carries rule_sequence); (d) rule record dead-flag keys off the decision tick (tick>=known_death_tick), not the snapshot tick; (e) case windows 06/07 are explicitly end_clipped_to_round_end."
+  ],
+  "state": {
+    "native_status": "native_not_run",
+    "human_status": "human_blank",
+    "D_status": "D_incomplete",
+    "case_human_annotation": "blank",
+    "primary_acceptance": "pending"
+  },
+  "boundary": "Status refers ONLY to this packaging+offline-verification task. Copy/fidelity and offline self-consistency verification passed. It is NOT native capture, NOT visual evaluation, NOT D completion, NOT primary acceptance. No CS2 control, no recording claim, no training rerun, no confirmation/validation payload read, no external message. Target demo is patch 14185 while the training recipe was frozen at patch 14141 (native client compatibility unverified). New freeze = rerun of the same fixed training recipe, not restoration of the historical 60.6% model binary and not visual gain.",
+  "no_native_or_visual_claims": true
+}

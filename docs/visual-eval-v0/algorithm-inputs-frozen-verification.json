@@ -1,0 +1,224 @@
+{
+  "kind": "read_only_frozen_artifact_acceptance",
+  "status": "passed",
+  "completed_at_utc": "2026-10-03T15:46:11.097645+00:00",
+  "verifier": {
+    "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/verify_frozen.py",
+    "sha256": "eed2418e0d9f3468cb5d655c86eb992194e61e53bc429429fc6a92013682d9bd"
+  },
+  "frozen_manifest": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/algorithm-inputs-v0/frozen-ranking/manifest.json",
+    "sha256": "df4c6c4148e4c907e88317f19fea979f29ec4e0dceb4f31512d17c3732b8c41c"
+  },
+  "cases_source": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/algorithm-inputs-v0/diagnostic-cases-v1/cases.json",
+    "sha256": "301ff015702800d2c3e97c145eb56aa21f2b9f82aa1819f9f88040271b0abc36"
+  },
+  "checks": [
+    {
+      "check": "exact_rule_timestamp_coverage_and_no_future_columns",
+      "status": "passed",
+      "seconds": 0.026,
+      "details": {
+        "rule_timestamps": 3902,
+        "prediction_timestamps": 3902,
+        "feature_rows": 30500,
+        "prediction_rows": 30500,
+        "feature_columns": 16,
+        "zero_signal_timestamps_kept": 3338,
+        "empty_feature_timestamps_kept": 48
+      }
+    },
+    {
+      "check": "independent_persisted_model_score_recomputation",
+      "status": "passed",
+      "seconds": 0.083,
+      "details": {
+        "rows_recomputed": 30500,
+        "exact_equal": true,
+        "max_abs_error": 0.0,
+        "model_sha256": "b57ef56ddfd37bf00b5d8d40cefcfee23264c3bd7097000faa08bbb3570e4064"
+      }
+    },
+    {
+      "check": "independent_rule_menus_rankings_and_top1",
+      "status": "passed",
+      "seconds": 0.067,
+      "details": {
+        "timestamp_rankings_verified": 3902,
+        "known_nested_menus": 3899,
+        "all_parquet_and_jsonl_scores_equal": true,
+        "all_top1_recomputed": true,
+        "tie_break": "score descending, player name ascending"
+      }
+    },
+    {
+      "check": "strict_train_whitelist_and_raw_content_disjointness",
+      "status": "passed",
+      "seconds": 5.135,
+      "details": {
+        "training_matches": 20,
+        "training_rows": 149534,
+        "training_groups": 18872,
+        "zero_signal_training_groups": 16247,
+        "train_raw_demo_bytes_stream_verified": 10158409745,
+        "train_target_raw_demo_disjoint": true,
+        "validation_or_confirmation_payloads_read": 0
+      }
+    },
+    {
+      "check": "actual_source_and_output_sha_chain",
+      "status": "passed",
+      "seconds": 0.18,
+      "details": {
+        "frozen_outputs_verified": 6,
+        "rule_receipt_verified": true,
+        "recorded_code_sha_matches_current": true,
+        "frozen_manifest_sha256": "df4c6c4148e4c907e88317f19fea979f29ec4e0dceb4f31512d17c3732b8c41c"
+      }
+    },
+    {
+      "check": "diagnostic_case_source_chain_and_blank_results",
+      "status": "passed",
+      "seconds": 0.001,
+      "details": {
+        "diagnostic_cases": 12,
+        "buckets": {
+          "same_menu_gain": 3,
+          "same_menu_loss": 3,
+          "same_pick": 3,
+          "menu_expansion_change": 3
+        },
+        "capture_jobs": 35,
+        "human_annotations_all_blank": true,
+        "native_actual_all_null": true,
+        "D_status": "D_incomplete",
+        "model_manifest_source_chain_verified": true
+      }
+    }
+  ],
+  "failures": [],
+  "counts": {
+    "rule_timestamps": 3902,
+    "prediction_timestamp_records": 3902,
+    "feature_rows": 30500,
+    "prediction_rows": 30500,
+    "training_matches": 20,
+    "training_rows": 149534,
+    "diagnostic_cases": 12,
+    "capture_jobs": 35
+  },
+  "streaming_hash_bytes_read": 10600571864,
+  "unique_files_stream_verified": 146,
+  "elapsed_seconds": 6.872,
+  "boundary": "Read-only acceptance of offline model/input artifacts. No training rerun, native capture, human visual acceptance or confirmation evaluation.",
+  "validation_or_confirmation_payloads_read": 0,
+  "previous_run": {
+    "kind": "read_only_frozen_artifact_acceptance",
+    "status": "failed",
+    "completed_at_utc": "2026-10-03T15:45:24.761727+00:00",
+    "verifier": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/verify_frozen.py",
+      "sha256": "2b42a47b5054b5205e22f3b3bc64442e217b9682aba5020cc67c78acad42cd0d"
+    },
+    "frozen_manifest": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/algorithm-inputs-v0/frozen-ranking/manifest.json",
+      "sha256": "df4c6c4148e4c907e88317f19fea979f29ec4e0dceb4f31512d17c3732b8c41c"
+    },
+    "cases_source": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/algorithm-inputs-v0/diagnostic-cases/cases.json",
+      "sha256": "0aac0e37e4507db099bc1fed7502059d0d6ec1d58e00d167c0e1bb1833c5b383"
+    },
+    "checks": [
+      {
+        "check": "exact_rule_timestamp_coverage_and_no_future_columns",
+        "status": "passed",
+        "seconds": 0.026,
+        "details": {
+          "rule_timestamps": 3902,
+          "prediction_timestamps": 3902,
+          "feature_rows": 30500,
+          "prediction_rows": 30500,
+          "feature_columns": 16,
+          "zero_signal_timestamps_kept": 3338,
+          "empty_feature_timestamps_kept": 48
+        }
+      },
+      {
+        "check": "independent_persisted_model_score_recomputation",
+        "status": "passed",
+        "seconds": 0.083,
+        "details": {
+          "rows_recomputed": 30500,
+          "exact_equal": true,
+          "max_abs_error": 0.0,
+          "model_sha256": "b57ef56ddfd37bf00b5d8d40cefcfee23264c3bd7097000faa08bbb3570e4064"
+        }
+      },
+      {
+        "check": "independent_rule_menus_rankings_and_top1",
+        "status": "passed",
+        "seconds": 0.068,
+        "details": {
+          "timestamp_rankings_verified": 3902,
+          "known_nested_menus": 3899,
+          "all_parquet_and_jsonl_scores_equal": true,
+          "all_top1_recomputed": true,
+          "tie_break": "score descending, player name ascending"
+        }
+      },
+      {
+        "check": "strict_train_whitelist_and_raw_content_disjointness",
+        "status": "passed",
+        "seconds": 5.252,
+        "details": {
+          "training_matches": 20,
+          "training_rows": 149534,
+          "training_groups": 18872,
+          "zero_signal_training_groups": 16247,
+          "train_raw_demo_bytes_stream_verified": 10158409745,
+          "train_target_raw_demo_disjoint": true,
+          "validation_or_confirmation_payloads_read": 0
+        }
+      },
+      {
+        "check": "actual_source_and_output_sha_chain",
+        "status": "passed",
+        "seconds": 0.181,
+        "details": {
+          "frozen_outputs_verified": 6,
+          "rule_receipt_verified": true,
+          "recorded_code_sha_matches_current": true,
+          "frozen_manifest_sha256": "df4c6c4148e4c907e88317f19fea979f29ec4e0dceb4f31512d17c3732b8c41c"
+        }
+      },
+      {
+        "check": "diagnostic_case_source_chain_and_blank_results",
+        "status": "failed",
+        "error": "AssertionError: Byte length differs: /Volumes/ORICO/Projects/agentob/tools/visual-eval/build_algorithm_cases.py"
+      }
+    ],
+    "failures": [
+      {
+        "check": "diagnostic_case_source_chain_and_blank_results",
+        "error": "AssertionError: Byte length differs: /Volumes/ORICO/Projects/agentob/tools/visual-eval/build_algorithm_cases.py"
+      }
+    ],
+    "counts": {
+      "rule_timestamps": 3902,
+      "prediction_timestamp_records": 3902,
+      "feature_rows": 30500,
+      "prediction_rows": 30500,
+      "training_matches": 20,
+      "training_rows": 149534,
+      "diagnostic_cases": 12,
+      "capture_jobs": 35
+    },
+    "streaming_hash_bytes_read": 10600480792,
+    "unique_files_stream_verified": 145,
+    "elapsed_seconds": 7.35,
+    "boundary": "Read-only acceptance of offline model/input artifacts. No training rerun, native capture, human visual acceptance or confirmation evaluation.",
+    "validation_or_confirmation_payloads_read": 0
+  },
+  "previous_run_boundary": "Earlier check used preserved diagnostic-cases draft before root selected diagnostic-cases-v1. Its selector SHA mismatch is retained here; current acceptance is for v1."
+}

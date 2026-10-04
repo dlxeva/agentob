@@ -1,0 +1,203 @@
+{
+  "kind": "primary_controlled_policy_acceptance",
+  "status": "accepted_research_replay_only",
+  "checks": [
+    "4 arms each retain exact 3902 frozen T",
+    "Original baseline exactly matches 10 fields at every T",
+    "Known raw deaths independently checked; all research/control targets live at their decision T",
+    "All input/output/evaluation source hashes read back",
+    "Original default source hashes unchanged",
+    "146 source events share the same evaluation denominator"
+  ],
+  "baseline_known_dead_at_decision_T": [
+    {
+      "tick": 4486,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 9841,
+      "player": "Jorko"
+    },
+    {
+      "tick": 11269,
+      "player": "NAF"
+    },
+    {
+      "tick": 11814,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 18450,
+      "player": "JT"
+    },
+    {
+      "tick": 22221,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 22951,
+      "player": "Jorko"
+    },
+    {
+      "tick": 30793,
+      "player": "Jorko"
+    },
+    {
+      "tick": 35930,
+      "player": "jeorge"
+    },
+    {
+      "tick": 36201,
+      "player": "Grim"
+    },
+    {
+      "tick": 36377,
+      "player": "Sonic"
+    },
+    {
+      "tick": 44100,
+      "player": "Sonic"
+    },
+    {
+      "tick": 53521,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 53977,
+      "player": "jeorge"
+    },
+    {
+      "tick": 54212,
+      "player": "nitr0"
+    },
+    {
+      "tick": 69718,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 75506,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 76310,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 78335,
+      "player": "EliGE"
+    },
+    {
+      "tick": 84061,
+      "player": "nitr0"
+    },
+    {
+      "tick": 86567,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 86753,
+      "player": "Sonic"
+    },
+    {
+      "tick": 88602,
+      "player": "EliGE"
+    },
+    {
+      "tick": 110835,
+      "player": "nitr0"
+    },
+    {
+      "tick": 111486,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 114565,
+      "player": "Grim"
+    },
+    {
+      "tick": 115094,
+      "player": "Sonic"
+    },
+    {
+      "tick": 118964,
+      "player": "jeorge"
+    },
+    {
+      "tick": 122316,
+      "player": "EliGE"
+    },
+    {
+      "tick": 126983,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 127215,
+      "player": "EliGE"
+    },
+    {
+      "tick": 127759,
+      "player": "Jorko"
+    },
+    {
+      "tick": 136332,
+      "player": "EliGE"
+    },
+    {
+      "tick": 137023,
+      "player": "NAF"
+    },
+    {
+      "tick": 150030,
+      "player": "Sonic"
+    },
+    {
+      "tick": 150811,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 159909,
+      "player": "jeorge"
+    },
+    {
+      "tick": 168351,
+      "player": "malbsMd"
+    },
+    {
+      "tick": 168612,
+      "player": "hallzerk"
+    },
+    {
+      "tick": 173913,
+      "player": "NAF"
+    },
+    {
+      "tick": 174161,
+      "player": "hallzerk"
+    }
+  ],
+  "research_known_dead_target_count": {
+    "rule_liveness_control": 0,
+    "frozen_menu_guarded": 0,
+    "own_menu_guarded": 0
+  },
+  "test_result": {
+    "command": ".venv/bin/python -m pytest -q",
+    "observed_exit": 0,
+    "passed": 433,
+    "skipped": 2,
+    "failed": 0,
+    "elapsed_seconds": 7.07
+  },
+  "summary": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v1-eval-final/summary.json",
+    "sha256": "17c21c6eb7a876f9cb3c466802e479a35bf7f3e2b2a37dc1d83c0ad86c0c392f"
+  },
+  "manifest": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v1/manifest.json",
+    "sha256": "72542d7f9d9b13f64f2f93dd9f918d5a9ebb5d81dfc44e0e9bfba38b730464d4"
+  },
+  "method_boundary": "Frozen rank target replacement with original heuristic scores/P0 flags; P0 semantic association unverified. Same-liveness Rule control isolates death overlay; peak-boundary sensitivity reported. One-match participant proxy, not a visual or generalized improvement claim.",
+  "native": "not_run",
+  "human": "blank",
+  "D": "incomplete"
+}

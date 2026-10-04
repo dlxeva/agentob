@@ -1,0 +1,37 @@
+{
+  "kind": "native_capture_runtime_audit",
+  "checked_at_local": "2026-10-04",
+  "local_platform": "macOS-26.5-arm64",
+  "local_steam_app_present": false,
+  "local_steam_library_present": false,
+  "cs2_executable_found": false,
+  "ssh_config_present": false,
+  "tailscale_backend_state": "NeedsLogin",
+  "tailscale_self_online": false,
+  "tailscale_configured_peers": 0,
+  "runtime_tools_visible": [
+    "zcode-executor local shell/file",
+    "Hermes messages/local CLI",
+    "Codex local shell/file"
+  ],
+  "native_playback_verified": false,
+  "native_recording_verified": false,
+  "machine_connection_attempted": false,
+  "user_recording_required": false,
+  "missing_information": "CS2-capable host OS and existing remote entry; async question pending",
+  "boundary": "No CS2 endpoint found: local Steam/CS2 absent, SSH alias config absent, Tailscale NeedsLogin; UU remote UI lists only local Mac/iPhone and reports service error 2003. No credential values extracted, printed, used or transmitted; No account login, network setting change, installation/download/paid compute or remote-machine connection performed.",
+  "remote_desktop_app": {
+    "name": "UU远程",
+    "bundle_id": "com.netease.uuremote",
+    "version": "4.42.0",
+    "ui_read_verified": true,
+    "service_connection": "cannot_connect",
+    "service_error_code": 2003,
+    "visible_cached_devices": [
+      "dlxeva-macmini 本机",
+      "iPhone"
+    ],
+    "visible_cs2_capable_remote_host": null,
+    "remote_machine_connection_attempted": false
+  }
+}

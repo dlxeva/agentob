@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "kind": "primary_ai_sparse_frame_review",
+  "generated_at": "2026-10-03T19:15:10.743361+00:00",
+  "reviewer": "Codex primary AI",
+  "status": "sparse_frame_initial_review_complete",
+  "source_vod": {
+    "path": "/Volumes/ORICO/Media/agentob-vod/map2_r1r6_1080.mp4",
+    "bytes": 1027353319,
+    "sha256": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+    "duration_s": 1320.081,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60000/1001"
+    },
+    "audio": {
+      "codec": "aac",
+      "channels": 2,
+      "sample_rate": 48000
+    },
+    "role": "official broadcast VOD, single production POV (observer unknown)"
+  },
+  "source_case_map": {
+    "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/existing-vod-case-map.json",
+    "sha256": "22f589e6d2e9758c62285ddee4f5acc8b5869163a2db62ac6502b77bf166a897",
+    "mapping": {
+      "formula": "local_source_seconds = demo_tick / 64 + 112.95",
+      "tick_rate": 64,
+      "local_offset_seconds": 112.95000000000073,
+      "uncertainty_seconds": 0.4
+    },
+    "counts": {
+      "cases": 12,
+      "inside_local_vod": 12,
+      "actual_pov_verified": 0,
+      "native_alternative_pov_recorded": 0,
+      "human_annotations": 0
+    },
+    "uncertainty_seconds": 0.4
+  },
+  "canonical_inputs": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/existing-vod-case-map.json",
+      "sha256": "22f589e6d2e9758c62285ddee4f5acc8b5869163a2db62ac6502b77bf166a897"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/algorithm-inputs-v0/diagnostic-cases-v1/cases.json",
+      "sha256": "301ff015702800d2c3e97c145eb56aa21f2b9f82aa1819f9f88040271b0abc36"
+    }
+  ],
+  "source_events": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/events.parquet",
+    "sha256": "c1b42843bfe74b5c0277393313d44716de406255b6d910e6ee3e023149bf9afd"
+  },
+  "media_manifest": {
+    "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/manifest.json",
+    "sha256": "8b846d159638c4deb801db488f64d6eeff1a5f3c03ebfd3436b223c374327266"
+  },
+  "receipts": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/existing-vod-media-producer-receipt.json",
+      "sha256": "1a1076bf7c6a17a587c4e5e8d1477a84d84195370a8b864d0f51e7bca26b59c3"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/existing-vod-media-primary-acceptance.json",
+      "sha256": "78c10d9bcc1494314f07e05a1eac6228378f9a4c1ac63524c45271a598aab3b3"
+    }
+  ],
+  "method": {
+    "contact_sheet_pages_reviewed": 24,
+    "sampled_frames_seen_in_sheets": 192,
+    "native_stills_individually_reviewed": 18,
+    "native_stills_are_additional_checks_of_same_samples": true,
+    "continuous_playback": false,
+    "audio_review": false,
+    "blind_review": false,
+    "event_anchor_and_algorithm_choice_known_to_reviewer": true,
+    "exact_game_T_camera_identity_verified": false,
+    "calibration_uncertainty_seconds": 0.4,
+    "sampling_can_miss_between_frame_actions": true,
+    "independent_statistical_samples": false,
+    "official_broadcast_includes_first_person_and_third_person_or_freecam": true
+  },
+  "boundary": {
+    "algorithm_quality_comparison": "not_evaluated",
+    "native_alternative_pov": "unknown",
+    "human_annotations": "blank",
+    "D_status": "incomplete",
+    "input_and_case_map_modified": false,
+    "default_policy_modified": false
+  },
+  "summary": {
+    "target_hud_only_in_reviewed_samples": [
+      5,
+      9,
+      10,
+      11
+    ],
+    "sub_calibration_leads": [
+      2,
+      4,
+      6,
+      9,
+      10
+    ],
+    "third_person_or_freecam_at_nominal_T": [
+      3
+    ],
+    "no_model_win_rate_or_visual_improvement_estimate": true
+  },
+  "candidate_follow_up": {
+    "status": "suggested_priorities_only",
+    "missing_alternative_pov_diagnostic_cases": [
+      5,
+      9,
+      10,
+      11
+    ],
+    "comparison_controls": [
+      7,
+      6,
+      8
+    ],
+    "capture_owner": "Agents; no extra recording assigned to user",
+    "engine_connection_status": "unverified",
+    "all_35_existing_capture_requests_retained": true,
+    "reason": "优先核对主镜头未表达目标动作的替代POV；保留可见交火、同菜单loss与菜单改变的对照，不把事后初审用于效果确认或训练收益结论。"
+  },
+  "cases": [
+    {
+      "case_id": "case-01-t3120-same_menu_gain",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_hurt:3179:nitr0>NAF",
+        "tick": 3179,
+        "round": 1,
+        "type": "player_hurt",
+        "actor": "nitr0",
+        "victim": "NAF",
+        "damage": 14,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:NAF:nitr0:t3179"
+      },
+      "rule_fixed_player": "Jorko",
+      "learned_pid_player": "NAF",
+      "learned_engine_player": "jeorge",
+      "T_to_anchor_seconds": 0.921875,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:37.62-02:50.62",
+      "T_source_seconds_nominal": 161.70000000000073,
+      "anchor_source_seconds_nominal": 162.62187500000073,
+      "case_number": 1,
+      "observed_at_nominal_T_sample": {
+        "player": "EliGE",
+        "camera_type": "first_person",
+        "focal_player": "EliGE",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "victim_impact_shown",
+      "observed": "名义T为EliGE；锚点前后切到NAF，后续原帧可见NAF血量86（−14）及门口对手轮廓。",
+      "interpretation": "官方在局部事件窗口呈现了NAF受击；轮廓不能单独证明无遮挡可见，不能由此认定同菜单模型提前量或整体观感更好。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_05_event-T_161.7120s.png",
+            "sha256": "f7b5cb2b3e4864bdff903dca96db90f91246021456392ff03c8d1fbcbcbab77b",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 161.712,
+            "t_relative_s": 0.012,
+            "anchor_relative_s": -0.909875
+          },
+          {
+            "ordinal": 9,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_09_anchorp0.5_163.1300s.png",
+            "sha256": "34fd98ff98cc628229021f14941e5b93c254cd7c4f3c72eac2c41023dae1616e",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 163.13,
+            "t_relative_s": 1.43,
+            "anchor_relative_s": 0.508125
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-01-t3120-same_menu_gain_page-01.jpg",
+            "sha256": "f7d90edfbfe3c08fa94fbee53c5cd06f29fbd19e873ae86c4bc78e831a471d7e",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-01-t3120-same_menu_gain_page-02.jpg",
+            "sha256": "460442f8744e2402f3e04626c4e0aeac4124ad551f409afc1456c6bb22412162",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-01-t3120-same_menu_gain.mp4"
+      }
+    },
+    {
+      "case_id": "case-02-t11256-same_menu_loss",
+      "round": 2,
+      "anchor": {
+        "event_key": "r2:player_death:11269:nitr0>NAF",
+        "tick": 11269,
+        "round": 2,
+        "type": "player_death",
+        "actor": "nitr0",
+        "victim": "NAF",
+        "damage": 139,
+        "source_occurrences": 1,
+        "engagement_group": "r2:pair:NAF:nitr0:t11269"
+      },
+      "rule_fixed_player": "NAF",
+      "learned_pid_player": "malbsMd",
+      "learned_engine_player": "malbsMd",
+      "T_to_anchor_seconds": 0.203125,
+      "lead_not_resolvable_from_vod_calibration": true,
+      "overlap_group_id": "overlap-04",
+      "source_window": "04:44.03-04:57.03",
+      "T_source_seconds_nominal": 288.8250000000007,
+      "anchor_source_seconds_nominal": 289.0281250000007,
+      "case_number": 2,
+      "observed_at_nominal_T_sample": {
+        "player": "nitr0",
+        "camera_type": "first_person",
+        "focal_player": "nitr0",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "attack_action_shown",
+      "observed": "前情先有NAF视角，名义T为nitr0，随后出现nitr0击杀NAF的动作与击杀栏。",
+      "interpretation": "官方攻受两侧局部画面已呈现；模型选malbsMd的替代视角未呈现，提前量受±0.4秒限制。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 7,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_07_event-T_288.8390s.png",
+            "sha256": "ac093cf5e927bc6e15b09c93e6e3bbfa5ca17d04e768329f5964526d6be2858a",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 288.839,
+            "t_relative_s": 0.014,
+            "anchor_relative_s": -0.189125
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-02-t11256-same_menu_loss_page-01.jpg",
+            "sha256": "f36bcc7dafe1d9a11216b4c2011324db0768e2d1fbbacf1521b09bc5e5864f82",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-02-t11256-same_menu_loss_page-02.jpg",
+            "sha256": "f85beedb724f684c4b7368c552fd87568ebf17f4ef4778c878b85c978486e650",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-02-t11256-same_menu_loss.mp4"
+      }
+    },
+    {
+      "case_id": "case-03-t4784-same_pick",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_hurt:4831:Grim>JT",
+        "tick": 4831,
+        "round": 1,
+        "type": "player_hurt",
+        "actor": "Grim",
+        "victim": "JT",
+        "damage": 28,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:Grim:JT:t4831"
+      },
+      "rule_fixed_player": "Grim",
+      "learned_pid_player": "Grim",
+      "learned_engine_player": "Grim",
+      "T_to_anchor_seconds": 0.734375,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-01",
+      "source_window": "03:03.43-03:16.43",
+      "T_source_seconds_nominal": 187.70000000000073,
+      "anchor_source_seconds_nominal": 188.43437500000073,
+      "case_number": 3,
+      "observed_at_nominal_T_sample": {
+        "player": null,
+        "camera_type": "third_person_or_freecam",
+        "focal_player": "Jorko",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "plant_then_engagement",
+      "observed": "名义T及锚点附近是Jorko第三人称下包；之后切Grim，可见开枪、JT受击后72血（−28）、Grim89血（−11）。",
+      "interpretation": "不能把下包镜头标为Jorko第一人称POV；交火稍后进入Grim画面，下包与交火的叙事取舍尚未比较。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_05_event-T_187.7040s.png",
+            "sha256": "dace158737fc44b3b06e674333c34ab49ce9ea70e11bb81aee64e93964caaa7c",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 187.704,
+            "t_relative_s": 0.004,
+            "anchor_relative_s": -0.730375
+          },
+          {
+            "ordinal": 9,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_09_anchorp0.5_188.9390s.png",
+            "sha256": "6774df4e96271d9f5b3f4ca78a506cbb55416b4cdc6ffd7bbecab97615270264",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 188.939,
+            "t_relative_s": 1.239,
+            "anchor_relative_s": 0.504625
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-03-t4784-same_pick_page-01.jpg",
+            "sha256": "0b069527f385e2e3a805743ae13c6c7ce014d74e4afe7344d5d5a376732c35ce",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-03-t4784-same_pick_page-02.jpg",
+            "sha256": "2047171f0e9682e61d8ccc6fea5e9a1b871f7e53d7bacf2251d704204573073d",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-03-t4784-same_pick.mp4"
+      }
+    },
+    {
+      "case_id": "case-04-t3600-menu_expansion_change",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_hurt:3615:malbsMd>jeorge",
+        "tick": 3615,
+        "round": 1,
+        "type": "player_hurt",
+        "actor": "malbsMd",
+        "victim": "jeorge",
+        "damage": 84,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:jeorge:malbsMd:t3615"
+      },
+      "rule_fixed_player": "Sonic",
+      "learned_pid_player": "Sonic",
+      "learned_engine_player": "malbsMd",
+      "T_to_anchor_seconds": 0.234375,
+      "lead_not_resolvable_from_vod_calibration": true,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:44.43-02:57.43",
+      "T_source_seconds_nominal": 169.20000000000073,
+      "anchor_source_seconds_nominal": 169.43437500000073,
+      "case_number": 4,
+      "observed_at_nominal_T_sample": {
+        "player": "jeorge",
+        "camera_type": "first_person",
+        "focal_player": "jeorge",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "victim_impact_shown",
+      "observed": "名义T为jeorge；随后的画面呈现jeorge遭malbsMd重伤，攻击者在前一采样主要为墙后黄色轮廓。",
+      "interpretation": "受害者视角可以表达受击；扩菜单选malbsMd的攻击者POV未渲染，轮廓不等于玩家真实可见。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 6,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_06_event-T_169.2020s.png",
+            "sha256": "a9f865bb1ac6ad93e0a548d3ee8aed7b609c0560895d5b0acd353b2e8f3d7ae2",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 169.202,
+            "t_relative_s": 0.002,
+            "anchor_relative_s": -0.232375
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-04-t3600-menu_expansion_change_page-01.jpg",
+            "sha256": "b36c6ddcecc7f1f3038a887c172abc9b4adf22aab8b202b055fa8ee61bbcfd9c",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-04-t3600-menu_expansion_change_page-02.jpg",
+            "sha256": "f44c2325745d376ed72bbf2bf6ef4fa0ee325fdeff369e744b92edb91453c700",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-04-t3600-menu_expansion_change.mp4"
+      }
+    },
+    {
+      "case_id": "case-05-t4112-same_menu_gain",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_death:4172:EliGE>nitr0",
+        "tick": 4172,
+        "round": 1,
+        "type": "player_death",
+        "actor": "EliGE",
+        "victim": "nitr0",
+        "damage": 116,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:EliGE:nitr0:t4172"
+      },
+      "rule_fixed_player": "Sonic",
+      "learned_pid_player": "nitr0",
+      "learned_engine_player": "Jorko",
+      "T_to_anchor_seconds": 0.9375,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:53.14-03:06.14",
+      "T_source_seconds_nominal": 177.20000000000073,
+      "anchor_source_seconds_nominal": 178.13750000000073,
+      "case_number": 5,
+      "observed_at_nominal_T_sample": {
+        "player": "Jorko",
+        "camera_type": "first_person",
+        "focal_player": "Jorko",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "target_hud_only_in_samples",
+      "observed": "名义T为Jorko，画面涉及他与nitr0的另一段交火；指定目标EliGE→nitr0死亡主要由击杀栏及死亡状态确认。",
+      "interpretation": "主镜头在已审采样中没有呈现指定致命动作。Jorko恰好与扩菜单选择相同不证明该选择捕获了EliGE的目标动作。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_05_event-T_177.2100s.png",
+            "sha256": "38775b17f3be6875f5c04ac7c67003dd1cd8135bed011826f5b647f8588a24b9",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 177.21,
+            "t_relative_s": 0.01,
+            "anchor_relative_s": -0.9275
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-05-t4112-same_menu_gain_page-01.jpg",
+            "sha256": "12f00d58993150602291941028baff5a05b3f8f6e89478a0469c4d7faaf3de9e",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-05-t4112-same_menu_gain_page-02.jpg",
+            "sha256": "8335e91a1484139753190ae49916c10b9aacced3521e4d9275ca01c5285bd260",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-05-t4112-same_menu_gain.mp4"
+      }
+    },
+    {
+      "case_id": "case-06-t11640-same_menu_loss",
+      "round": 2,
+      "anchor": {
+        "event_key": "r2:player_hurt:11658:malbsMd>nitr0",
+        "tick": 11658,
+        "round": 2,
+        "type": "player_hurt",
+        "actor": "malbsMd",
+        "victim": "nitr0",
+        "damage": 26,
+        "source_occurrences": 1,
+        "engagement_group": "r2:pair:malbsMd:nitr0:t11658"
+      },
+      "rule_fixed_player": "malbsMd",
+      "learned_pid_player": "Grim",
+      "learned_engine_player": "Grim",
+      "T_to_anchor_seconds": 0.28125,
+      "lead_not_resolvable_from_vod_calibration": true,
+      "overlap_group_id": "overlap-04",
+      "source_window": "04:50.11-04:57.54",
+      "T_source_seconds_nominal": 294.8250000000007,
+      "anchor_source_seconds_nominal": 295.1062500000007,
+      "case_number": 6,
+      "observed_at_nominal_T_sample": {
+        "player": "malbsMd",
+        "camera_type": "first_person",
+        "focal_player": "malbsMd",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "attack_action_shown",
+      "observed": "名义T为malbsMd；锚点后原帧可见枪口火光、箱沿nitr0受击及其74血（−26）。",
+      "interpretation": "Rule选人与该官方采样画面相同，且动作可见；模型Grim画面未知，不能据此给出对照胜负。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 10,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_10_event-T_294.8280s.png",
+            "sha256": "d16e7f21aa83fe1e1a2749aa288a5e6a807fc385729b4c0817bdef0b3f5f6eba",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 294.828,
+            "t_relative_s": 0.003,
+            "anchor_relative_s": -0.27825
+          },
+          {
+            "ordinal": 13,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_13_anchorp0.5_295.6120s.png",
+            "sha256": "57fad02c5e83923e1f29f1e9082e27d9a78c3e20ed97f2d881cf4d92d1d172fb",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 295.612,
+            "t_relative_s": 0.787,
+            "anchor_relative_s": 0.50575
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-06-t11640-same_menu_loss_page-01.jpg",
+            "sha256": "3491f5b3735e7645de7d47d83fa2428644a20791be30b1dda16cabd2852e78ac",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-06-t11640-same_menu_loss_page-02.jpg",
+            "sha256": "f9abf3853d54d9271f87ad38d4ea7a4941c0194db1a5119569e30a18bf97c038",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-06-t11640-same_menu_loss.mp4"
+      }
+    },
+    {
+      "case_id": "case-07-t7024-same_pick",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_hurt:7081:Grim>EliGE",
+        "tick": 7081,
+        "round": 1,
+        "type": "player_hurt",
+        "actor": "Grim",
+        "victim": "EliGE",
+        "damage": 16,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:EliGE:Grim:t7081"
+      },
+      "rule_fixed_player": "Grim",
+      "learned_pid_player": "Grim",
+      "learned_engine_player": "Grim",
+      "T_to_anchor_seconds": 0.890625,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-02",
+      "source_window": "03:38.59-03:49.29",
+      "T_source_seconds_nominal": 222.70000000000073,
+      "anchor_source_seconds_nominal": 223.59062500000073,
+      "case_number": 7,
+      "observed_at_nominal_T_sample": {
+        "player": "Grim",
+        "camera_type": "first_person",
+        "focal_player": "Grim",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "engagement_shown",
+      "observed": "名义T为Grim，随后EliGE从墙后进入开阔处；锚点后原帧可见Grim开火、EliGE身体及血迹，之后击杀栏出现Grim→EliGE。",
+      "interpretation": "可作为选人一致且交火可见的局部参照；后续击杀不等于精确孤立16伤害锚点，也不证明模型收益。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 6,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_06_event-T_222.7060s.png",
+            "sha256": "d731d590fac810bcebb9e9265199f5ce0e79b56c40a8b3c2dcbcff0617c448d0",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 222.706,
+            "t_relative_s": 0.006,
+            "anchor_relative_s": -0.884625
+          },
+          {
+            "ordinal": 10,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_10_anchorp0.5_224.0910s.png",
+            "sha256": "38e1afaa95d0b69a603a2ceac3fd0e08203fd750b75c4e24f9ef9ea5fc0aa0b0",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 224.091,
+            "t_relative_s": 1.391,
+            "anchor_relative_s": 0.500375
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-07-t7024-same_pick_page-01.jpg",
+            "sha256": "a1082a812222619649832c07101a27a2b1de0ccc1ea1dea9a30cada077f6c098",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-07-t7024-same_pick_page-02.jpg",
+            "sha256": "9112d27f391b70b39e9aece693d4975e3d5d501420722aa25a726f62fb460591",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-07-t7024-same_pick.mp4"
+      }
+    },
+    {
+      "case_id": "case-08-t3632-menu_expansion_change",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_death:3693:malbsMd>jeorge",
+        "tick": 3693,
+        "round": 1,
+        "type": "player_death",
+        "actor": "malbsMd",
+        "victim": "jeorge",
+        "damage": 84,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:jeorge:malbsMd:t3693"
+      },
+      "rule_fixed_player": "Sonic",
+      "learned_pid_player": "JT",
+      "learned_engine_player": "jeorge",
+      "T_to_anchor_seconds": 0.953125,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:45.65-02:58.65",
+      "T_source_seconds_nominal": 169.70000000000073,
+      "anchor_source_seconds_nominal": 170.65312500000073,
+      "case_number": 8,
+      "observed_at_nominal_T_sample": {
+        "player": "jeorge",
+        "camera_type": "first_person",
+        "focal_player": "jeorge",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "victim_death_shown",
+      "observed": "名义T为jeorge，刚受前序84伤害后只剩16血；随后显示其死亡视角、血迹与malbsMd→jeorge击杀栏。",
+      "interpretation": "扩菜单选jeorge与名义T采样相同，受害者视角能表达死亡；其他选择的固定POV未渲染。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_05_event-T_169.7030s.png",
+            "sha256": "9ee559ffa0bf2bd7e70b5242330e74f0b55267bac4e29091f4b536a2a76df9c1",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 169.703,
+            "t_relative_s": 0.003,
+            "anchor_relative_s": -0.950125
+          },
+          {
+            "ordinal": 9,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_09_anchorp0.5_171.1540s.png",
+            "sha256": "bea2cf445113454fe943f2e95babf8b0a3430f91d7f37886f402abd994e30fa8",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 171.154,
+            "t_relative_s": 1.454,
+            "anchor_relative_s": 0.500875
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-08-t3632-menu_expansion_change_page-01.jpg",
+            "sha256": "85535a85c3b940541b217e64ff8448d23e83d59e843357884208431b55c79a9c",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-08-t3632-menu_expansion_change_page-02.jpg",
+            "sha256": "ee2c5355bb5152735738a101fbda5f70cf9f28a8a06fccb318561354143c4c48",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-08-t3632-menu_expansion_change.mp4"
+      }
+    },
+    {
+      "case_id": "case-09-t4208-same_menu_gain",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_death:4219:malbsMd>Sonic",
+        "tick": 4219,
+        "round": 1,
+        "type": "player_death",
+        "actor": "malbsMd",
+        "victim": "Sonic",
+        "damage": 108,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:Sonic:malbsMd:t4219"
+      },
+      "rule_fixed_player": "JT",
+      "learned_pid_player": "Sonic",
+      "learned_engine_player": "Sonic",
+      "T_to_anchor_seconds": 0.171875,
+      "lead_not_resolvable_from_vod_calibration": true,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:53.87-03:06.87",
+      "T_source_seconds_nominal": 178.70000000000073,
+      "anchor_source_seconds_nominal": 178.87187500000073,
+      "case_number": 9,
+      "observed_at_nominal_T_sample": {
+        "player": "Jorko",
+        "camera_type": "first_person",
+        "focal_player": "Jorko",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "target_hud_only_in_samples",
+      "observed": "名义T为Jorko看守走廊，画面还含前序EliGE→nitr0击杀栏；目标malbsMd→Sonic死亡没有在已审主镜头采样中呈现动作。",
+      "interpretation": "目标事件主要通过HUD确认；模型Sonic的替代POV仍未知，紧邻死亡与重叠窗口不能算独立证据。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 7,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_07_event-T_178.7120s.png",
+            "sha256": "eaef6f43179b1de0da289b3b4685ff7d90b4918219c61ad6dc7d20dad77f4926",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 178.712,
+            "t_relative_s": 0.012,
+            "anchor_relative_s": -0.159875
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-09-t4208-same_menu_gain_page-01.jpg",
+            "sha256": "3260a8cb2d0daea969232396754ef51d208d8f3080905025f0377e78e5230ced",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-09-t4208-same_menu_gain_page-02.jpg",
+            "sha256": "e3988692a3b74d1b37e4ba3ff3d56ed10c1a97c4dc7d4cac98a0429707c7585b",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-09-t4208-same_menu_gain.mp4"
+      }
+    },
+    {
+      "case_id": "case-10-t17832-same_menu_loss",
+      "round": 3,
+      "anchor": {
+        "event_key": "r3:player_hurt:17854:JT>Grim",
+        "tick": 17854,
+        "round": 3,
+        "type": "player_hurt",
+        "actor": "JT",
+        "victim": "Grim",
+        "damage": 26,
+        "source_occurrences": 1,
+        "engagement_group": "r3:pair:Grim:JT:t17854"
+      },
+      "rule_fixed_player": "JT",
+      "learned_pid_player": "jeorge",
+      "learned_engine_player": "jeorge",
+      "T_to_anchor_seconds": 0.34375,
+      "lead_not_resolvable_from_vod_calibration": true,
+      "overlap_group_id": "overlap-05",
+      "source_window": "06:26.92-06:39.92",
+      "T_source_seconds_nominal": 391.5750000000007,
+      "anchor_source_seconds_nominal": 391.9187500000007,
+      "case_number": 10,
+      "observed_at_nominal_T_sample": {
+        "player": "malbsMd",
+        "camera_type": "first_person",
+        "focal_player": "malbsMd",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "target_hud_only_in_samples",
+      "observed": "名义T为malbsMd在B点车旁观察或参与另一处战斗；JT→Grim的26伤害由后续Grim38血（−26）HUD呈现。",
+      "interpretation": "锚点附近主镜头未在已审采样中呈现JT→Grim交换；前情曾有其他视角但不等于固定替代POV。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 6,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_06_event-T_391.5910s.png",
+            "sha256": "f8c1d6fb2f69dd246096ec703439d2d4eca10ec9aef5108a94e7bc44b872b3a7",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 391.591,
+            "t_relative_s": 0.016,
+            "anchor_relative_s": -0.32775
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-10-t17832-same_menu_loss_page-01.jpg",
+            "sha256": "d90e1899e2a6ebc5c9d2244167d39d6e19dda6846da4f124762e22e54a199594",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-10-t17832-same_menu_loss_page-02.jpg",
+            "sha256": "d89029bbb559e8f28fa18195dad5ae7ee543259447a6eb99fbe766d7f1aa49dd",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-10-t17832-same_menu_loss.mp4"
+      }
+    },
+    {
+      "case_id": "case-11-t9688-same_pick",
+      "round": 2,
+      "anchor": {
+        "event_key": "r2:player_hurt:9746:Jorko>hallzerk",
+        "tick": 9746,
+        "round": 2,
+        "type": "player_hurt",
+        "actor": "Jorko",
+        "victim": "hallzerk",
+        "damage": 4,
+        "source_occurrences": 1,
+        "engagement_group": "r2:pair:Jorko:hallzerk:t9746"
+      },
+      "rule_fixed_player": "Jorko",
+      "learned_pid_player": "Jorko",
+      "learned_engine_player": "Jorko",
+      "T_to_anchor_seconds": 0.90625,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-03",
+      "source_window": "04:20.23-04:33.23",
+      "T_source_seconds_nominal": 264.3250000000007,
+      "anchor_source_seconds_nominal": 265.2312500000007,
+      "case_number": 11,
+      "observed_at_nominal_T_sample": {
+        "player": "EliGE",
+        "camera_type": "first_person",
+        "focal_player": "EliGE",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "target_hud_only_in_samples",
+      "observed": "名义T为EliGE烟雾楼梯；锚点后转Grim对墙后Jorko射击，HUD出现hallzerk96血（−4）及Jorko51血（−49）。",
+      "interpretation": "画面显示另一部分交战；指定Jorko→hallzerk的4伤害动作未在主镜头采样中可见。不能把Grim射击当成Jorko的目标射击。",
+      "reviewed_native_request_kinds": [
+        "event-T",
+        "anchor+0.5"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_05_event-T_264.3310s.png",
+            "sha256": "194aa5cd8c92251fce5b8cff65e220643148a313c5120ae72caaa5d3e207ccf2",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 264.331,
+            "t_relative_s": 0.006,
+            "anchor_relative_s": -0.90025
+          },
+          {
+            "ordinal": 9,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_09_anchorp0.5_265.7320s.png",
+            "sha256": "6bc8367b81d66a9656a4ba54b4f08e64b4f9b97575ac73e7f8afb50a6ef7fca5",
+            "request_kind": "anchor+0.5",
+            "actual_source_pts_s": 265.732,
+            "t_relative_s": 1.407,
+            "anchor_relative_s": 0.50075
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-11-t9688-same_pick_page-01.jpg",
+            "sha256": "19961596d30212a353190ae381180e1471352897d2338caf02846139caa8f17c",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-11-t9688-same_pick_page-02.jpg",
+            "sha256": "af4429bda06eb7747a977b71c1342c7db8a71e9c5e651713aba3380b9828f8b3",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-11-t9688-same_pick.mp4"
+      }
+    },
+    {
+      "case_id": "case-12-t4432-menu_expansion_change",
+      "round": 1,
+      "anchor": {
+        "event_key": "r1:player_death:4486:EliGE>hallzerk",
+        "tick": 4486,
+        "round": 1,
+        "type": "player_death",
+        "actor": "EliGE",
+        "victim": "hallzerk",
+        "damage": 129,
+        "source_occurrences": 1,
+        "engagement_group": "r1:pair:EliGE:hallzerk:t4486"
+      },
+      "rule_fixed_player": "Grim",
+      "learned_pid_player": "EliGE",
+      "learned_engine_player": "Jorko",
+      "T_to_anchor_seconds": 0.84375,
+      "lead_not_resolvable_from_vod_calibration": false,
+      "overlap_group_id": "overlap-01",
+      "source_window": "02:58.04-03:11.04",
+      "T_source_seconds_nominal": 182.20000000000073,
+      "anchor_source_seconds_nominal": 183.04375000000073,
+      "case_number": 12,
+      "observed_at_nominal_T_sample": {
+        "player": "hallzerk",
+        "camera_type": "first_person",
+        "focal_player": "hallzerk",
+        "game_T_exact_alignment_verified": false
+      },
+      "expression_bucket": "victim_death_shown",
+      "observed": "名义T为hallzerk在市场墙后，EliGE/Jorko主要为墙后轮廓；随后hallzerk探头及其死亡镜头、击杀栏出现。",
+      "interpretation": "受害者死亡表达可见；攻击者的物理视线仍不明，EliGE/Jorko固定替代视角未渲染。",
+      "reviewed_native_request_kinds": [
+        "event-T"
+      ],
+      "human_rating": null,
+      "alternative_pov_status": "unknown",
+      "quality_comparison_status": "not_evaluated",
+      "evidence": {
+        "native_stills_individually_reviewed": [
+          {
+            "ordinal": 5,
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_05_event-T_182.2150s.png",
+            "sha256": "2b5975d2fdc7ab3a258db08e545b4bf76e4f37770a2e04162a38932240400b94",
+            "request_kind": "event-T",
+            "actual_source_pts_s": 182.215,
+            "t_relative_s": 0.015,
+            "anchor_relative_s": -0.82875
+          }
+        ],
+        "contact_sheets_reviewed": [
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-12-t4432-menu_expansion_change_page-01.jpg",
+            "sha256": "18999997ca4a2c65903e99c3c17ef5fe81e908c4bfafa866bbccfda74226b2c3",
+            "page": 1
+          },
+          {
+            "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-12-t4432-menu_expansion_change_page-02.jpg",
+            "sha256": "40714a79fbc0eb3b596ee3558df2cb03e5c06993926f68859e3eb09809b5ac67",
+            "page": 2
+          }
+        ],
+        "viewing_clip_available_not_continuously_reviewed": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-12-t4432-menu_expansion_change.mp4"
+      }
+    }
+  ]
+}

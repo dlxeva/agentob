@@ -1,0 +1,46 @@
+{
+  "job_id": "agentob-context-20261003",
+  "job_sha256": "58017d3e9f9b34ba8f42f523ddc783b0c595ff4454f2d85e8943e22e7f3e3e87",
+  "status": "completed_with_codex_closeout",
+  "started_at": "2026-10-03T15:52:53+08:00",
+  "executor": "hermes-eni",
+  "primary_acceptance": "mechanical_passed",
+  "finished_at": "2026-10-03T08:31:42.530791+00:00",
+  "counts": {
+    "groups": 8,
+    "cases": 12,
+    "unique_cases": 12,
+    "frame_requests": 200,
+    "contact_sheets": 21,
+    "padding_cells": 52
+  },
+  "output_root": "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output",
+  "manifest_path": "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output/manifest.json",
+  "verification_path": "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output/verification.json",
+  "verification_sha256": "d73bfd8a019fb6cebc45379d13426d147dba63b5ce3235efc3cd7c592beb9c81",
+  "primary_review_path": "/Volumes/ORICO/Workspace/shared/agentob-context-20261003/primary-review.json",
+  "primary_review_sha256": "a629e4b88d21ba09e70e3204bbebda790d9fd9f77a149231befcff0f95c05f7d",
+  "process_result": {
+    "exit_code": 1,
+    "timed_out": false,
+    "finished_at": "2026-10-03T07:58:02.327891+00:00"
+  },
+  "execution_limit": "Hermes produced assets; tool-call budget exhausted before metadata closeout.",
+  "closeout_by": "Codex via ZCode executor; completed docs/readme/verify, then independently checked RGB pixel association.",
+  "retries": [
+    {
+      "stage": "sheets",
+      "attempt": 1,
+      "outcome": "superseded",
+      "reason": "每行标签带 26px 过窄，第一行标签墨迹下溢约 4px 污染下一行补黑格，被 contact_sheets 机械校验捕获",
+      "fix": "标签带加宽到 38px、第二行标签下移到 +18px；重新生成接触表",
+      "affected_artifacts_preserved_at": "/Volumes/ORICO/Workspace/eni/agentob-context-20261003/output/_superseded_first_pass_label_bleed",
+      "clips_or_frames_regenerated": false
+    }
+  ],
+  "human_annotation_status": "blank",
+  "native_pov_comparison_status": "not_rendered",
+  "D_status": "incomplete",
+  "requires_user_input_now": false,
+  "visual_quality_acceptance": "not_assessed"
+}

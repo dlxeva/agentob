@@ -1,0 +1,51 @@
+{
+  "kind": "primary_diagnostic_expansion_acceptance",
+  "status": "accepted_inputs_only",
+  "checks": [
+    "all 13 sources SHA/bytes independently match",
+    "114 source anchors/windows/player identities/liveness/death boundaries independently matched",
+    "319 tasks and 372 unique case-role mappings matched; merged same-case roles are valid",
+    "all Rule initial cameras and sequence fields equal original baseline; no future backfill"
+  ],
+  "counts": {
+    "cases": 114,
+    "jobs": 319,
+    "roles": 372,
+    "rounds": 21,
+    "source_sequence_records_checked": 3264,
+    "candidate_rows": 5047
+  },
+  "bucket_shortfalls": {
+    "same_menu_gain": 0,
+    "same_menu_loss": 6,
+    "same_pick": 0,
+    "menu_expansion_change": 0
+  },
+  "outputs": [
+    {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-diagnostic-expansion-20261004/selection/README.md",
+      "sha256": "6dafc5031d10c60c261a9a327713e15681d3693e96199726344be872fec41738"
+    },
+    {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-diagnostic-expansion-20261004/selection/candidate-selection.jsonl",
+      "sha256": "ddea400c004ac0b894d98d2c9124dfa8fd1ce5267a3c74edc0f9aac30ada5bb9"
+    },
+    {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-diagnostic-expansion-20261004/selection/capture-queue.json",
+      "sha256": "e51c609a31a51042182b62023e940ba95df44c8274e010c9718c34ae0dafb102"
+    },
+    {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-diagnostic-expansion-20261004/selection/cases.json",
+      "sha256": "0a9ddfbc9f07527925d991dda117a6c84f130a00bcda40710fd99ba5737cbac7"
+    }
+  ],
+  "hermes_cli_exit": 1,
+  "producer_tool_exit": 0,
+  "producer_failed_check_history": "verify-report.json contains earlier role checks false; preserved. Primary checked exact case-role-job triples independently.",
+  "native": "not_run",
+  "human": "blank",
+  "D": "incomplete",
+  "high_value_visual_qualification": "not_verified",
+  "independent_test_set": false,
+  "boundary": "114 prepared diagnostics are not 114 recorded/high-value/human-accepted clips."
+}

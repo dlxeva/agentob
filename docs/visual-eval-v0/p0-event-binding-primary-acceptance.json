@@ -1,0 +1,109 @@
+{
+  "kind": "p0_event_binding_primary_acceptance",
+  "status": "accepted_steps_1_2_offline_only",
+  "checks": {
+    "pid": {
+      "manifest": {
+        "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0/manifest.json",
+        "bytes": 10957,
+        "sha256": "a9ec0c8d53f3871499fcd3fe4545d2f307a02159107bfeb331e112dfbf48ce28"
+      },
+      "evaluation": {
+        "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-eval/summary.json",
+        "bytes": 14607,
+        "sha256": "1611c946239118a362982a6e8ca3b07f618cfe1f199a6aa95729809208b661b9"
+      },
+      "arms": {
+        "frozen_menu_guarded": {
+          "records": 3902,
+          "target_difference_from_control": 7,
+          "action_difference_from_control": 0,
+          "bound_ordinary_choice_ticks": 99,
+          "protected_event_ticks": 3247,
+          "guard_kept_other_than_p0_desired": 252,
+          "bound_choice_executed_switches": 1,
+          "protected_final_guard_reasons": {
+            "SWITCH_COST": 252,
+            "MIN_DWELL": 252,
+            "SOFT_BLOCKED_P0": 252,
+            "PING_PONG": 2
+          }
+        },
+        "own_menu_guarded": {
+          "records": 3902,
+          "target_difference_from_control": 0,
+          "action_difference_from_control": 0,
+          "protected_event_ticks": 3243,
+          "guard_kept_other_than_p0_desired": 252,
+          "protected_final_guard_reasons": {
+            "SWITCH_COST": 252,
+            "MIN_DWELL": 252,
+            "SOFT_BLOCKED_P0": 252,
+            "PING_PONG": 2
+          }
+        }
+      }
+    },
+    "engine": {
+      "manifest": {
+        "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine/manifest.json",
+        "bytes": 10966,
+        "sha256": "224d125a747a1811d74a5473622ad31dc71afcd7feea2fa0a2a406b45fe3e4d0"
+      },
+      "evaluation": {
+        "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine-eval/summary.json",
+        "bytes": 14736,
+        "sha256": "6966b4ed9a6c104f34cf4731fa64a2500cc1c6774981b443f4ed00a2b5be514e"
+      },
+      "arms": {
+        "frozen_menu_guarded": {
+          "records": 3902,
+          "target_difference_from_control": 501,
+          "action_difference_from_control": 117,
+          "bound_ordinary_choice_ticks": 386,
+          "bound_choice_executed_switches": 69,
+          "protected_event_ticks": 3241,
+          "guard_kept_other_than_p0_desired": 284,
+          "protected_final_guard_reasons": {
+            "SWITCH_COST": 284,
+            "MIN_DWELL": 284,
+            "SOFT_BLOCKED_P0": 284,
+            "PING_PONG": 2
+          }
+        },
+        "own_menu_guarded": {
+          "records": 3902,
+          "target_difference_from_control": 501,
+          "action_difference_from_control": 117,
+          "bound_ordinary_choice_ticks": 386,
+          "bound_choice_executed_switches": 69,
+          "protected_event_ticks": 3241,
+          "guard_kept_other_than_p0_desired": 284,
+          "protected_final_guard_reasons": {
+            "SWITCH_COST": 284,
+            "MIN_DWELL": 284,
+            "SOFT_BLOCKED_P0": 284,
+            "PING_PONG": 2
+          }
+        }
+      }
+    }
+  },
+  "original_default_code_source_count": 25,
+  "original_default_code_unchanged": true,
+  "original_12_cases_unchanged": true,
+  "tests": {
+    "passed": 476,
+    "skipped": 2,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "boundaries": [
+    "Single demo, participant proxy; no verified visible action or quality gain",
+    "pid same-menu comparison is primary; engine full-menu diagnostic is separate",
+    "0 learned substitutions of protected P0 choices; original soft guards may still KEEP a different current camera"
+  ],
+  "native": "not_run",
+  "human": "blank",
+  "D": "incomplete"
+}

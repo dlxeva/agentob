@@ -1,0 +1,44 @@
+{
+  "kind": "archived_exploratory_ranking_results",
+  "archived_at": "2026-10-03",
+  "archived_against_commit": "9a641eaa81c6280a6dbee45948140be03efd7b4b",
+  "original_generation_commit": "unknown",
+  "reexecuted_during_archive": false,
+  "code_sha256_at_archive": "4f1da485d03b1a3679664ca5d27c97bbbf9d73d30cf1fce22b043982ad2aac03",
+  "split_path": "/Volumes/ORICO/Projects/agentob-corpus/hf-selection-v2.json",
+  "split_sha256": "d12c0c7d66cbe47328086b8eabb4695f51c408a65ebe15fac93a65daac02ebc3",
+  "corpus_root": "/Volumes/ORICO/Projects/agentob-corpus/derived-v2",
+  "decision_subdir": "ab-povopt",
+  "arm": "baseline",
+  "stride": 4,
+  "model": "both",
+  "boundary": "validation development data; normalized future-value ranking; no continuous camera or viewing-quality claim",
+  "results": [
+    {
+      "file": "engine-reach-h1.json",
+      "sha256": "3190296ff39c28843db22ae00b0b7901d222e9a86fbf8d5742b2e640d7487225",
+      "horizon_s": 1,
+      "validation_signal_menu_known_groups": 1232,
+      "original_local_source": "/tmp/three2-h1.json",
+      "checks": {
+        "common_denominator": true,
+        "nested_sets": true,
+        "ladder_complete": true,
+        "no_empty_choice_groups": true
+      }
+    },
+    {
+      "file": "engine-reach-h3.json",
+      "sha256": "1a3e29bf7d0f66ed69ea3a013ed7cdcda7610080487bbf37b7cfbdb5de8ba427",
+      "horizon_s": 3,
+      "validation_signal_menu_known_groups": 2618,
+      "original_local_source": "/tmp/three2-h3.json",
+      "checks": {
+        "common_denominator": true,
+        "nested_sets": true,
+        "ladder_complete": true,
+        "no_empty_choice_groups": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1901 @@
+{
+  "schema_version": 1,
+  "kind": "agentob_existing_vod_mechanical_batch_receipt",
+  "task": "AgentOB existing official VOD: mechanical batch only (algorithm-diagnostic-v1)",
+  "producer": "Hermes eni authored initial exporter; Codex primary corrected and executed through ZCode",
+  "produced_at": "2026-10-04T02:45:50+0800",
+  "run_budget_seconds": null,
+  "wall_seconds": 106.8,
+  "primary_acceptance": "pending",
+  "scope_note": "Mechanical media export only. No inspection findings, no ratings, no POV claims. Codex primary owns inspection and acceptance.",
+  "source": {
+    "path": "/Volumes/ORICO/Media/agentob-vod/map2_r1r6_1080.mp4",
+    "bytes_before": 1027353319,
+    "sha256_before": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+    "sha256_after": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+    "unchanged": true
+  },
+  "inputs": {
+    "case_map": {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/existing-vod-case-map.json",
+      "sha256_before": "22f589e6d2e9758c62285ddee4f5acc8b5869163a2db62ac6502b77bf166a897",
+      "sha256_after": "22f589e6d2e9758c62285ddee4f5acc8b5869163a2db62ac6502b77bf166a897"
+    },
+    "declared_reference_sources": {
+      "official_vod_sha256": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+      "diagnostic_cases_sha256": "301ff015702800d2c3e97c145eb56aa21f2b9f82aa1819f9f88040271b0abc36",
+      "calibration_manifest_sha256": "b840a750fe7a169e11a11c722028387ab237c4d432b33ff3f286fbc173418a6a"
+    }
+  },
+  "outputs": {
+    "media_root": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1",
+    "manifest": {
+      "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/manifest.json",
+      "sha256": "8b846d159638c4deb801db488f64d6eeff1a5f3c03ebfd3436b223c374327266"
+    },
+    "workspace": "/Volumes/ORICO/Workspace/eni/agentob-existing-vod-review-20261004",
+    "exporter": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-existing-vod-review-20261004/exporter.py",
+      "sha256": "92c3b2dd2aa0799d9129b58e939eca79bc98cfaaa177c11661fb146d84e4ecf5"
+    },
+    "run_log": "/Volumes/ORICO/Workspace/eni/agentob-existing-vod-review-20261004/run.log"
+  },
+  "counts": {
+    "cases": 12,
+    "stills": 192,
+    "viewing_clips": 12,
+    "contact_sheet_pages": 24,
+    "sheet_black_cells": 96,
+    "requests_dropped_out_of_bounds": 0,
+    "frames_deduplicated": 0,
+    "source_frame_pts_reused_across_cases": 1
+  },
+  "commands": {
+    "decoded_frame_table": "ffprobe -v error -select_streams v:0 -read_intervals <window>%+<span> -show_entries frame=best_effort_timestamp_time,width,height -of csv=p=0 <SOURCE>",
+    "decode_verify": "showinfo appended after the select filter inside the still-extraction command (integer 1/90000 PTS per exported frame)",
+    "extract_stills_template": "ffmpeg -hide_banner -nostdin -noautorotate -loglevel info -ss 157.374000 -copyts -t 13.513000 -i <SOURCE> -map 0:v:0 -vf select=between(t\\,157.768000\\,157.780000)+between(t\\,158.936000\\,158.948000)+between(t\\,160.087000\\,160.099000)+between(t\\,161.238000\\,161.250000)+between(t\\,161.706000\\,161.718000)+between(t\\,162.123000\\,162.135000)+between(t\\,162.390000\\,162.402000)+between(t\\,162.623000\\,162.635000)+between(t\\,163.124000\\,163.136000)+between(t\\,163.541000\\,163.553000)+between(t\\,164.709000\\,164.721000)+between(t\\,165.860000\\,165.872000)+between(t\\,167.011000\\,167.023000)+between(t\\,168.162000\\,168.174000)+between(t\\,169.313000\\,169.325000)+between(t\\,170.481000\\,170.493000),showinfo -fps_mode passthrough -frames:v 16 -c:v png -compression_level 6 -threads 3 -n <STAGE>/case-01-t3120-same_menu_gain/f_%02d.png",
+    "viewing_clip_template": "ffmpeg -nostdin -noautorotate -ss <start> -i <SOURCE> -t <dur> -map 0:v:0 -map 0:a:0 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -profile:v high -level 4.2 -c:a aac -b:a 192k -ac 2 -movflags +faststart -n <out.mp4>"
+  },
+  "media_files": {
+    "stills": [
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_01_even-01_157.7740s.png",
+        "sha256": "6c1653121177826ecd2f1e581466831af4111ec8b0b7d07d81932694cd7d882e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_02_even-02_158.9420s.png",
+        "sha256": "2d8ac9375deb5fc1080a88a83da97b65b97e3c1653f08a171316e5fe2d84b1a3"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_03_even-03_160.0930s.png",
+        "sha256": "2cfd746d90af2b77d7005bcd064943afecc987a15ba15b04ce0d0a44fb6d93da"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_04_even-04_161.2440s.png",
+        "sha256": "081d6d5e2eb133ce62714293998e1da0a4526d1ae37211903d667efc58c37ef1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_05_event-T_161.7120s.png",
+        "sha256": "f7b5cb2b3e4864bdff903dca96db90f91246021456392ff03c8d1fbcbcbab77b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_06_anchor-0.5_162.1290s.png",
+        "sha256": "f40bd7ee1580e04029973d14ccd3603ce914f51e6ce1eb10fdefef74251f51ad"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_07_even-05_162.3960s.png",
+        "sha256": "35a620817b34babd9b6fc216e8ee08664a340a993c6fa313e4323ca794545f38"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_08_anchorp0_162.6290s.png",
+        "sha256": "7c7d94d63134a502292afd681c5f947af3d043a2e5a5d5757ba3a2edbc875e00"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_09_anchorp0.5_163.1300s.png",
+        "sha256": "34fd98ff98cc628229021f14941e5b93c254cd7c4f3c72eac2c41023dae1616e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_10_even-06_163.5470s.png",
+        "sha256": "90b7b3bf9cd3029f077c72a9e9e8773faa4b826f5acced7288f7ab7c4c1a6ccf"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_11_even-07_164.7150s.png",
+        "sha256": "3befe54e66fc36c37ac6691c7e1a1e313c8d30430017a624dc25b13adfc1942c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_12_even-08_165.8660s.png",
+        "sha256": "647b9b8dc7d60165ed1c9a51d5a83647c1b200a6664d4f8f27551d2a7af4498d"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_13_even-09_167.0170s.png",
+        "sha256": "67b4d979077b536930e55b2a22d602d5e5fbcce53aa474e973c86013c2cf38e9"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_14_even-10_168.1680s.png",
+        "sha256": "836001bd76a15e3f34c4b458e9f12c64d048f9ac70544297b94aabbe98bf2b71"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_15_even-11_169.3190s.png",
+        "sha256": "dcd3a4089d7171b03d76f8c027976980e951ed143ad9b2412cb25f523d8d1c88"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-01-t3120-same_menu_gain/frame_16_even-12_170.4870s.png",
+        "sha256": "d2a40e03e188b054dcd50ba14d6e5ed0a7a0025980fe197cfb9e12965078187a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_01_even-01_284.1840s.png",
+        "sha256": "5424a699bc4adbb446e06c933f19838885576d269ae443b1b661d6300032cad6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_02_even-02_285.3350s.png",
+        "sha256": "05ee9d30a46a743eae3922597d40d5b014db2c4a95d70e22c4215f55621a9749"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_03_even-03_286.5030s.png",
+        "sha256": "8cc79344a7b0881f76f55fad5e758ac190b320de85f4fb16671ffd98b7f820d3"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_04_even-04_287.6540s.png",
+        "sha256": "f8a9c98281b5f9d36fab7c32c226e2b317fe8635fbff496cce927fc0edb33725"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_05_anchor-0.5_288.5380s.png",
+        "sha256": "54eebbf72fa7b8a19183b95b2ee3d99c901a414055d09661cc0c1de3a4cde1fa"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_06_even-05_288.8050s.png",
+        "sha256": "d5f3f93751105390f47bcd06b741b7995a06105a6cce0124435b02624a79c807"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_07_event-T_288.8390s.png",
+        "sha256": "ac093cf5e927bc6e15b09c93e6e3bbfa5ca17d04e768329f5964526d6be2858a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_08_anchorp0_289.0390s.png",
+        "sha256": "1ad2ff71cfd88819219ee572c70564187910bdb5ddd9cfc2f561346efce30e19"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_09_anchorp0.5_289.5390s.png",
+        "sha256": "7a003e02c7324810549acf41326550a586a17bed100117ea106871e6d0de614b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_10_even-06_289.9560s.png",
+        "sha256": "c1228afc20b120152d27a2eae480432cd0f6457bc1e7ab35e3e6d28acfe6cb46"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_11_even-07_291.1080s.png",
+        "sha256": "f8d1608505d11fbbd1d0a095d18a3c6b6a4f53551f438d82bd4ce8e1d013cf1c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_12_even-08_292.2750s.png",
+        "sha256": "f0091739cde352b5b2ca2dc10ee385612c4d9ba8413775fca0cf6ba4dee70ee8"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_13_even-09_293.4260s.png",
+        "sha256": "627fea73988f7de814e8b59ee84ad195dcc86eba557d97730d34fae17939fb87"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_14_even-10_294.5780s.png",
+        "sha256": "1e7f178c9779ccd43899964ae924210925dac62b24afd5ab3bcae878896afb1b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_15_even-11_295.7290s.png",
+        "sha256": "e02200eb41fcad378bc50cdfc3d47edcf9602cc724d1475bc5e36019242fe40d"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-02-t11256-same_menu_loss/frame_16_even-12_296.8800s.png",
+        "sha256": "98d16d3b87063b1557254c1b5121f7963545292dc42ca273c42887058219d445"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_01_even-01_183.6000s.png",
+        "sha256": "6d98e6453f6751cbfe307012369defa3b0df821f47c88b2851afbce6f3a05290"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_02_even-02_184.7510s.png",
+        "sha256": "4886d101e0a4d9bdaf4774ec9aba0397dd2b93ca794106c650f2b582f873c61b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_03_even-03_185.9020s.png",
+        "sha256": "55c6b3b5afb1a80880cc162f364a7e2091a8cf76f3a8e6b7ebd08483ea69e605"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_04_even-04_187.0540s.png",
+        "sha256": "b5d4e710deb87fe13d9699360b53df507048bc08cc8e1ea83293e999c7132061"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_05_event-T_187.7040s.png",
+        "sha256": "dace158737fc44b3b06e674333c34ab49ce9ea70e11bb81aee64e93964caaa7c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_06_anchor-0.5_187.9380s.png",
+        "sha256": "eda8e10b49671c7c14259b627b7d3e3661ec1db0c0d35b3b4d7cd910123337c1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_07_even-05_188.2050s.png",
+        "sha256": "71c4e468e0356475c4f60dc148ee15577b042ed764668bfc7adf0eedb3fc9d3f"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_08_anchorp0_188.4380s.png",
+        "sha256": "61d9ed0d5d7b05aac44f5d421703a5d3d4784dff9c1106632379b8b00c751b2c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_09_anchorp0.5_188.9390s.png",
+        "sha256": "6774df4e96271d9f5b3f4ca78a506cbb55416b4cdc6ffd7bbecab97615270264"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_10_even-06_189.3730s.png",
+        "sha256": "418b0cbc3e3d71714f879c3f1be625dbc08e7c31592f889d957d80019ccb138d"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_11_even-07_190.5240s.png",
+        "sha256": "598844791992c2cf8593bc5b817ee159f7ae0cce80aa2010c10ee26d685092e8"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_12_even-08_191.6750s.png",
+        "sha256": "6fb661a529ddc5c347d17b968481e9bdf095751bf1f3326094daacd779ca9155"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_13_even-09_192.8260s.png",
+        "sha256": "6ff3080e629d73ad4e317cf51ca366840958f237939034f8d5928aa28840a3bc"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_14_even-10_193.9770s.png",
+        "sha256": "64b58a2f042b9f5429af8eb30a0ff82a7c741b07f1eeb23d2f160e28a3e955f2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_15_even-11_195.1450s.png",
+        "sha256": "7d02414fb4246ce98a9c3d1f33e921a277cb7513f06c7cce6ac6ac6a02197f5e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-03-t4784-same_pick/frame_16_even-12_196.2960s.png",
+        "sha256": "d803e1fb9ecd5e6d79bb36834e348d561146f371f6ad848f38b3a1402b7725b2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_01_even-01_164.5980s.png",
+        "sha256": "142e658a69b579efae9bf461543dc7120aa550fc60c35ef4eae5417c0f3a952a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_02_even-02_165.7490s.png",
+        "sha256": "37b3b93c45670d6fdc67442459411aa5bad474dff7403fa5e5cbd1a2472f2533"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_03_even-03_166.9000s.png",
+        "sha256": "b0400a4fdfa091a8a3da0eefb15545c1411e6ee97ae6268554b48c75dcca2623"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_04_even-04_168.0510s.png",
+        "sha256": "aa0a064d96e4cf0ffe641caaa1c3a506fedc1bab5c36bc28387d6728e6c326ec"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_05_anchor-0.5_168.9350s.png",
+        "sha256": "5c3b6196668241b717da5a4996d015aa3f89e14dd67df8bbc44674de43ff86ae"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_06_event-T_169.2020s.png",
+        "sha256": "a9f865bb1ac6ad93e0a548d3ee8aed7b609c0560895d5b0acd353b2e8f3d7ae2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_07_even-05_169.2190s.png",
+        "sha256": "5932fdb58f7a7e57721ab4a5f1fec6f45af6bb9e853a61b570a74a447cd54dbf"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_08_anchorp0_169.4360s.png",
+        "sha256": "c2ff6f2fba2d5bc015391335b0cdbfbb4134ae73e66bf32a80305755bb97e732"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_09_anchorp0.5_169.9360s.png",
+        "sha256": "f99a089ec45bebb6cacbfccaf47d991f631da2f73ff2d86103f9a73e32986a58"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_10_even-06_170.3700s.png",
+        "sha256": "09dd9596b34d940c1e8b9aeb5b46fe777dc660c54c9a3626a3eee977f6f1fedb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_11_even-07_171.5210s.png",
+        "sha256": "9b2c67eea04b8c8f93c8959eb56b433c179a88c55228f5f94f28a307dbdb0659"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_12_even-08_172.6730s.png",
+        "sha256": "1b2de27bb799e8ed838c0a652a713e6efe9e54ef9dc40f379b9d0f95acd60874"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_13_even-09_173.8240s.png",
+        "sha256": "6ab45e776143e22c8ebb1b3764bdc58280cfcaa98e15d973bec1d86a4d64f9b4"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_14_even-10_174.9920s.png",
+        "sha256": "90530537d0788bd04e9e1066bab8c53e6d35745e6258ce906a05bf5c6071bc61"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_15_even-11_176.1430s.png",
+        "sha256": "6687c6f80a26824c6b1f84579db25bd3cd4fccd8afc07697d5fb1c94eedc92db"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-04-t3600-menu_expansion_change/frame_16_even-12_177.2940s.png",
+        "sha256": "9655d18911179f532d81c6e0a554a4c562934807206ae04e4f1a8ad690401e63"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_01_even-01_173.2900s.png",
+        "sha256": "51fd3d962377ef2f7b116dfed02a8016822b4973820cfaf06469ea6d81b5b40e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_02_even-02_174.4580s.png",
+        "sha256": "8a74255ac292bf25f3eeeeb0c1f2f9286e56f5314696695d50e9b628e1f3b8cb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_03_even-03_175.6090s.png",
+        "sha256": "731c6590c8f15f4847eac46b40de259c378504325516acaf601b0d12fc091c20"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_04_even-04_176.7600s.png",
+        "sha256": "2141032582c207a52b3634c78c2ec8e4e6bb587bba15846c89f736d55fba72e3"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_05_event-T_177.2100s.png",
+        "sha256": "38775b17f3be6875f5c04ac7c67003dd1cd8135bed011826f5b647f8588a24b9"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_06_anchor-0.5_177.6440s.png",
+        "sha256": "a780821ec00de99ffeedc038270daeab20adb6f33ea9bde0581114423e10f66f"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_07_even-05_177.9110s.png",
+        "sha256": "5608d6d721a8c381c71ad478df061eafc4906192cb4518f34dfc9ca300c6e63b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_08_anchorp0_178.1450s.png",
+        "sha256": "b0aa2f760b050abdb4f1b1932f4d95b4374e6a519744e7cfa654fd0ec7790e27"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_09_anchorp0.5_178.6450s.png",
+        "sha256": "1e2d47abc17ea030e34d4477dba18f4399e4cbff2709bf344e16651964079766"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_10_even-06_179.0620s.png",
+        "sha256": "880873f8590cb43bd9636e676a7056c685bc9960be212310244c914a944451c6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_11_even-07_180.2300s.png",
+        "sha256": "f9831c819eb342c6ff4c15310a0746ed1a0f7cbbfb384559a15eb6e1e0b9fc50"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_12_even-08_181.3810s.png",
+        "sha256": "2df98383a20b3e05d3622e890c03c33627c3ef597b112e4fba6797e4d2e08265"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_13_even-09_182.5320s.png",
+        "sha256": "9809e3474bee49ab2b6e72010c4e50da07099d9c9391f474c332e961e90878dc"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_14_even-10_183.6840s.png",
+        "sha256": "8e2f3f7816e99d28ffe9d5fc3e65e3a8b1d2e9ca074c3b677f108c03022bf617"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_15_even-11_184.8350s.png",
+        "sha256": "8d6fc7a735ff82a99c9cf227ebe1b0721742e9e54082edb2bf5bfcce0dc605a7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-05-t4112-same_menu_gain/frame_16_even-12_186.0030s.png",
+        "sha256": "efc28fdfbdda8e869c3b31599779927e46e8e14378c1f48b270a28b9520127f6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_01_even-01_290.2570s.png",
+        "sha256": "a0c94c033d68db2043f880e00c75793c8688ff39691bab335be874d7c1afe2e6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_02_even-02_290.9070s.png",
+        "sha256": "3046f1493f6ea8d17a8a547c46c93944aaf242dec4ee5f384e214561c87f54e0"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_03_even-03_291.5580s.png",
+        "sha256": "4d93a4f7135377e458f330473856d323b72b7934ef6549d72fff7b526fcac2cf"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_04_even-04_292.2090s.png",
+        "sha256": "078eaf4593e10233e3995bd86c7d0fdea282873a753a545ab89736e3e74da6a1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_05_even-05_292.8590s.png",
+        "sha256": "bd5f99de185b6eb90df855cf08e7522a9d6aa035f544e3310edcbc8747797c3a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_06_even-06_293.5100s.png",
+        "sha256": "6a47ded43ce2e953ad8fe6cb65637fc27beae6a3b095e0b31b813a217cf4abc8"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_07_even-07_294.1610s.png",
+        "sha256": "7628fb83e02c17190146d22d7def46f989a641ba84021a52a2f8d44a4667b4ce"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_08_anchor-0.5_294.6110s.png",
+        "sha256": "206bdcf7d29fde90d45f78921aa9fb29c4b3c631ebad6655ad05709f72980e0a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_09_even-08_294.8110s.png",
+        "sha256": "9d8b4dafcfacae07fc0a4ca48e1a2b452bfc183787e6231c04384e438bf5f75f"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_10_event-T_294.8280s.png",
+        "sha256": "d16e7f21aa83fe1e1a2749aa288a5e6a807fc385729b4c0817bdef0b3f5f6eba"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_11_anchorp0_295.1120s.png",
+        "sha256": "cc76087e167bb2ab8cc8421acb08a94c30f3a6295403ba170503991e8ac12a7b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_12_even-09_295.4620s.png",
+        "sha256": "376b633402f497d72e72ea3a0bbea1432faa8b819a3b377e11c9dc6b4173cb84"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_13_anchorp0.5_295.6120s.png",
+        "sha256": "57fad02c5e83923e1f29f1e9082e27d9a78c3e20ed97f2d881cf4d92d1d172fb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_14_even-10_296.1130s.png",
+        "sha256": "f2775c3a49310ef4e8352408d2ed236b2a2cd9172234d2ed574ff54faeec2824"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_15_even-11_296.7460s.png",
+        "sha256": "615247a33d38c97d657f02478aef70d37840764f2ac99628fce9e77e7f4f185c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-06-t11640-same_menu_loss/frame_16_even-12_297.3970s.png",
+        "sha256": "b45724840f01cdbe4d70e00748d5f1c70831bb043dcbc4e3d8c60bce0cff7547"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_01_even-01_218.7520s.png",
+        "sha256": "9d7b0a0e3ed2c54587dbcd1a7b913fc3cdfcc9a3f1ce98923f0d52070bf22242"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_02_even-02_219.7030s.png",
+        "sha256": "a271aa506450131a7c9a261f9cbd473a702ebd4146fe11db310a494f6b90faa2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_03_even-03_220.6370s.png",
+        "sha256": "60c754b33c621ae8df19f6abf65a94a16893b848e5cc7ff593089b06658896f8"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_04_even-04_221.5880s.png",
+        "sha256": "2d58cbacb7b2bfde2ee4861128eb969c2fedbf6aebabcb38f2486b5a3ccf6cea"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_05_even-05_222.5390s.png",
+        "sha256": "f9d5c9f5ecede1f5307e90f391675fb34e32fceabf584566243062f6f07525d4"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_06_event-T_222.7060s.png",
+        "sha256": "d731d590fac810bcebb9e9265199f5ce0e79b56c40a8b3c2dcbcff0617c448d0"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_07_anchor-0.5_223.1060s.png",
+        "sha256": "9b8d0437a58024838ffc7add7dea04ad09da1c7b63d9448e0374acdd3755124b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_08_even-06_223.4730s.png",
+        "sha256": "37587042985b1e0ef37fa2f59ca7c3e3211573c375473ae8c12f757c9679abd7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_09_anchorp0_223.6070s.png",
+        "sha256": "f4215bfb3bea6968c323dbc0b80541ba0e871ea30078bd7275c325419306a389"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_10_anchorp0.5_224.0910s.png",
+        "sha256": "38e1afaa95d0b69a603a2ceac3fd0e08203fd750b75c4e24f9ef9ea5fc0aa0b0"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_11_even-07_224.4240s.png",
+        "sha256": "4727dd2e94d4d90339f537879705de3078d2aeded4ed0f504d8e78996e39ae2d"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_12_even-08_225.3750s.png",
+        "sha256": "a85dd41e307a0099c91bbe9990f9d6409841509f20cba072e3086a04f1d0eb41"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_13_even-09_226.3090s.png",
+        "sha256": "728547f2120ca7703c07042b0b0ac31d5388fdfb4fbb5bab60397c1f8126baed"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_14_even-10_227.2600s.png",
+        "sha256": "47c80003fecce6c475f26e03bd60099bb102681abf7c78d2ed4ce13a3cd23c5f"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_15_even-11_228.2110s.png",
+        "sha256": "609084dad4ad478fa61cff2a839ef0bbdaa1ea162c8d5c09daf0f7005e37c4d6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-07-t7024-same_pick/frame_16_even-12_229.1460s.png",
+        "sha256": "9555a7efbb4aa972de9db4373dcd314af92a0833aafb0eadbcd40b02a40522bd"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_01_even-01_165.8160s.png",
+        "sha256": "72f63d6819ca23ef491648a27dc79a2941d783f546e4a028373f43fd1d89384f"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_02_even-02_166.9670s.png",
+        "sha256": "4dcfec39060e57a80969e22b25c7bfde18f263960cd2b61c661818cd1a45141b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_03_even-03_168.1180s.png",
+        "sha256": "133f93320019ce21a073223246a3ea050b8e9928ce37c09915a74a00ffc24ab5"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_04_even-04_169.2690s.png",
+        "sha256": "ed870301052dc65a1b8c416094e858a6ce3fcecdc4c792282312fd4946c710f3"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_05_event-T_169.7030s.png",
+        "sha256": "9ee559ffa0bf2bd7e70b5242330e74f0b55267bac4e29091f4b536a2a76df9c1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_06_anchor-0.5_170.1700s.png",
+        "sha256": "8560cd13a93e7a9cd8fabc94bfe5d3e11a7e94f19b0c96b3dc1bc8aa93738821"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_07_even-05_170.4370s.png",
+        "sha256": "0ae3fd9990aba649865a9f41792a548077ab5f779be42d3ed14e4ba91596acc1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_08_anchorp0_170.6540s.png",
+        "sha256": "43f65978bbdcf441fe4a295a2f8c407fdfac7fb34ff6395c17da2f4971b5eff0"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_09_anchorp0.5_171.1540s.png",
+        "sha256": "bea2cf445113454fe943f2e95babf8b0a3430f91d7f37886f402abd994e30fa8"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_10_even-06_171.5880s.png",
+        "sha256": "81cef983929925a9bc9e4982a4cf2f152479a34ae820bd06e09d08158d020086"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_11_even-07_172.7390s.png",
+        "sha256": "c65e043332e66b389818947ca89c0eac04f8cf85b02847147d34c443a9742671"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_12_even-08_173.8900s.png",
+        "sha256": "d8e753199b48738a2aae64cf6561a41fcf7336ca8dc91a88531ba36397aa26a2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_13_even-09_175.0420s.png",
+        "sha256": "2535c2bafbe4f133d5a256f540e0cf8f218de6aaa6cafe974b93b7d0509c0061"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_14_even-10_176.2090s.png",
+        "sha256": "0780806bac7f215ed9e473684793b0701edeecb77f94e73d2c8534b312391647"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_15_even-11_177.3610s.png",
+        "sha256": "fbc1fa72aaf434b92120d28a28d882d3ad5c31cc2a7563eec114caac81c832d2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-08-t3632-menu_expansion_change/frame_16_even-12_178.5120s.png",
+        "sha256": "d901a0d8144c6490f29fbdff43dc6ee8cd65094d0b155401669dfdabfdabf34c"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_01_even-01_174.0240s.png",
+        "sha256": "e40d0874f16fb1ce3b6082086313550b70d84fe43c38105dfbd3b8ebce993abd"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_02_even-02_175.1920s.png",
+        "sha256": "fdd03af861fc71e12e28664e3dcf3ce47fcd0c6245713a4fe41cb656586c7270"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_03_even-03_176.3430s.png",
+        "sha256": "39b236133b2b42977d85dc8efbaa2248f359c2eb91c277b155261e955d4a1aeb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_04_even-04_177.4940s.png",
+        "sha256": "2c24d9c8db71289f311bc863eb3b08f4f0389476060a6e1b2d2b178a3ac5babe"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_05_anchor-0.5_178.3780s.png",
+        "sha256": "fdb958ee7e41fab146ae8b2031ed9fa28604b2ed71db2ce5f5518fd59f523616"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_06_even-05_178.6450s.png",
+        "sha256": "1e2d47abc17ea030e34d4477dba18f4399e4cbff2709bf344e16651964079766"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_07_event-T_178.7120s.png",
+        "sha256": "eaef6f43179b1de0da289b3b4685ff7d90b4918219c61ad6dc7d20dad77f4926"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_08_anchorp0_178.8790s.png",
+        "sha256": "d45206571eb4a428866d6ba61b778217f3edb5d4190b0b23d70966d446dee9fb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_09_anchorp0.5_179.3790s.png",
+        "sha256": "c03397f49d8ee1e602194742b021ee28b27a80441cfa126ce6279ddec51cd3a1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_10_even-06_179.7960s.png",
+        "sha256": "e15dcb4af9b147765b7190383254b1fc6ad8fb9aca5af2f57e69424b94284d85"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_11_even-07_180.9640s.png",
+        "sha256": "59701bbb7dbfbcd84b43c140e2ccbc432a71c554f67a5cf28a354102029c8beb"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_12_even-08_182.1150s.png",
+        "sha256": "70ce38114f8e04238923528be33490b5323501a3780988f0ea5b62cd14288623"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_13_even-09_183.2660s.png",
+        "sha256": "fe0b64e9d080443842e3775a7b0f98ef12948ef5bf4e08002825084cc4b236e2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_14_even-10_184.4180s.png",
+        "sha256": "9471867516fff075967e14e1a86d6778052c1c8df2b4b323c3aeb5a3cef9bdf7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_15_even-11_185.5690s.png",
+        "sha256": "677b8a2050e8a1b75aea0acfa40a73fd8fc2c32bdf6a6c1ecf9ece36d8e4f0ea"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-09-t4208-same_menu_gain/frame_16_even-12_186.7370s.png",
+        "sha256": "6b1e7a5aa52aca31ab7cdcb86107643740a2730d018fd63b1ce6e5200ad6f057"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_01_even-01_387.0700s.png",
+        "sha256": "fa4074a68126154f0598f4d6e16b647d779189ce7f6577d5de162086231d6667"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_02_even-02_388.2380s.png",
+        "sha256": "77baabfe005610c8d6f0ff654cec399c2e539e9cf320565c63faa697fc54c252"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_03_even-03_389.3890s.png",
+        "sha256": "8d634f40095f8410413c5ed6125d2155c8b0f2036cd4c1a893fee464cd3efe77"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_04_even-04_390.5400s.png",
+        "sha256": "6c5326f994f71160fc73d81aab085cd5fc720c001bae15855a05341e6b5e71b7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_05_anchor-0.5_391.4240s.png",
+        "sha256": "3bcf5bacf9824c7ee3c6238cc81fc9a9e92f10612f36b1a3c27e657926be18d5"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_06_event-T_391.5910s.png",
+        "sha256": "f8c1d6fb2f69dd246096ec703439d2d4eca10ec9aef5108a94e7bc44b872b3a7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_07_even-05_391.6910s.png",
+        "sha256": "022c74975857719f5fbfbba9cc95cafe219b4c8b41d30acaf600c44df0dacddf"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_08_anchorp0_391.9250s.png",
+        "sha256": "f5d1bec9c6707c26913540cdaab0395915ae3c696bd0a6dbcec21ea375b927d1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_09_anchorp0.5_392.4250s.png",
+        "sha256": "56f53c3dec9bd8ea0d82087948e633af1c48559e9bb76e5eed6ebe084ad5480d"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_10_even-06_392.8420s.png",
+        "sha256": "fea03b490780b534e6eeae204744ccfe0598ad2e7b1f7749474423f0d82a43ff"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_11_even-07_394.0100s.png",
+        "sha256": "bb872341e41917d68bba37eb7120c4448b17eb1535a5a309472404ac693e7d50"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_12_even-08_395.1610s.png",
+        "sha256": "b02f479e1fc2fe878575a85e46e1e74e0bbd35eb20f70cb21746263bb24916bf"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_13_even-09_396.3130s.png",
+        "sha256": "58d5429fd40258911e3fef8674bf73af56dd64e90ba4c74cd678c11b93af0bd4"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_14_even-10_397.4640s.png",
+        "sha256": "d6492e97ab4f5e4cecdad0428d538bf215a8b0907c0f6219cb20e41d5a5ecc33"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_15_even-11_398.6150s.png",
+        "sha256": "47b89a16ce57587271a147764bb5f4c8a8800b21992a11eb769154a91f60a11e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-10-t17832-same_menu_loss/frame_16_even-12_399.7830s.png",
+        "sha256": "e9c178ae312258b48cdb5f6c0e4dca33ccae40b25ed1b23df49c0ac7a8fa1bfa"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_01_even-01_260.3930s.png",
+        "sha256": "503fa7746aacce2fff5e9da6adc16bda396434715b95cf322abe1c5eccfa5dc4"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_02_even-02_261.5450s.png",
+        "sha256": "038bb183679cfdd487e0270800e2b585ff64fbf8b3c24b3f8fcba1dd84d19752"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_03_even-03_262.6960s.png",
+        "sha256": "6ffaea938e59b46144093a2ae5c93283733633a9a4f9705a5ed8460d69b83be2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_04_even-04_263.8470s.png",
+        "sha256": "e154f6ebd7dc50c63963878c681bf325659408f2be4f880a734281ee908fe402"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_05_event-T_264.3310s.png",
+        "sha256": "194aa5cd8c92251fce5b8cff65e220643148a313c5120ae72caaa5d3e207ccf2"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_06_anchor-0.5_264.7480s.png",
+        "sha256": "b72dc7c69a2bcd90d2c6fe62ce59883a52f7f3388e4e399975c7391c53661942"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_07_even-05_265.0150s.png",
+        "sha256": "4798df05c7cb4ec84eed92b4fc439ac6e608faed9c80b57162d265f311ec5a23"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_08_anchorp0_265.2320s.png",
+        "sha256": "0d9bd5175be5db30799a28c55dfe993d0da56d3cbf3d7c3ea81b3f94022bfc68"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_09_anchorp0.5_265.7320s.png",
+        "sha256": "6bc8367b81d66a9656a4ba54b4f08e64b4f9b97575ac73e7f8afb50a6ef7fca5"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_10_even-06_266.1660s.png",
+        "sha256": "33ea7b8b4b4a704e9f43b00cd64a89a30d333fd2815585403862d29ddfba0285"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_11_even-07_267.3170s.png",
+        "sha256": "e89578e08372f8971a5a723d3c8e27d0c79834edc56cc16ffd60ea7932ddead7"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_12_even-08_268.4680s.png",
+        "sha256": "ae5f200a233cf5e5f232e56e7512717179fcfe4f434cd029adda63a22a561b46"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_13_even-09_269.6190s.png",
+        "sha256": "bc3dd0a55d0698d679013825935339643270869a3fe3082b89c43064cb78574e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_14_even-10_270.7870s.png",
+        "sha256": "15502e33eaabbd0b81035666f83b3794d6c52d1ea0a7015194e90984919be8b1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_15_even-11_271.9380s.png",
+        "sha256": "420243cc389b1c7ce20d4723174278b6220904e7ec66fd769bb5f3fd2bf42100"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-11-t9688-same_pick/frame_16_even-12_273.0900s.png",
+        "sha256": "e54985d73b8e7ade31738b8e92d1704d3db186cc03f52dd934dc9b59ef66c31e"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_01_even-01_178.1950s.png",
+        "sha256": "0cc9124ae5fdbff0a67a5cdc11dafe720e1d862608c93bf327f446226de398c0"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_02_even-02_179.3630s.png",
+        "sha256": "28a9cb61322c37d9f4d372997a9c489038884c7b37654656e392b8c77c80df01"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_03_even-03_180.5140s.png",
+        "sha256": "91b0d6f9244a47c6fd8137ae7fe96110d79cadb4157ea4c4edb94905a3411c10"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_04_even-04_181.6650s.png",
+        "sha256": "bfd8e86a731c8bcea944d973a48600e71a1f29f0680486dc216a9a715e786943"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_05_event-T_182.2150s.png",
+        "sha256": "2b5975d2fdc7ab3a258db08e545b4bf76e4f37770a2e04162a38932240400b94"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_06_anchor-0.5_182.5490s.png",
+        "sha256": "3c14a013ed1ca36ae24ec89ac729e8fa240d2af9d25f596b0177739f7945eeb3"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_07_even-05_182.8160s.png",
+        "sha256": "54a30c5c40e7ced6c6c0b4ce3c8ec467efb22b4ba2a94bae8d4a543cac6c36d6"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_08_anchorp0_183.0500s.png",
+        "sha256": "ba1cdfaee9db94f7c0f5ed576d279f4c954c0a10d2049952cb1ae532f7b0a44a"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_09_anchorp0.5_183.5500s.png",
+        "sha256": "521a4b094898bf2e766b9352d31454cbaf36fe2aa98bc019ee41d529c89d0e73"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_10_even-06_183.9670s.png",
+        "sha256": "ca9d88744faa04770fbbec1ed63db59d901ad5bb90f5a1a8435865ea1eaa7f47"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_11_even-07_185.1350s.png",
+        "sha256": "e7feab8e6375c910d72ae31c90fad44e60a8411f29193717d0d65a896e78d82b"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_12_even-08_186.2860s.png",
+        "sha256": "f7279ded3bbac0bc3f6cb99a510065b3bda0a0f5c489042541e5567b39a122c4"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_13_even-09_187.4370s.png",
+        "sha256": "abf8b164144abe7622c951622276ca3fbc3245a2f9be4f775c90d0bef5187c50"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_14_even-10_188.5880s.png",
+        "sha256": "ab7fed77c2e543defd57af1a0b2aa91bfa72c40f002bfe85409c5e89c42907ca"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_15_even-11_189.7400s.png",
+        "sha256": "70be18be903341f125725d274d23bed003ca90174d7d2e665797d570e6f006c1"
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/frames/case-12-t4432-menu_expansion_change/frame_16_even-12_190.9070s.png",
+        "sha256": "7cfc41ac97de1cc7fce9e34349203bed1339f4e29a5c2e97cf663b3dc394a5a9"
+      }
+    ],
+    "clips": [
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-01-t3120-same_menu_gain.mp4",
+        "sha256": "52ddfe6dd7afb396edbf73353fb968f3efab38b2a4b6c54999a3788c507d3b23",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-02-t11256-same_menu_loss.mp4",
+        "sha256": "5718217e53a04dc1467a15a4515352fdbbb7a7e70fc8356c89818c16d068a165",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-03-t4784-same_pick.mp4",
+        "sha256": "4372a492ff9a643c5c593dfbfe423e63688f289cb4642ff0c6ff584fce29fbe4",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.012317,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-04-t3600-menu_expansion_change.mp4",
+        "sha256": "290712eaa3b3c7f42882b272fc461901396d3ed788d5848a00659ebd0dd93f36",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.012317,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-05-t4112-same_menu_gain.mp4",
+        "sha256": "5a4bd37f39b8322ceca7d0ea8facb9a56d451b6c9461a39ae3ccdf942e4b6048",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-06-t11640-same_menu_loss.mp4",
+        "sha256": "46322940472b4739076bc6cc289586660c6a0e7d25df083bc21e75b7204a83a3",
+        "nominal_duration_s": 7.4375,
+        "actual_duration_s": 7.440767,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-07-t7024-same_pick.mp4",
+        "sha256": "784ed2af32e83cb41134068acbf51895e797e5aa4ca0bc95facb82e8e3a1b1ab",
+        "nominal_duration_s": 10.703125,
+        "actual_duration_s": 10.710017,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-08-t3632-menu_expansion_change.mp4",
+        "sha256": "279a88d667094f7fdd5325edcd9a15cbe934a5a87aa91d5235f7be1e26efaacf",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.012317,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-09-t4208-same_menu_gain.mp4",
+        "sha256": "40a1d63749c8cc300d2b1442ab041e36cc775607d60f05316094612fcec126ae",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-10-t17832-same_menu_loss.mp4",
+        "sha256": "59fa8bf97a67c8244e7ca2f70edd27926a7e461b794bf2ffbd6cf5aafa81d59f",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-11-t9688-same_pick.mp4",
+        "sha256": "2bcc3349f3da5137386d91b1a72ae566a755975a2db7f712a2cf58153be3361e",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.012317,
+        "transcoded": true
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/clips/case-12-t4432-menu_expansion_change.mp4",
+        "sha256": "5e2e7f62a5d38710385b9c6dc4b984eee1a1e9848f7a540fa678aaa1b4fb4741",
+        "nominal_duration_s": 13.0,
+        "actual_duration_s": 13.013,
+        "transcoded": true
+      }
+    ],
+    "contact_sheets": [
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-01-t3120-same_menu_gain_page-01.jpg",
+        "sha256": "f7d90edfbfe3c08fa94fbee53c5cd06f29fbd19e873ae86c4bc78e831a471d7e",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-01-t3120-same_menu_gain_page-02.jpg",
+        "sha256": "460442f8744e2402f3e04626c4e0aeac4124ad551f409afc1456c6bb22412162",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-02-t11256-same_menu_loss_page-01.jpg",
+        "sha256": "f36bcc7dafe1d9a11216b4c2011324db0768e2d1fbbacf1521b09bc5e5864f82",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-02-t11256-same_menu_loss_page-02.jpg",
+        "sha256": "f85beedb724f684c4b7368c552fd87568ebf17f4ef4778c878b85c978486e650",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-03-t4784-same_pick_page-01.jpg",
+        "sha256": "0b069527f385e2e3a805743ae13c6c7ce014d74e4afe7344d5d5a376732c35ce",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-03-t4784-same_pick_page-02.jpg",
+        "sha256": "2047171f0e9682e61d8ccc6fea5e9a1b871f7e53d7bacf2251d704204573073d",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-04-t3600-menu_expansion_change_page-01.jpg",
+        "sha256": "b36c6ddcecc7f1f3038a887c172abc9b4adf22aab8b202b055fa8ee61bbcfd9c",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-04-t3600-menu_expansion_change_page-02.jpg",
+        "sha256": "f44c2325745d376ed72bbf2bf6ef4fa0ee325fdeff369e744b92edb91453c700",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-05-t4112-same_menu_gain_page-01.jpg",
+        "sha256": "12f00d58993150602291941028baff5a05b3f8f6e89478a0469c4d7faaf3de9e",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-05-t4112-same_menu_gain_page-02.jpg",
+        "sha256": "8335e91a1484139753190ae49916c10b9aacced3521e4d9275ca01c5285bd260",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-06-t11640-same_menu_loss_page-01.jpg",
+        "sha256": "3491f5b3735e7645de7d47d83fa2428644a20791be30b1dda16cabd2852e78ac",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-06-t11640-same_menu_loss_page-02.jpg",
+        "sha256": "f9abf3853d54d9271f87ad38d4ea7a4941c0194db1a5119569e30a18bf97c038",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-07-t7024-same_pick_page-01.jpg",
+        "sha256": "a1082a812222619649832c07101a27a2b1de0ccc1ea1dea9a30cada077f6c098",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-07-t7024-same_pick_page-02.jpg",
+        "sha256": "9112d27f391b70b39e9aece693d4975e3d5d501420722aa25a726f62fb460591",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-08-t3632-menu_expansion_change_page-01.jpg",
+        "sha256": "85535a85c3b940541b217e64ff8448d23e83d59e843357884208431b55c79a9c",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-08-t3632-menu_expansion_change_page-02.jpg",
+        "sha256": "ee2c5355bb5152735738a101fbda5f70cf9f28a8a06fccb318561354143c4c48",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-09-t4208-same_menu_gain_page-01.jpg",
+        "sha256": "3260a8cb2d0daea969232396754ef51d208d8f3080905025f0377e78e5230ced",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-09-t4208-same_menu_gain_page-02.jpg",
+        "sha256": "e3988692a3b74d1b37e4ba3ff3d56ed10c1a97c4dc7d4cac98a0429707c7585b",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-10-t17832-same_menu_loss_page-01.jpg",
+        "sha256": "d90e1899e2a6ebc5c9d2244167d39d6e19dda6846da4f124762e22e54a199594",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-10-t17832-same_menu_loss_page-02.jpg",
+        "sha256": "d89029bbb559e8f28fa18195dad5ae7ee543259447a6eb99fbe766d7f1aa49dd",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-11-t9688-same_pick_page-01.jpg",
+        "sha256": "19961596d30212a353190ae381180e1471352897d2338caf02846139caa8f17c",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-11-t9688-same_pick_page-02.jpg",
+        "sha256": "af4429bda06eb7747a977b71c1342c7db8a71e9c5e651713aba3380b9828f8b3",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-12-t4432-menu_expansion_change_page-01.jpg",
+        "sha256": "18999997ca4a2c65903e99c3c17ef5fe81e908c4bfafa866bbccfda74226b2c3",
+        "page": 1,
+        "population": {
+          "cells": 12,
+          "frames": 12,
+          "black": 0
+        },
+        "black_cells": []
+      },
+      {
+        "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/contact_sheets/case-12-t4432-menu_expansion_change_page-02.jpg",
+        "sha256": "40714a79fbc0eb3b596ee3558df2cb03e5c06993926f68859e3eb09809b5ac67",
+        "page": 2,
+        "population": {
+          "cells": 12,
+          "frames": 4,
+          "black": 8
+        },
+        "black_cells": [
+          {
+            "cell": [
+              0,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              1
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              0,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              1,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              2,
+              2
+            ],
+            "state": "unused_black"
+          },
+          {
+            "cell": [
+              3,
+              2
+            ],
+            "state": "unused_black"
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "source_sha256_after": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+    "case_map_sha256_after": "22f589e6d2e9758c62285ddee4f5acc8b5869163a2db62ac6502b77bf166a897",
+    "frame_files_on_disk": 192,
+    "frames_expected": 192,
+    "frame_integrity_failures": [],
+    "contact_sheet_files": 24,
+    "sheet_cells_total": 288,
+    "sheet_cells_with_frames": 192,
+    "sheet_black_cells": 96,
+    "clips_on_disk": 12,
+    "case_count": 12,
+    "visual_ratings_assigned": false,
+    "pov_identification": "not_performed",
+    "human_status": "human_blank",
+    "native_status": "unknown",
+    "d_status": "D_incomplete",
+    "output_root_created_fresh": true
+  },
+  "failures": [],
+  "warnings": [
+    "stills are decoded from the existing 1920x1080 official broadcast; game-tick mapping is calibrated, not pixel-level ground truth",
+    "mapping uncertainty +/-0.4 s not resolvable from this artifact"
+  ],
+  "not_performed": [
+    "visual rating",
+    "POV identification",
+    "human annotation",
+    "audio analysis",
+    "new recording",
+    "download",
+    "machine connection",
+    "publishing"
+  ]
+}

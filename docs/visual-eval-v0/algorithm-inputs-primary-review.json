@@ -1,0 +1,130 @@
+{
+  "kind": "primary_algorithm_input_package_acceptance",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "actual_hermes_process_and_receipt",
+      "status": "passed",
+      "details": {
+        "exit_code": 0,
+        "profile": "eni",
+        "actual_model": "deepseek-flash",
+        "session_id": "20261003_234725_e9a0ad",
+        "job_sha256": "6a9a4ebaf8624b109633ef9f7f4e92f108038c14e4da1d6026befac0a09e0005"
+      }
+    },
+    {
+      "check": "independent_source_and_package_bytes_sha",
+      "status": "passed",
+      "details": {
+        "source_files": 52,
+        "bundle_files": 52,
+        "bytes": 340803694,
+        "missing": 0,
+        "extra": 0,
+        "sha256_all_equal": true,
+        "source_changes": 0
+      }
+    },
+    {
+      "check": "frozen_score_acceptance_bound_to_actual_bundle",
+      "status": "passed",
+      "details": {
+        "frozen_independent_checks": 6,
+        "score_rows_recomputed_exactly": 30500,
+        "max_abs_error": 0.0,
+        "source_and_bundle_score_artifacts_identical": true,
+        "rule_timestamps": 3902,
+        "causal_features": 16,
+        "training_matches": 20,
+        "validation_confirmation_payloads_read_by_primary": 0
+      }
+    },
+    {
+      "check": "independent_identity_death_tick_round_and_rule_sequence",
+      "status": "passed",
+      "details": {
+        "case_count": 12,
+        "verified_case_fixed_player_mappings": 23,
+        "future_death_mappings_retained": 10,
+        "old_stale_alive_records_corrected": 6,
+        "source_event_anchors": 12,
+        "death_before_or_at_T": 0,
+        "identity_errors": 0
+      }
+    },
+    {
+      "check": "independent_capture_role_mapping",
+      "status": "passed",
+      "details": {
+        "capture_jobs": 35,
+        "fixed_jobs": 23,
+        "actual_rule_sequence_jobs": 12,
+        "case_roles": 39,
+        "missing_roles": 0
+      }
+    },
+    {
+      "check": "native_human_readiness_boundaries_retained",
+      "status": "passed",
+      "details": {
+        "native_status": "native_not_run",
+        "human_status": "human_blank",
+        "D_status": "D_incomplete",
+        "no_user_input_required_for_completed_stage": true
+      }
+    }
+  ],
+  "failures": [],
+  "boundary": "Offline inputs and immutable package accepted only. Native capture not run, human annotations blank, D incomplete.",
+  "completed_at_utc": "2026-10-03T15:56:35.334145+00:00",
+  "verifier": {
+    "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/verify_primary.py",
+    "bytes": 12981,
+    "sha256": "cdc71d12b9b4acbeda7705396663d0d90631dc37974893209cc2cfdcff96f06c"
+  },
+  "inputs": {
+    "job.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/job.json",
+      "bytes": 17958,
+      "sha256": "6a9a4ebaf8624b109633ef9f7f4e92f108038c14e4da1d6026befac0a09e0005"
+    },
+    "dispatch.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/dispatch.json",
+      "bytes": 929,
+      "sha256": "fef2ac684e0115c56d896f7712b0b90a7e3cab15b5b529d2c388bc5b3e1ed168"
+    },
+    "receipt.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/receipt.json",
+      "bytes": 3854,
+      "sha256": "d6a654f14aec991f577df1f5b4593f6ea1c5832c5aaf31dfca82953c15792b65"
+    },
+    "process-result.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/process-result.json",
+      "bytes": 96,
+      "sha256": "9bc2cd1f1f4954e4f2106c9170b94dca6b920263a21ef544da734df980fcea58"
+    },
+    "frozen-verification.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/frozen-verification.json",
+      "bytes": 8126,
+      "sha256": "7330d16941bc27f04514bdb7c7e1a97ea518767ee2c7e0f6e319518072fce66a"
+    }
+  },
+  "outputs": {
+    "package-manifest.json": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/package-manifest.json",
+      "bytes": 51170,
+      "sha256": "c163e92ae6bb3e660c0f9e43127e24afb8807fbe85d626c07d3c289281b7c1eb"
+    },
+    "verification.json": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/verification.json",
+      "bytes": 6688,
+      "sha256": "0479c38d7605ffdb1e34af00d8f1debbf2c1e31ee49950500e610d65ded53502"
+    },
+    "README.md": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/README.md",
+      "bytes": 5273,
+      "sha256": "d9390ac4c7902ecfe50a78d53ce7c46b2f814422790b6ec2266950f154d5d227"
+    }
+  }
+}

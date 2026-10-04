@@ -1,0 +1,13 @@
+﻿case_id,round,diagnostic_bucket,source_timecode_window,T_source_timecode,rule_fixed_player_at_T,learned_pid_player,learned_engine_player,calibration_uncertainty_seconds,official_observed_pov,official_visual_rating,native_alternative_pov
+case-01-t3120-same_menu_gain,1,same_menu_gain,02:37.62-02:50.62,02:41.70,Jorko,NAF,jeorge,0.4,,,unknown
+case-02-t11256-same_menu_loss,2,same_menu_loss,04:44.03-04:57.03,04:48.83,NAF,malbsMd,malbsMd,0.4,,,unknown
+case-03-t4784-same_pick,1,same_pick,03:03.43-03:16.43,03:07.70,Grim,Grim,Grim,0.4,,,unknown
+case-04-t3600-menu_expansion_change,1,menu_expansion_change,02:44.43-02:57.43,02:49.20,Sonic,Sonic,malbsMd,0.4,,,unknown
+case-05-t4112-same_menu_gain,1,same_menu_gain,02:53.14-03:06.14,02:57.20,Sonic,nitr0,Jorko,0.4,,,unknown
+case-06-t11640-same_menu_loss,2,same_menu_loss,04:50.11-04:57.54,04:54.83,malbsMd,Grim,Grim,0.4,,,unknown
+case-07-t7024-same_pick,1,same_pick,03:38.59-03:49.29,03:42.70,Grim,Grim,Grim,0.4,,,unknown
+case-08-t3632-menu_expansion_change,1,menu_expansion_change,02:45.65-02:58.65,02:49.70,Sonic,JT,jeorge,0.4,,,unknown
+case-09-t4208-same_menu_gain,1,same_menu_gain,02:53.87-03:06.87,02:58.70,JT,Sonic,Sonic,0.4,,,unknown
+case-10-t17832-same_menu_loss,3,same_menu_loss,06:26.92-06:39.92,06:31.58,JT,jeorge,jeorge,0.4,,,unknown
+case-11-t9688-same_pick,2,same_pick,04:20.23-04:33.23,04:24.33,Jorko,Jorko,Jorko,0.4,,,unknown
+case-12-t4432-menu_expansion_change,1,menu_expansion_change,02:58.04-03:11.04,03:02.20,Grim,EliGE,Jorko,0.4,,,unknown

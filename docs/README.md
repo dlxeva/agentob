@@ -7,12 +7,22 @@
 
 ## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
 
-- [project-completion-v0.md](project-completion-v0.md) — **项目完成度评估（判断，非测量）**：整体**约 60%**（建东西 ~75% / 回答问题 ~40%）。三块交付：播放器 ~90% · 引擎 ~45% · 评测 ~75%；本阶段 A/B/C 完成、D 未开始。含两次"拆墙"记档（题面污染 / 口径 bug）与**剩余三个真问题**（能不能预测 / 好不好看 / 菜单缺口 5.4%）。**每完成一个字母交付或推翻一次结论就更新。**
-- [engine-reach-v0.md](engine-reach-v0.md) — **引擎真可达集合（三层菜单）**：`默认绑定 66.6% → 接触集 85.9% → 引擎可达 97.4%`（oracle 上限）。四段阶梯：绑定档漏 **23.5%** / 接触集档漏 **18.8%** / 真召回缺口 **5.4%**。**更正 `menu-recall-attribution-v0.md` 的 19.9%（高估 3.7 倍）与上限 80.5%。结论：菜单不是主要瓶颈，选择质量才是（GBDT 60.6% vs 上限 97.4%）。**
-- [menu-recall-attribution-v0.md](menu-recall-attribution-v0.md) — **用新口径重做「菜单为什么漏人」**：**47.4%** 在菜单里、**8.0%** 规则本不该看、**24.7% 提到了却没绑给他**（便宜档）、**19.9% 压根没提**（真召回缺口）。**把菜单从绑定玩家扩到参与者，上限从 44% 抬到 71%（+27pp）；但光扩不重训模型是负收益（34.4%→30.9%）→ 两步必须同做。**
-- [menu-cost-v0.md](menu-cost-v0.md) — **菜单的代价（回应「Jev 什么水平」）**：把模型也关进同一份候选名单。**菜单吃掉约 53–56pp 的可达空间**（连上帝视角都从 100% 掉到 44–47%）；但 **GBDT 在菜单内仍赢 rule +13~18pp** → C 的结论站住，且**候选名单（L1）升为本阶段最大杠杆**。
+- [playback-context-v1/analysis-desk-audit.md](playback-context-v1/analysis-desk-audit.md) — 分析台五类修正已验收：伤害、冻结装备、战绩边界、比分与来源、击杀跳转及导出；703 passed/2 skipped，默认导播不变。
+- [playback-context-v1/rule-case-review.md](playback-context-v1/rule-case-review.md) — 五个真实2D案例已审查；投掷算枪击的语义修正隔离试验后更频繁切镜、完整跟随下降，未采纳默认。下一候选聚焦同一故事内的反复换边。
+- [next-stage-directing-plan-v1.md](next-stage-directing-plan-v1.md) — **后续计划实施完成**：37例诊断／保护影子检查、两场demo接入、有限画面校准及10／21场冻结确认已验收；默认Rule，当前模型停止继续调参。
+- [visual-eval-v0/policy-loss-diagnosis-v1.md](visual-eval-v0/policy-loss-diagnosis-v1.md) / [保护影子审计](visual-eval-v0/protected-story-audit-v1.md) — 37次漏镜按实际动作窗诊断，40唯一保护时点均有效；没有用未来事件直接判保护错误。
+- [visual-eval-v0/director-library-primary-acceptance-v1.md](visual-eval-v0/director-library-primary-acceptance-v1.md) / [流水线](visual-eval-v0/director-pipeline-v1.md) — 本地demo库及可恢复六阶段处理；Liquid回归、MOUZ完整21回合浏览器播放，默认Rule，冻结模型只推理。
+- [visual-eval-v0/existing-material-calibration-v2.md](visual-eval-v0/existing-material-calibration-v2.md) / [语料清单](visual-eval-v0/continuous-validation-cohort-v1.md) — 六首杀局部官方参照与两张原帧复核；现存20／10／21场来源及队伍重叠边界，真人／原生替代POV未知。
+- [visual-eval-v0/continuous-cohort-v2.md](visual-eval-v0/continuous-cohort-v2.md) — 正式stride8全31场主验完成；21场模型多477切镜、predict少4、全程留镜少2，未满足默认采纳条件；报告身份增失和区间，不宣称画面收益。
+- [visual-eval-v0/plan-implementation-acceptance-v1.md](visual-eval-v0/plan-implementation-acceptance-v1.md) — 后续计划逐项验收全部闭合，来源／实际运行／主验回执可追溯，原生／真人等后置项目单独未知。
+- [visual-eval-v0/independent-ai-review-package-v0.md](visual-eval-v0/independent-ai-review-package-v0.md) — **独立 AI 评审包已生成**：22 MB便携包与单文件总览，背景／任务／代码／冻结输入／原结果／5案例／2D页面，包内链接与文件SHA验收通过。
+- [gbdt-directing-guide-v0.md](gbdt-directing-guide-v0.md) — **当前 GBDT 与导播给镜头的中文说明**：训练、16 特征与标签权重，事件优先级、候选绑定与切镜守卫，真实决策例、当前成绩和预计算／在线边界。
+- [project-completion-v0.md](project-completion-v0.md) — **项目完成度评估（判断，非测量）**：整体**约 60%**（建东西 ~75% / 回答问题 ~40%）。三块交付：播放器 ~90% · 引擎 ~45% · 评测 ~75%；本阶段 A/B/C 离线交付完成、D 准备中，真实 POV 未验收。含两次"拆墙"记档（题面污染 / 口径 bug）与**剩余三个真问题**（能不能预测 / 好不好看 / 菜单缺口 5.4%）。**每完成一个字母交付或推翻一次结论就更新。**
+- [engine-reach-v0.md](engine-reach-v0.md) — **引擎真可达集合（三层菜单）**：`默认绑定 66.6% → 接触集 85.9% → 引擎可达 97.4%`（oracle 上限）。四段阶梯：绑定档漏 **23.5%** / 接触集档漏 **18.8%** / 真召回缺口 **5.4%**。**更正旧菜单定义、19.9% 缺口与上限 80.5%。** GBDT 60.6%、Rule 37.9% 是 validation 排名价值空间捕获比例，97.4% 是完美选择器上限；连续导播与真实 POV 尚未验证。
+- [menu-recall-attribution-v0.md](menu-recall-attribution-v0.md) — **历史归因，菜单定义与优先级已由 D-022 / engine-reach-v0.md 更正**：**47.4%** 在菜单里、**8.0%** 规则本不该看、**24.7% 提到了却没绑给他**（便宜档）、**19.9% 压根没提**（真召回缺口）。**把菜单从绑定玩家扩到参与者，上限从 44% 抬到 71%（+27pp）；但光扩不重训模型是负收益（34.4%→30.9%）→ 两步必须同做。**
+- [menu-cost-v0.md](menu-cost-v0.md) — **历史菜单对照，不能代表引擎全量可达集合**：把模型也关进同一份候选名单。**菜单吃掉约 53–56pp 的可达空间**（连上帝视角都从 100% 掉到 44–47%）；但 **GBDT 在菜单内仍赢 rule +13~18pp**。其“L1 最大杠杆”判断已由 D-022 更正；Jev 打平原因仍未独立验证。
 
-- [learned-value-v0.md](learned-value-v0.md) — **C 交付（learned baseline，本阶段第一个"真赢了"的结果）**：一个 16 特征的 GBDT **只用 ≤T 信息**，在"未来 1 秒谁会卷进事"上拿到 **67.1%** 可达空间，现有 Rule 45.8%、距离基线 39.9%。配对 t=16.28（vs rule）/ 12.36（vs distance），远超校正阈值。**这活儿是可学的。** 工具 `tools/oracle/learned_value.py`。
+- [learned-value-v0.md](learned-value-v0.md) — **C 交付（learned baseline，validation 排名价值优于基线）**：一个 16 特征的 GBDT **只用 ≤T 信息**，在"未来 1 秒谁会卷进事"上拿到 **67.1%** 可达空间，现有 Rule 45.8%、距离基线 39.9%。配对 t=16.28（vs rule）/ 12.36（vs distance），远超校正阈值。**这活儿是可学的。** 工具 `tools/oracle/learned_value.py`。
 
 - [oracle-viewing-value-v0.md](oracle-viewing-value-v0.md) — **B 交付（Oracle 上限）**：每时点 × 每存活玩家的未来价值。**答案：Rule 只抓住约 41–45% 的可达空间，还有六成没拿到 → 继续建预测器有意义。** 但**距离基线已抓 37–38%，Rule 相对朴素基线净增只有 5–7pp**。工具 `tools/oracle/viewing_value.py`。
 
@@ -20,10 +30,30 @@
 
 - [next-stage-high-value-shot-capture-v0.md](next-stage-high-value-shot-capture-v0.md) — **本阶段目标与计划（PR #18，已合并 `51c5079`）**：目标收敛为「高价值镜头捕获」；四个交付 A(Evaluation Contract v1) / B(Oracle Viewing Value v0) / C(Learned Value Baseline v0) / D(Visual Eval Set v0)；**含对本项目此前四处结论的纠偏**。**开工前先读这份。**
 
-## 第二轮结论（2026-10-03，口径待修）
+- [visual-eval-v0.md](visual-eval-v0.md) - **D 交付实施方案，准备中**：12 个官方 VOD 参考片段与原生多 POV 采集队列；真人与替代 POV 尚未验收。
+- [visual-eval-v0/ai-review-v0.md](visual-eval-v0/ai-review-v0.md) - **第一轮 AI 采样帧初审**：144张采样帧、6张单独原帧的锚点表达意见，非盲评、非连续播放、无算法效果结论；真人评分仍空。
+- [visual-eval-v0/demo-event-audit.md](visual-eval-v0/demo-event-audit.md) - **12案例本地demo事件审计**：五个目标簇完整、四对片段重叠及三条上下文截断；首伤不等于首次可见。
+- [visual-eval-v0/dense-review-v1.md](visual-eval-v0/dense-review-v1.md) - **五例加密采样复查**：0.1秒采样105帧，R5从unclear改为暂定bad；旧意见保留，仍非连续播放或真人验收。
+- [visual-eval-v0/native-probe-v0.md](visual-eval-v0/native-probe-v0.md) - **同demo双POV试录输入**：Grim/Jorko身份、9521～10353窗口及同步锚点已核对；机器已报告存在、暂不启用，尚未执行原生录制。
+- [visual-eval-v0/hermes-context-batch.md](visual-eval-v0/hermes-context-batch.md) - **Hermes 上下文素材批次**：12 case 合并为8组、200原帧/21接触表；Codex补收尾并逐像素验收素材关联，原生算法POV与真人评价仍待验。
+- [visual-eval-v0/algorithm-inputs-v0.md](visual-eval-v0/algorithm-inputs-v0.md) - **算法采集输入已冻结／打包验收**：20场train新冻结模型、3,902个T、12个同demo诊断例／35请求；Hermes52文件包与主编排独立SHA／身份／时间验收通过。原生与真人未执行，D未完成。
+- [visual-eval-v0/existing-vod-case-map.md](visual-eval-v0/existing-vod-case-map.md) - **现成素材来源／时间映射**：12个新算法案例全部落在本地官方VOD，名义02:37.62–06:39.92／误差±0.4s；映射原件保留，本轮画面观察单列下方报告。
+- [visual-eval-v0/existing-vod-ai-review-v1.md](visual-eval-v0/existing-vod-ai-review-v1.md) - **12个新算法例现成画面AI初审已完成**：24接触表／192采样帧及18原帧核看；4例目标动作主要只有HUD、1例名义T为第三人称下包；素材独立验收通过。非连续／非盲评，替代POV与真人仍未知，D未完成。
+
+- [visual-eval-v0/continuous-policy-v0.md](visual-eval-v0/continuous-policy-v0.md) - **全量受控连续回放及114例输入已验收**：4臂各3,902T／146事件；同死亡状态Rule对照、P0偏离与死亡峰值敏感性分开报告；114例／319请求通过独立核对，433 passed／2 skipped。原生机器入口缺失、真人空白，D未完成。
+
+- [visual-eval-v0/p0-event-binding-v1.md](visual-eval-v0/p0-event-binding-v1.md) - **P0事件／目标错配修正与同条件回放完成**：同pid菜单两研究臂切镜降至434，模型P0替换为0；自身pid与Rule一致。完整候选菜单有69次绑定选择执行切镜，predict46对44，未证明观感优势。476 passed／2 skipped；默认策略不变，原生／真人／D仍未完成。
+
+- [visual-eval-v0/player-comparison-v1.md](visual-eval-v0/player-comparison-v1.md) - **本地2D双栏同步对照与四段AI采样初审完成**：同demo四轨／23回合、共享时钟和统计定位；四窗口1倍速播放、35截图采样及暂停锚点。R3切镜14→1；R11代理提前收益但动作覆盖相同。505 passed／2 skipped，真人／原生／D仍未完成。
+
+- [visual-eval-v0/director-player-v0.md](visual-eval-v0/director-player-v0.md) - **单画面2D自动导播完成**：当前本地demo自动选人并跟随、23回合接续、暂停／拖动／倍速；规则策略16倍速完整跑完，17项暂停UI核对，530 passed／2 skipped。任意demo网页导入及第一人称渲染尚未接入。
+
+- [visual-eval-v0/director-results-v0.md](visual-eval-v0/director-results-v0.md) - **播放器侧栏结果与异常定位完成**：播放累计／整场切换，漏交战、乒乓、提前离开等按原日志显示，15项UI独立核算、559 passed／2 skipped。同场职业导播只有局部6首杀参照，全场官方成绩与真人质量分未知。
+
+## 第二轮结论（2026-10-03，保留历史口径）
 
 - [per-kill-verdict-v0.md](per-kill-verdict-v0.md) — ⚠️ **口径待修**（`cover_pre` 混合语义，见上）—— **候选改动判决**：评估单元从「每回合」拆细到「每次击杀」，配对 SE 3.4pp → **0.41pp**。`p0_hardened` / `p0_cs` 由"尚未证实"转为**明确更差**（t≈−8）；`ranking28` 未复现；**`both` 是唯一统计站住的正向改动**（cover_t0 +2.27pp, t=4.44）。
-- [lead-time-attribution-v0.md](lead-time-attribution-v0.md) — ⚠️ **口径待修** —— **提前量归因**：守卫假设（`MIN_DWELL`=3.0 秒=提前量窗口）只解释 **5.8%，否证**；召回层松开后提前到场率不动，**也否证** → **瓶颈在选择层**。**决定下一步往哪改时读这份。**
+- [lead-time-attribution-v0.md](lead-time-attribution-v0.md) — ⚠️ **口径待修** —— **提前量归因**：守卫假设（`MIN_DWELL`=3.0 秒=提前量窗口）只解释 **5.8%，否证**；召回层松开后混合指标不动；该归因仅适用于当时守卫与混合口径，不能排除其他召回机制。当前读评测契约 v1 与 D-022。
 - [prompt-contamination-v0.md](prompt-contamination-v0.md) — **题面污染（模型对比的准入门槛）**：payload 里带着我们自己算好的分数与 `P0-x` 标签 → "模型 vs 规则"对比整体失效。净化后同一模型决策变 10.2%、与规则一致率 97.1%→90.7%。**做模型对比前必读。**
 - [per-kill-attribution-v0.md](per-kill-attribution-v0.md) — **归因阶梯（逐击杀口径）**：`A_miss` 仍是最大损耗层（四个配置全部）；`rank28` 旧报告的双赢**未复现**；粗单元会放大 split 间噪声（11.5pp → 1.8pp）。
 

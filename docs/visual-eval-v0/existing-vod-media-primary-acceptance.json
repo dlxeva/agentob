@@ -1,0 +1,59 @@
+{
+  "kind": "primary_media_acceptance",
+  "status": "accepted",
+  "scope": "12 official broadcast viewing clips / 192 stills / 24 contact sheets; no algorithm quality acceptance",
+  "manifest": {
+    "path": "/Volumes/ORICO/Media/agentob-vod/algorithm-diagnostic-v1/manifest.json",
+    "sha256": "8b846d159638c4deb801db488f64d6eeff1a5f3c03ebfd3436b223c374327266"
+  },
+  "source_sha256": "05dc7c38508e692e0bce14bf9e09e0d1c2039ef5602b50364f7de83c633417ca",
+  "counts": {
+    "cases": 12,
+    "stills": 192,
+    "viewing_clips": 12,
+    "contact_sheet_pages": 24,
+    "sheet_black_cells": 96,
+    "requests_dropped_out_of_bounds": 0,
+    "frames_deduplicated": 0,
+    "source_frame_pts_reused_across_cases": 1
+  },
+  "prior_case_successes": {
+    "cases": [
+      "case-03-t4784-same_pick",
+      "case-01-t3120-same_menu_gain",
+      "case-02-t11256-same_menu_loss",
+      "case-06-t11640-same_menu_loss",
+      "case-05-t4112-same_menu_gain",
+      "case-04-t3600-menu_expansion_change",
+      "case-07-t7024-same_pick",
+      "case-08-t3632-menu_expansion_change",
+      "case-09-t4208-same_menu_gain",
+      "case-11-t9688-same_pick",
+      "case-12-t4432-menu_expansion_change"
+    ],
+    "evidence_path": "/Volumes/ORICO/Workspace/shared/agentob-existing-vod-review-20261004/primary-verify.log",
+    "evidence_sha256": "ada4cc1cb907e86dac36ad17455fb6b5ba423205589c084eb31b4a48e4836671"
+  },
+  "rechecked_case": {
+    "case_id": "case-10-t17832-same_menu_loss",
+    "original_source_pixel_equal_frames": 16,
+    "sheet_cell_associations": 16,
+    "sheet_mean_error_max": 2.0374027558016876,
+    "clip_duration_s": 13.013,
+    "first_at_or_after_verified": true
+  },
+  "original_source_pixels_equal": 192,
+  "sheet_cell_associations_verified": 192,
+  "checks": [
+    "all 192 source pixels redecoded independently and equal",
+    "first decoded PTS at or after unrounded source request verified",
+    "all hashes and dimensions read back",
+    "every sheet cell matched to native original; dark unused interiors checked",
+    "clip dimensions/audio/duration checked",
+    "case-map identities and windows matched"
+  ],
+  "timestamp_precision_note": "Selection uses original unrounded source requests. Six-decimal JSON requests hide floating-point equality boundaries; case10 T selects 391.591s when the unrounded request is 391.57500000000073s. It is the first frame after that request. No frame-accurate demo timing claim.",
+  "human_status": "human_blank",
+  "native_status": "unknown",
+  "D_status": "D_incomplete"
+}

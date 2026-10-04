@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "rule_gbdt_diagnostic_input_freeze_and_package_closeout",
+  "status": "completed_and_accepted",
+  "completed_at_utc": "2026-10-03T16:01:53.291743+00:00",
+  "primary_acceptance": "passed",
+  "job_id": "agentob-algorithm-inputs-20261003",
+  "scope_completed": [
+    "current_rule_run",
+    "fixed_recipe_model_freeze",
+    "all_target_timestamp_predictions",
+    "12_diagnostic_cases",
+    "hermes_immutable_package",
+    "primary_material_acceptance"
+  ],
+  "counts": {
+    "rule_decision_ticks": 3902,
+    "training_matches": 20,
+    "training_rows": 149534,
+    "target_feature_prediction_rows": 30500,
+    "diagnostic_cases": 12,
+    "native_capture_requests": 35,
+    "bundle_files": 52,
+    "bundle_bytes": 340803694
+  },
+  "tests": {
+    "passed": 386,
+    "skipped": 2,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q",
+    "seconds": 5.67
+  },
+  "model_sha256": "b57ef56ddfd37bf00b5d8d40cefcfee23264c3bd7097000faa08bbb3570e4064",
+  "demo_sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+  "executor": {
+    "packaging": "Hermes eni",
+    "actual_model": "deepseek-flash",
+    "session_id": "20261003_234725_e9a0ad",
+    "exit_code": 0,
+    "primary_review": "Codex via ZCode"
+  },
+  "evidence": {
+    "job.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/job.json",
+      "sha256": "6a9a4ebaf8624b109633ef9f7f4e92f108038c14e4da1d6026befac0a09e0005",
+      "bytes": 17958
+    },
+    "receipt.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/receipt.json",
+      "sha256": "d6a654f14aec991f577df1f5b4593f6ea1c5832c5aaf31dfca82953c15792b65",
+      "bytes": 3854
+    },
+    "process-result.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/process-result.json",
+      "sha256": "9bc2cd1f1f4954e4f2106c9170b94dca6b920263a21ef544da734df980fcea58",
+      "bytes": 96
+    },
+    "frozen-verification.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/frozen-verification.json",
+      "sha256": "7330d16941bc27f04514bdb7c7e1a97ea518767ee2c7e0f6e319518072fce66a",
+      "bytes": 8126
+    },
+    "primary-review.json": {
+      "path": "/Volumes/ORICO/Workspace/shared/agentob-algorithm-inputs-20261003/primary-review.json",
+      "sha256": "9bf7263e726527452d176a67d22ed4b4ff5b89fbd015235f235542dbee4dd0e6",
+      "bytes": 4570
+    }
+  },
+  "package": {
+    "output_dir": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output",
+    "bundle_dir": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/bundle",
+    "package_manifest": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/package-manifest.json",
+      "sha256": "c163e92ae6bb3e660c0f9e43127e24afb8807fbe85d626c07d3c289281b7c1eb",
+      "bytes": 51170
+    },
+    "verification": {
+      "path": "/Volumes/ORICO/Workspace/eni/agentob-algorithm-inputs-20261003/output/verification.json",
+      "sha256": "0479c38d7605ffdb1e34af00d8f1debbf2c1e31ee49950500e610d65ded53502",
+      "bytes": 6688
+    }
+  },
+  "native_status": "native_not_run",
+  "human_status": "human_blank",
+  "D_status": "D_incomplete",
+  "user_input_required_now": false,
+  "next_action": "When existing CS2 machine is available, verify current native dual-POV probe before executing 35 native capture requests. Playback/client/identity/sync remain unverified.",
+  "boundary": "Only input freeze and packaging are completed. No default policy change, confirmation evaluation, native capture, human visual acceptance, commit/push/publication.",
+  "producer_receipt_boundary": "Hermes receipt and README retain primary_acceptance=pending at production time. This later closeout and primary-review are final input-package acceptance."
+}

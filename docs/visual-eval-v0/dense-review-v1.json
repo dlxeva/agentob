@@ -1,0 +1,784 @@
+{
+  "kind": "official_broadcast_targeted_sampled_frame_followup",
+  "reviewed_on": "2026-10-03",
+  "reviewer": "Codex primary agent",
+  "status": "ai_followup_complete_human_review_pending",
+  "evidence_type": "official_broadcast_reference_only",
+  "method": {
+    "case_count": 5,
+    "contact_sheets_reviewed": 10,
+    "sampled_frames_reviewed_via_sheets": 105,
+    "sample_interval_s": 0.1,
+    "requested_clip_interval_s": [
+      4,
+      6
+    ],
+    "individual_native_frames_reviewed": 4,
+    "continuous_playback_reviewed": false,
+    "audio_reviewed": false,
+    "blind": false,
+    "note": "Some dense frames repeat v0 sampled timestamps. This is added temporal evidence, not new independent cases."
+  },
+  "previous_review_path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/ai-review-v0.json",
+  "boundary": "AI still-frame calibration only. Sampling at 0.1s cannot exclude shorter cuts, prove full continuous visibility, or establish exact physical kill/switch time. Observed HUD changes are tied to video PTS, not precise demo timing.",
+  "calibration_uncertainty_s": 0.4,
+  "human_annotation_policy": "Keep v0 opinions, human CSV, and manifest.visual_rating untouched; display followup as a separate current opinion.",
+  "cases": [
+    {
+      "case_id": "FB_R1_3628_nitr0",
+      "previous_rating": "bad",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 4.0–6.0s的21个采样帧均显示jeorge这处画面，4.9/5.0s能见他受伤至16HP。",
+        "5.1s的采样HUD中NAF仍71HP，5.2s已显示死亡；两帧都仍是jeorge视角。",
+        "这批加密采样中未见短暂回到nitr0/NAF的目标交火；小于0.1s的变化仍不能排除。"
+      ],
+      "judgment": "保留锚点表达 bad：新增时间样本支持画面在首杀附近跟随另一条线，仍不作完整连续审片结论。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples"
+      ],
+      "sampled_hud_changes": [],
+      "contact_sheets_reviewed": [
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R1_3628_nitr0/contact_01_4x3.jpg",
+          "sha256": "357e6d3a2258f3fe4b2e2b8f9e1d5b233c9e2ae988c4b8b65f5d701d54fc3e35",
+          "page": 1,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "requested_clip_times_s": [
+            4.0,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5.0,
+            5.1
+          ],
+          "actual_clip_pts_s": [
+            4.003317,
+            4.103417,
+            4.203517,
+            4.303617,
+            4.403717,
+            4.503817,
+            4.603917,
+            4.704017,
+            4.804117,
+            4.904217,
+            5.004317,
+            5.104417
+          ],
+          "occupied_cell_count": 12,
+          "black_cell_count": 0,
+          "black_cell_indexes_zero_based": [],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        },
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R1_3628_nitr0/contact_02_4x3.jpg",
+          "sha256": "7223b4970054f80887388b50230fafa95c80ab70ec80e820fb3d06b891697509",
+          "page": 2,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "requested_clip_times_s": [
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6.0
+          ],
+          "actual_clip_pts_s": [
+            5.204517,
+            5.304617,
+            5.404717,
+            5.504817,
+            5.604917,
+            5.705017,
+            5.805117,
+            5.905217,
+            6.005317
+          ],
+          "occupied_cell_count": 9,
+          "black_cell_count": 3,
+          "black_cell_indexes_zero_based": [
+            9,
+            10,
+            11
+          ],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        }
+      ],
+      "native_frame_evidence": [],
+      "human_rating": null,
+      "first_visibility_clip_s": null,
+      "exact_switch_times_clip_s": null
+    },
+    {
+      "case_id": "CL2_t4172",
+      "previous_rating": "bad",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 4.0–6.0s的加密采样保持Jorko走廊视角，包含探角、枪口火光和墙后轮廓。",
+        "nitr0和Sonic的死亡状态在HUD先后变化，但目标对枪未清楚成为画面主体。",
+        "没有将墙后X-ray轮廓或HUD死亡等同于核心动作捕获。"
+      ],
+      "judgment": "保留锚点表达 bad：Jorko的走廊动作与选定两杀簇的表达仍不匹配。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples"
+      ],
+      "sampled_hud_changes": [],
+      "contact_sheets_reviewed": [
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/CL2_t4172/contact_01_4x3.jpg",
+          "sha256": "3efaf39f6ae189c5816b044fab8b69a07c5e914fc586a16c4044a66ea04822a0",
+          "page": 1,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "requested_clip_times_s": [
+            4.0,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5.0,
+            5.1
+          ],
+          "actual_clip_pts_s": [
+            4.004,
+            4.1041,
+            4.2042,
+            4.3043,
+            4.4044,
+            4.5045,
+            4.6046,
+            4.7047,
+            4.8048,
+            4.9049,
+            5.005,
+            5.1051
+          ],
+          "occupied_cell_count": 12,
+          "black_cell_count": 0,
+          "black_cell_indexes_zero_based": [],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        },
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/CL2_t4172/contact_02_4x3.jpg",
+          "sha256": "6aa939fb998e11da06f263d7d8cc1f35ab49593bd7776ddeb3e0efaba4671dea",
+          "page": 2,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "requested_clip_times_s": [
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6.0
+          ],
+          "actual_clip_pts_s": [
+            5.2052,
+            5.3053,
+            5.4054,
+            5.5055,
+            5.6056,
+            5.7057,
+            5.8058,
+            5.9059,
+            6.006
+          ],
+          "occupied_cell_count": 9,
+          "black_cell_count": 3,
+          "black_cell_indexes_zero_based": [
+            9,
+            10,
+            11
+          ],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        }
+      ],
+      "native_frame_evidence": [],
+      "human_rating": null,
+      "first_visibility_clip_s": null,
+      "exact_switch_times_clip_s": null
+    },
+    {
+      "case_id": "FB_R4_21977_EliGE",
+      "previous_rating": "bad",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 4.0–5.4s采样主体为俯视烟雾与火焰，目标交火不可读。",
+        "5.2s采样HUD中的Grim已显示死亡；5.5s出现Grim的第一人称画面时为0HP。",
+        "加密采样没有发现击杀前清楚呈现这组交火的短切镜，采样间隙仍保留。"
+      ],
+      "judgment": "保留锚点表达 bad：出现受害者视角时结果已发生，不能由片后的POV身份补算捕获。",
+      "failure_reasons": [
+        "smoke_obscures_anchor",
+        "anchor_expression_not_shown_in_samples"
+      ],
+      "sampled_hud_changes": [],
+      "contact_sheets_reviewed": [
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R4_21977_EliGE/contact_01_4x3.jpg",
+          "sha256": "e9317efd080b53aa53fbf5d45e58e4f169cead953e3b440ee25de602ad4ce241",
+          "page": 1,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "requested_clip_times_s": [
+            4.0,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5.0,
+            5.1
+          ],
+          "actual_clip_pts_s": [
+            4.003317,
+            4.103417,
+            4.203517,
+            4.303617,
+            4.403717,
+            4.503817,
+            4.603917,
+            4.704017,
+            4.804117,
+            4.904217,
+            5.004317,
+            5.104417
+          ],
+          "occupied_cell_count": 12,
+          "black_cell_count": 0,
+          "black_cell_indexes_zero_based": [],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        },
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R4_21977_EliGE/contact_02_4x3.jpg",
+          "sha256": "a1ae52ec3d59ba86e1d1119d4c1191e9084996e1d6022988165b9a34fe60f8c7",
+          "page": 2,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "requested_clip_times_s": [
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6.0
+          ],
+          "actual_clip_pts_s": [
+            5.204517,
+            5.304617,
+            5.404717,
+            5.504817,
+            5.604917,
+            5.705017,
+            5.805117,
+            5.905217,
+            6.005317
+          ],
+          "occupied_cell_count": 9,
+          "black_cell_count": 3,
+          "black_cell_indexes_zero_based": [
+            9,
+            10,
+            11
+          ],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        }
+      ],
+      "native_frame_evidence": [],
+      "human_rating": null,
+      "first_visibility_clip_s": null,
+      "exact_switch_times_clip_s": null
+    },
+    {
+      "case_id": "FB_R5_25668_malbsMd",
+      "previous_rating": "unclear",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [
+        6,
+        7,
+        12,
+        13
+      ],
+      "observations": [
+        "4.503817s原帧为hallzerk视角，21HP，主体被烟雾遮挡；4.603917s原帧HUD已为Sonic，hallzerk仍21HP。",
+        "5.104417s原帧为Sonic视角且hallzerk仍21HP；5.204517s原帧出现malbsMd→hallzerk击杀提示、hallzerk死亡，画面仍为Sonic。",
+        "4.6–6.0s的这组采样未见回到目标双方的核心交火；不会据HUD更新时间计算精确物理死亡或切镜提前量。"
+      ],
+      "judgment": "从 unclear 调整为暂定 bad：新增帧显示在目标击杀提示出现前已转到Sonic，核心交火没有清楚表达；烟雾里的准备过程另保留其战术价值。",
+      "failure_reasons": [
+        "smoke_obscures_anchor",
+        "left_target_before_death_hud_in_samples"
+      ],
+      "sampled_hud_changes": [
+        {
+          "kind": "pov_identity_hud_change",
+          "before_requested_clip_s": 4.5,
+          "after_requested_clip_s": 4.6,
+          "before_state": "hallzerk",
+          "after_state": "Sonic",
+          "before_actual_clip_pts_s": 4.503817,
+          "after_actual_clip_pts_s": 4.603917,
+          "before_frame_path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_06.jpg",
+          "after_frame_path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_07.jpg",
+          "semantics": "Observed sampled HUD state difference; not exact physical contact/cut time."
+        },
+        {
+          "kind": "target_victim_death_hud_change",
+          "before_requested_clip_s": 5.1,
+          "after_requested_clip_s": 5.2,
+          "before_state": "hallzerk 21HP",
+          "after_state": "hallzerk dead; killfeed malbsMd > hallzerk",
+          "before_actual_clip_pts_s": 5.104417,
+          "after_actual_clip_pts_s": 5.204517,
+          "before_frame_path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_12.jpg",
+          "after_frame_path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_13.jpg",
+          "semantics": "Observed sampled HUD state difference; not exact physical contact/cut time."
+        }
+      ],
+      "contact_sheets_reviewed": [
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/contact_01_4x3.jpg",
+          "sha256": "515738328ef714eae71821b84149301113c2005b8d37a96d8ba001e04b2f6df3",
+          "page": 1,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "requested_clip_times_s": [
+            4.0,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5.0,
+            5.1
+          ],
+          "actual_clip_pts_s": [
+            4.003317,
+            4.103417,
+            4.203517,
+            4.303617,
+            4.403717,
+            4.503817,
+            4.603917,
+            4.704017,
+            4.804117,
+            4.904217,
+            5.004317,
+            5.104417
+          ],
+          "occupied_cell_count": 12,
+          "black_cell_count": 0,
+          "black_cell_indexes_zero_based": [],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        },
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/contact_02_4x3.jpg",
+          "sha256": "5dd68915d2bfc609286fdb51996e7bfac576191977e79b7ff8d9f8b44bb0616a",
+          "page": 2,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "requested_clip_times_s": [
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6.0
+          ],
+          "actual_clip_pts_s": [
+            5.204517,
+            5.304617,
+            5.404717,
+            5.504817,
+            5.604917,
+            5.705017,
+            5.805117,
+            5.905217,
+            6.005317
+          ],
+          "occupied_cell_count": 9,
+          "black_cell_count": 3,
+          "black_cell_indexes_zero_based": [
+            9,
+            10,
+            11
+          ],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        }
+      ],
+      "native_frame_evidence": [
+        {
+          "ordinal": 6,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_06.jpg",
+          "sha256": "1ade1418a614d60ab0354a2d97b358b3178b0b47d32c56215e47a2f847cee0b5",
+          "requested_clip_time_s": 4.5,
+          "actual_clip_pts_s": 4.503817,
+          "request_to_frame_offset_s": 0.0038169999999997373,
+          "requested_event_relative_s": -0.5,
+          "actual_event_relative_s": -0.49618300000000026,
+          "source_decoded_frame_index": 269,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "ordinal": 7,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_07.jpg",
+          "sha256": "d49bbad4d37d6fd55c5911b1c678702a421986a11aa5572c3952c8b5e0cb0a18",
+          "requested_clip_time_s": 4.6,
+          "actual_clip_pts_s": 4.603917,
+          "request_to_frame_offset_s": 0.003917000000000392,
+          "requested_event_relative_s": -0.40000000000000036,
+          "actual_event_relative_s": -0.39608299999999996,
+          "source_decoded_frame_index": 275,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "ordinal": 12,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_12.jpg",
+          "sha256": "e4fb0c2b44a3022916f8aef40a5ecd31c8f223ab952467b1aaaee3e14f6c8f57",
+          "requested_clip_time_s": 5.1,
+          "actual_clip_pts_s": 5.104417,
+          "request_to_frame_offset_s": 0.004417000000000115,
+          "requested_event_relative_s": 0.09999999999999964,
+          "actual_event_relative_s": 0.10441699999999976,
+          "source_decoded_frame_index": 305,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "ordinal": 13,
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R5_25668_malbsMd/frame_13.jpg",
+          "sha256": "9466e06df270bafd1fdf0b589239795067dbd91b49ab8f9c48ef43c1f6b12b80",
+          "requested_clip_time_s": 5.2,
+          "actual_clip_pts_s": 5.204517,
+          "request_to_frame_offset_s": 0.004516999999999882,
+          "requested_event_relative_s": 0.20000000000000018,
+          "actual_event_relative_s": 0.20451700000000006,
+          "source_decoded_frame_index": 311,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "human_rating": null,
+      "first_visibility_clip_s": null,
+      "exact_switch_times_clip_s": null
+    },
+    {
+      "case_id": "FB_R6_35930_EliGE",
+      "previous_rating": "bad",
+      "provisional_rating": "bad",
+      "confidence": "medium",
+      "full_resolution_frames_inspected": [],
+      "observations": [
+        "clip 4.0–6.0s的21帧采样均为JT的连接方向或自身死亡过程。",
+        "jeorge的HUD在5.1s采样仍存活、5.2s已死亡，画面没有随之切到EliGE→jeorge首杀。",
+        "后续JT死亡属于另一个事件，不能当作选定首杀的表达成功。"
+      ],
+      "judgment": "保留锚点表达 bad：加密样本仍跟随JT这条线，首杀核心表达未在采样主体中出现。",
+      "failure_reasons": [
+        "anchor_expression_not_shown_in_samples",
+        "other_event_in_foreground"
+      ],
+      "sampled_hud_changes": [],
+      "contact_sheets_reviewed": [
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R6_35930_EliGE/contact_01_4x3.jpg",
+          "sha256": "facf675f64cb2c3f25f6708c828174447dd6e61eb6f13ddfdcd58a2b7d753a18",
+          "page": 1,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "requested_clip_times_s": [
+            4.0,
+            4.1,
+            4.2,
+            4.3,
+            4.4,
+            4.5,
+            4.6,
+            4.7,
+            4.8,
+            4.9,
+            5.0,
+            5.1
+          ],
+          "actual_clip_pts_s": [
+            4.003317,
+            4.103417,
+            4.203517,
+            4.303617,
+            4.403717,
+            4.503817,
+            4.603917,
+            4.704017,
+            4.804117,
+            4.904217,
+            5.004317,
+            5.104417
+          ],
+          "occupied_cell_count": 12,
+          "black_cell_count": 0,
+          "black_cell_indexes_zero_based": [],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        },
+        {
+          "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/FB_R6_35930_EliGE/contact_02_4x3.jpg",
+          "sha256": "6004be132ad23044fcf1d5a2bdbad0c1bba430998e08050942f01c8f2acb9eac",
+          "page": 2,
+          "width": 2560,
+          "height": 1080,
+          "columns": 4,
+          "rows": 3,
+          "cell_width": 640,
+          "cell_height": 360,
+          "frame_ordinals": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "requested_clip_times_s": [
+            5.2,
+            5.3,
+            5.4,
+            5.5,
+            5.6,
+            5.7,
+            5.8,
+            5.9,
+            6.0
+          ],
+          "actual_clip_pts_s": [
+            5.204517,
+            5.304617,
+            5.404717,
+            5.504817,
+            5.604917,
+            5.705017,
+            5.805117,
+            5.905217,
+            6.005317
+          ],
+          "occupied_cell_count": 9,
+          "black_cell_count": 3,
+          "black_cell_indexes_zero_based": [
+            9,
+            10,
+            11
+          ],
+          "time_labels": "requested clip time, event-relative time, actual decoded PTS"
+        }
+      ],
+      "native_frame_evidence": [],
+      "human_rating": null,
+      "first_visibility_clip_s": null,
+      "exact_switch_times_clip_s": null
+    }
+  ],
+  "frame_manifest": {
+    "path": "/Volumes/ORICO/Media/agentob-vod/visual-eval-reference-v0/dense-frames-v1/manifest.json",
+    "sha256": "c81fa75e7461a39110bc24f4d5cdd9191d7333c148986c6c876ff8c3e3afa2c2"
+  },
+  "previous_review_sha256": "001c80db1dc1f3f0988cb91ec3e064fab56e63951ed8837f53181966669fbd19",
+  "current_pilot_case_counts": {
+    "bad": 5,
+    "acceptable": 5,
+    "good": 2
+  }
+}

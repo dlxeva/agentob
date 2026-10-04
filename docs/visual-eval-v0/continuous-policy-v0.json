@@ -1,0 +1,318 @@
+{
+  "kind": "remaining_plan_execution_milestone",
+  "status": "local_research_and_input_work_complete_external_capture_pending",
+  "authorization_source": "/Volumes/ORICO/Projects/agentob/.flg/sessions/2026-10-04-execute-remaining-plan-raw.md",
+  "completed": [
+    "3902-T baseline reproduced exactly over 10 fields",
+    "Three research/control replay arms implemented and executed independently",
+    "146 source events evaluated on common denominator with liveness control and peak sensitivity",
+    "114 diagnostics/319 capture jobs/372 case-role mappings accepted; original 12-case input unchanged",
+    "433 tests passed /2 skipped",
+    "Native runtime and UU remote UI checked"
+  ],
+  "not_completed": [
+    "native dual-POV probe",
+    "35 original native capture requests",
+    "actual alternative POV continuous review and blind human comparison",
+    "P0-semantic-valid complete learned policy acceptance",
+    "100-200 recorded high-value visually judged clips (D)"
+  ],
+  "blocking_facts": {
+    "kind": "native_capture_runtime_audit",
+    "checked_at_local": "2026-10-04",
+    "local_platform": "macOS-26.5-arm64",
+    "local_steam_app_present": false,
+    "local_steam_library_present": false,
+    "cs2_executable_found": false,
+    "ssh_config_present": false,
+    "tailscale_backend_state": "NeedsLogin",
+    "tailscale_self_online": false,
+    "tailscale_configured_peers": 0,
+    "runtime_tools_visible": [
+      "zcode-executor local shell/file",
+      "Hermes messages/local CLI",
+      "Codex local shell/file"
+    ],
+    "native_playback_verified": false,
+    "native_recording_verified": false,
+    "machine_connection_attempted": false,
+    "user_recording_required": false,
+    "missing_information": "CS2-capable host OS and existing remote entry; async question pending",
+    "boundary": "No CS2 endpoint found: local Steam/CS2 absent, SSH alias config absent, Tailscale NeedsLogin; UU remote UI lists only local Mac/iPhone and reports service error 2003. No credential values extracted, printed, used or transmitted; No account login, network setting change, installation/download/paid compute or remote-machine connection performed.",
+    "remote_desktop_app": {
+      "name": "UU远程",
+      "bundle_id": "com.netease.uuremote",
+      "version": "4.42.0",
+      "ui_read_verified": true,
+      "service_connection": "cannot_connect",
+      "service_error_code": 2003,
+      "visible_cached_devices": [
+        "dlxeva-macmini 本机",
+        "iPhone"
+      ],
+      "visible_cs2_capable_remote_host": null,
+      "remote_machine_connection_attempted": false
+    }
+  },
+  "inputs_not_media": {
+    "cases": 114,
+    "capture_jobs": 319,
+    "shortfall_same_menu_loss": 6,
+    "high_value_visual_qualification": "unverified",
+    "raw_recordings": 0
+  },
+  "research_evaluation": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v1-eval-final/summary.json",
+    "sha256": "17c21c6eb7a876f9cb3c466802e479a35bf7f3e2b2a37dc1d83c0ad86c0c392f",
+    "arms": {
+      "baseline": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 80,
+          "pass_by": 22,
+          "react": 8,
+          "miss": 36
+        },
+        "state_rates": {
+          "predict": 0.547945205479452,
+          "pass_by": 0.1506849315068493,
+          "react": 0.0547945205479452,
+          "miss": 0.2465753424657534
+        },
+        "fixed_timepoint_hits": {
+          "t3": 56,
+          "t2": 62,
+          "t1": 77,
+          "t05": 77,
+          "t0": 79
+        },
+        "lead_time_capped_count": 60,
+        "lead_time_capped_fraction_all_events": 0.410958904109589,
+        "left_before_peak_count": 43,
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 9,
+          "victim_left_exactly_at_peak_count": 3,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 423,
+        "action_counts": {
+          "SWITCH": 423,
+          "KEEP": 3479
+        },
+        "ping_pong": {
+          "switches": 423,
+          "ping_pong_pairs": 24,
+          "rate": 0.05673758865248227
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 408.51536643026003,
+          "median_ticks": 192.0,
+          "min_ticks": 2,
+          "max_ticks": 15544,
+          "n_segments": 423
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "rule_liveness_control": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 44,
+          "pass_by": 59,
+          "react": 6,
+          "miss": 37
+        },
+        "state_rates": {
+          "predict": 0.3013698630136986,
+          "pass_by": 0.4041095890410959,
+          "react": 0.0410958904109589,
+          "miss": 0.2534246575342466
+        },
+        "fixed_timepoint_hits": {
+          "t3": 57,
+          "t2": 64,
+          "t1": 75,
+          "t05": 77,
+          "t0": 75
+        },
+        "lead_time_capped_count": 62,
+        "lead_time_capped_fraction_all_events": 0.4246575342465753,
+        "left_before_peak_count": 70,
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 89,
+          "camera_changed_exactly_at_peak_count": 55,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 434,
+        "action_counts": {
+          "SWITCH": 434,
+          "KEEP": 3468
+        },
+        "ping_pong": {
+          "switches": 434,
+          "ping_pong_pairs": 24,
+          "rate": 0.055299539170506916
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 398.16129032258067,
+          "median_ticks": 192.0,
+          "min_ticks": 1,
+          "max_ticks": 15544,
+          "n_segments": 434
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "frozen_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 54,
+          "pass_by": 70,
+          "react": 10,
+          "miss": 12
+        },
+        "state_rates": {
+          "predict": 0.3698630136986301,
+          "pass_by": 0.4794520547945205,
+          "react": 0.0684931506849315,
+          "miss": 0.0821917808219178
+        },
+        "fixed_timepoint_hits": {
+          "t3": 68,
+          "t2": 65,
+          "t1": 73,
+          "t05": 83,
+          "t0": 90
+        },
+        "lead_time_capped_count": 64,
+        "lead_time_capped_fraction_all_events": 0.4383561643835616,
+        "left_before_peak_count": 103,
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 92,
+          "camera_changed_exactly_at_peak_count": 70,
+          "victim_left_exactly_at_peak_count": 25,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 697,
+        "action_counts": {
+          "SWITCH": 697,
+          "KEEP": 3205
+        },
+        "ping_pong": {
+          "switches": 697,
+          "ping_pong_pairs": 107,
+          "rate": 0.15351506456241032
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 247.92252510760403,
+          "median_ticks": 96.0,
+          "min_ticks": 1,
+          "max_ticks": 15352,
+          "n_segments": 697
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      },
+      "own_menu_guarded": {
+        "n_events": 146,
+        "state_counts": {
+          "predict": 41,
+          "pass_by": 81,
+          "react": 10,
+          "miss": 14
+        },
+        "state_rates": {
+          "predict": 0.2808219178082192,
+          "pass_by": 0.5547945205479452,
+          "react": 0.0684931506849315,
+          "miss": 0.0958904109589041
+        },
+        "fixed_timepoint_hits": {
+          "t3": 66,
+          "t2": 64,
+          "t1": 69,
+          "t05": 79,
+          "t0": 83
+        },
+        "lead_time_capped_count": 65,
+        "lead_time_capped_fraction_all_events": 0.4452054794520548,
+        "left_before_peak_count": 105,
+        "peak_boundary_sensitivity": {
+          "participant_one_tick_before_peak_count": 95,
+          "camera_changed_exactly_at_peak_count": 68,
+          "victim_left_exactly_at_peak_count": 38,
+          "boundary": "Supplemental death-minus-one-tick membership; does not replace Contract v1 or verify visible action."
+        },
+        "switches": 650,
+        "action_counts": {
+          "SWITCH": 650,
+          "KEEP": 3252
+        },
+        "ping_pong": {
+          "switches": 650,
+          "ping_pong_pairs": 75,
+          "rate": 0.11538461538461539
+        },
+        "dwell_over_decision_log": {
+          "mean_ticks": 265.84923076923076,
+          "median_ticks": 128.0,
+          "min_ticks": 1,
+          "max_ticks": 15352,
+          "n_segments": 650
+        },
+        "dwell_boundary": "Approximate log-span dwell; gaps/intermissions are included, not live-picture dwell.",
+        "classifier_boundary": "Contract v1 predict checks pre-start entry and presence at peak; intervening departures are reported separately."
+      }
+    },
+    "comparison_references": {
+      "rule_liveness_control": "baseline",
+      "frozen_menu_guarded": "rule_liveness_control",
+      "own_menu_guarded": "rule_liveness_control"
+    }
+  },
+  "mechanical_replay": {
+    "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v1/manifest.json",
+    "sha256": "72542d7f9d9b13f64f2f93dd9f918d5a9ebb5d81dfc44e0e9bfba38b730464d4",
+    "p0_deviation_counts": {
+      "rule_liveness_control": {},
+      "frozen_menu_guarded": {
+        "engagement_lock": 141,
+        "approaching_contact": 186,
+        "local_anchor": 318,
+        "global_clutch": 65,
+        "plant": 103,
+        "defuse": 8
+      },
+      "own_menu_guarded": {
+        "engagement_lock": 99,
+        "approaching_contact": 105,
+        "local_anchor": 286,
+        "global_clutch": 57,
+        "plant": 98,
+        "defuse": 8
+      }
+    }
+  },
+  "receipts": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/continuous-policy-primary-acceptance.json",
+      "sha256": "c163945ff3de75072f5b27cbffc1c711052830d5cf62f3aa3578f5266a237794"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/diagnostic-expansion-primary-acceptance.json",
+      "sha256": "58780cab9f61728e8cc270e8685dbf989f77975304824a6d994e74096da72452"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/native-runtime-audit.json",
+      "sha256": "260381a890718e2b04bd87955fc05dd3350f074ca09e5d3a3d10164e072e48ac"
+    }
+  ],
+  "default_policy_changed": false,
+  "analysis_desk_changed": false,
+  "pending_candidate_judgment": "Target-only replacement inherits unrelated event priority/guard score; lacks evidence for default adoption. Peak membership is sensitive to immediate death switching. Further P0-compatible integration and actual picture review required.",
+  "human": "blank",
+  "native": "not_run",
+  "D": "incomplete"
+}

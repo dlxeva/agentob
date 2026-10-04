@@ -1,0 +1,7327 @@
+{
+  "kind": "read_only_log_screening_for_planning",
+  "date": "2026-10-04",
+  "boundary": "Decision-tick availability in death-minus-six-second search window; source-supported is not proof of model selection, actor liveness, useful timing, native visibility or avoidable loss. Not exclusive causal attribution; no engines rerun.",
+  "sources": [
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine/decisions_own_menu_guarded.jsonl",
+      "sha256": "80f54b195fa6e95a3ae1099b16359d42ce442236943bfd3b4dd133c46a0bfa66"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine/decisions_rule_liveness_control.jsonl",
+      "sha256": "3dbb788d2ff63c77baa24f5338233643c34d597c014b5f1de3bdc91570c9aada"
+    },
+    {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/continuous-frozen-policy-v3-p0-engine-eval/events.csv",
+      "sha256": "c2162f45e6542cf912cc053be28f599bc0b062c4ebb79d20b74e88d73c131c77"
+    }
+  ],
+  "miss_identity_comparison": {
+    "common": 36,
+    "rule_only": [
+      "liquid-vs-nrg-m2-mirage:121122:Grim"
+    ],
+    "model_only": [
+      "liquid-vs-nrg-m2-mirage:150030:Sonic"
+    ]
+  },
+  "counts": {
+    "misses": 37,
+    "party_ever_in_menu": 37,
+    "party_ever_has_ordinary_source": 32,
+    "ordinary_source_at_unprotected_same_tick": 3,
+    "desired_party_ever_blocked": 4
+  },
+  "events": [
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:3628:NAF",
+      "window": [
+        3244,
+        3628
+      ],
+      "checks": [
+        {
+          "tick": 3248,
+          "party_in_menu": [
+            "NAF",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3280,
+          "party_in_menu": [
+            "NAF",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3312,
+          "party_in_menu": [
+            "NAF",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3344,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3376,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3408,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3440,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3472,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3504,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3536,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3568,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3600,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3628,
+          "party_in_menu": [
+            "NAF",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:3693:jeorge",
+      "window": [
+        3309,
+        3693
+      ],
+      "checks": [
+        {
+          "tick": 3312,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3344,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3376,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3408,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 3440,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3472,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3504,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3536,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3568,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3600,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3628,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3632,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3664,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 3693,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:4486:hallzerk",
+      "window": [
+        4102,
+        4486
+      ],
+      "checks": [
+        {
+          "tick": 4112,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 4144,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4172,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4176,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4208,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4219,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4240,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4272,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4304,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4336,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 4368,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 4400,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "Grim",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 4432,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "Grim",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 4464,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 4486,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:10879:hallzerk",
+      "window": [
+        10495,
+        10879
+      ],
+      "checks": [
+        {
+          "tick": 10520,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10552,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10584,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10616,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10648,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10680,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10712,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10744,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10776,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10808,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10840,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10872,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10879,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:11121:EliGE",
+      "window": [
+        10737,
+        11121
+      ],
+      "checks": [
+        {
+          "tick": 10744,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10776,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10808,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10840,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10872,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10879,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10904,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10936,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10968,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11000,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11032,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11051,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11064,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11096,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11121,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:11125:Sonic",
+      "window": [
+        10741,
+        11125
+      ],
+      "checks": [
+        {
+          "tick": 10744,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10776,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 10808,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10840,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10872,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10879,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10904,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10936,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 10968,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11000,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11032,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11051,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11064,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11096,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11121,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 11125,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:17615:nitr0",
+      "window": [
+        17231,
+        17615
+      ],
+      "checks": [
+        {
+          "tick": 17256,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17288,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17320,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17352,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17384,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17416,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17448,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17480,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17512,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17544,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17576,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17608,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17615,
+          "party_in_menu": [
+            "EliGE",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:17630:EliGE",
+      "window": [
+        17246,
+        17630
+      ],
+      "checks": [
+        {
+          "tick": 17256,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17288,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17320,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17352,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17384,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17416,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17448,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17480,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17512,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17544,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17576,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17608,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17615,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17616,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17630,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:17739:Jorko",
+      "window": [
+        17355,
+        17739
+      ],
+      "checks": [
+        {
+          "tick": 17384,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17416,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17448,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17480,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17512,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17544,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17576,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17608,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17615,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17616,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17630,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17640,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17672,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17704,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17736,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Jorko"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17739,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:17957:jeorge",
+      "window": [
+        17573,
+        17957
+      ],
+      "checks": [
+        {
+          "tick": 17576,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17608,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17615,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17616,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17630,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17640,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17672,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17704,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17736,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17739,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 17768,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17800,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17832,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17864,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17896,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17928,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17936,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 17957,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:21977:Grim",
+      "window": [
+        21593,
+        21977
+      ],
+      "checks": [
+        {
+          "tick": 21624,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "NAF",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 21656,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21688,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 21720,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21752,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21784,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21816,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21848,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21880,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21912,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21944,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21976,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 21977,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:22189:EliGE",
+      "window": [
+        21805,
+        22189
+      ],
+      "checks": [
+        {
+          "tick": 21816,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21848,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 21880,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21912,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21944,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 21976,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 21977,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22008,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22040,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22072,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 22104,
+          "party_in_menu": [
+            "EliGE"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 22136,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 22168,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 22189,
+          "party_in_menu": [
+            "EliGE",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:22478:JT",
+      "window": [
+        22094,
+        22478
+      ],
+      "checks": [
+        {
+          "tick": 22104,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 22136,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": false,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 22168,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 22189,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22200,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22221,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 22232,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": false,
+          "desired": "Jorko",
+          "final": "jeorge",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 22264,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "jeorge",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22296,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "jeorge",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22328,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "jeorge",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22360,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "jeorge",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 22392,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 22424,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 22440,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 22456,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 22478,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:25904:EliGE",
+      "window": [
+        25520,
+        25904
+      ],
+      "checks": [
+        {
+          "tick": 25544,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 25576,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25608,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25640,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25668,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25672,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25704,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25736,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25768,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25800,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 25832,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 25837,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 25864,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 25896,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 25904,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:30536:malbsMd",
+      "window": [
+        30152,
+        30536
+      ],
+      "checks": [
+        {
+          "tick": 30152,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30184,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30216,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30248,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30277,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30280,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30300,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30312,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30344,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30376,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30408,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 30440,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 30472,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 30475,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 30504,
+          "party_in_menu": [
+            "Grim",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 30536,
+          "party_in_menu": [
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:36107:hallzerk",
+      "window": [
+        35723,
+        36107
+      ],
+      "checks": [
+        {
+          "tick": 35728,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 35760,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35792,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35824,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35856,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35888,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35920,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 35930,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 35952,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 35978,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "Sonic",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 35984,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "Sonic",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 36016,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Sonic",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 36048,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "Sonic",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 36080,
+          "party_in_menu": [
+            "NAF"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 36107,
+          "party_in_menu": [
+            "NAF",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "NAF"
+          ],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:44264:EliGE",
+      "window": [
+        43880,
+        44264
+      ],
+      "checks": [
+        {
+          "tick": 43880,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 43912,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 43944,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 43976,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44008,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44040,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44072,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44100,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 44104,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 44136,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [
+            "EliGE"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44168,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44200,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44232,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44264,
+          "party_in_menu": [
+            "EliGE",
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:44339:jeorge",
+      "window": [
+        43955,
+        44339
+      ],
+      "checks": [
+        {
+          "tick": 43976,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44008,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44040,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44072,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 44100,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 44104,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 44136,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44168,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44200,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44232,
+          "party_in_menu": [
+            "jeorge"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44264,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44296,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44328,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 44339,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:46602:JT",
+      "window": [
+        46218,
+        46602
+      ],
+      "checks": [
+        {
+          "tick": 46248,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46280,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46312,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46344,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46376,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46408,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46440,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46472,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46504,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46536,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46568,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46600,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        },
+        {
+          "tick": 46602,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:59954:Sonic",
+      "window": [
+        59570,
+        59954
+      ],
+      "checks": [
+        {
+          "tick": 59592,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 59624,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 59656,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 59688,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 59720,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 59752,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59784,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59816,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59848,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59880,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59912,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59944,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "malbsMd"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 59954,
+          "party_in_menu": [
+            "Sonic",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:61215:hallzerk",
+      "window": [
+        60831,
+        61215
+      ],
+      "checks": [
+        {
+          "tick": 60840,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 60872,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 60904,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 60936,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 60968,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61000,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61004,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61032,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61064,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61096,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61128,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 61160,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 61192,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 61201,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "JT"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 61215,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Grim",
+          "final": "Grim",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:105959:JT",
+      "window": [
+        105575,
+        105959
+      ],
+      "checks": [
+        {
+          "tick": 105592,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105624,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105656,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105688,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105714,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105720,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105752,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105784,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105816,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105848,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105860,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105880,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105912,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105944,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105959,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:106182:Grim",
+      "window": [
+        105798,
+        106182
+      ],
+      "checks": [
+        {
+          "tick": 105816,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105848,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105860,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105880,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105912,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105944,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105959,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 105976,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106008,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106009,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106040,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106072,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106104,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106136,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106168,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Grim"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 106182,
+          "party_in_menu": [
+            "EliGE",
+            "Grim"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:117327:nitr0",
+      "window": [
+        116943,
+        117327
+      ],
+      "checks": [
+        {
+          "tick": 116960,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 116992,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117024,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117056,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117088,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117120,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117152,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 117184,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "Jorko",
+          "blocked_by": []
+        },
+        {
+          "tick": 117216,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 117248,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 117280,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "Jorko",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 117312,
+          "party_in_menu": [
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 117327,
+          "party_in_menu": [
+            "NAF",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:122762:hallzerk",
+      "window": [
+        122378,
+        122762
+      ],
+      "checks": [
+        {
+          "tick": 122392,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122424,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122452,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122456,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122488,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122520,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122552,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122584,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122616,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 122640,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 122648,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122680,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "nitr0",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122712,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122744,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122762,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:122781:Jorko",
+      "window": [
+        122397,
+        122781
+      ],
+      "checks": [
+        {
+          "tick": 122424,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122452,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122456,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "malbsMd",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122488,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122520,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122552,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122584,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "malbsMd",
+          "blocked_by": []
+        },
+        {
+          "tick": 122616,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "Sonic",
+          "blocked_by": []
+        },
+        {
+          "tick": 122640,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 122648,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122680,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "Jorko",
+          "final": "nitr0",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 122712,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122744,
+          "party_in_menu": [
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122762,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122776,
+          "party_in_menu": [
+            "JT",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 122781,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:134141:malbsMd",
+      "window": [
+        133757,
+        134141
+      ],
+      "checks": [
+        {
+          "tick": 133768,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133800,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133832,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133864,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133896,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133928,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 133960,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 133992,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "JT",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 134024,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "JT",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 134056,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "JT",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 134088,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 134120,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 134141,
+          "party_in_menu": [
+            "jeorge",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "jeorge"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:136358:Jorko",
+      "window": [
+        135974,
+        136358
+      ],
+      "checks": [
+        {
+          "tick": 135976,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "JT",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 136008,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136020,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136040,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136072,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136104,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136136,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136168,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136200,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136232,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136264,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136296,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136328,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 136332,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": [
+            "DEAD_POV"
+          ]
+        },
+        {
+          "tick": 136358,
+          "party_in_menu": [
+            "Jorko",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:146928:NAF",
+      "window": [
+        146544,
+        146928
+      ],
+      "checks": [
+        {
+          "tick": 146560,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146592,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146624,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146656,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146688,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146720,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146752,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146784,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146816,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146848,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146880,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146912,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 146928,
+          "party_in_menu": [
+            "NAF",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:150030:Sonic",
+      "window": [
+        149646,
+        150030
+      ],
+      "checks": [
+        {
+          "tick": 149664,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "hallzerk",
+          "final": "Grim",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 149696,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": false,
+          "desired": "hallzerk",
+          "final": "Grim",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        },
+        {
+          "tick": 149728,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149760,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149792,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149824,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149856,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 149888,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 149915,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149920,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149952,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 149984,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 150016,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 150030,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:152321:Grim",
+      "window": [
+        151937,
+        152321
+      ],
+      "checks": [
+        {
+          "tick": 151968,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152000,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152032,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152064,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152096,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152128,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152160,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152192,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152224,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152256,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152288,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152320,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 152321,
+          "party_in_menu": [
+            "Grim",
+            "Jorko"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:158963:nitr0",
+      "window": [
+        158579,
+        158963
+      ],
+      "checks": [
+        {
+          "tick": 158600,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158632,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158664,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158696,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158728,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158760,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158792,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158824,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158856,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158888,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158920,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [
+            "nitr0"
+          ],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158952,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        },
+        {
+          "tick": 158963,
+          "party_in_menu": [
+            "JT",
+            "nitr0"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "EliGE",
+          "final": "EliGE",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:159568:JT",
+      "window": [
+        159184,
+        159568
+      ],
+      "checks": [
+        {
+          "tick": 159208,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159240,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159272,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159304,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159336,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159368,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159400,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159432,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159464,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159496,
+          "party_in_menu": [
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159528,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159560,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159568,
+          "party_in_menu": [
+            "JT",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:159599:hallzerk",
+      "window": [
+        159215,
+        159599
+      ],
+      "checks": [
+        {
+          "tick": 159240,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159272,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159304,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159336,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159368,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159400,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159432,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159464,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159496,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159528,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159560,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159568,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159592,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [
+            "hallzerk"
+          ],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        },
+        {
+          "tick": 159599,
+          "party_in_menu": [
+            "hallzerk",
+            "malbsMd"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "jeorge",
+          "final": "jeorge",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:166247:EliGE",
+      "window": [
+        165863,
+        166247
+      ],
+      "checks": [
+        {
+          "tick": 165864,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 165896,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 165928,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 165960,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 165992,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 166024,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 166056,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "nitr0",
+          "final": "nitr0",
+          "blocked_by": []
+        },
+        {
+          "tick": 166088,
+          "party_in_menu": [],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 166120,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "malbsMd",
+          "final": "JT",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 166152,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 166184,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 166216,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        },
+        {
+          "tick": 166247,
+          "party_in_menu": [
+            "EliGE",
+            "hallzerk"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "JT",
+          "final": "JT",
+          "blocked_by": []
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:167866:JT",
+      "window": [
+        167482,
+        167866
+      ],
+      "checks": [
+        {
+          "tick": 167496,
+          "party_in_menu": [
+            "JT"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167507,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167528,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167560,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167592,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167624,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 167656,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "NAF",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167688,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": false,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 167720,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 167752,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167781,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167784,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "JT",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167816,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167848,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "Sonic",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL",
+            "SOFT_BLOCKED_P0"
+          ]
+        },
+        {
+          "tick": 167866,
+          "party_in_menu": [
+            "JT",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": false,
+          "desired": "Sonic",
+          "final": "hallzerk",
+          "blocked_by": [
+            "SWITCH_COST",
+            "MIN_DWELL"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "liquid-vs-nrg-m2-mirage:173514:Sonic",
+      "window": [
+        173130,
+        173514
+      ],
+      "checks": [
+        {
+          "tick": 173136,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173168,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173200,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173232,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173264,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173296,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173328,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173360,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173392,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "NAF",
+          "final": "NAF",
+          "blocked_by": []
+        },
+        {
+          "tick": 173424,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 173456,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 173488,
+          "party_in_menu": [
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [
+            "Sonic"
+          ],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        },
+        {
+          "tick": 173514,
+          "party_in_menu": [
+            "Jorko",
+            "Sonic"
+          ],
+          "party_with_valid_ordinary_source": [],
+          "protected": true,
+          "desired": "hallzerk",
+          "final": "hallzerk",
+          "blocked_by": []
+        }
+      ]
+    }
+  ]
+}

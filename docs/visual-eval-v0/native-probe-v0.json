@@ -1,0 +1,131 @@
+{
+  "kind": "native_fixed_dual_pov_readiness_probe",
+  "status": "inputs_verified_execution_pending",
+  "boundary": "Recording request only. No CS2 control or native capture has been executed. Killer/victim references are not Rule/learned comparison arms.",
+  "case_id": "FB_R2_9841_Grim",
+  "round": 2,
+  "demo_filename": "liquid-vs-nrg-m2-mirage.dem",
+  "demo_map_recorded": "de_mirage",
+  "demo_patch_version_recorded": "14185",
+  "tick_rate_from_event_audit": 64.0,
+  "source_tick_snapshot_stride": 8,
+  "sources": {
+    "reference_cases": {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/reference-cases.json",
+      "sha256": "b840a750fe7a169e11a11c722028387ab237c4d432b33ff3f286fbc173418a6a"
+    },
+    "raw_demo": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/demos/liquid-vs-nrg-m2-mirage.dem",
+      "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f"
+    },
+    "events": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/events.parquet",
+      "sha256": "c1b42843bfe74b5c0277393313d44716de406255b6d910e6ee3e023149bf9afd"
+    },
+    "ticks": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/ticks.parquet",
+      "sha256": "24f420baef3d62ac3c7afde3fea8f36265936825da4a1a45ac729d5bee6c9656"
+    },
+    "audit": {
+      "path": "/Volumes/ORICO/Projects/agentob/docs/visual-eval-v0/demo-event-audit.json",
+      "sha256": "fb3c29ac0cba94a2e8715c1c93c9fc0e52eb27af3a5aebb9b254f1bb9df395ef"
+    },
+    "parse_meta": {
+      "path": "/Volumes/ORICO/Projects/agentob/data/derived/liquid-vs-nrg-m2-mirage/parse_meta.json",
+      "sha256": "8997272f2024930605b3bd78ef53f68a639b50148e3f075614abe2af8f420409"
+    }
+  },
+  "synchronization_anchors": [
+    {
+      "kind": "first_bilateral_damage",
+      "demo_tick": 9755,
+      "nominal_seconds_from_capture_start": 3.65625
+    },
+    {
+      "kind": "target_kill",
+      "demo_tick": 9841,
+      "nominal_seconds_from_capture_start": 5.0
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "FB_R2_9841_Grim_killer",
+      "pov_name": "Grim",
+      "source_player_id": "Grim",
+      "steamid": "76561198191236195",
+      "reference_role": "killer",
+      "requested_camera": "fixed_first_person",
+      "client_observer_entity_selector": null,
+      "demo_start_tick": 9521,
+      "demo_end_tick": 10353,
+      "nominal_duration_s": 13.0,
+      "alive_snapshot_tick": 9520,
+      "output_filename_requested": "FB_R2_9841_Grim_killer.mp4",
+      "execution_status": "not_run",
+      "actual_capture": null
+    },
+    {
+      "job_id": "FB_R2_9841_Grim_victim",
+      "pov_name": "Jorko",
+      "source_player_id": "Jorko",
+      "steamid": "76561198178386506",
+      "reference_role": "victim",
+      "requested_camera": "fixed_first_person",
+      "client_observer_entity_selector": null,
+      "demo_start_tick": 9521,
+      "demo_end_tick": 10353,
+      "nominal_duration_s": 13.0,
+      "alive_snapshot_tick": 9520,
+      "output_filename_requested": "FB_R2_9841_Grim_victim.mp4",
+      "execution_status": "not_run",
+      "actual_capture": null
+    }
+  ],
+  "capture_preferences_requested": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "game_audio_if_available": true
+  },
+  "target_readiness": {
+    "machine_available_user_reported": true,
+    "activation_requested_now": false,
+    "user_source": {
+      "date": "2026-10-03",
+      "speaker": "User",
+      "quote": "我有，但是我懒得去打开。"
+    },
+    "os": null,
+    "connection_method": null,
+    "client_build": null,
+    "installed_map_build": null,
+    "playback_compatible": null,
+    "recording_backend": null,
+    "observer_identity_mapping": null,
+    "automated_recording_verified": false
+  },
+  "capture_receipt_required": [
+    "demo_sha256",
+    "actual_client_build",
+    "actual_map_build",
+    "pov_steamid_verified",
+    "actual_start_tick",
+    "actual_end_tick",
+    "capture_fps_measured",
+    "audio_status",
+    "anchor_frame_pts",
+    "synchronization_error_measured",
+    "output_sha256"
+  ],
+  "acceptance": [
+    "The demo hash is unchanged and playback compatibility is demonstrated.",
+    "Both recordings identify the intended player by name and SteamID.",
+    "Both use the same tick interval, with observed damage and kill synchronization anchors.",
+    "Capture receipt records measured properties; requested settings are not acceptance evidence."
+  ],
+  "stop_conditions": [
+    "Do not batch capture before this single-case probe passes.",
+    "If the demo cannot replay, retain the failure and stop without silently replacing the demo.",
+    "Do not treat these two fixed reference views as an algorithm comparison."
+  ]
+}
