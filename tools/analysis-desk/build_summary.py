@@ -28,44 +28,41 @@ from pick_key_rounds import (  # noqa: E402
     headline,
     load_match,
     score_round,
+    EQUIPMENT_BASIS,
+    match_sources,
+    REASON_CN,
 )
 
-# round_end.reason → 中文（中性描述"回合怎么结束的"，不含胜负判断）
-REASON_CN = {
-    "t_killed": "T 方被清空",
-    "ct_killed": "CT 方被清空",
-    "bomb_exploded": "炸弹爆炸",
-    "bomb_defused": "拆弹成功",
-    "time_ran_out": "时间耗尽",
-}
 
 
 def build(match_dir: Path) -> dict:
     ticks, events, meta = load_match(match_dir)
     rounds = build_rounds(events, ticks)
+    lo_path = match_dir / "loadout.json"
+    loadout = json.loads(lo_path.read_text(encoding="utf-8")) if lo_path.is_file() else {}
 
     # 逐回合击杀 → 用于"本回合击杀数/最高击杀者"
     kills = events.filter(pl_expr_death()).select(["tick", "attacker_name"])
 
     out: list[dict] = []
     for r in rounds:
-        m = analyze_round(r, ticks, events)
+        m = analyze_round(r, ticks, events, loadout)
         score, reasons = score_round(m)
         rn, s_tick, e_tick = m["round"], m["start_tick"], m["end_tick"]
 
         ksub = kills.filter((kills["tick"] >= s_tick) & (kills["tick"] <= e_tick))
         top = None
         if ksub.height:
-            grp = ksub.group_by("attacker_name").len().sort("len", descending=True)
+            grp = ksub.filter(ksub["attacker_name"].is_not_null()).group_by("attacker_name").len().sort(["len", "attacker_name"], descending=[True, False])
             if grp.height:
                 row = grp.to_dicts()[0]
                 top = {"name": row["attacker_name"], "kills": int(row["len"])}
 
-        side = "CT" if m["winner_side"] == "CT" else "T"
+        side = {"CT": "CT", "TERRORIST": "T"}.get(m["winner_side"])
         reason = r.get("reason")
         hl = headline(m, reasons) if reasons else ""
         if not hl:
-            hl = f"{side} 方拿下，{REASON_CN.get(reason, reason or '回合结束')}"
+            hl = f"{side + ' 方拿下' if side else '胜方未知'}，{REASON_CN.get(reason, '回合结束')}"
 
         out.append({
             "round": rn,
@@ -80,6 +77,9 @@ def build(match_dir: Path) -> dict:
             "headline": hl,
             "kills": int(ksub.height),
             "top_player": top,
+            "equipment_by_side": {"CT": m["equipment_by_side"]["CT"], "T": m["equipment_by_side"]["TERRORIST"]},
+            "equipment_known": all(v is not None for v in m["equipment_by_side"].values()),
+            "equipment_basis": EQUIPMENT_BASIS,
         })
 
     # 确定性排序：回合号升序（摘要按时间读，与关键回合清单的按分排序不同）
@@ -88,6 +88,8 @@ def build(match_dir: Path) -> dict:
         "match": match_dir.name,
         "map_name": meta.get("map_name"),
         "rounds_parsed": len(rounds),
+        "sources": match_sources(match_dir, meta),
+        "equipment_basis": EQUIPMENT_BASIS,
         "key_count": sum(1 for d in out if d["key"]),
         "rounds": out,
     }
@@ -118,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in res["rounds"]:
         mark = "★" if r["key"] else " "
         top = f"  {r['top_player']['name']} {r['top_player']['kills']}杀" if r["top_player"] else ""
-        print(f"  {mark} R{r['round']:>2} {r['winner_side']:<2} "
+        print(f"  {mark} R{r['round']:>2} {r['winner_side'] or '?':<2} "
               f"{r['score']:>5.2f}  {r['reason_cn'] or '':<10}{top}  {r['headline']}")
     print(f"写出 {p}")
     return 0

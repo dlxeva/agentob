@@ -65,7 +65,8 @@
   **绝不能建全局 steamid→队伍映射**，必须按回合从该回合的 ticks 里取队伍。
 
 坑 4（采样步长）：ticks 是按 stride（实测 32）采样的，round_freeze_end 的 tick 常常不在
-  ticks 里，所以取「回合内第一个 tick / 该回合全部 tick」，不要精确匹配某个 tick。
+  ticks 里，所以人数以回合内第一个采样 tick 为准；开局装备使用 loadout.json 的冻结结束
+  快照，不用该回合后续的武器采样（那会把拾枪误当开局装备）。
 
 坑 5（winner 与 team_name 取值不同名）：round_end.winner 是 'CT'/'T'，
   ticks.team_name 是 'CT'/'TERRORIST'，比较前统一成 'CT'/'TERRORIST'。
@@ -83,6 +84,12 @@ from pathlib import Path
 
 import polars as pl
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "player"))
+from analysis_stats import EQUIPMENT_BASIS, match_sources
+
+REASON_CN = {"t_killed": "T 方被清空", "ct_killed": "CT 方被清空",
+             "bomb_exploded": "炸弹爆炸", "bomb_defused": "拆弹成功", "time_ran_out": "时间耗尽"}
+
 # ============================================================ 权重常量（见文件头说明）
 W_MULTIKILL = 1.0    # 多杀：每超出多杀阈值 1 杀
 W_MULTIKILL_EXTRA = 0.5   # 多杀：除最高杀数外，每多一个「≥多杀阈值」的玩家
@@ -99,7 +106,7 @@ T_CLOSE_KILL_DIFF = 1  # 双方击杀差 <= 1
 T_CLOSE_TOTAL = 8     # 且总击杀数 >= 8
 
 # ============================================================ 武器价格表（用于估算装备价值）
-# 本语料没有直接的 equipment_value 字段，只有 active_weapon_name / armor_value / has_defuser。
+# 本语料没有直接 equipment_value，使用冻结结束 loadout.json；不得使用回合中拾枪。
 # 用「主武器价格 + 护甲 + 拆弹器」做装备价值代理：eco/半买与全买的差距主要体现在主武器上，
 # 这个代理足以把 eco（手枪）与 full buy（步枪）区分开。价格取 CS2 标准价。
 WEAPON_PRICE: dict[str, int] = {
@@ -170,13 +177,12 @@ def load_match(match_dir: Path) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
 def build_rounds(events: pl.DataFrame, ticks: pl.DataFrame) -> list[dict]:
     """回合划分完全来自 events：round_end 提供结束 tick 与胜方，round_start 提供开始 tick。
 
-    - 过滤掉 round==0 / winner 为空的暖场行。
+    - 过滤掉 round==0 的暖场行；正式回合胜方缺失时保留未知。
     - 同一回合若有多个 round_start（暖场 + 正式），取 tick 最大且 < end 的那个（坑 4）。
     """
     re = events.filter(
         (pl.col("event_name") == "round_end")
         & (pl.col("round") >= 1)
-        & pl.col("winner").is_not_null()
     ).select(["tick", "round", "winner", "reason"])
 
     rs = events.filter(pl.col("event_name") == "round_start").select(["tick", "round"])
@@ -208,7 +214,22 @@ def build_rounds(events: pl.DataFrame, ticks: pl.DataFrame) -> list[dict]:
     return rounds
 
 
-def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
+def opening_equipment(r: dict, loadout: dict | None, names: list[str]) -> dict:
+    snapshot = (loadout or {}).get(str(r["round"]))
+    equip = {"CT": 0, "TERRORIST": 0}
+    if not isinstance(snapshot, dict) or not snapshot or any(name not in snapshot for name in names):
+        return {"CT": None, "TERRORIST": None}
+    for name in names:
+        row = snapshot[name]
+        side = _norm_team(row.get("team"))
+        if side not in equip or not isinstance(row.get("weapons"), list) or row.get("armor") is None or row.get("defuser") is None:
+            return {"CT": None, "TERRORIST": None}
+        wp = max((WEAPON_PRICE.get(weapon, 0) for weapon in row["weapons"]), default=0)
+        equip[side] += wp + (ARMOR_PRICE if row["armor"] > 0 else 0) + (DEFUSER_PRICE if row["defuser"] else 0)
+    return equip
+
+
+def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame, loadout: dict | None = None) -> dict:
     """对单个回合算全局信号，返回原始度量（不含分数）。"""
     rn, s_tick, e_tick = r["round"], r["start_tick"], r["end_tick"]
 
@@ -237,27 +258,8 @@ def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
         if d["is_alive"]:
             alive0[_norm_team(d["team_name"])] += 1
 
-    # --- 装备价值代理：每人取本回合存活 tick 里最贵的一把武器 + 护甲 + 拆弹器（坑 4）
-    alive = sub.filter(pl.col("is_alive"))
-    if alive.height:
-        alive = alive.with_columns([
-            pl.col("active_weapon_name").replace_strict(WEAPON_PRICE, default=0, return_dtype=pl.Int64).alias("wprice"),
-            (_norm_id(pl.col("steamid"))).alias("sid"),
-        ])
-        per_player = alive.group_by(["sid", "team_name"]).agg(pl.col("wprice").max().alias("wp"))
-        equip = {"CT": 0, "TERRORIST": 0}
-        for d in per_player.to_dicts():
-            side = _norm_team(d["team_name"])
-            equip[side] += int(d["wp"]) + ARMOR_PRICE
-        # 拆弹器 / 护甲按人计
-        defuser = (
-            alive.filter(pl.col("has_defuser"))
-            .group_by([_norm_id(pl.col("steamid")).alias("sid"), "team_name"]).len()
-        )
-        for d in defuser.to_dicts():
-            equip[_norm_team(d["team_name"])] += DEFUSER_PRICE
-    else:
-        equip = {"CT": 0, "TERRORIST": 0}
+    # 冻结结束快照：之后捡到的 AK / AWP 不属于开局装备。
+    equip = opening_equipment(r, loadout, sorted(sub["name"].unique().to_list()))
 
     # --- 击杀事件：player_death 的 round 列全为 null，必须按 tick 桶进来（坑 2）
     deaths = (
@@ -289,7 +291,7 @@ def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
     # --- 重建人数时间线（从开局存活数出发，按死亡顺序递减）
     alive_ct, alive_t = alive0["CT"], alive0["TERRORIST"]
     winner = r["winner_side"]
-    loser = "TERRORIST" if winner == "CT" else "CT"
+    loser = ("TERRORIST" if winner == "CT" else "CT") if winner in ("CT", "TERRORIST") else None
     kill_by_attacker: dict[str, int] = {}
     ct_kills = t_kills = 0   # 各方造成的击杀数（= 对方死亡数）
     max_deficit = 0          # 赢方在整回合成过的人数劣势最大值（落后人数）
@@ -311,6 +313,9 @@ def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
         if aid:
             kill_by_attacker[aid] = kill_by_attacker.get(aid, 0) + 1
 
+        # 未知胜方不能推断翻盘或取胜残局。
+        if winner not in ("CT", "TERRORIST"):
+            continue
         # 此刻赢方是否落后
         a_ct = alive_ct if winner == "CT" else alive_t
         a_lo = alive_t if winner == "CT" else alive_ct
@@ -320,21 +325,22 @@ def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
         if a_ct == 1 and a_lo >= 2:
             clutch_seen = True
 
-    # 结算时落后人数也要算（有些回合最后一杀同时形成结算）
-    a_ct = alive_ct if winner == "CT" else alive_t
-    a_lo = alive_t if winner == "CT" else alive_ct
-    max_deficit = max(max_deficit, a_lo - a_ct)
-    if a_ct == 1 and a_lo >= 2:
-        clutch_seen = True
+    # 结算时落后人数也要算（胜方未知则不给取胜标签）。
+    if winner in ("CT", "TERRORIST"):
+        a_ct = alive_ct if winner == "CT" else alive_t
+        a_lo = alive_t if winner == "CT" else alive_ct
+        max_deficit = max(max_deficit, a_lo - a_ct)
+        if a_ct == 1 and a_lo >= 2:
+            clutch_seen = True
 
     # --- 多杀
     attacker_max = max(kill_by_attacker.values()) if kill_by_attacker else 0
     multi_players = [s for s, k in kill_by_attacker.items() if k >= T_MULTIKILL]
 
     # --- 弱装备：赢方装备是否明显低于输方
-    eq_w, eq_l = equip[winner], equip[loser]
-    eco_ratio = (eq_w / eq_l) if eq_l > 0 else 1.0
-    eco_win = eq_l > 0 and eco_ratio <= T_ECO_RATIO
+    eq_w, eq_l = equip.get(winner), equip.get(loser)
+    eco_ratio = (eq_w / eq_l) if eq_w is not None and eq_l is not None and eq_l > 0 else None
+    eco_win = eco_ratio is not None and eco_ratio <= T_ECO_RATIO
 
     return {
         "round": rn,
@@ -352,7 +358,9 @@ def analyze_round(r: dict, ticks: pl.DataFrame, events: pl.DataFrame) -> dict:
         "clutch_seen": clutch_seen,
         "equip_winner": eq_w,
         "equip_loser": eq_l,
-        "eco_ratio": round(eco_ratio, 3),
+        "equipment_by_side": equip,
+        "equipment_basis": EQUIPMENT_BASIS,
+        "eco_ratio": round(eco_ratio, 3) if eco_ratio is not None else None,
         "eco_win": eco_win,
     }
 
@@ -400,7 +408,7 @@ def score_round(m: dict) -> tuple[float, list[str]]:
 
 def headline(m: dict, reasons: list[str]) -> str:
     """确定性生成一句话中文摘要（按固定顺序拼接子句）。"""
-    side_cn = "CT" if m["winner_side"] == "CT" else "T"
+    side_cn = {"CT": "CT", "TERRORIST": "T"}.get(m["winner_side"])
     parts: list[str] = []
     if "翻盘" in reasons:
         parts.append(f"人数最多落后 {m['max_deficit']} 人")
@@ -414,16 +422,19 @@ def headline(m: dict, reasons: list[str]) -> str:
     if "接近" in reasons:
         parts.append(f"互有来回（{m['ct_kills']}:{m['t_kills']}）")
     detail = "、".join(parts) if parts else "常规回合"
-    tail = f"，以 {m['reason']} 收尾" if m.get("reason") else ""
-    return f"{side_cn} 方拿下：{detail}{tail}（第 {m['round']} 回合）"
+    tail = f"，以 {REASON_CN.get(m['reason'], '回合结束')} 收尾" if m.get("reason") else ""
+    winner_text = f"{side_cn} 方拿下" if side_cn else "胜方未知"
+    return f"{winner_text}：{detail}{tail}（第 {m['round']} 回合）"
 
 
 def run_match(match_dir: Path) -> dict:
     ticks, events, meta = load_match(match_dir)
     rounds = build_rounds(events, ticks)
+    lo_path = match_dir / "loadout.json"
+    loadout = json.loads(lo_path.read_text(encoding="utf-8")) if lo_path.is_file() else {}
     out_rounds: list[dict] = []
     for r in rounds:
-        m = analyze_round(r, ticks, events)
+        m = analyze_round(r, ticks, events, loadout)
         score, reasons = score_round(m)
         if not reasons:
             continue  # 没有任何值得复盘信号 → 不进清单
@@ -431,7 +442,7 @@ def run_match(match_dir: Path) -> dict:
             "round": m["round"],
             "start_tick": m["start_tick"],
             "end_tick": m["end_tick"],
-            "winner_side": "CT" if m["winner_side"] == "CT" else "T",
+            "winner_side": {"CT": "CT", "TERRORIST": "T"}.get(m["winner_side"]),
             "reasons": reasons,
             "score": score,
             "headline": headline(m, reasons),
@@ -442,6 +453,8 @@ def run_match(match_dir: Path) -> dict:
         "match": match_dir.name,
         "map_name": meta.get("map_name"),
         "rounds_parsed": len(rounds),
+        "sources": match_sources(match_dir, meta),
+        "equipment_basis": EQUIPMENT_BASIS,
         "rounds": out_rounds,
     }
 

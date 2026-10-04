@@ -16,6 +16,8 @@ from pathlib import Path
 
 import polars as pl
 
+from analysis_stats import DAMAGE_BASIS, combat_rounds, enemy_health_damage, match_sources
+
 ROOT = Path(__file__).resolve().parents[1]
 DERIVED = ROOT / "data" / "derived" / "liquid-vs-nrg-m2-mirage"
 OUT = Path(__file__).resolve().parent / "data.json"
@@ -42,6 +44,8 @@ def main() -> int:
     bounds = ticks.group_by("round").agg(pl.col("tick").min().alias("t0"), pl.col("tick").max().alias("t1")).sort("round")
     round_bounds = {int(r): (int(a), int(b)) for r, a, b in bounds.iter_rows()}
     rounds = sorted(round_bounds)
+    combat = combat_rounds(events, ticks)
+    combat_bounds = {r["r"]: (r["start_tick"], r["end_tick"]) for r in combat}
 
     def round_of(tick: int) -> int | None:
         for r, (a, b) in round_bounds.items():
@@ -93,8 +97,12 @@ def main() -> int:
             "dist": round(float(row["distance"]), 1) if row["distance"] is not None else None,
             "dmg": int(row["dmg_health"]) if row["dmg_health"] is not None else None,
             "assist": row["assister_name"],
-            "aTeam": teams.get(atk), "vTeam": teams.get(vic),
+            "aTeam": ("CT" if teams_by_round[(rnd, atk)] == 0 else "T") if (rnd, atk) in teams_by_round else None,
+            "vTeam": ("CT" if teams_by_round[(rnd, vic)] == 0 else "T") if (rnd, vic) in teams_by_round else None,
+            "inCombat": rnd in combat_bounds and combat_bounds[rnd][0] <= int(row["tick"]) <= combat_bounds[rnd][1],
         })
+
+    combat_kills = [k for k in kills if k["inCombat"]]
 
     # ---- grenades ------------------------------------------------------------------------
     def in_all(df: pl.DataFrame) -> pl.DataFrame:
@@ -222,7 +230,7 @@ def main() -> int:
             return pov_track[i][1] if i >= 0 else -1
 
         first_by_round: dict[int, dict] = {}
-        for k in kills:
+        for k in combat_kills:
             first_by_round.setdefault(k["r"], k)
         fbs = []
         for r in sorted(first_by_round):
@@ -252,26 +260,16 @@ def main() -> int:
 
     # ---- 统计（教练/分析师视图）------------------------------------------------------------
     first_kill: dict[int, dict] = {}
-    for k in kills:
+    for k in combat_kills:
         first_kill.setdefault(k["r"], k)
-
-    hurt_dmg: dict[str, int] = {}
-    for row in events.filter(pl.col("type") == "player_hurt").iter_rows(named=True):
-        at = row["attacker_name"]
-        if at in pidx and row["dmg_health"]:
-            hurt_dmg[at] = hurt_dmg.get(at, 0) + int(row["dmg_health"])
-
-    round_res: dict[int, dict] = {}
-    for row in events.filter(pl.col("type") == "round_end").iter_rows(named=True):
-        r0 = round_of(int(row["tick"]))
-        if r0 is not None:
-            round_res[r0] = {"winner": row["winner"], "reason": row["reason"]}
-
-    n_rounds = len(rounds)
+    hurt_dmg, damage_quality = enemy_health_damage(ticks, events, combat)
+    unknown_damage = damage_quality["unknown_rows_by_attacker"]
+    round_res = {r["r"]: r for r in combat}
+    n_rounds = len(combat)
     stats_players = []
     for n in players:
-        ks = [k for k in kills if k["a"] == n]
-        ds = [k for k in kills if k["v"] == n]
+        ks = [k for k in combat_kills if k["a"] == n]
+        ds = [k for k in combat_kills if k["v"] == n]
         per_r: dict[int, int] = {}
         for k in ks:
             per_r[k["r"]] = per_r.get(k["r"], 0) + 1
@@ -279,12 +277,14 @@ def main() -> int:
         stats_players.append({
             "name": n, "team": teams.get(n),
             "k": len(ks), "d": len(ds),
-            "a": sum(1 for k in kills if k["assist"] == n),
+            "a": sum(1 for k in combat_kills if k["assist"] == n),
             "hs": sum(1 for k in ks if k["hs"]),
             "ok": sum(1 for k in ks if (first_kill.get(k["r"]) or {}).get("tick") == k["tick"]),
             "od": sum(1 for k in ds if (first_kill.get(k["r"]) or {}).get("tick") == k["tick"]),
-            "dmg": hurt_dmg.get(n, 0),
-            "adr": round(hurt_dmg.get(n, 0) / max(n_rounds, 1), 1),
+            "dmg": None if unknown_damage.get(n) else hurt_dmg.get(n, 0),
+            "verified_dmg": hurt_dmg.get(n, 0),
+            "damage_unknown_rows": unknown_damage.get(n, 0),
+            "adr": round(hurt_dmg.get(n, 0) / n_rounds, 1) if n_rounds and not unknown_damage.get(n) else None,
             "k2": sum(1 for v in multi if v == 2),
             "k3": sum(1 for v in multi if v == 3),
             "k4": sum(1 for v in multi if v >= 4),
@@ -295,15 +295,21 @@ def main() -> int:
         res = round_res.get(r, {})
         stats_rounds.append({
             "r": r, "winner": res.get("winner"), "reason": res.get("reason"),
-            "kills": sum(1 for k in kills if k["r"] == r),
+            "start_tick": res.get("start_tick"), "end_tick": res.get("end_tick"),
+            "kills": sum(1 for k in combat_kills if k["r"] == r),
             "fb": (first_kill.get(r) or {}).get("a"),
             "econ": economy.get(str(r)) or {},
         })
 
+    parse_meta_path = DERIVED / "parse_meta.json"
+    parse_meta = json.loads(parse_meta_path.read_text(encoding="utf-8")) if parse_meta_path.is_file() else {}
+    sources = match_sources(DERIVED, parse_meta)
+
     payload = {
         "meta": {
             "match": "Liquid vs NRG · iBUYPOWER Masters FML 2026 · de_mirage (13–10)",
-            "demoSha": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+            "demoSha": sources["demo"]["sha256"],
+            "sources": sources,
             "rounds": rounds, "stride": STRIDE, "tickRate": TICK_RATE,
             "mode": "player",  # 纯回放，无导播引擎
         },
@@ -322,7 +328,10 @@ def main() -> int:
         },
         "roundBounds": {str(r): list(v) for r, v in round_bounds.items()},
         "director": director,
-        "stats": {"players": stats_players, "rounds": stats_rounds, "roundCount": n_rounds},
+        "stats": {"players": stats_players, "rounds": stats_rounds, "roundCount": n_rounds,
+                  "damage_basis": DAMAGE_BASIS, "damage_quality": damage_quality,
+                  "combat_window": "round_start <= tick <= round_end；结算后的击杀只保留在回放 kills 中",
+                  "post_round_kills_excluded": len(kills) - len(combat_kills)},
         # 每回合的队伍映射：下半场会换边，静态的 teams 只对 R1 成立，分析时必须用这个
         "teamByRound": {str(r): {n: ("CT" if c == 0 else "T")
                                  for (rr, n), c in teams_by_round.items() if rr == r}

@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import struct
@@ -25,7 +26,7 @@ RADAR_PNG = ASSETS / "de_mirage.png"    # 兼容旧路径
 RADAR_TXT = ASSETS / "de_mirage.txt"
 OUT = HERE / "index.html"
 LABELS = {"liquid-nrg": "Liquid vs NRG（HLTV·无语音）",
-          "faceit": "FACEIT 职业局（含语音）"}
+          "faceit": "FACEIT 样本（含语音字幕）"}
 
 CHECKS = (
     ("t_spawn", (1250.0, -150.0), ("TSpawn_x", "TSpawn_y")),
@@ -57,6 +58,35 @@ def parse_overview(path: Path) -> dict[str, float]:
     return values
 
 
+def verify_summary_binding(data: dict, summary: dict) -> None:
+    """Refuse mixing a round summary with another parse or stale loadout."""
+    data_sources=data.get("meta", {}).get("sources") or {}
+    summary_sources=summary.get("sources") or {}
+    for key in ("ticks", "events", "loadout", "demo"):
+        fact=summary_sources.get(key) or {}
+        reference=data_sources.get(key) or {}
+        if not fact.get("available") or not reference.get("available"):
+            raise SystemExit(f"摘要来源未核对：{key}")
+        if (fact.get("sha256"),fact.get("bytes")) != (reference.get("sha256"),reference.get("bytes")):
+            raise SystemExit(f"摘要与播放数据来源不一致：{key}")
+        path=Path(fact["path"])
+        if not path.is_file() or path.stat().st_size!=fact["bytes"]:
+            raise SystemExit(f"摘要来源已改变：{key}")
+        digest=hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda:stream.read(1024*1024),b""):
+                digest.update(block)
+        if digest.hexdigest()!=fact["sha256"]:
+            raise SystemExit(f"摘要来源指纹已改变：{key}")
+    numbers=[row["round"] for row in summary.get("rounds", [])]
+    if numbers!=data["meta"]["rounds"]:
+        raise SystemExit("摘要与播放数据的回合范围不一致")
+    stats={r["r"]:r for r in (data.get("stats") or {}).get("rounds", [])}
+    for row in summary["rounds"]:
+        if row["round"] in stats and row["kills"]!=stats[row["round"]]["kills"]:
+            raise SystemExit(f"摘要与战绩击杀口径不一致：R{row['round']}")
+
+
 def main() -> int:
     # 支持多 demo：--demo <名字>=<json路径> 可重复；不给就退回单 demo（player/data.json）
     # --summary <名字>=<summary.json路径> 可重复：回合摘要（分析台首页数据），可选
@@ -86,6 +116,11 @@ def main() -> int:
         if "</script" in txt:
             raise SystemExit(f"{pth} 含 script 终止符")
         blobs[nm] = txt          # 直接塞原文，避免二次序列化
+    for nm, summary in summaries.items():
+        if nm not in blobs:
+            raise SystemExit(f"摘要 {nm} 没有对应 demo")
+        data = json.loads(blobs[nm])
+        verify_summary_binding(data, summary)
     overview = parse_overview(RADAR_TXT)
     size = png_size(RADAR_PNG)
     for name, (x, y), (hx, hy) in CHECKS:
