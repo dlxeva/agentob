@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentOB · 播放器</title>
+<title>AgentOB · 分析台</title>
 <style>
   :root{
     --ink:#0B0B0A; --panel:#131311; --panel2:#1A1A17;
@@ -198,6 +198,23 @@
     font-size:11.5px;color:var(--muted);line-height:1.85}
   code{font-family:var(--mono);font-size:11px;background:rgba(244,233,210,.07);padding:1px 5px;border-radius:3px}
   .warn{color:var(--t)}
+  body.compare-embed .wrap{padding:0;max-width:none}
+  body.compare-embed header.top,body.compare-embed .side,body.compare-embed footer,
+  body.compare-embed .controls,body.compare-embed .strip,body.compare-embed #statsPanel,
+  body.compare-embed #dirPanel,body.compare-embed .rounds,body.compare-embed .loadout{display:none!important}
+  body.compare-embed .main{display:block;margin:0}
+  body.compare-embed .stage-card{border:0;border-radius:0}
+  body.compare-embed .radar{padding:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  body.compare-embed canvas#map{width:min(100%,100vh);height:auto;border-radius:0}
+  body.compare-embed .povwin{top:54px;right:8px;width:158px;padding:7px 9px}
+  body.compare-embed .povwin .who{font-size:15px}
+  body.compare-embed .scoreboard{top:8px;padding:6px 9px;font-size:10px;gap:7px}
+  body.compare-embed .c4badge{top:auto;bottom:8px;left:8px;font-size:10px}
+  body.compare-embed .killfeed{top:54px;left:8px;font-size:10px}
+  body.compare-embed .moment{display:none!important}
+  #contextEquipment{display:none}
+  body.compare-embed #contextEquipment{display:block;position:absolute;right:8px;bottom:8px;z-index:20;padding:6px 9px;font:11px var(--sans)}
+  body.compare-embed.context-equipment .loadout{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));bottom:40px;max-height:220px;overflow:auto;z-index:19}
 </style>
 </head>
 <body>
@@ -205,8 +222,8 @@
 
   <header class="top">
     <div class="title">
-      AgentOB · 自动导播台
-      <small>CS2 自动 POV Observer — 真实比赛数据回放：引擎每一拍在决定镜头跟着谁</small>
+      AgentOB · 分析台
+      <small>真实 demo 的2D战局复盘 · 回合摘要、战绩与手动跟随</small>
     </div>
     <div class="meta" id="meta"></div>
   </header>
@@ -234,6 +251,7 @@
           </div>
           <div id="voiceBar"></div>
           <div class="loadout" id="loadout"></div>
+          <button id="contextEquipment" aria-expanded="false" title="本回合冻结结束时的开局装备快照">开局装备</button>
         </div>
         <div class="controls">
           <button class="primary" id="play">▶ 播放</button>
@@ -248,7 +266,7 @@
             <button id="tglRadar" class="on">雷达</button>
             <button id="tglZones">区域</button>
             <button id="tglHeat">热图</button>
-            <button id="tglVoice">语音</button>
+            <button id="tglVoice">语音字幕</button>
             <button id="tglCloud">站位</button>
             <button id="tglGren" class="on">投掷物</button>
             <button id="tglDirector">导播层</button>
@@ -271,7 +289,7 @@
             .stbl .tT{color:#E8B14A}.stbl .tCT{color:#6FB3D9}
           </style>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <div style="opacity:.78">数据 · 教练视图　｜　ADR = 总伤害 / 回合数（伤害取自 demo 的 player_hurt 事件）</div>
+            <div id="statsBasis" style="opacity:.78"></div>
             <div style="display:flex;gap:8px">
               <button id="expCsv">导出 CSV</button>
               <button id="expJson">导出 JSON</button>
@@ -302,13 +320,13 @@
         <h2>播放器 · 全场回放</h2>
         <div class="body">
           <div class="row"><span class="k">回合</span><span class="v" id="pRounds">—</span></div>
-          <div class="row"><span class="k">击杀</span><span class="v" id="pKills">—</span></div>
+          <div class="row"><span class="k">回放击杀事件</span><span class="v" id="pKills">—</span></div>
           <div class="row"><span class="k">投掷</span><span class="v" id="pThrows">—</span></div>
           <div class="row"><span class="k">C4 事件</span><span class="v" id="pC4">—</span></div>
           <div class="hint" style="font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:10px">
             <b>自由视角</b>：点击雷达上的玩家 = 跟随其视角（白圈 + 朝向锥）；再点一次或点空白 = 取消跟随。<br>
             冻结时间底部弹出装备栏（金钱 / 护甲 / 拆弹器 / 武器）；投掷物、C4、击杀 feed 实时渲染。<br>
-            这是工作1「网页播放器」的原型——整场 23 回合连续回放，不含导播引擎决策。
+            <span id="playerScope"></span>
           </div>
         </div>
       </div>
@@ -322,6 +340,51 @@
 <script id="viz-summaries" type="application/json">__SUMMARIES__</script>
 <script>
 (function(){
+  // Analysis helpers: shared by the real UI and focused regression checks.
+  function analysisSides(data){
+    const byRound = {};
+    for(const r of data.meta.rounds){
+      const bounds=data.roundBounds[String(r)];
+      const frame=bounds && data.frames.find(f=>bounds[0]<=f[0] && f[0]<=bounds[1]);
+      byRound[r]={};
+      data.players.forEach((p,i)=>{
+        const explicit=(data.teamByRound||{})[r];
+        const sampled=frame && data.teamNames[String(frame[1+i*7+6])];
+        const side=(explicit||{})[p.name] || sampled || p.team;
+        byRound[r][p.name]=['CT','T'].includes(side)?side:null;
+      });
+    }
+    return byRound;
+  }
+  function analysisScore(data, sides, t){
+    const records=(data.stats||{}).rounds || [];
+    if(!records.length || records.some(r=>!Number.isFinite(r.end_tick))) return null;
+    const first=sides[data.meta.rounds[0]];
+    const score={CT:0,T:0};
+    for(const r of records){
+      if(r.end_tick>t) continue;
+      if(!['CT','T'].includes(r.winner)) return null;
+      const member=data.players.find(p=>(sides[r.r]||{})[p.name]===r.winner);
+      const cohort=member && first[member.name];
+      if(!cohort) return null;
+      score[cohort]++;
+    }
+    return score;
+  }
+  function analysisKillIndex(kills, t, dir, cursor){
+    if(cursor && cursor.position===t) return cursor.index+dir;
+    if(dir>0) return kills.findIndex(k=>k.tick>t+2);
+    for(let i=kills.length-1;i>=0;i--) if(kills[i].tick<t-2) return i;
+    return -1;
+  }
+  function csvCell(value){
+    const text=String(value??'');
+    return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;
+  }
+  // End analysis helpers.
+  const QUERY = new URLSearchParams(location.search);
+  const COMPARE_EMBED = QUERY.get('embed') === '1';
+  if(COMPARE_EMBED) document.body.classList.add('compare-embed');
   const DEMOS = JSON.parse(document.getElementById('viz-demos').textContent);
   const DEMO_LIST = JSON.parse(document.getElementById('viz-demo-list').textContent);
   const SUMS = JSON.parse((document.getElementById('viz-summaries')||{}).textContent || '{}');
@@ -337,6 +400,7 @@
   const D = DEMOS[curDemo];
   const SUM = SUMS[curDemo] || null;          // 回合摘要（可选；没有就不显示这张卡）
   const P = D.players;                       // [{name,team}]
+  const SIDE_BY_ROUND=analysisSides(D);
   const N = P.length;
   const IDX = {}; P.forEach((p,i)=>IDX[p.name]=i);
   const TICK_RATE = D.meta.tickRate, STRIDE = D.meta.stride;
@@ -384,10 +448,16 @@
   radarImg.onload = function(){ radarReady = true; drawFrame(); };
   radarImg.src = RADAR.dataUri;
   let showRadar = true, showZones = false, showCloud = false, showGren = true;
-  let showDirector = false;                      // 导播层（引擎把镜头给了谁）
-  const DIR = D.director || null;
-  const DIR_TICKS = DIR ? DIR.pov.map(p=>p[0]) : [];
+  let activeTrack = QUERY.get('track') || null;
+  let cameraView = 'wide', cameraPlayer = null;
+  let showDirector = COMPARE_EMBED;
+  let DIR = (D.directorTracks && D.directorTracks[activeTrack]) || D.director || null;
+  let DIR_TICKS = DIR ? DIR.pov.map(p=>p[0]) : [];
   function dirAt(t){                             // 该时刻导播的 POV（玩家下标）
+    if(COMPARE_EMBED && DIR && DIR.rows){
+      const row=decisionAt(DIR.rows,t);
+      return row && row.round===cur ? row.player_index : -1;
+    }
     if(!DIR || !DIR_TICKS.length) return -1;
     let lo=0, hi=DIR_TICKS.length-1, best=-1;
     while(lo<=hi){ const m=(lo+hi)>>1; if(DIR_TICKS[m]<=t){best=m;lo=m+1;} else hi=m-1; }
@@ -412,17 +482,21 @@
       + '<span><i class="trail" style="background:'+(GCOL.flash||'#ccc')+'"></i>飞行轨迹</span>';
   })();
   const SMOKE_TTL = 18.0 * TICK_RATE;   // CS2 smoke ~18s
-  const fireEnds = G.effects.filter(e=>e.kind==='fire_end').map(e=>e.tick);
-  const fires = [];
-  { let fi = 0;
-    G.effects.filter(e=>e.kind==='fire_start').forEach(f=>{
-      fires.push({tick:f.tick, x:f.x, y:f.y, end: fireEnds[fi++] ?? f.tick + 7*TICK_RATE});
-    }); }
+  const fireEnds = G.effects.filter(e=>e.kind==='fire_end');
+  const fires = G.effects.filter(e=>e.kind==='fire_start').map(f=>{
+    const end=fireEnds.find(e=>e.tick>=f.tick&&(f.round==null||e.round==null||f.round===e.round)&&
+      (f.entity_id!=null&&e.entity_id!=null?f.entity_id===e.entity_id:Math.hypot(e.x-f.x,e.y-f.y)<32));
+    return {...f,end:f.end_tick??end?.tick??f.tick+7*TICK_RATE};
+  });
   const smokes = G.effects.filter(e=>e.kind==='smoke');
   const flashes = G.effects.filter(e=>e.kind==='flash');
   const hes = G.effects.filter(e=>e.kind==='he');
 
   const FREEZE = G.freeze || {end_tick:{}, loadout:{}};
+  document.getElementById('contextEquipment').onclick=()=>{
+    const open=document.body.classList.toggle('context-equipment');
+    document.getElementById('contextEquipment').setAttribute('aria-expanded',String(open));
+  };
   const ECON = {pistol:{c:'#8C8577',n:'手枪'}, eco:{c:'#7FB069',n:'省局'}, force:{c:'#E86D4A',n:'强起'},
                 semi:{c:'#E8B14A',n:'半起'}, full:{c:'#6FB3D9',n:'满配'}};
 
@@ -446,12 +520,14 @@
   function buildLoadout(){
     const host = document.getElementById('loadout'); host.innerHTML='';
     const lo = FREEZE.loadout[String(cur)];
+    const equipment=document.getElementById('contextEquipment');
+    equipment.disabled=!lo||Object.keys(lo).length===0;
+    equipment.textContent=equipment.disabled?'开局装备（无数据）':'开局装备';
+    host.title='冻结结束时的装备快照，非实时背包';
     if(!lo) return;
     // 分侧排：CT 5 人在左、T 5 人在右（同队内保持原序，不打乱）
-    const LO_ORDER = P.map(p=>p.name).slice().sort((a,b)=>{
-      const A = P.find(p=>p.name===a), B = P.find(p=>p.name===b);
-      return (A && A.team==='CT' ? 0 : 1) - (B && B.team==='CT' ? 0 : 1);
-    });
+    const LO_ORDER = P.map(p=>p.name).slice().sort((a,b)=>
+      (lo[a]&&lo[a].team==='CT'?0:1)-(lo[b]&&lo[b].team==='CT'?0:1));
     for(const nm of LO_ORDER){
       const d = lo[nm]; if(!d) continue;
       const team = d.team === 'T' ? 'T' : 'CT';
@@ -478,7 +554,7 @@
   function updateLoadout(){
     const fe = FREEZE.end_tick[String(cur)];
     const inFreeze = fe != null && tick < fe;
-    document.getElementById('loadout').classList.add('show');   // 常驻：不再随冻结期隐藏
+    document.getElementById('loadout').classList.add('show');   // 常驻开局快照，不冒充实时背包
   }
   function updateScoreboard(){
     const fe = FREEZE.end_tick[String(cur)];
@@ -495,18 +571,15 @@
     const et = ECON[econ.T], ec = ECON[econ.CT];
     const econTxt = (et&&ec) ? '<span class="sep">·</span><span style="color:'+ec.c+'">'+ec.n+'</span>'+
       ' <span class="sep">vs</span> <span style="color:'+et.c+'">'+et.n+'</span>' : '';   // CT 在左
-    // 比分跟着数据走（原来硬编码 "Liquid 13 : 10 NRG"，切 demo 后就不对了）。
-    // 用"阵营比分"避免换边歧义：CT 在左、T 在右。
+    // 按已结算回合累积，队伍固定为首轮分组；换边不重置队伍分数。
     const M = D.meta || {};
-    let sCT = M.scoreCT, sT = M.scoreT;
-    if(sCT == null){
-      const mm = /(\d+)\s*[\u2013\-:]+\s*(\d+)/.exec(M.match || '');
-      if(mm){ sT = +mm[1]; sCT = +mm[2]; }
-    }
-    const lbCT = (M.teamCT ? M.teamCT + ' ' : 'CT ') + (sCT != null ? sCT : '–');
-    const lbT  = (M.teamT  ? M.teamT  + ' ' : 'T ')  + (sT  != null ? sT  : '–');
-    el.innerHTML = '<span class="t2">'+lbCT+'</span><span class="sep">:</span>'+
-      '<span class="t1">'+lbT+'</span><span class="sep">·</span>'+
+    const progress=analysisScore(D,SIDE_BY_ROUND,tick);
+    const hasResult=Number.isFinite(M.scoreCT)&&Number.isFinite(M.scoreT);
+    const label=progress?'比分（固定队伍）':hasResult?'赛果':'比分未知';
+    const lbCT=esc(M.teamCT||'首轮CT队')+' '+(progress?progress.CT:hasResult?M.scoreCT:'–');
+    const lbT=esc(M.teamT||'首轮T队')+' '+(progress?progress.T:hasResult?M.scoreT:'–');
+    el.innerHTML = (COMPARE_EMBED ? '' : '<span class="sep">'+label+'</span><span class="t2">'+lbCT+'</span><span class="sep">:</span>'+
+      '<span class="t1">'+lbT+'</span><span class="sep">·</span>')+
       '<span class="phase">R'+cur+'</span><span class="sep">·</span>'+
       '<span class="phase">'+phase+'</span>'+econTxt+'<span class="sep">·</span>'+
       '<span class="sclock">'+sclock+'</span>';
@@ -531,7 +604,8 @@
     for(const e of C4E){
       if(e.tick > T) break;
       if(e.tick <= prevEnd) continue;
-      if(e.type==='pickup'){ carrier=e.player; }
+      if(e.round!=null && e.round!==cur) continue;
+      if(e.type==='pickup'){ carrier=e.player; dropped=null; }
       else if(e.type==='dropped'){ carrier=null; dropped={x:e.x,y:e.y,tick:e.tick}; }
       else if(e.type==='planted'){ carrier=null; dropped=null; planted={x:e.x,y:e.y,tick:e.tick,player:e.player}; }
       else if(e.type==='defused'){ defused=e; }
@@ -539,7 +613,7 @@
     }
     // during freeze time, the loadout snapshot (inventory) is more reliable than the sparse
     // bomb_pickup events — reconcile the carrier with whoever holds "C4 Explosive".
-    if(T < (FREEZE.end_tick[String(cur)] || 0)){
+    if(!FREEZE.causal_carrier && T < (FREEZE.end_tick[String(cur)] || 0)){
       const lo = FREEZE.loadout[String(cur)] || {};
       for(const nm in lo){
         if((lo[nm].weapons || []).some(w => /c4|bomb/i.test(String(w)))){
@@ -568,18 +642,19 @@
     badge.className='c4badge';
     if(cs.exploded){
       txt.textContent='C4 · 已爆炸';
-      if(cs.planted){ const X=sx(cs.planted.x), Y=sy(cs.planted.y);
+      if(cs.planted && Number.isFinite(cs.planted.x) && Number.isFinite(cs.planted.y)){ const X=sx(cs.planted.x), Y=sy(cs.planted.y);
         mctx.strokeStyle='rgba(232,109,74,.8)'; mctx.lineWidth=3;
         mctx.beginPath(); mctx.arc(X,Y,20+8,0,Math.PI*2); mctx.stroke();
         mctx.fillStyle='rgba(232,109,74,.5)'; mctx.beginPath(); mctx.arc(X,Y,12,0,Math.PI*2); mctx.fill(); }
     } else if(cs.defused){
       txt.textContent='C4 · 已拆除';
-      if(cs.planted){ const X=sx(cs.planted.x), Y=sy(cs.planted.y); drawBombIcon(X,Y,11,true); }
+      if(cs.planted && Number.isFinite(cs.planted.x) && Number.isFinite(cs.planted.y)){ const X=sx(cs.planted.x), Y=sy(cs.planted.y); drawBombIcon(X,Y,11,true); }
     } else if(cs.planted){
       badge.classList.add('planted');
       const X=sx(cs.planted.x), Y=sy(cs.planted.y);
       const plantedSec = (tick - cs.planted.tick)/TICK_RATE;
       txt.textContent='C4 · 已安装 @ ' + plantedSec.toFixed(1) + 's ('+(cs.planted.player||'')+')';
+      if(!Number.isFinite(cs.planted.x)||!Number.isFinite(cs.planted.y))return;
       drawBombIcon(X,Y,11,false);
       const pulse = 0.6+0.4*Math.sin(tick/5);
       mctx.strokeStyle='rgba(232,109,74,'+pulse.toFixed(2)+')'; mctx.lineWidth=2.5;
@@ -591,7 +666,7 @@
       if(idx!=null && fr){ const o=1+idx*7; drawBombIcon(sx(fr[o]), sy(fr[o+1])-20, 8, false); }
     } else if(cs.dropped){
       txt.textContent='C4 · 掉落';
-      drawBombIcon(sx(cs.dropped.x), sy(cs.dropped.y), 10, true);
+      if(Number.isFinite(cs.dropped.x)&&Number.isFinite(cs.dropped.y))drawBombIcon(sx(cs.dropped.x), sy(cs.dropped.y), 10, true);
     } else {
       txt.textContent='C4 —';
     }
@@ -618,7 +693,7 @@
     if(!showGren) return;
     // in-flight projectiles: trail + moving dot
     for(const tr of G.trajs){
-      if(tr.t0 > tick || tr.t1 < tick) continue;
+      if(tr.t0 > tick || tr.t1 < tick || tr.round!=null && tr.round!==cur) continue;
       const pts = tr.pts, col = GCOL[tr.kind] || '#ccc';
       let a = pts[0], b = pts[pts.length-1];
       for(let i=0;i<pts.length-1;i++){
@@ -636,7 +711,7 @@
     }
     // smoke clouds (persist ~18s, grow then fade)
     for(const e of smokes){
-      const age = tick - e.tick; if(age < 0 || age > SMOKE_TTL) continue;
+      const age = tick - e.tick; if(age < 0 || tick >= (e.end_tick??e.tick+SMOKE_TTL) || e.round!=null && e.round!==cur) continue;
       const X=sx(e.x), Y=sy(e.y);
       const grow = Math.min(age/(1.2*TICK_RATE), 1);
       const r = 16 + grow*30;
@@ -647,7 +722,7 @@
     }
     // fire (active from startburn to expire)
     for(const f of fires){
-      if(tick < f.tick || tick > f.end) continue;
+      if(tick < f.tick || tick >= f.end || f.round!=null && f.round!==cur) continue;
       const X=sx(f.x), Y=sy(f.y), pulse = .75 + .25*Math.sin(tick/7);
       mctx.fillStyle='rgba(232,162,74,'+(0.5*pulse).toFixed(3)+')';
       mctx.beginPath(); mctx.arc(X,Y,15+7*pulse,0,Math.PI*2); mctx.fill();
@@ -656,7 +731,7 @@
     }
     // one-shot bursts: flash (white) / he (red)
     for(const e of flashes){
-      const age = tick - e.tick; if(age < 0 || age > 1.2*TICK_RATE) continue;
+      const age = tick - e.tick; if(age < 0 || age > 1.2*TICK_RATE || e.round!=null && e.round!==cur) continue;
       const X=sx(e.x), Y=sy(e.y), a = 1 - age/(1.2*TICK_RATE);
       mctx.strokeStyle = hexA(GCOL.flash || '#FFD166', a); mctx.lineWidth=3;
       mctx.beginPath(); mctx.arc(X,Y,10+age/TICK_RATE*110,0,Math.PI*2); mctx.stroke();
@@ -664,7 +739,7 @@
       mctx.beginPath(); mctx.arc(X,Y,7,0,Math.PI*2); mctx.fill();
     }
     for(const e of hes){
-      const age = tick - e.tick; if(age < 0 || age > 1.0*TICK_RATE) continue;
+      const age = tick - e.tick; if(age < 0 || age > 1.0*TICK_RATE || e.round!=null && e.round!==cur) continue;
       const X=sx(e.x), Y=sy(e.y), a = 1 - age/(1.0*TICK_RATE);
       mctx.strokeStyle='rgba(232,109,74,'+a.toFixed(3)+')'; mctx.lineWidth=3;
       mctx.beginPath(); mctx.arc(X,Y,12+age/TICK_RATE*85,0,Math.PI*2); mctx.stroke();
@@ -828,10 +903,22 @@
       const x=f[o], y=f[o+1], x2=next[o], y2=next[o+1];
       const jump = Math.hypot(x2-x, y2-y) > 700;           // spawn/respawn teleport
       const t = (jump || !next[o+3]) ? 0 : frac;
-      return { x: x+(x2-x)*t, y: y+(y2-y)*t, hp:f[o+2], al:f[o+3], yaw:f[o+4],
+      const knownDead = COMPARE_EMBED && RR.kills.some(k=>k.v===P[p].name && k.tick<=tick);
+      return { x: x+(x2-x)*t, y: y+(y2-y)*t, hp:knownDead?0:f[o+2], al:knownDead?0:f[o+3], yaw:f[o+4],
                name:P[p].name, team:D.teamNames[String(f[o+6])] };
     }
 
+    mctx.setTransform(1,0,0,1,0,0);
+    mctx.clearRect(0,0,W,H);mctx.fillStyle='#0d0d0c';mctx.fillRect(0,0,W,H);
+    mctx.save();cameraPlayer=null;
+    if(COMPARE_EMBED && cameraView==='follow'){
+      const cameraIndex=dirAt(tick);
+      if(cameraIndex>=0){
+        const q=pos(cameraIndex);cameraPlayer=q.name;
+        const zoom=1.7;
+        mctx.translate(W/2,H/2);mctx.scale(zoom,zoom);mctx.translate(-sx(q.x),-sy(q.y));
+      }
+    }
     drawMap();
     drawHeat();
     updateVoice();
@@ -925,6 +1012,7 @@
 
     drawGrenades();
     drawC4();
+    mctx.restore();
     updateKillFeed();
     updateLoadout();
     updateScoreboard();
@@ -933,13 +1021,17 @@
     const run = povRun;
     const dIdx = (showDirector && DIR) ? dirAt(tick) : -1;
     const dFB = showDirector ? dirFBOf(cur) : null;
+    const candidateRow = COMPARE_EMBED && DIR && DIR.rows ? decisionAt(DIR.rows, tick) : null;
+    const dRow = candidateRow && candidateRow.round===cur ? candidateRow : null;
     document.getElementById('povName').textContent =
       (dIdx >= 0) ? ('导播 → ' + P[dIdx].name) : (run ? run.target : '自由视角');
     const povTeam = run && IDX[run.target]!=null ? D.teamNames[String(f[1+IDX[run.target]*7+6])] : '?';
-    document.getElementById('povSub').innerHTML = (showDirector && DIR)
+    document.getElementById('povSub').innerHTML = COMPARE_EMBED
+      ? (dRow ? esc(dRow.action)+' · '+esc(dRow.winning_unit||'普通选择') : '决策覆盖外')
+      : (showDirector && DIR)
       ? ('unit <b>' + ((dFB && dFB.unit) || '—') + '</b>' +
          (dFB ? (dFB.hit ? ' · 本回合首杀<b style="color:#8FBF6F">命中</b>'
-                         : ' · 本回合首杀<b style="color:#E86D4A">漏拍</b>') : ''))
+                         : ' · 本回合首杀<b style="color:#E86D4A">未覆盖参与者</b>') : ''))
       : (run ? povTeam + ' · 点击玩家切换跟随' : '点击雷达玩家以跟随');
     document.getElementById('povBar').style.width = '0%';
     document.getElementById('clock').innerHTML =
@@ -958,6 +1050,16 @@
     } else document.getElementById('moment').classList.remove('show');
 
     drawStrip();
+    if(COMPARE_EMBED){
+      document.body.dataset.tick=String(tick);
+      document.body.dataset.frameTick=String(f[0]);
+      document.body.dataset.round=String(cur);
+      document.body.dataset.track=activeTrack || '';
+      document.body.dataset.target=dIdx>=0?P[dIdx].name:'';
+      document.body.dataset.radarReady=String(radarReady);
+      document.body.dataset.view=cameraView;
+      document.body.dataset.cameraPlayer=cameraPlayer||'';
+    }
   }
 
 
@@ -978,7 +1080,7 @@
 
 
     // 导播层：本回合内漏掉的首杀在时间轴上标红
-    if(showDirector && DIR){
+    if(showDirector && DIR && !COMPARE_EMBED){
       DIR.fbs.filter(fb=>!fb.hit && fb.tick>=W0 && fb.tick<=W1).forEach(fb=>{
         const x=X(fb.tick);
         sctx.fillStyle='rgba(232,109,74,.95)'; sctx.fillRect(x-4,0,8,7);
@@ -1102,7 +1204,7 @@
   document.getElementById('tglVoice').onclick = (e)=>{
     voiceMode = voiceMode===null ? 'CT' : voiceMode==='CT' ? 'T' : voiceMode==='T' ? 'ALL' : null;
     e.target.classList.toggle('on', voiceMode!==null);
-    e.target.textContent = voiceMode===null ? '语音' : '语音 · '+voiceMode;
+    e.target.textContent = voiceMode===null ? '语音字幕' : '语音字幕 · '+voiceMode;
     updateVoice();
   };
   document.getElementById('tglHeat').onclick = (e)=>{
@@ -1116,7 +1218,7 @@
   document.getElementById('tglDirector').onclick = ()=>{
     showDirector = !showDirector;
     document.getElementById('tglDirector').classList.toggle('on', showDirector);
-    renderDirList(); drawFrame();
+    if(!COMPARE_EMBED) renderDirList(); drawFrame();
     if(showDirector) setTimeout(()=>document.getElementById('dirPanel')
       .scrollIntoView({behavior:'smooth', block:'nearest'}), 60);
   };
@@ -1126,6 +1228,7 @@
     document.querySelectorAll('#speed button').forEach(x=>x.classList.toggle('on', x===b));
   });
   document.getElementById('jumpFB').onclick = ()=>{
+    killCursor=null;
     const k = R().kills[0]; if(!k) return;
     tick = Math.max(R().t0, k.tick - 5*TICK_RATE);
     lastKillSeen = k.tick - 1e6; moment={tick:-1e9,data:null}; drawFrame();
@@ -1133,22 +1236,27 @@
   };
   document.getElementById('prevK').onclick = ()=>{ seekKill(-1); };
   document.getElementById('nextK').onclick = ()=>{ seekKill(1); };
+  let killCursor=null;
   function seekKill(dir){
     const K = R().kills; if(!K.length) return;
-    let target = null;
-    if(dir>0){ target = K.find(k=>k.tick>tick+2); } else { const before = K.filter(k=>k.tick<tick-2); target = before[before.length-1]; }
+    const index=analysisKillIndex(K,tick,dir,killCursor);
+    const target=K[index];
     if(!target) return;
+    playing=false;lastTs=0;syncPlayBtn();
     tick = Math.max(R().t0, Math.min(R().t1, target.tick - 3*TICK_RATE));
+    killCursor={index,position:tick};
     lastKillSeen = target.tick-1e6; moment={tick:-1e9,data:null};
     drawFrame();
   }
   strip.addEventListener('click', e=>{
+    killCursor=null;
     const rect = strip.getBoundingClientRect();
     const frac = (e.clientX-rect.left)/rect.width;
     const RR = R(); tick = RR.t0 + frac*(RR.t1-RR.t0);
     moment={tick:-1e9,data:null}; drawFrame();
   });
   document.addEventListener('keydown', e=>{
+    if(COMPARE_EMBED) return;
     const RR = R();
     if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
     if(e.code==='ArrowRight'){ tick=Math.min(RR.t1, tick+2*TICK_RATE); drawFrame(); }
@@ -1159,25 +1267,30 @@
   });
 
   function selectRound(r){
+    killCursor=null;
     cur = r; tick = R().t0; follow = null;
     moment={tick:-1e9,data:null}; lastKillSeen=-1e9; playing=false; syncPlayBtn();
-    buildRounds(); buildSummary(); buildLoadout(); drawFrame();
+    buildRounds(); buildSummary(); buildLoadout(); renderStats(); drawFrame();
   }
 
   // ---- round buttons -------------------------------------------------------
   // ---- 教练视图：统计表 + 导出 --------------------------------------------------
   function renderStats(){
     const S = D.stats; if(!S || !document.getElementById('statsTable')) return;
-    const cols = [['name','选手'],['team','队'],['k','K'],['d','D'],['a','A'],
-                  ['ok','首杀'],['od','首死'],['hs','爆头'],['adr','ADR'],
-                  ['k2','2K'],['k3','3K'],['k4','4K'],['util','道具']];
+    const checked=!!S.damage_basis;
+    document.getElementById('statsBasis').textContent=(S.combat_window?'全场战斗统计':'样本已有战绩（结算边界未核对）')+' · 阵营随所选回合变化 · '+
+      (checked?'ADR代理 = 回合内敌方有效伤害 / 回合数':'此样本伤害口径未核对，ADR暂不显示');
+    document.getElementById('statsBasis').title=S.damage_basis||'旧样本仅保留其他已有统计';
+    const cols = [['name','选手'],['current_team','当前阵营'],['k','K'],['d','D'],['a','A'],
+                  ['ok','首杀'],['od','首死'],['hs','爆头'],['adr','ADR代理'],
+                  ['k2','2K'],['k3','3K'],['k4','4K+'],['util','投掷']];
     let h = '<table class="stbl"><thead><tr>' +
             cols.map(c=>'<th>'+c[1]+'</th>').join('') + '</tr></thead><tbody>';
-    S.players.slice().sort((x,y)=>{
-      const tx = x.team==='CT' ? 0 : 1, ty = y.team==='CT' ? 0 : 1;
+    S.players.map(p=>({...p,current_team:(SIDE_BY_ROUND[cur]||{})[p.name],adr:checked?p.adr:null})).sort((x,y)=>{
+      const tx = x.current_team==='CT' ? 0 : 1, ty = y.current_team==='CT' ? 0 : 1;
       return (tx - ty) || (y.k - x.k) || (x.d - y.d);       // 先分侧，再按 K/D
     }).forEach(p=>{
-      h += '<tr>' + cols.map((c,i)=>'<td'+(i===1?' class="t'+p.team+'"':'')+'>'+p[c[0]]+'</td>').join('') + '</tr>';
+      h += '<tr>' + cols.map((c,i)=>'<td'+(i===1?' class="t'+(p.current_team||'')+'"':'')+'>'+esc(p[c[0]]??'—')+'</td>').join('') + '</tr>';
     });
     document.getElementById('statsTable').innerHTML = h + '</tbody></table>';
   }
@@ -1185,19 +1298,30 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  function exportStats(){
+    const S=D.stats, checked=!!S.damage_basis;
+    return {...S,match:D.meta.match,selected_round:cur,sources:D.meta.sources||null,
+      damage_basis:S.damage_basis||'未核对；旧ADR不作为有效伤害导出',
+      players:S.players.map(p=>({...p,initial_team:p.team||(SIDE_BY_ROUND[D.meta.rounds[0]]||{})[p.name],
+        current_team:(SIDE_BY_ROUND[cur]||{})[p.name],adr:checked?p.adr:null,dmg:checked?p.dmg:null}))};
   }
   document.getElementById('expJson').onclick = ()=>
-    download('agentob-stats.json', JSON.stringify(D.stats, null, 1));
+    download('agentob-'+curDemo+'-stats.json', JSON.stringify(exportStats(), null, 1));
   document.getElementById('expCsv').onclick = ()=>{
-    const S = D.stats;
-    const cols = ['name','team','k','d','a','ok','od','hs','adr','k2','k3','k4','util','dmg'];
-    const lines = [cols.join(',')].concat(S.players.map(p=>cols.map(c=>p[c]).join(',')));
+    const S = exportStats();
+    const cols = ['name','initial_team','current_team','k','d','a','ok','od','hs','adr','k2','k3','k4','util','dmg'];
+    const lines = [cols.join(',')].concat(S.players.map(p=>cols.map(c=>csvCell(p[c])).join(',')));
     lines.push('', 'round,winner,reason,kills,first_blood,T_econ,CT_econ');
     S.rounds.forEach(r=>lines.push([r.r, r.winner, r.reason, r.kills, r.fb,
-      (r.econ && r.econ.T) || '', (r.econ && r.econ.CT) || ''].join(',')));
-    download('agentob-stats.csv', lines.join('\n'));
+      (r.econ && r.econ.T) || '', (r.econ && r.econ.CT) || ''].map(csvCell).join(',')));
+    lines.push('', 'match,selected_round,damage_basis', [S.match,cur,S.damage_basis].map(csvCell).join(','));
+    download('agentob-'+curDemo+'-stats.csv', lines.join('\n'));
   };
   renderStats();
+  document.getElementById('tglDirector').textContent='导播层（旧记录）';
+  document.getElementById('tglDirector').disabled=!DIR;
 
   function renderDirList(){
     const panel = document.getElementById('dirPanel');
@@ -1205,7 +1329,7 @@
     panel.style.display = showDirector ? 'block' : 'none';
     if(!showDirector) return;
     document.getElementById('dirSummary').innerHTML =
-      '导播审计 · ' + DIR.source + ' ｜ 首杀前 3 秒命中 <b>' + DIR.hit + '/' + DIR.total +
+      '历史导播记录 · ' + esc(DIR.source) + ' ｜ 首杀前 3 秒参与者覆盖 <b>' + DIR.hit + '/' + DIR.total +
       '</b>（' + (100*DIR.hit/DIR.total).toFixed(0) + '%）· 切换 ' + DIR.switches.length +
       ' 次 ｜ 点回合跳转';
     const box = document.getElementById('dirList');
@@ -1218,7 +1342,7 @@
                 : 'background:rgba(232,109,74,.16);color:#E86D4A;border:1px solid rgba(232,109,74,.55)');
       b.title = fb.hit
         ? ('命中：−3s 镜头在 ' + fb.pov3)
-        : ('漏拍：首杀 ' + fb.a + ' → ' + fb.v + '，但 −3s 镜头在 ' + fb.pov3 +
+        : ('未对准参与者：首杀 ' + fb.a + ' → ' + fb.v + '，−3s 镜头在 ' + fb.pov3 +
            '（unit ' + fb.unit + (fb.blocked && fb.blocked.length ? '，被 ' + fb.blocked.join(',') + ' 拦住' : '') + '）');
       b.onclick = ()=>{
         selectRound(fb.r);
@@ -1251,9 +1375,9 @@
       vb.style.opacity = hasVoice ? '' : '.38';
       vb.style.cursor = hasVoice ? '' : 'not-allowed';
       vb.title = hasVoice
-        ? '语音沟通层：关 → CT → T → 全部'
-        : '这场 demo 没有语音录制（HLTV/Valve 匹配 demo 默认不录）。切到「FACEIT」那场可听队内沟通。';
-      vb.textContent = hasVoice ? '语音' : '语音（无）';
+        ? '队内沟通字幕：关 → CT → T → 全部（暂无音轨播放）'
+        : '这场 demo 没有语音录制（HLTV/Valve 匹配 demo 默认不录）。切到「FACEIT」那场可看队内沟通字幕（暂无音轨播放）。';
+      vb.textContent = hasVoice ? '语音字幕' : '字幕（无）';
     }
   })();
 
@@ -1265,7 +1389,8 @@
       const et = ECON[econ.T], ec = ECON[econ.CT];
       const b = document.createElement('button');
       b.className = 'rbtn' + (r===cur?' sel':'');
-      b.innerHTML = '<div class="rn">R'+r+' · '+RR.kills.length+'杀</div>' +
+      const stat=(D.stats&&D.stats.rounds||[]).find(x=>x.r===r);
+      b.innerHTML = '<div class="rn">R'+r+' · '+(stat?stat.kills:RR.kills.length)+'杀</div>' +
         '<div class="rn"><span style="color:'+(et?et.c:'#8C8577')+'">●</span>'+(et?et.n:'?')+
         ' <span style="color:'+(ec?ec.c:'#8C8577')+'">◆</span>'+(ec?ec.n:'?')+'</div>' +
         '<div class="rn">'+((RR.t1-RR.t0)/TICK_RATE).toFixed(0)+'s</div>';
@@ -1297,7 +1422,7 @@
       const rc  = x.reason_cn ? ('<span class="chip">'+esc(x.reason_cn)+'</span>') : '';
       b.innerHTML =
         '<div class="srn">R'+x.round+'</div>' +
-        '<div><span class="swin '+x.winner_side+'">'+x.winner_side+' 胜</span>' + chips + top + rc +
+        '<div><span class="swin '+(x.winner_side||'')+'">'+(x.winner_side?x.winner_side+' 胜':'胜方未知')+'</span>' + chips + top + rc +
         '<div class="shead">'+esc(x.headline)+'</div></div>' +
         '<div class="scor">' + (x.key ? Number(x.score).toFixed(1) : '') + '</div>';
       b.onclick = ()=>selectRound(x.round);
@@ -1314,17 +1439,54 @@
   })();
 
   // ---- boot ----------------------------------------------------------------
+  function decisionAt(rows, t){
+    let lo=0,hi=rows.length-1,best=-1;
+    while(lo<=hi){const m=(lo+hi)>>1;if(rows[m].tick<=t){best=m;lo=m+1;}else hi=m-1;}
+    return best<0?null:rows[best];
+  }
+  // The comparison host owns the clock; embedded players never start a RAF loop.
+  window.AgentOBPlayback = Object.freeze({
+    setView(value){
+      if(!COMPARE_EMBED || !['wide','follow'].includes(value))throw new Error('Invalid embedded camera view');
+      cameraView=value;drawFrame();
+    },
+    setTrack(key){
+      if(!D.directorTracks || !D.directorTracks[key]) throw new Error('Unknown comparison track');
+      activeTrack=key;DIR=D.directorTracks[key];DIR_TICKS=DIR.pov.map(p=>p[0]);
+      showDirector=true;follow=null;drawFrame();
+    },
+    seek(value){
+      if(!Number.isFinite(value)) throw new Error('Invalid tick');
+      const r=D.meta.rounds.find(r=>rounds[r].t0<=value && value<=rounds[r].t1);
+      if(r==null) throw new Error('Tick outside world frame coverage');
+      playing=false;lastTs=0;follow=null;
+      if(r!==cur){cur=r;buildLoadout();}
+      tick=value;moment={tick:-1e9,data:null};drawFrame();
+    },
+    state(){return {tick,round:cur,track:activeTrack,target:dirAt(tick)<0?null:P[dirAt(tick)].name,
+                   frameTick:R().frames[frameAt(R(),tick)][0],radarReady,view:cameraView,cameraPlayer,
+                   context:{smokes:smokes.filter(e=>e.tick<=tick&&tick<(e.end_tick??e.tick+SMOKE_TTL)&&(e.round==null||e.round===cur)).length,
+                     fires:fires.filter(e=>e.tick<=tick&&tick<e.end&&(e.round==null||e.round===cur)).length,
+                     trajectories:G.trajs.filter(e=>e.t0<=tick&&tick<=e.t1&&(e.round==null||e.round===cur)).length,
+                     bomb:c4StateAt(tick),equipmentPlayers:Object.keys(FREEZE.loadout[String(cur)]||{}).length}};}
+  });
+  const demoSource=(D.meta.sources||{}).demo||{};
+  const demoSha=/^[a-f0-9]{64}$/i.test(D.meta.demoSha||'')?D.meta.demoSha:null;
   document.getElementById('meta').innerHTML =
-    D.meta.match + '<br><b>模式</b> 全场回放 · 自由视角（无导播引擎）<br>' +
-    '<b>数据</b> 本机解析的真实 GOTV demo <span class="stamp">' + D.meta.demoSha.slice(0,12) + '…</span><br>' +
-    '<b>回合</b> R1–R' + D.meta.rounds.length + '（整场）';
+    esc(D.meta.match) + '<br><b>模式</b> 逐回合复盘 · 手动跟随'+(DIR?' · 可查看旧版Rule记录':'')+'<br>' +
+    '<b>数据</b> 当前 demo '+(demoSha?'<span class="stamp">'+demoSha.slice(0,12)+'…</span>':'（原件校验尚未提供）')+'<br>' +
+    '<b>回合</b> '+D.meta.rounds.length+' 回合';
+  document.getElementById('playerScope').textContent='本场共 '+D.meta.rounds.length+' 回合，按回合复盘；'+
+    '点击回合摘要可定位。'+(DIR?'导播层展示已计算的旧版Rule记录。':'此样本没有附加导播记录。');
   document.getElementById('foot').innerHTML =
     '<b>图例</b>：<b style="color:#E8B14A">● T</b>（暖色·圆） / <b style="color:#6FB3D9">◆ CT</b>（冷色·菱形） · 白圈=跟随视角 · ' +
     '投掷物 <span style="color:#B8C0C8">烟</span>/<span style="color:#F4E9D2">闪</span>/<span style="color:#E86D4A">雷</span>/<span style="color:#E8A24A">火</span> · 💣 C4。' +
     '冻结时间底部弹出装备栏，离开购买区自动收起。<br>' +
-    '全部来自本机 <code>data/demos/liquid-vs-nrg-m2-mirage.dem</code>（302 MiB，SHA256 ' + D.meta.demoSha.slice(0,16) + '…）解析，无示意数据。' +
+    '当前比赛：'+esc(D.meta.match)+'。'+
+    (demoSource.path?'原件：<code>'+esc(demoSource.path)+'</code>。':'当前样本未提供可核对的原件路径。')+
+    (demoSha?'SHA256 '+demoSha.slice(0,16)+'…。':'原件校验未知。')+
     '底图是 CS2 官方 radar 素材（Valve 资产，只在本机用，不进仓库）。' +
-    '重跑：<code>python player/extract.py</code> → <code>python player/build.py</code>。' +
+    '开局装备为冻结结束快照；战绩覆盖整场，摘要与关键分为规则生成的复盘线索。' +
     '<br>键盘：空格播放/暂停 · ←/→ 前后 2 秒 · 1–9 切回合 · [ ] 上下回合 · 点击雷达玩家跟随 · 点时间轴跳转。';
 
   document.getElementById('pRounds').textContent = D.meta.rounds.length + ' 回合';
