@@ -13,7 +13,7 @@ def build(root, output):
     files.update((root / 'tools/cs2').glob('*.py'))
     files.add(root / 'tools/cs2/start_probe.cmd')
     for name in ('pyproject.toml', 'docs/cs2-phase2-test-kit-v1.md', 'docs/cs2-integration-plan-v1.md',
-                 'tests/test_cs2_realtime.py', 'tests/test_cs2_phase2_probe.py', 'tests/test_cs2_result_pack.py'):
+                 'docs/cs2-phase2-handoff-v1.md', 'tests/test_cs2_realtime.py', 'tests/test_cs2_phase2_probe.py', 'tests/test_cs2_result_pack.py'):
         files.add(root / name)
     if (root / 'LICENSE').is_file():
         files.add(root / 'LICENSE')
