@@ -924,3 +924,19 @@ User授权重新考虑Jev位置、再试，并明确本地调用配置由Agent�
 ## 2026-10-06 · 阶段收口与私人仓库归档准备
 
 User明确停止纠结Jev并要求阶段收口和传既有私人仓库，D-026由来源明确的closeout审核合并。阶段检查点docs/phase-checkpoint-20261006.md保留已交付、未解决问题与恢复边界，README和SNAPSHOT指向最新停点，原历史与本地版本保留。GitHub元数据核实dlxeva/agentob为private；本次全仓单次1203 passed／2 skipped／2 strict xfailed，Jev密钥为空。上传独立开发分支，禁止把大体量demo、原始调用日志、缓存或凭据混入；实际推送完成以远端SHA核对为准。
+
+
+### 2026-10-07: Session Progress
+
+- **What happened:** - Candidate decisions pending review: 1
+- Extraction: Codex根据已保存User原话补全验证路线和因果边界，关键词原件保留；无远程模型调用。
+- **What was produced:** Closeout patch generated
+- **What was modified:** Pending patches updated
+- **What problems arose:** (none identified)
+- **Next step:** Review pending patches and continue
+
+
+
+## 2026-10-07 · 三阶段CS2接入计划登记
+
+User确认2D、本地CS2 demo实时决策、直播观战三阶段路线，纠正第二阶段不能预计算完整镜头时间线后播放，并要求把计划写进仓库。D-027通过来源明确的closeout审核合并。docs/cs2-integration-plan-v1.md记录因果读取层、实际播放时钟、持续决策、切人回传、跳转会话重置、demo实时接口过渡建议、直播字段覆盖／延迟／断流及验收。README和材料索引链接到计划，SNAPSHOT保留原历史与阶段收口状态。当前只写文档，具体接口未实机验收，不启动实现、不改默认Rule、不重启Jev。

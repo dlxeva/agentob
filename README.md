@@ -2,6 +2,8 @@
 
 **2026-10-06阶段收口：默认Rule，Jev暂停，实验代码与结果保留。** 当前成果、未解决问题、验证和恢复方式见[阶段检查点](docs/phase-checkpoint-20261006.md)。后文保留各历史模块的使用说明，不能据历史排名或调用结果认定整场导播质量已达标。
 
+**后续验证路线已登记（2026-10-07）：2D → CS2 demo实时决策 → 直播观战。** [接入计划](docs/cs2-integration-plan-v1.md)明确：第二阶段只释放当前及过去信息，AI随播放当场切人，禁止预先算完整镜头时间线作为验收。当前只保存计划，执行接口仍待实机验证。
+
 CS2 自动 POV Observer MVP（离线 Demo 路径，**无需本机 CS2 客户端**）。
 
 Stage 0：JSON fixtures → RuleBaseline → KEEP/SWITCH 决策。  

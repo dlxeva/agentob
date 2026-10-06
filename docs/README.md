@@ -1,5 +1,7 @@
 # Project Materials Index
 
+- [cs2-integration-plan-v1.md](cs2-integration-plan-v1.md) · **2026-10-07后续路线：2D、游戏内demo实时决策、直播观战。** 用户确认第二阶段须随播放因果决策；接口探测、游戏状态供给、切镜回传、直播缺项／延迟处理与验收分别登记，目前仅为计划。
+
 - [phase-checkpoint-20261006.md](phase-checkpoint-20261006.md) · **当前恢复入口：阶段收口，默认Rule，Jev暂停。** 归档本阶段源码、测试、协议与结论；保留未解决问题、实验边界和本地材料范围。[检查点证据](checkpoints/20261006/evidence-index.json)。
 
 > 本目录存放项目素材：调研报告、实验报告、背景资料等过程性文档。
