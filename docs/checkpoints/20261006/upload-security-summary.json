@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "files_scanned": 590,
+  "total_bytes": 5911179,
+  "unpublished_history_blobs_scanned": 134,
+  "findings": [],
+  "oversize_files": [],
+  "excluded_categories_present": [],
+  "method": "Exact local TypeSafe credential and credential-prefix patterns; no credential contents printed; 2 MiB file ceiling checked"
+}

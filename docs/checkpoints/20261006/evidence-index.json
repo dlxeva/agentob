@@ -1,0 +1,91 @@
+{
+  "status": "phase_checkpoint",
+  "date": "2026-10-06",
+  "note": "Index only; locally retained excluded material is not backed up by this Git push. Hashes do not imply human acceptance.",
+  "files": [
+    {
+      "path": "docs/research/camera-task-results-v1.md",
+      "sha256": "e3a31ae93466f724d7dfa1398f3f9229909fc3627b4035222d1245159148ff5b",
+      "bytes": 8966,
+      "in_git": true
+    },
+    {
+      "path": "docs/research/delayed-process-results-v1.md",
+      "sha256": "a750dc6677c53172a4fbfe5746d5167ac0143a23aaa8d1a680de52211c7b29ad",
+      "bytes": 9030,
+      "in_git": true
+    },
+    {
+      "path": "docs/research/verified-flash-handoff-results-v2.md",
+      "sha256": "d0df43e3963926055e77974b46dc4571d018581c557b0b29c3acf520727b5b88",
+      "bytes": 5069,
+      "in_git": true
+    },
+    {
+      "path": "docs/research/delayed-tradeoff-diagnostics-v1.md",
+      "sha256": "ab525b132eb5455fba641d60a28172866c99b680d3ba6224cda9737a408390bb",
+      "bytes": 4488,
+      "in_git": true
+    },
+    {
+      "path": "docs/research/jev-camera-task-results-v1.md",
+      "sha256": "a5e5825c8142a1f1d6b397be6677397286b1cd04b145d80422d733fa2f96f502",
+      "bytes": 8155,
+      "in_git": true
+    },
+    {
+      "path": "data/derived/camera-task-study-20261005/freeze-receipt-v1.json",
+      "sha256": "5895f369487e3a105bee70c271e40a46bc09f1f02e09f606fd721244c3dd8317",
+      "bytes": 3309,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/camera-task-study-20261005/independent-coverage-audit-v1.json",
+      "sha256": "f5dc9f24e2e410c83bdcf3bdaed75d25eae017d656ad234fc28df9ecbeaabbc1",
+      "bytes": 13022,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/camera-task-study-20261005/ui-playback-receipt.json",
+      "sha256": "7bc8c4851ea5bd9f81451eda02406872b7710ffd277067525310c3b7c6b62e3b",
+      "bytes": 4878,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/jev-camera-task-study-20261006-v1b/manifest.json",
+      "sha256": "924fb2a4d7981b209da6a2bc2e16cf2bd781be04c30b1c7fb1513e805ea64768",
+      "bytes": 53270,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/jev-camera-task-study-20261006-v1b/results-partial.json",
+      "sha256": "f688f6dbe69e891680127bd6f7fd0046f4449ffbfcd02b2aa5eee433cda11867",
+      "bytes": 10371,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/jev-camera-task-study-20261006-v1b/run-receipt.json",
+      "sha256": "7c0d16d84906a5a6a8b2f5ee80d322d48a07969fb25e150b4ea29f9a617a9c6a",
+      "bytes": 116,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/jev-camera-task-study-20261006-v1b/request-74-diagnostic.json",
+      "sha256": "6dbf71049d81b0d5920eb29570173c54f9ec546075e64264d96780fa32f0c227",
+      "bytes": 608,
+      "in_git": false
+    },
+    {
+      "path": "data/derived/jev-camera-task-study-20261006-v1b/review-v3/runtime-check-receipt.json",
+      "sha256": "8dcb4c5184d5a70fd54aacf883b9452b6fce08df666129533525d138599c4134",
+      "bytes": 1764,
+      "in_git": false
+    },
+    {
+      "path": ".flg/sessions/20261006-phase-closeout-user-source.md",
+      "sha256": "6fb1601d9498c25ab1045b73e2b18a4487209bbf457d4dc540020c8debd7d527",
+      "bytes": 244,
+      "in_git": false
+    }
+  ]
+}

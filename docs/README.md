@@ -1,5 +1,7 @@
 # Project Materials Index
 
+- [phase-checkpoint-20261006.md](phase-checkpoint-20261006.md) · **当前恢复入口：阶段收口，默认Rule，Jev暂停。** 归档本阶段源码、测试、协议与结论；保留未解决问题、实验边界和本地材料范围。[检查点证据](checkpoints/20261006/evidence-index.json)。
+
 > 本目录存放项目素材：调研报告、实验报告、背景资料等过程性文档。
 > FLG 不扫描也不审计 docs/，这里不是正式账本，是参考区。
 > 当素材与正式账本冲突时，以账本为准。
@@ -7,6 +9,16 @@
 
 ## 本阶段目标与契约（最高优先级 · 2026-10-03 起）
 
+- [research/camera-task-results-v1.md](research/camera-task-results-v1.md) — 镜头任务已实现、三场对照和两历史确认完成；多线有具体增损，等待／防守未稳定胜出，Spinx与R2未修，研究页面可对照回退，保持Rule默认。
+- [playback-context-v1/camera-task-case-reference-v1.md](playback-context-v1/camera-task-case-reference-v1.md) — 7张等待／防守／多线事实和反例卡，来源绑定，接受判断空，不冒充人类金标。
+- [research/camera-task-prereg-v1.md](research/camera-task-prereg-v1.md) / [H10补充诊断登记](research/camera-task-h10-diagnostic-prereg-v1.md) — 固定条件、配方、源名册和停止条件；H10仅已暴露MOUZ探索，未改H5采用结论。
+- [playback-context-v1/directing-next-work-plan-v2.md](playback-context-v1/directing-next-work-plan-v2.md) — 本轮执行计划：镜头任务实现、固定对照和研究入口已交付；等待／防守仍未解决，默认采用条件未触发，实证见camera-task-results-v1。
+- [research/delayed-directing-lookahead-study-v1.md](research/delayed-directing-lookahead-study-v1.md) — 延迟导播设计与假设：0／5／10／30秒有限未来窗、过程覆盖／配合／等待等维度，独立信息契约；已完成首轮运行，实证另见结果报告。
+- [playback-context-v1/directing-next-work-plan-v1.md](playback-context-v1/directing-next-work-plan-v1.md) — 标准落地后续计划：六卡校准、36窗覆盖候选、原版／2秒比较；证据明确后单因素修正、跨场确认及服务接入，附阶段产物和完成条件。
+- [research/directing-standard-research-v1.md](research/directing-standard-research-v1.md) — 导播标准深度调研与2D标注协议：核查职业访谈、自动导播和人评方法，定义可接受路径、六维判据、分歧／未知处理与冻结流程；附空白案例模板，金标集尚未标完。
+- [playback-context-v1/review-version-register.md](playback-context-v1/review-version-register.md) — 用户试看原版/2秒离线候选已分版本保存；R4闪光助攻配合镜头建议与事实分开，可回退原版。
+- [playback-context-v1/directing-acceptance-rubric-v0.md](playback-context-v1/directing-acceptance-rubric-v0.md) — 2D导播验收尺子草案：区分已确认用户约束、六张案例卡与统计代理；梳理素材到质量判据的缺口，尚非完成的金标集。
+- [playback-context-v1/directing-coverage-matrix-v1.md](playback-context-v1/directing-coverage-matrix-v1.md) — 从武器研究扩展到12类导播验收情境，含弱装备夺枪、条件破局、失败重置、空间变化与保枪追击；候选覆盖清单，真实片段标注待做。
 - [playback-context-v1/analysis-desk-audit.md](playback-context-v1/analysis-desk-audit.md) — 分析台五类修正已验收：伤害、冻结装备、战绩边界、比分与来源、击杀跳转及导出；703 passed/2 skipped，默认导播不变。
 - [playback-context-v1/rule-case-review.md](playback-context-v1/rule-case-review.md) — 五个真实2D案例已审查；投掷算枪击的语义修正隔离试验后更频繁切镜、完整跟随下降，未采纳默认。下一候选聚焦同一故事内的反复换边。
 - [next-stage-directing-plan-v1.md](next-stage-directing-plan-v1.md) — **后续计划实施完成**：37例诊断／保护影子检查、两场demo接入、有限画面校准及10／21场冻结确认已验收；默认Rule，当前模型停止继续调参。
@@ -130,5 +142,23 @@
 
 ## 约定
 
+- [research/delayed-process-results-v1.md](research/delayed-process-results-v1.md) — 投闪准备与执行接棒、竞争偏好与长等待的独立候选：R4指定路径匹配、覆盖代价、raw关系限制及可播放版本。
+- [playback-context-v1/directing-context-reference-v1.md](playback-context-v1/directing-context-reference-v1.md) — 36故事逐例上下文参考与时间许可；机械事实、问题、四类别线索与未知分开，非真人金标。
+
+- [research/delayed-directing-results-v1.md](research/delayed-directing-results-v1.md) — 0／5／10／30秒两权限实测、防已知死亡快闪候选、跨場异常排除与可播放入口；离线研究非默认部署。
+
 - 每次新增素材文件，在对应小节登记一行：`- [文件名](文件名) — 一句话说明`
 - FLG 的正式账本在仓库根目录（`SNAPSHOT.md` / `FRAMING.md` / `DECISIONS.md` / `PROGRESS.md` / `ANCHORS.md`），**不是这里**。
+
+- [通用离线延迟研究入口](research/delayed-pipeline-v1.md)：demo/cache真实执行及保存／验收边界。
+
+- [严格闪助攻修正结果](research/verified-flash-handoff-results-v2.md)：修3条关联反例，冻结四档及跨场确认；保留过程收益与覆盖代价。
+- [多线、悬念与实际耗时](research/delayed-tradeoff-diagnostics-v1.md)：相关故事、具体牺牲过程及离线计算边界。
+
+- [六种子对照及结构化参考](playback-context-v1/directing-case-review-v1.md)：六卡接受／失败范围、局部User判据与具体未知。
+
+- [后续计划逐项执行验收](playback-context-v1/directing-plan-execution-audit-v1.md)：研究交付、明确未知与条件性不采用；不把研究可观看接入称为默认部署。
+
+
+- [Jev镜头任务试验协议](research/jev-camera-task-prereg-v1.md)：H0三臂、公开比赛输入、固定窗口和停止边界。
+- [Jev镜头任务局部结果](research/jev-camera-task-results-v1.md)：前三个完整片段未建立收益，第4段HTTP400后中断，整轮未完成。

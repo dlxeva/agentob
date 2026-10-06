@@ -1,0 +1,90 @@
+{
+  "template_version": "1",
+  "status": "draft",
+  "is_completed_annotation": false,
+  "case_id": null,
+  "provenance": {
+    "demo_sha256": null,
+    "round": null,
+    "tick_rate": null,
+    "window_start_tick": null,
+    "window_end_tick": null,
+    "context_start_tick": null,
+    "decision_grid": null,
+    "source_files_and_sha256": [],
+    "playback_url": null,
+    "policy_and_ui_versions": [],
+    "sample_selection_method": null,
+    "sample_usage": null,
+    "known_prior_exposure": []
+  },
+  "coverage_categories": [],
+  "evidence": {
+    "available_at_cutoff": [],
+    "posthoc_outcomes": [],
+    "verified_actual_camera_segments": [],
+    "observation_limits": [],
+    "official_reference": null,
+    "user_observation_verbatim_and_source": null
+  },
+  "causal_review": {
+    "cutoff_tick": null,
+    "outcome_knowledge": null,
+    "first_record_saved_before_reveal": null,
+    "candidate_targets": [],
+    "current_story": null,
+    "hold_rationale": null,
+    "exit_conditions": [],
+    "competing_stories": [],
+    "uncertainty": []
+  },
+  "acceptability": {
+    "required_information_units": [],
+    "acceptable_path_families": [],
+    "phase_windows_and_target_sets": [],
+    "handoff_relations_and_continuity_constraints": [],
+    "timing_tolerance_and_evidence": null,
+    "clear_failure_boundaries": [],
+    "reasonable_tradeoffs": [],
+    "unresolved_questions": []
+  },
+  "presentation_review": {
+    "speed": null,
+    "ui_version": null,
+    "information_visible": [],
+    "a_b_assignment_and_order": null,
+    "strategy_names_and_scores_hidden": null,
+    "first_watch_notes": null,
+    "replay_forensics_notes": null,
+    "full_map_assistance": null,
+    "judgments": {
+      "validity_and_causality": null,
+      "readability": null,
+      "key_process": null,
+      "necessary_context": null,
+      "handoff_and_exit": null,
+      "attention_tradeoff": null
+    },
+    "proxy_results_separate_from_judgments": null
+  },
+  "adjudication": {
+    "annotator_and_evidence_role": null,
+    "independent_reviews": [],
+    "disagreements_and_reasons": [],
+    "product_owner_decision": null,
+    "dimension_statuses": {},
+    "reference_scope": null,
+    "frozen_version_and_hash": null
+  },
+  "fill_rules": [
+    "空值保持未知；本模板不是已标注案例，也未接入自动评测。",
+    "每个事实记录源文件、tick与可用时间；事后结果放在posthoc_outcomes。",
+    "已知后续结果的审查填known_outcome，不声称未知结果评审。",
+    "每个路径族填写阶段、对象、关系、进入与退出依据；只有逐时点对象集合不够。",
+    "每维判断填写verdict、问题程度、证据、理由、来源及未判项；不自行生成总分。",
+    "版本配对填写A更好、B更好、接近或无法判断；不同维度可以不同方向。",
+    "状态可用draft、evidence_checked、provisional、local_reference、frozen_reference；逐维保留状态。",
+    "sample_usage记录校准、回归或冻结检查；调试素材不能声明全新盲测。",
+    "User原话与Assistant推演分开；观察、统计、候选与批准分别保存。"
+  ]
+}

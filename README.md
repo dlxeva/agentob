@@ -1,5 +1,7 @@
 # AgentOB
 
+**2026-10-06阶段收口：默认Rule，Jev暂停，实验代码与结果保留。** 当前成果、未解决问题、验证和恢复方式见[阶段检查点](docs/phase-checkpoint-20261006.md)。后文保留各历史模块的使用说明，不能据历史排名或调用结果认定整场导播质量已达标。
+
 CS2 自动 POV Observer MVP（离线 Demo 路径，**无需本机 CS2 客户端**）。
 
 Stage 0：JSON fixtures → RuleBaseline → KEEP/SWITCH 决策。  

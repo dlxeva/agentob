@@ -811,3 +811,116 @@ User: “那你要不要顺手把那个分析台也调整一下，看看有什�
 - 修正敌方实际掉血代理、冻结结束装备、正式round_end战绩边界；146回放击杀保留，145战斗击杀与23回合摘要一致，malbsMd ADR代理108.8。来源指纹逐文件验真，错配摘要拒绝构建。
 - 页面修正进度比分、半场阵营、多demo来源、未知旧ADR、重复击杀跳转与导出转义。实际浏览器核对Liquid R1/R6/R13及FACEIT，真实模板两场JSON/CSV验证通过。
 - 全仓703 passed/2 skipped；报告 docs/playback-context-v1/analysis-desk-audit.md，主验回执 data/derived/analysis-desk-audit-v1/acceptance.json。默认导播和GBDT不变，不计策略收益。FACEIT原件和旧战绩边界仍未知；无CS2、新录制、外传或提交。
+
+## 2026-10-05 · 用户防快闪约束与2秒隔离候选
+
+User明确拒绝0.5秒式快闪，愿意牺牲选镜正确性，记为D-025；秒数和紧急例外未获最终确认。现有3秒为软保护，clear_p0/高分可绕过。新增单进程hard_min_dwell_probe候选，不改生产：同回合普通不足2秒切镜两场99/115→0/0；紧急死亡短镜头13/17→14/17另列，miss23/37→29/39。全仓716 passed/2 skipped、13针对性测试。文档docs/playback-context-v1/hard-min-dwell-probe.md，回执data/derived/hard-min-dwell-probe-v1/acceptance.json。原页面未替换，无默认部署或提交推送。
+
+## 2026-10-05 · 用户R4投闪配合建议与可回退版本
+
+User要求主观感受可被推翻，保留版本以便回退。冻结当前MOUZ原版完整播放器/构建回执、2秒离线候选源码/两场日志为只读独立快照，逐文件SHA验证；原版仍可打开。R4用户原图保存至ORICO并验SHA；源事件确认423.17秒Wicadia投闪、425.64秒XANTARES击杀Brollan且有Wicadia闪助攻，旧镜头421.25秒已转Brollan。准备→投闪→队友接敌作为候选叙事需求，不把事后击杀当因果特征或已获人类整体认可。版本登记docs/playback-context-v1/review-version-register.md，未更改算法、默认或当前页面。
+## 2026-10-05 · 防快闪独立试看页
+
+按用户“你要不要修一些东西？”继续可逆修复。当前FURIA–Passion UA生成原版Rule／2秒硬停留候选同页切换，原8798页面与默认策略保留。原版完全复现，14源文件前后指纹一致；切镜393→321，回跳19→0，miss代理36→39，普通短镜头0，死亡紧急短镜头10，363次硬下限阻断。浏览器镜头／统计切换、连续播放和R20结束核对；117项相关测试通过。版本目录`data/derived/directing-review-versions/20261005/furia-v1-hard-min-2s`，脚本`player/build_dwell_review.py`。2秒和例外仍待试看确认；长等待／投闪交接未调整，无提交／推送。
+
+## 2026-10-05 · 2D验收尺子与首批案例卡草案
+
+User质疑已有素材／导播方法论为何未形成金标准。核对现有评测契约、模拟访谈来源、官方案例与12参考片段标注状态及User反馈，确认已有局部统计和校准、缺统一案例判据与重复验收。新增`docs/playback-context-v1/directing-acceptance-rubric-v0.md`，六卡覆盖R1／R2快闪、R2攻防交代、R4配合、R5等待、R11指标误读；区分确认约束、候选路径、疑问、不可判项。材料盘点及框架草案完成；案例未全标注、未接自动回归、不称金标完成，不改默认或新增录制。
+
+## 2026-10-05 · 武器研究启发与导播验收覆盖扩展
+
+User指出原六卡偏向其已提出问题，提供2026-10-01枪械定位研究DOCX。全文读取并保留本地原件／带表与链接Markdown，292段／8表／28链接、正文缺失0；SHA`9ab147be8117a46a815c23894dc9e6f0f6822348b42152efbc36d4239aad4d61`。查到旧`weapon-economy-context-v0`已吸收同标题报告，但侧重候选特征。新增`directing-coverage-matrix-v1.md`，扩展12类候选情境，包括此前未提的弱装备夺枪、优势破局、失败重置、无击杀空间变化、多线取舍与保枪追击。新类别非用户确认金标，未完成真实片段采样／评分；未核验报告补丁数值或改决策，原件在忽略目录，无默认变更、提交或外传。
+
+## 2026-10-05 · 导播标准外部调研与标注协议
+
+User要求深度调研如何建立标准。核查两篇职业OB一手访谈、Smart Director的过程／整段评测和30秒缓冲条件、DiGRA FPS提案的尚待实现／评价边界、Darshak理解评测及标注分歧／细粒度人评／统计功效方法；阅读深度逐项列明。交付`docs/research/directing-standard-research-v1.md`与空白案例JSON模板：过程＋可接受路径族＋失败边界，六维分别判断、≤T理由与事后表达分离、2D全图辅助干扰、独立样本去重、分歧／未知及冻结协议。36窗是下一轮候选工作配额，未声称已采样或有统计功效；未完成金标集、新人评、代理校准或自动回归。仅研究与记录，保留User硬约束／2秒候选区别，不改默认Rule／模型、不录制、无提交或外传。
+
+## 2026-10-05 · 导播标准落地后续计划
+
+User要求列出后续工作计划。保存`docs/playback-context-v1/directing-next-work-plan-v1.md`：当前优先判据与六卡、去重36窗候选、原版／2秒比较；后续依据结果选一个修正，再跨场确认和服务接入。各阶段附产物、完成条件与停止条件，分清候选池／校准／检查集及User取舍／AI初评。仅完成计划，不将案例标注、策略实施或验证写成已完成；本轮没有默认变更、训练、录制、提交或外传。
+
+## 2026-10-05 · 新增5／10／30秒延迟导播研究
+
+User要求研究允许看未来的三档延迟能改善什么。登记`docs/research/delayed-directing-lookahead-study-v1.md`并接入计划阶段3：0秒对照、播出／数据双时钟、≤P+H独立信息权限、理想窗口与部署预算分离、有限窗上限／同规划器四档候选、R4窗口例、六维表现与悬念／边际收益、跨窗与历史不回写检查。重核Smart Director的30秒向后看条件，不借其足球结果推CS2收益。收益均为待测假设；未运行、改默认、重训或外传，原因果契约与成绩保持。
+
+## 2026-10-05 · 有限未来四档实测、候选与2D验收
+
+承接“延迟导播+前面计划一起执行”：六原卡对应五故事已源核对与Assistant初评，36不重叠故事池由5种子／16固定随机／15事件或镜头线索组成。8类机械线索、4类覆盖不足，质量未知与多解保留，不冒充真人金标。
+
+三场64回合405共同击杀事件，0／5／10／30秒在固定菜单与全存活权限分别冻结运行。未修正V1 live未来档miss仅2，但死亡短镜106／107／107；另做单因素避免新切入合法窗内已知不能活满2秒的人。候选live miss90／19／18／18，全程动作留镜168／303／304／304、切镜1203／1029／1030／1030；未来档普通和死亡短镜均0。固定菜单候选仍有8／6／6死亡短镜。避免快闪有漏交战代价，不称免费提升；精确阈值、例外及观感尚未被接受。
+
+候选H0实际动作与V1一致，六组重核88唯一源文件指纹、目标存活、时钟网格、授权支持及短镜计数。六轨独立播放器采用P时刻世界、匿名策略与截至P的侧栏；MOUZ候选16倍速自然R1至R21、24,784同步检查，无错误。R4 Wicadia→Brollan→Spinx与R5 Spinx38.5秒长镜仍未解决，见`docs/research/delayed-directing-results-v1.md`。
+
+预登记三历史场原版复现与存活资格检查：hltv106422／106559可用；106791发现3复活冲突影响71决策，明确排除、指标空值。历史暴露与不同边界保留，不称盲测、不并入405分母。原helper冻结快照与新资格证据分别保存。任意输入API终场空存活仍有2项严格预期失败，本轮发布帧门禁未触发；接入生产前须修。默认Rule、旧版、冻结配方和旧实验均保留；未提交、推送、重训或外传。
+
+两可用历史场候选确认16组已完成：live各场miss24→6→6→6、19→4→4→4，未来档死亡短镜0；相对未修V1同档各增5／4个miss，取舍再现。主验93源／输出指纹及全部实际目标／信息窗支持通过，第三场仍排除。源码冻结后全仓907 passed／2 skipped／2 strict xfailed（终场已知问题），研究总览浏览器入口已核对。默认采纳条件与完整叙事标注仍开放。
+
+## 2026-10-05 · 延迟过程目标、上下文参考与通用离线接入
+
+继续“延迟导播+前面计划一起执行”。User原意见与Assistant候选分开。36个去重故事新增前情／P时战局／1997事实单元／598具体问题及5条原意见来源；主验139源／输出指纹通过。真实类别和路径质量保留未知，0项虚构真人评分。
+
+终场安全adapter独立修复旧空未来存活反例；旧V1/readability源码、原回执及2项旧xfail均保留。两个分开、预登记的目标接棒／竞争偏好，加控制共18比赛权限配方、各四档完成，116源事实及目标／边界／网格主验通过。live R4三未来档已为Wicadia26768→XANTARES27088→Spinx27241，投闪后首决策交接、5秒和2.39秒保留，匹配User提出路径。23条raw明确闪助攻关联的指定完整过程，接棒H0/5/10/30匹配0/7/12/12；事件有关联重叠，不称独立人评样本。26条assist＋附近flash中有3条raw不为闪助攻，记录代理语义限制，不默认采纳。
+
+R5竞争偏好交代更多其他人的道具／枪击，普通两秒保护保持，但三场live五秒相对控制多71次切镜、少3个全程留镜；长等待减少不等于观感胜利。菜单三十秒相对十秒少4个miss、多4个完整留镜，首轮平台期不能推广为30秒普遍无用。全部三场405事件校准／历史暴露，不称盲测或超过真人。
+
+两可用历史场×两目标×两权限四档确认32轨，101344实际行主验，268唯一源／产物版本检查通过（含前述139）。接棒live没有miss／完整留镜增益；竞争偏好有部分身份或留镜增益、仍多切且有覆盖tick损失。第三场复活污染继续排除，指标空值。
+
+通用研究CLI真实跑MOUZ原demo六阶段和FURIA cache；83源／产物版本SHA、29792四档行核对通过，所有研究实际选择与旧控制一致，Rule选择与旧缓存基线一致。MOUZ五秒自然R1→R21共24849同步检查无错误；过程接棒页自然整场24854检查通过。FURIA匿名入口、默认Rule及切策略后相机一致已核对。研究离线预计算、无真实播出缓冲，不替换8798默认。发布目录依赖原cache与隐藏attempt，不是便携完整包。
+
+全仓976 passed／2 skipped／2 strict xfailed。报告docs/research/delayed-process-results-v1.md、通用入口docs/research/delayed-pipeline-v1.md；新研究目录data/derived/delayed-process-study-20261005/。没有训练GBDT、CS2、新录制、提交、推送或外传。默认采纳与观众取舍仍未闭合，接棒事件语义是明确可继续处理的问题。
+
+## 2026-10-05 · 严格闪助攻语义、六卡字段及诊断收尾
+
+独立typed flash事件投影和严格额外接棒profile修掉3条raw非闪助攻关联，基础奖励和守卫不改。六组24轨实跑，159源／输出版本、90,800决策主验；23条真实关联的指定路径匹配0／7／12／12保持，R4 Wicadia26768→XANTARES27088→Spinx27241仍成立。live miss90／19／18／18、全程动作168／301／304／304，未来档普通及死亡短镜0。相对control，5秒少2完整镜头／多5切镜，10／30秒多7切镜；配合收益不是无代价。
+
+严格版本再做两可用历史场16轨50,672行、103源／输出版本主验。live相对control无miss／完整留镜增益，仍多切；第三场污染继续排除。真实原demo通用六阶段输出再接严格profile，83源／输出和15,832行核对与旧同demo严格候选一致。严格MOUZ H5自然R1→R21、24,847同步检查，终点与侧栏127事件／miss10／切镜353对齐；浏览器通用R4目标和相机XANTARES一致。
+
+发现旧六卡acceptability八节全空，新增seed-reference-v2补齐8节、六维四态与具体未知，135源／输出主验；六卡仍5故事。READ-R2恢复11840原窗及正确URL，R2覆盖损失保留，R4仅指定路径local_reference；WAIT不设maxhold，METRIC旧51／131不迁移。协议完整，视觉质量仍未知，没有伪造真人金标。
+
+原18组与严格6组多线／悬念／耗时诊断完成：三比赛23多线片段／28相关故事对，4明确1v1；Liquid R3 NAF动作control20tick、接棒0的具体牺牲保留。严格最大规划耗时113.678ms，旧最大174.155ms；只planner.decide墙钟，实际buffer／输入延迟／超预算回退未测。诊断v1合法空事件被误记unknown，新增v2在同96轨363,200行重新核，125,784行归已知空事件、unknown0；耗时和多线／悬念结果不变。这是计量修正，不算策略收益。主验六卡和新诊断381唯一源／输出版本。
+
+匿名试看原仅隐藏策略及整场范围、仍见截至P的代理分；新增独立viewing-only UI v2在blind=1隐藏所有代理分／异常／近期变化／理由，保留目标及播放控件，三页真实构建、62源／输出版本主验，正常速度工程验收与视觉质量分开。旧builder、页面、输入和测试保持。最终全仓1069 passed／2 skipped／2 old strict xfailed（22.12s），没有新失败。
+
+逐项验收docs/playback-context-v1/directing-plan-execution-audit-v1.md、严格结果docs/research/verified-flash-handoff-results-v2.md、诊断docs/research/delayed-tradeoff-diagnostics-v1.md、入口data/derived/delayed-process-study-20261005/index.html。原计划阶段4–6有条件采纳，本轮明确保持原Rule默认，候选与回退都可打开。2秒／紧急例外／等待和多线的产品取舍未写成User批准；研究阶段交付不等于默认部署或真实直播缓冲。无GBDT训练、CS2、新录制、提交、推送或外传。
+
+## 2026-10-05 · 镜头任务实现、固定对照与不采用结论
+
+User：“完成相关工作”，授权执行directing-next-work-plan-v2。来源.flg/sessions/20261005-camera-task-execution.md；Assistant候选参数不升级为User质量判断。
+
+7张事实／反例卡来自5旧池故事及1冻结诊断，30来源和15输出有hash；未知与接受判断null保持。独立CameraTaskPlanner继承严格flash与可读性／终场保护，记录实际任务进入、完成、交接、退出、恢复和被舍弃过程；父类recipe校验冲突由独立测试在实源运行前定位并修复。wait／defense／multiline单因素与combined在13源冻结后跑，H5同权重／守卫，H0控制单列且实际选择等旧严格flash。
+
+三开发场405事件：control miss19／full301／cuts1034，wait18／302／1041，defense19／304／1034，multi19／301／1032，combined20／304／1039。两预登记历史合格场283事件：control10／229／614，wait10／229／615，defense11／229／616，multi11／232／611，combined12／232／614。历史106791继续排除。多线五场完整过程5得2失、miss1改善2新增；不以净数掩盖故事。H5普通／死亡短镜均0，精确2秒仍实验参数。主代理独立来源／当前存活／信息窗／真实短镜及绝对指标106104决策检查，实际半开相机区间4128事件轨重算一致。
+
+Spinx32088–34552每配方仍38.5秒，77时点等待释放0；R2 Brollan11408–11792仍6秒。防守信号和奖励确实进入，未改变选人，背景弱奖励不构成必须展示的任务。Liquid R3 NAF当前严格control及候选全0，不迁移旧未严格control20tick。soulfly和JT12秒反例未被时长强切。MOUZ追加单参数H10诊断19790行／635事件轨核过，R2／Spinx未变，原helper额外R2反例保留且登记R3长持镜另补验证。没有新独立比赛、扫参或采纳升级。
+
+新三场研究页七轨同源、同位置换轨和返回H5控制、案例跳转；真实1倍速播放／暂停／相机同步验过，未来解释不进入观看payload，中文等待unknown明确，匿名隐藏评价。原Rule及8798默认导入未改。1155唯一测试通过，2skip／2旧xfail；沙盒全仓1139通过和16本地HTTP端口setup错误，获运行权限补验HTTP18通过（2重复），不伪造单次clean全仓。
+
+采用结论：等待／防守无稳定跨场优势，多线减少切镜／增加完整过程同时新增漏镜，组合无全维胜出；按原计划条件保留研究版本，不采用默认。研究实施和验收闭合，产品质量三个问题尚未全部解决，不能把资料齐全改写为真人金标。结果docs/research/camera-task-results-v1.md；新入口data/derived/camera-task-study-20261005/index.html。更新正式账本前先保存SNAPSHOT／PROGRESS原SHA到prior-ledger-versions并关联旧closure，旧源码／数据／回执保留。没有模型训练、CS2、新录制、提交、推送或外传。
+
+
+## 2026-10-06 · Jev镜头任务试验：局部未建立收益，整轮中断
+
+User授权重新考虑Jev位置、再试，并明确本地调用配置由Agent自行检索。Assistant设计三臂H0探索：Rule加共同2秒实验守卫、净化数值提示的旧Jev、新的多过程任务Choice；没有把用户“拒绝快闪”升级为采纳精确2秒，默认仍Rule。独立适配器与本地调用入口已验可用，凭据不进入输出或Git。
+
+固定6窗、计划112次、上限128次。首轮连接失败0回答保留；相同第一题SHA的v1b共74请求、73有效回答，第4窗Liquid R3 tick17736的任务请求收到TypeSafeBadRequestError后停止。原样一次工程诊断确认HTTP400，原因未解析；总76请求，不作效果续跑。前三个完整窗全来自同场MOUZ R2/R4/R5，共66调用旧/新各33。新33/33 KEEP、共同守卫拦截0；完整动作3个57tick，Rule/old覆盖12tick、full1，new覆盖0、full0；有效区间切镜8/6/0。不能把稳定算作好看、写成三场验证或整轮成功，保留曝光、语言和计算频率混合、断窗偏差。独立原始结果核对一致；68相关测试通过。
+
+报告docs/research/jev-camera-task-results-v1.md；协议docs/research/jev-camera-task-prereg-v1.md；结果data/derived/jev-camera-task-study-20261006-v1b/results-partial.json；最终三组复看review-v3/index.html，离线预计算与未调用时的本地保持说明分开。原始失败、源码副本、旧review版本与回执保留。没有模型训练、CS2、新录制、默认接线、提交或推送。API只收当前公开比赛事实，不收私人讨论、源码或事后标签。
+
+
+### 2026-10-06: Session Progress
+
+- **What happened:** - Candidate decisions pending review: 1
+- Risks requiring attention: 0
+- Open questions captured: 0
+- Suggested next actions captured: 0
+- Extraction: Codex依据已保存的User原话补全来源；默认关键词原件另存，本次无远程模型调用。
+- **What was produced:** Closeout patch generated
+- **What was modified:** Pending patches updated
+- **What problems arose:** (none identified)
+- **Next step:** Review pending patches and continue
+
+
+
+## 2026-10-06 · 阶段收口与私人仓库归档准备
+
+User明确停止纠结Jev并要求阶段收口和传既有私人仓库，D-026由来源明确的closeout审核合并。阶段检查点docs/phase-checkpoint-20261006.md保留已交付、未解决问题与恢复边界，README和SNAPSHOT指向最新停点，原历史与本地版本保留。GitHub元数据核实dlxeva/agentob为private；本次全仓单次1203 passed／2 skipped／2 strict xfailed，Jev密钥为空。上传独立开发分支，禁止把大体量demo、原始调用日志、缓存或凭据混入；实际推送完成以远端SHA核对为准。

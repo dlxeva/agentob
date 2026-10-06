@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "date": "2026-10-06",
+  "timezone": "Asia/Shanghai",
+  "scope": "full workspace test suite, single run",
+  "command": "TYPESAFE_API_KEY='' .venv/bin/python -m pytest -q --junitxml=data/derived/phase-closeout-20261006/pytest.xml",
+  "passed": 1203,
+  "skipped": 2,
+  "strict_expected_failures": 2,
+  "failed": 0,
+  "errors": 0,
+  "duration_seconds": 22.49,
+  "raw_junit": {
+    "local_path": "data/derived/phase-closeout-20261006/pytest.xml",
+    "sha256": "f7b096b03fc9b4c7ae985b4a0a671f73b5a98dabcd123d5c8ac530d237154004"
+  },
+  "jev_live_requests": 0,
+  "human_quality_acceptance": "not_established",
+  "clean_export": {
+    "status": "passed",
+    "passed": 1199,
+    "skipped": 6,
+    "strict_expected_failures": 2,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 20.18,
+    "exported_files": 590,
+    "local_heavy_data": false,
+    "jev_live_requests": 0,
+    "dependency_installation": "reused local installed dependencies; fresh installation not tested",
+    "raw_junit": {
+      "local_path": "data/derived/phase-closeout-20261006/clean-export-pytest.xml",
+      "sha256": "476fd5e5169bc9877d0358431c2a3c7c8df0e2e316520a216ca69627d3697bda"
+    }
+  }
+}
