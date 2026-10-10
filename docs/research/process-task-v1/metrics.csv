@@ -1,0 +1,7 @@
+match,arm,n_events,miss,full_action_hold,action_covered_ticks,switches,ping_pong,ordinary_short_shots,emergency_short_shots
+mouz,baseline,127,23,62,5695,430,25,99,13
+mouz,control,127,29,61,5432,351,0,0,14
+mouz,combined,127,29,61,5432,352,0,0,14
+liquid,baseline,146,37,70,6988,434,24,115,17
+liquid,control,146,39,72,6960,353,0,0,17
+liquid,combined,146,39,72,6960,353,0,0,17

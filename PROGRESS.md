@@ -6,6 +6,10 @@
 
 ## 事件时间线
 
+### 2026-10-11 · 三案例H0过程任务实验完成，未采纳
+
+D-028授权已完成。新增过程事实、任务状态、实际执行展示量及阻止原因；两完整比赛候选相对共同2秒下限无漏镜/完整留镜/动作覆盖收益，MOUZ多1切、Liquid相机一致。R2防守未展示；R4识别XANTARES但被approaching_contact保护挡住；Spinx仍38.5秒。普通短镜下限效果与任务效果分开，默认Rule未改。全仓1241 passed、2 skipped、2旧xfail；独立819事件臂与5378任务曝光零违规。首次v1诊断废止结论用途，最终v2保留源指纹。见 `docs/research/process-task-results-v1.md`。没有Jev、重训、新录制或CS2验收。
+
 ### 2026-10-02 · 正式实验协议下达
 
 板子下达正式实验协议，确立本轮的四个纪律：因果边界（≤T 信息、新增行为默认关闭）、
@@ -958,3 +962,16 @@ User询问demo/录像及另一台电脑接手。已核实MOUZ–Aurora Mirage原
 ## 2026-10-07 · demo下载入口补入交接
 
 User要求把下载demo的方法写入交接。已核对仓库manifest中的比赛2393230／HLTV demo107140和本地SHA。Hugging Face旧数据集入口及opencs2同路径入口HEAD均HTTP 200、489370641字节；未重复下载全文，不把同大小当SHA验证。交接新增文件页、直链、Windows PowerShell下载与SHA校验步骤，以及首轮探测只需源码＋demo、单步联调另需解析表与时钟证据的区分。同步更新本地源码包和搬运包中的交接材料。
+
+
+### 2026-10-11: Session Progress
+
+- **What happened:** - Candidate decisions pending review: 1
+- Risks requiring attention: 0
+- Open questions captured: 0
+- Suggested next actions captured: 0
+- Highest-confidence decision signal: User: 那就按这个思路试试，用R2防守、R4配
+- **What was produced:** Closeout patch generated
+- **What was modified:** Pending patches updated
+- **What problems arose:** (none identified)
+- **Next step:** Review pending patches and continue

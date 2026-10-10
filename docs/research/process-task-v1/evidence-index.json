@@ -1,0 +1,880 @@
+{
+  "mouz": {
+    "root": "data/derived/process-task-study-20261011-v2/mouz",
+    "artifacts": {
+      "metrics.json": {
+        "sha256": "8d7cdb2e22d2590703a5b8c5c8cdc131d613a5cd20e5d14d988891c1e955ce9f",
+        "bytes": 1869
+      },
+      "study.json": {
+        "sha256": "f0561eb3214fb3ee565c1402862238faef6706b51df5149fcb20aad6084fa034",
+        "bytes": 9487349
+      },
+      "decisions_baseline.jsonl": {
+        "sha256": "bd6d65c40b40cd14f6670213c16ab82922ae50314c4e25ab1b42068f4cf9d11e",
+        "bytes": 29361626
+      },
+      "decisions_combined.jsonl": {
+        "sha256": "016860f89b256841049db641cd1770c28c0aaefaf5057664e149e1402473d58e",
+        "bytes": 39742846
+      },
+      "study-world.json": {
+        "sha256": "d5d473df62634e95d1dda324cac8d2434ade3a858e8d7a6ce50af82b6d827469",
+        "bytes": 12497710
+      },
+      "event-differences-vs-control.json": {
+        "sha256": "ce4382eed6bd7885b3a1fd11d8ddcc8b8335da452d6f035b630b3785d91ac5ad",
+        "bytes": 6255
+      },
+      "evaluation-events.json": {
+        "sha256": "ebed89ede3abee6af6c2901386e8a8b1a0d4faeebfa53c92dd7fdb2b36f6f579",
+        "bytes": 289489
+      },
+      "study-receipt.json": {
+        "sha256": "8e630ad811e485b708c30427b9d7be95a43be352fafcee1fdf57770782bfe9d1",
+        "bytes": 16497
+      },
+      "cases.json": {
+        "sha256": "435eb38ca2a6a203e9b122b5e40807bf8bd639a50f466871a6542cc20b504cc6",
+        "bytes": 7177681
+      },
+      "task-execution.json": {
+        "sha256": "42ac43c6f1134b1761edd495abce687d98570c4dd67b92e213edacfd65d9c2c3",
+        "bytes": 895
+      },
+      "independent-audit.json": {
+        "sha256": "abc32cbb8efc08278e977bf993614bcc0ca9de19c6cafb71bd2902423913a8ad",
+        "bytes": 818
+      },
+      "decisions_control.jsonl": {
+        "sha256": "fc0183bd769c97c84bd343100d7d1d5eea40f7b8229a52953e5dde1248d7d49c",
+        "bytes": 32335103
+      }
+    },
+    "receipt": {
+      "kind": "causal_process_task_v1",
+      "id": "mouz",
+      "source_sha": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+      "horizon_seconds": 0,
+      "status": "research_not_default",
+      "same_tick_grid": true,
+      "baseline_choices_reproduced": true,
+      "metrics": {
+        "baseline": {
+          "n_events": 127,
+          "state_counts": {
+            "predict": 37,
+            "pass_by": 57,
+            "react": 10,
+            "miss": 23
+          },
+          "switches": 430,
+          "ping_pong": 25,
+          "miss": 23,
+          "full_action_hold": 62,
+          "action_covered_ticks": 5695,
+          "action_total_ticks": 8674,
+          "events_with_departure": 0,
+          "ordinary_short_shots": 99,
+          "emergency_short_shots": 13,
+          "entry_lead_seconds": {
+            "n_arrived": 104,
+            "median": 3.7578125,
+            "capped_count": 54,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        },
+        "control": {
+          "n_events": 127,
+          "state_counts": {
+            "predict": 38,
+            "pass_by": 50,
+            "react": 10,
+            "miss": 29
+          },
+          "switches": 351,
+          "ping_pong": 0,
+          "miss": 29,
+          "full_action_hold": 61,
+          "action_covered_ticks": 5432,
+          "action_total_ticks": 8674,
+          "events_with_departure": 1,
+          "ordinary_short_shots": 0,
+          "emergency_short_shots": 14,
+          "entry_lead_seconds": {
+            "n_arrived": 98,
+            "median": 4.140625,
+            "capped_count": 57,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        },
+        "combined": {
+          "n_events": 127,
+          "state_counts": {
+            "predict": 38,
+            "pass_by": 50,
+            "react": 10,
+            "miss": 29
+          },
+          "switches": 352,
+          "ping_pong": 0,
+          "miss": 29,
+          "full_action_hold": 61,
+          "action_covered_ticks": 5432,
+          "action_total_ticks": 8674,
+          "events_with_departure": 1,
+          "ordinary_short_shots": 0,
+          "emergency_short_shots": 14,
+          "entry_lead_seconds": {
+            "n_arrived": 98,
+            "median": 4.203125,
+            "capped_count": 58,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        }
+      },
+      "execution": {
+        "baseline": {
+          "branches": {
+            "None": 3958
+          },
+          "task_status_samples": {
+            "None:None": 3958
+          }
+        },
+        "control": {
+          "branches": {
+            "rule": 3958
+          },
+          "task_status_samples": {
+            "None:None": 3958
+          }
+        },
+        "combined": {
+          "branches": {
+            "rule": 3954,
+            "task": 4
+          },
+          "task_status_samples": {
+            "None:None": 1177,
+            "support_handoff:pending": 161,
+            "support_handoff:showing": 16,
+            "support_handoff:expired": 781,
+            "defense_context:pending": 131,
+            "defense_context:expired": 750,
+            "waiting_alternative:pending": 26,
+            "support_handoff:cancelled_actor_unavailable": 262,
+            "defense_context:showing": 32,
+            "defense_context:fulfilled": 186,
+            "waiting_alternative:expired": 89,
+            "defense_context:cancelled_actor_unavailable": 156,
+            "support_handoff:fulfilled": 191
+          }
+        }
+      },
+      "human_quality_verified": false,
+      "elapsed_seconds": 42.99710395799957,
+      "implementation": [
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_process_task_study_v1.py",
+          "bytes": 8814,
+          "sha256": "21b7e760e84d628ad39a146d469a4cc627e140de26375bdaa360aa7009189c15"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/process_tasks_v1.py",
+          "bytes": 17605,
+          "sha256": "135fb7ec4afd9406320898c19cc7ebab07a35e4600ff538bcb573bf42469ecfe"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/cs2_realtime.py",
+          "bytes": 8726,
+          "sha256": "504aba24a2c9fa3b8ae89702a5016c49aab757677453ad29b47f4114303fd79d"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/process-task-prereg-v1.md",
+          "bytes": 4016,
+          "sha256": "e51bc6f5073e80c0afd8e645ed3fb7c45296f8d1ddad535a3c68f21637d74dc8"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/status.json",
+          "bytes": 20330,
+          "sha256": "3318197a18047ce84b5aae9478fd9fca342b88d7b12ab2c005126cff3c4da96d"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob-corpus/hf/blanchon/demos/shard-europe-54251ae7/2393230/mouz-vs-aurora-m2-mirage.dem",
+          "bytes": 489370641,
+          "sha256": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/parse/d3308f5caf6b47cfa6392dae217ce4eb/mouz-vs-aurora-m2-mirage/events.parquet",
+          "bytes": 41935,
+          "sha256": "a73616f4e338fa2f87406be6ff63845a94570221584dfaeab8788a5cac3c2dd0"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/parse/d3308f5caf6b47cfa6392dae217ce4eb/mouz-vs-aurora-m2-mirage/parse_meta.json",
+          "bytes": 2703,
+          "sha256": "6ef95b35f7a4146a56056e15d5be60da9c03983c13c370d27c47de082b69651a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/parse/d3308f5caf6b47cfa6392dae217ce4eb/mouz-vs-aurora-m2-mirage/ticks.parquet",
+          "bytes": 1844668,
+          "sha256": "3ccfe6a7ebdf910f016a5649e2f4ef059b287778e34803e31f84cf611a8d2b8b"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/parse/d3308f5caf6b47cfa6392dae217ce4eb/mouz-vs-aurora-m2-mirage/world-context.json",
+          "bytes": 377420,
+          "sha256": "630e927b25957c763015b3cfd4b9e21f4b237f73aacea1401dfd1abd3bd1333f"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/replay/92bbfc8b1c2d43ae9cb054c2cff71893/product/decisions_baseline.jsonl",
+          "bytes": 4696850,
+          "sha256": "58ca797d5c79403d53b9956e97bf707ff7829768c785f5fea8ac798c7a71f1c6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/replay/92bbfc8b1c2d43ae9cb054c2cff71893/product/decisions_frozen_menu_guarded.jsonl",
+          "bytes": 39722186,
+          "sha256": "31a24abf9bfab086001a59dcb90cd71d9430a68be10b01105e1aaa7910256442"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/replay/92bbfc8b1c2d43ae9cb054c2cff71893/product/decisions_own_menu_guarded.jsonl",
+          "bytes": 39698073,
+          "sha256": "223b1537a3eec6e584a104a288a2c9cf4dd028d14594830684ae22b098fe55da"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/replay/92bbfc8b1c2d43ae9cb054c2cff71893/product/decisions_rule_liveness_control.jsonl",
+          "bytes": 31351680,
+          "sha256": "3058378530e23461128ec349646047544d90d1ecc779df9807690a9c58562eae"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/replay/92bbfc8b1c2d43ae9cb054c2cff71893/product/manifest.json",
+          "bytes": 12193,
+          "sha256": "f292a5ad9707d9626c436a28c613ac8939c9346eabc76fb1b2233f2083631853"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/export/f4f47466a0f448f3aa1111bf54d4a89e/product/comparison-world.json",
+          "bytes": 5361825,
+          "sha256": "a60d8ecfd262ce68eae6a1113492150dd16a7bdc8d62b7873dd6952e554dabc1"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/export/f4f47466a0f448f3aa1111bf54d4a89e/product/comparison.json",
+          "bytes": 2244781,
+          "sha256": "8aea662e95b389505efa70a3e481e5b8bde525f1206f9d96662233780745bdd6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/build/c2fec1efe0ea4dc6906bd258a10d9366/product/director-build-receipt.json",
+          "bytes": 2864,
+          "sha256": "54a7a9e5b1186ce63b411f72838c063adac763d2af29501208899fab95ef5f6f"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/build/c2fec1efe0ea4dc6906bd258a10d9366/product/director-player.html",
+          "bytes": 7100010,
+          "sha256": "87afb2fbf9a3be5a0dc3ed300d96850366edb0a5db9a20c270183873ca5ceec2"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/f9ce24538d10a7d14dd3535e4597adaec684f4cf45676ab920fe9f2202834452/build/c2fec1efe0ea4dc6906bd258a10d9366/product/director.html",
+          "bytes": 2321784,
+          "sha256": "d9813d108c7144b7926142b24807ffe5dc522aa6df04aff64d2a80fba39684e9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_study.py",
+          "bytes": 22106,
+          "sha256": "aad76837ea7df0ecf6503e681b0838810dd9f0294e911a311c14aa304d14e7b6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/hard_min_dwell_probe.py",
+          "bytes": 2498,
+          "sha256": "a6580a5e98e87a2eb2bce402dcb82b98bdc739d7980a9cf619a857e99b442666"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/replay_frozen_policy.py",
+          "bytes": 20571,
+          "sha256": "526158929efb58ddc5d0680762a7ad96e2f71fe9076b10ea81406ae320b3d61a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/evaluate_frozen_policy.py",
+          "bytes": 13535,
+          "sha256": "5cffe31a92125bc3109ac357c0700cee7b81e6c88719a0702c52c58fcaf6595b"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/lookahead_input.py",
+          "bytes": 8788,
+          "sha256": "4a098402d7758d8b6fadd0022c6cf128baec0870a8e3207e8a4cf3ce2c4a1de0"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/judge/event_window.py",
+          "bytes": 9054,
+          "sha256": "a719e8ccf45f8c82bed5c880bdebec03f2d38c423675ebca153bbcf26cdfb811"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/state_builder.py",
+          "bytes": 19749,
+          "sha256": "c05c7a9bbb085c0c76704c50b01bdba9cd10b11e5f8ea923df65c9f51eaea067"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/tree_a.py",
+          "bytes": 18610,
+          "sha256": "602f26923b1b6395b5f236b07a137f1b854bca1087df5a01f4f683f3615e4d0a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/candidates.py",
+          "bytes": 54100,
+          "sha256": "1641d1f43d4618b231447886dfd607165c5610122e0e830b4fd644de6272722e"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/r1_compare.py",
+          "bytes": 39888,
+          "sha256": "2e92f6e950e169a8a25f59a432d27f60133946979191ba173968fdc348993fae"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/rule_baseline.py",
+          "bytes": 16566,
+          "sha256": "a715c56785f09a91ee1fdf0a6993e17b9db789eda10151f6f0b165bada7dab50"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/delayed-directing-prereg-v1.md",
+          "bytes": 4303,
+          "sha256": "1d3edaee7f33e777ef3771ee82782195fdf7edaea708dc0b4bf1d1a103aab4d9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_director.py",
+          "bytes": 16900,
+          "sha256": "e4b66bca81fe5ff95094245ee7eb64274822c3898ad69eb09120b9de7ec74d9b"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-mouz-live-v1/study-receipt.json",
+          "bytes": 17537,
+          "sha256": "3a571865defb983cff6d9e3ca6aca0fc1e200df5855cbd6ebc5cb6432e8a64c5"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-mouz-live-v1/study.json",
+          "bytes": 6724342,
+          "sha256": "0ba087581188787912f35259f85cc8bd0198d3b2efe91e515b133244d2ef6839"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-mouz-live-v1/study-world.json",
+          "bytes": 9493734,
+          "sha256": "afb3143117e452b09f22360cd2e4dbb3a8076c9af3e33fee5593cca551f046b3"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-mouz-live-v1/planning-frames.jsonl",
+          "bytes": 1021985,
+          "sha256": "1594122629021b5d953665cd6c157c3b2f52ad471153e0ea3ff54ef0c9abdaa5"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_readability_probe.py",
+          "bytes": 7876,
+          "sha256": "71f695f99272a62a1c80f180213fae48b338ce231be72a1ecb78e27990589c44"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_readability.py",
+          "bytes": 11203,
+          "sha256": "90690a6cd50bee06bf96c7686e80a272f083e07174299546cb342722e72c9786"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/known-death-dwell-probe-v1.md",
+          "bytes": 1657,
+          "sha256": "277c30326ca3478a8dd44ab3f38038e6ae4a8f713d6db006f76d4188453def46"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_process_probe.py",
+          "bytes": 4946,
+          "sha256": "e82bfb370582a5378ad8c5fdd92244792faaf22a34d429afc54d63c8defc85b1"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_process.py",
+          "bytes": 4910,
+          "sha256": "1238661622345df8da755acf38fcf428576a4e6a181234991bb5b2c0160e5ce6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_terminal_safe.py",
+          "bytes": 4455,
+          "sha256": "607597a0267c19e998e0dd31fe41931c9361b8a3d4c1be4407e8056c7d9848d2"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/delayed-process-prereg-v1.md",
+          "bytes": 2623,
+          "sha256": "435147bcd41f5e91f686ff7bc6a41f2db44d704058ad60dd15a882ba79e69408"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_verified_handoff_probe.py",
+          "bytes": 4100,
+          "sha256": "3f8fec59f78037a8e5cabed61945e256dd1dfa65964ac0519948b19002755210"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_verified_handoff.py",
+          "bytes": 4529,
+          "sha256": "7e4ee44fdfba734ded45968df10d30177231e3f7d65e828825af20d8824b75b9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/lookahead_support_v2.py",
+          "bytes": 2308,
+          "sha256": "21d3feea32daeb723373f83ac927b9868f76c26c6144c3fd7e6fc27e681085a9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/verified-flash-handoff-prereg-v2.md",
+          "bytes": 2273,
+          "sha256": "605b120f1b30760978759ab4c41dcdada6d3da37e854a592d71d466c9f498bc4"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-mouz-live-v1/decisions_baseline.jsonl",
+          "bytes": 31351680,
+          "sha256": "3058378530e23461128ec349646047544d90d1ecc779df9807690a9c58562eae"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-mouz-live-handoff-v2/probe-receipt.json",
+          "bytes": 21381,
+          "sha256": "695e3210b76feaa8cbb54fd9cea5a8edd376c1d0e220e80c4f0407b562fc0176"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-mouz-live-handoff-v2/decisions_h0.jsonl",
+          "bytes": 8593452,
+          "sha256": "02dc8846de4eb01ee0ba5594d085c3b7f0c6546fa3b07313b87293086b8f852f"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-mouz-live-handoff-v2/decisions_h5.jsonl",
+          "bytes": 8693003,
+          "sha256": "492083a33f128bc81d8a70960e131178f7b4a7cf7c06c010969887cc559fa8c9"
+        }
+      ]
+    }
+  },
+  "liquid": {
+    "root": "data/derived/process-task-study-20261011-v2/liquid",
+    "artifacts": {
+      "metrics.json": {
+        "sha256": "94426773b10a98fd738f1aeb533a1c476a80cb9492e5a669bcc044396b7cebdf",
+        "bytes": 1871
+      },
+      "study.json": {
+        "sha256": "d53c9d8e7cbb737a70e9db71a6d216f4e7eb79c3fa3a51eda568824660359832",
+        "bytes": 9662721
+      },
+      "decisions_baseline.jsonl": {
+        "sha256": "2e24d6e1ff82df381ad25933ce10d15853f27833aac65f9b3ea7c9ee0bbd7c35",
+        "bytes": 28656011
+      },
+      "decisions_combined.jsonl": {
+        "sha256": "38c1d74003cba5447165d846be58db2ade5cf3fd7b89704d26e686324e054ecc",
+        "bytes": 39610245
+      },
+      "study-world.json": {
+        "sha256": "2d895ff8b3b4dbe319288d3ae77601b765727849da17acaa9da05383d543aad4",
+        "bytes": 12651299
+      },
+      "event-differences-vs-control.json": {
+        "sha256": "63a90efb8e8653f2c71b1c383f1747333d36220b816414dd872db41aadad5e40",
+        "bytes": 7614
+      },
+      "evaluation-events.json": {
+        "sha256": "51d80c90670b22eeaa257c39e84dd63c88a54e10e16667598c71cc99d479919c",
+        "bytes": 329187
+      },
+      "study-receipt.json": {
+        "sha256": "8cd1c1bd81468a480f0bfa02b6d8188f73dd0453c5b0852f227452e92030f517",
+        "bytes": 16465
+      },
+      "task-execution.json": {
+        "sha256": "29720916fcc4c6b44636c5f08dae2ec7dd08aef3882507df6a76490dd59a5e4d",
+        "bytes": 893
+      },
+      "independent-audit.json": {
+        "sha256": "39e70e8253a05969ded7cae5677c58f90a14c6cfde2928997a66d3ae4e49b823",
+        "bytes": 840
+      },
+      "decisions_control.jsonl": {
+        "sha256": "8b4fbc23fd9e9f8afc9c856284d70a53832b389953fa8fc594a600376462e287",
+        "bytes": 31579197
+      }
+    },
+    "receipt": {
+      "kind": "causal_process_task_v1",
+      "id": "liquid",
+      "source_sha": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+      "horizon_seconds": 0,
+      "status": "research_not_default",
+      "same_tick_grid": true,
+      "baseline_choices_reproduced": true,
+      "metrics": {
+        "baseline": {
+          "n_events": 146,
+          "state_counts": {
+            "predict": 44,
+            "pass_by": 59,
+            "react": 6,
+            "miss": 37
+          },
+          "switches": 434,
+          "ping_pong": 24,
+          "miss": 37,
+          "full_action_hold": 70,
+          "action_covered_ticks": 6988,
+          "action_total_ticks": 11197,
+          "events_with_departure": 3,
+          "ordinary_short_shots": 115,
+          "emergency_short_shots": 17,
+          "entry_lead_seconds": {
+            "n_arrived": 109,
+            "median": 3.765625,
+            "capped_count": 62,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        },
+        "control": {
+          "n_events": 146,
+          "state_counts": {
+            "predict": 45,
+            "pass_by": 55,
+            "react": 7,
+            "miss": 39
+          },
+          "switches": 353,
+          "ping_pong": 0,
+          "miss": 39,
+          "full_action_hold": 72,
+          "action_covered_ticks": 6960,
+          "action_total_ticks": 11197,
+          "events_with_departure": 2,
+          "ordinary_short_shots": 0,
+          "emergency_short_shots": 17,
+          "entry_lead_seconds": {
+            "n_arrived": 107,
+            "median": 3.734375,
+            "capped_count": 57,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        },
+        "combined": {
+          "n_events": 146,
+          "state_counts": {
+            "predict": 45,
+            "pass_by": 55,
+            "react": 7,
+            "miss": 39
+          },
+          "switches": 353,
+          "ping_pong": 0,
+          "miss": 39,
+          "full_action_hold": 72,
+          "action_covered_ticks": 6960,
+          "action_total_ticks": 11197,
+          "events_with_departure": 2,
+          "ordinary_short_shots": 0,
+          "emergency_short_shots": 17,
+          "entry_lead_seconds": {
+            "n_arrived": 107,
+            "median": 3.734375,
+            "capped_count": 57,
+            "boundary": "first participant entry relative to posthoc event_start; 6s search cap; not verified visibility"
+          }
+        }
+      },
+      "execution": {
+        "baseline": {
+          "branches": {
+            "None": 3902
+          },
+          "task_status_samples": {
+            "None:None": 3902
+          }
+        },
+        "control": {
+          "branches": {
+            "rule": 3902
+          },
+          "task_status_samples": {
+            "None:None": 3902
+          }
+        },
+        "combined": {
+          "branches": {
+            "rule": 3897,
+            "task": 5
+          },
+          "task_status_samples": {
+            "None:None": 1305,
+            "defense_context:pending": 141,
+            "defense_context:expired": 469,
+            "support_handoff:pending": 130,
+            "support_handoff:expired": 941,
+            "support_handoff:showing": 58,
+            "support_handoff:fulfilled": 291,
+            "defense_context:showing": 34,
+            "defense_context:fulfilled": 312,
+            "defense_context:cancelled_actor_unavailable": 30,
+            "support_handoff:cancelled_actor_unavailable": 86,
+            "waiting_alternative:pending": 16,
+            "waiting_alternative:expired": 89
+          }
+        }
+      },
+      "human_quality_verified": false,
+      "elapsed_seconds": 43.19157137500042,
+      "implementation": [
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_process_task_study_v1.py",
+          "bytes": 8814,
+          "sha256": "21b7e760e84d628ad39a146d469a4cc627e140de26375bdaa360aa7009189c15"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/process_tasks_v1.py",
+          "bytes": 17605,
+          "sha256": "135fb7ec4afd9406320898c19cc7ebab07a35e4600ff538bcb573bf42469ecfe"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/cs2_realtime.py",
+          "bytes": 8726,
+          "sha256": "504aba24a2c9fa3b8ae89702a5016c49aab757677453ad29b47f4114303fd79d"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/process-task-prereg-v1.md",
+          "bytes": 4016,
+          "sha256": "e51bc6f5073e80c0afd8e645ed3fb7c45296f8d1ddad535a3c68f21637d74dc8"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/status.json",
+          "bytes": 20276,
+          "sha256": "02ef8009ea769db11cdbcacbf7f49da75cde009214e2d94f3b593dbc9cf6a7ed"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/demos/liquid-vs-nrg-m2-mirage.dem",
+          "bytes": 316605633,
+          "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/parse/bbc54519d826419d93bdcccb705deea8/liquid-vs-nrg-m2-mirage/events.parquet",
+          "bytes": 44286,
+          "sha256": "c1b42843bfe74b5c0277393313d44716de406255b6d910e6ee3e023149bf9afd"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/parse/bbc54519d826419d93bdcccb705deea8/liquid-vs-nrg-m2-mirage/parse_meta.json",
+          "bytes": 2609,
+          "sha256": "73ee4a88475cc9bdebae177742c910999bd918c3b410fe73304e247e9d3dd7e9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/parse/bbc54519d826419d93bdcccb705deea8/liquid-vs-nrg-m2-mirage/ticks.parquet",
+          "bytes": 1873797,
+          "sha256": "f74fe2aa6499e0782f20ffc72e3d31d01250b8d3802027c88120c835c82d9f09"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/parse/bbc54519d826419d93bdcccb705deea8/liquid-vs-nrg-m2-mirage/world-context.json",
+          "bytes": 427591,
+          "sha256": "7c6ac0be5f3935e253f515a723aa8f5469042e95db54321ada1d5718f7e5c5c2"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/replay/42b0d66be2024563882c0418a427d424/product/decisions_baseline.jsonl",
+          "bytes": 4520892,
+          "sha256": "84520e1d82b2902830a0415919873181bdbaebbd0131a07a096dd33a54b97ee5"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/replay/42b0d66be2024563882c0418a427d424/product/decisions_frozen_menu_guarded.jsonl",
+          "bytes": 38689101,
+          "sha256": "0f12cf58cac309cb3debcbed438a4ecee6d60225bef4ac0d3cf6feceda1387b2"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/replay/42b0d66be2024563882c0418a427d424/product/decisions_own_menu_guarded.jsonl",
+          "bytes": 38665330,
+          "sha256": "80f54b195fa6e95a3ae1099b16359d42ce442236943bfd3b4dd133c46a0bfa66"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/replay/42b0d66be2024563882c0418a427d424/product/decisions_rule_liveness_control.jsonl",
+          "bytes": 30608505,
+          "sha256": "3dbb788d2ff63c77baa24f5338233643c34d597c014b5f1de3bdc91570c9aada"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/replay/42b0d66be2024563882c0418a427d424/product/manifest.json",
+          "bytes": 12190,
+          "sha256": "f5b8acc4c58e302f9757b97e4c9032b98a6e994942cdcbc8c7c5b64203e24e58"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/export/2b229a56a1434c03878e8022be16399a/product/comparison-world.json",
+          "bytes": 5303012,
+          "sha256": "8f2c638f4f7f4c4b543a54443a52111edd9eff23f1ce87da84fdf41de0bc8db3"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/export/2b229a56a1434c03878e8022be16399a/product/comparison.json",
+          "bytes": 2199680,
+          "sha256": "345a20eaf5e6b6f28fd690be6e7a4f2be8407773f819010eb9029525db333d86"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/build/18fb297617f048839b8d0e6ed3c0a9ff/product/director-build-receipt.json",
+          "bytes": 2864,
+          "sha256": "72f7befb93c4c8d14de9fafeee7c0e160d91d11bcdc5655d3ab793dd38a5b499"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/build/18fb297617f048839b8d0e6ed3c0a9ff/product/director-player.html",
+          "bytes": 7041197,
+          "sha256": "40d5a7aad2659aaf1bf4bc9840c904e40cf08a8e287bbcdb6f9330392c500d95"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/director-library/14145e21fc29028101c76b8a8b4f504772c779ea1918f6d376e3b117c198e042/build/18fb297617f048839b8d0e6ed3c0a9ff/product/director.html",
+          "bytes": 2282617,
+          "sha256": "5111772a22feb0c24b383529ef5abde1d77a96615f467a3bfa0e5df63caecabd"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_study.py",
+          "bytes": 22106,
+          "sha256": "aad76837ea7df0ecf6503e681b0838810dd9f0294e911a311c14aa304d14e7b6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/hard_min_dwell_probe.py",
+          "bytes": 2498,
+          "sha256": "a6580a5e98e87a2eb2bce402dcb82b98bdc739d7980a9cf619a857e99b442666"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/replay_frozen_policy.py",
+          "bytes": 20571,
+          "sha256": "526158929efb58ddc5d0680762a7ad96e2f71fe9076b10ea81406ae320b3d61a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/evaluate_frozen_policy.py",
+          "bytes": 13535,
+          "sha256": "5cffe31a92125bc3109ac357c0700cee7b81e6c88719a0702c52c58fcaf6595b"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/lookahead_input.py",
+          "bytes": 8788,
+          "sha256": "4a098402d7758d8b6fadd0022c6cf128baec0870a8e3207e8a4cf3ce2c4a1de0"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/judge/event_window.py",
+          "bytes": 9054,
+          "sha256": "a719e8ccf45f8c82bed5c880bdebec03f2d38c423675ebca153bbcf26cdfb811"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/state_builder.py",
+          "bytes": 19749,
+          "sha256": "c05c7a9bbb085c0c76704c50b01bdba9cd10b11e5f8ea923df65c9f51eaea067"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/tree_a.py",
+          "bytes": 18610,
+          "sha256": "602f26923b1b6395b5f236b07a137f1b854bca1087df5a01f4f683f3615e4d0a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/candidates.py",
+          "bytes": 54100,
+          "sha256": "1641d1f43d4618b231447886dfd607165c5610122e0e830b4fd644de6272722e"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/r1_compare.py",
+          "bytes": 39888,
+          "sha256": "2e92f6e950e169a8a25f59a432d27f60133946979191ba173968fdc348993fae"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/rule_baseline.py",
+          "bytes": 16566,
+          "sha256": "a715c56785f09a91ee1fdf0a6993e17b9db789eda10151f6f0b165bada7dab50"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/delayed-directing-prereg-v1.md",
+          "bytes": 4303,
+          "sha256": "1d3edaee7f33e777ef3771ee82782195fdf7edaea708dc0b4bf1d1a103aab4d9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_director.py",
+          "bytes": 16900,
+          "sha256": "e4b66bca81fe5ff95094245ee7eb64274822c3898ad69eb09120b9de7ec74d9b"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-liquid-live-v1/study-receipt.json",
+          "bytes": 17517,
+          "sha256": "92980f4dd05eb83fbe9be2f54d3d4a48d583f2926116260f83fb3765fdc2e9da"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-liquid-live-v1/study.json",
+          "bytes": 6595861,
+          "sha256": "26dec6ba770e7b863a39f962f15db6e51d0bc16a0e70a76f1444b08dcc80d045"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-liquid-live-v1/study-world.json",
+          "bytes": 9335151,
+          "sha256": "d4f2c2fc031c5018fdbcf179e923b82f7f515d4ea17e62ca038ca674436bed25"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-liquid-live-v1/planning-frames.jsonl",
+          "bytes": 928651,
+          "sha256": "07a10e17ef9399fe0d53afc66fa86b2aae03905cad0b0ea3c41a586cd9ca747a"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_readability_probe.py",
+          "bytes": 7876,
+          "sha256": "71f695f99272a62a1c80f180213fae48b338ce231be72a1ecb78e27990589c44"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_readability.py",
+          "bytes": 11203,
+          "sha256": "90690a6cd50bee06bf96c7686e80a272f083e07174299546cb342722e72c9786"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/known-death-dwell-probe-v1.md",
+          "bytes": 1657,
+          "sha256": "277c30326ca3478a8dd44ab3f38038e6ae4a8f713d6db006f76d4188453def46"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_delayed_process_probe.py",
+          "bytes": 4946,
+          "sha256": "e82bfb370582a5378ad8c5fdd92244792faaf22a34d429afc54d63c8defc85b1"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_process.py",
+          "bytes": 4910,
+          "sha256": "1238661622345df8da755acf38fcf428576a4e6a181234991bb5b2c0160e5ce6"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_terminal_safe.py",
+          "bytes": 4455,
+          "sha256": "607597a0267c19e998e0dd31fe41931c9361b8a3d4c1be4407e8056c7d9848d2"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/delayed-process-prereg-v1.md",
+          "bytes": 2623,
+          "sha256": "435147bcd41f5e91f686ff7bc6a41f2db44d704058ad60dd15a882ba79e69408"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/tools/visual-eval/run_verified_handoff_probe.py",
+          "bytes": 4100,
+          "sha256": "3f8fec59f78037a8e5cabed61945e256dd1dfa65964ac0519948b19002755210"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/delayed_verified_handoff.py",
+          "bytes": 4529,
+          "sha256": "7e4ee44fdfba734ded45968df10d30177231e3f7d65e828825af20d8824b75b9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/src/agentob/engines/lookahead_support_v2.py",
+          "bytes": 2308,
+          "sha256": "21d3feea32daeb723373f83ac927b9868f76c26c6144c3fd7e6fc27e681085a9"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/docs/research/verified-flash-handoff-prereg-v2.md",
+          "bytes": 2273,
+          "sha256": "605b120f1b30760978759ab4c41dcdada6d3da37e854a592d71d466c9f498bc4"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-directing-study-20261005/verified-liquid-live-v1/decisions_baseline.jsonl",
+          "bytes": 30608505,
+          "sha256": "3dbb788d2ff63c77baa24f5338233643c34d597c014b5f1de3bdc91570c9aada"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-liquid-live-handoff-v2/probe-receipt.json",
+          "bytes": 21360,
+          "sha256": "5355bb702c6a60bbcfb645bffea0ecda6cf72ab1052ce092541a458956e73d71"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-liquid-live-handoff-v2/decisions_h0.jsonl",
+          "bytes": 8457059,
+          "sha256": "ec12deed0a05b104c0522df8228217e8afd5f62505a0ba4c39bb2558eb35d4dc"
+        },
+        {
+          "path": "/Volumes/ORICO/Projects/agentob/data/derived/delayed-process-study-20261005/verified-liquid-live-handoff-v2/decisions_h5.jsonl",
+          "bytes": 8576665,
+          "sha256": "9fe33379637bdb551c32789ede7e00ef1d36d142f2c06a791bc990f396978537"
+        }
+      ]
+    }
+  }
+}
