@@ -86,6 +86,8 @@ class ProbeStore:
             "clock": {"provider_timestamp": provider.get("timestamp"),
                       "phase_ends_in": phase.get("phase_ends_in"), "exact_demo_tick": None},
             "missing_fields": missing,
+            # Only present when fed by tools/cs2/replay_sim.py; real CS2 never sends it.
+            "simulation": data.get("agentob_sim") if isinstance(data.get("agentob_sim"), dict) else None,
         })
 
 
