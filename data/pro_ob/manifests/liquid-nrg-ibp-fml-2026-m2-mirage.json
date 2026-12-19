@@ -1,0 +1,28 @@
+{
+  "match_id": "liquid-nrg-ibp-fml-2026-m2-mirage",
+  "map": "de_mirage",
+  "hltv_match": "https://www.hltv.org/matches/2398289/liquid-vs-nrg-ibuypower-masters-fml-2026",
+  "roster": ["Sonic", "Grim", "nitr0", "hallzerk", "jeorge", "NAF", "EliGE", "JT", "jorko", "malbsMd"],
+  "demo": {
+    "path": "../../demos/liquid-vs-nrg-m2-mirage.dem",
+    "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+    "parsed_dir": "../../derived/liquid-vs-nrg-m2-mirage"
+  },
+  "vod": {
+    "platform": "twitch",
+    "id": "2883914186",
+    "start_s": 10800,
+    "end_s": 12120,
+    "path": "../../derived/pro_ob/vod/liquid-nrg-m2-r1r6.mp4"
+  },
+  "hud": "fl0m-ibp-2026",
+  "calibration": {
+    "mode": "fixed",
+    "offset_s": 10912.95,
+    "per_round_offset_s": {"1": 10912.77, "2": 10912.66, "3": 10913.41, "4": 10912.72, "5": 10913.39, "6": 10912.75}
+  },
+  "tickrate": 64,
+  "sample_fps": 4,
+  "golden_csv": "../golden/liquid-nrg-ibp-fml-2026-m2-mirage.csv",
+  "_notes": "R1–R6 window only (VOD 10800–12120 s). Calibration reuses the hand-fitted per-round offsets from docs/vod-eval-r1r6 until the fl0m timer box is measured with locate-hud; then switch mode to auto and compare."
+}

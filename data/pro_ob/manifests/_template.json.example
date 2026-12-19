@@ -1,0 +1,14 @@
+{
+  "match_id": "teamA-teamB-event-2026-m1-inferno",
+  "map": "de_inferno",
+  "hltv_match": "https://www.hltv.org/matches/<id>/<slug>",
+  "roster": ["<5 + 5 on-screen player names>"],
+  "aliases": {"<roster name>": ["<other spelling the HUD uses>"]},
+  "demo": {"path": "../../demos/<file>.dem", "sha256": "<optional>", "parsed_dir": "../../derived/<name>"},
+  "vod": {"platform": "twitch | youtube | file", "id": "<video id or url>", "start_s": 0, "end_s": 3600,
+          "path": "../../derived/pro_ob/vod/<name>.mp4"},
+  "hud": "cs2-default-1080 | fl0m-ibp-2026 | {\"name\": ..., \"name_boxes\": [[x,y,w,h]], \"timer_box\": [x,y,w,h]}",
+  "calibration": {"mode": "auto", "round_time_s": 115, "timer_convention": "ceil"},
+  "tickrate": 64,
+  "sample_fps": 4
+}
