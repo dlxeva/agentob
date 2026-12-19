@@ -128,6 +128,14 @@ class RealtimeDirector:
         state.current_pov = actual
         if self.pending:
             pending = self.pending
+            target_alive = any(p.id == pending["target"] and p.alive for p in state.players)
+            if not target_alive and actual != pending["target"]:
+                # Target died before the camera got there: waiting for the
+                # timeout would freeze the camera; drop it and re-decide next step.
+                self.pending = None
+                self.engine = self.engine_factory()
+                self.last_observed, self.last_tick = actual, clock.tick
+                return {**base, "status": "target_lost_reset", "requested_target": pending["target"]}
             if now - pending["sent_at"] > self.confirmation_timeout:
                 self.pending = None
                 self.engine = self.engine_factory()

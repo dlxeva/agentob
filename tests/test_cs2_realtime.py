@@ -101,3 +101,16 @@ def test_parquet_clock_metadata_is_checked_before_loading_tables(tmp_path):
     (tmp_path / 'parse_meta.json').write_text(json.dumps(meta))
     with pytest.raises(ValueError, match='evidence'):
         CausalDemoFeed.from_parquet(tmp_path)
+
+
+def test_pending_target_death_releases_camera_without_timeout():
+    class DyingFeed(Feed):
+        def at(self, tick):
+            state = super().at(tick)
+            if tick >= 96:
+                state.players[1].alive = False
+            return state
+    runtime = RealtimeDirector(DyingFeed(), engine_factory=Engine)
+    assert step(runtime)['status'] == 'proposal_requires_manual_execution'
+    assert step(runtime, 96, now=0.5)['status'] == 'target_lost_reset'
+    assert runtime.pending is None
