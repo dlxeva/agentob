@@ -1,5 +1,5 @@
 // macOS Vision OCR worker for agentob.pro_ob (backend "vision").
-// stdin : repeated [u32 LE length][PNG bytes]
+// stdin : repeated [u8 level: 0 accurate, 1 fast][u32 LE length][PNG bytes]
 // stdout: repeated [u32 LE length][UTF-8 JSON: [{"t": text, "c": conf, "x","y","w","h" in pixels, top-left origin}]]
 import Foundation
 import ImageIO
@@ -15,7 +15,7 @@ func readExact(_ n: Int) -> Data? {
     return d
 }
 
-while let head = readExact(4) {
+while let level = readExact(1), let head = readExact(4) {
     let n = head.withUnsafeBytes { Int(UInt32(littleEndian: $0.loadUnaligned(as: UInt32.self))) }
     guard let png = readExact(n) else { break }
     autoreleasepool {
@@ -23,7 +23,7 @@ while let head = readExact(4) {
         if let src = CGImageSourceCreateWithData(png as CFData, nil),
            let im = CGImageSourceCreateImageAtIndex(src, 0, nil) {
             let req = VNRecognizeTextRequest()
-            req.recognitionLevel = .accurate
+            req.recognitionLevel = level[level.startIndex] == 1 ? .fast : .accurate
             req.usesLanguageCorrection = false
             req.recognitionLanguages = ["en-US"]
             do {

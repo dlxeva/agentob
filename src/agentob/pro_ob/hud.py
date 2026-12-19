@@ -46,12 +46,12 @@ class HudProfile:
 
 PROFILES: dict[str, HudProfile] = {
     # fl0m co-stream, iBUYPOWER Masters FML 2026 (R1–R6 VOD eval). Name box verified
-    # by two-channel agreement in docs/vod-eval-r1r6. Timer box not yet measured:
-    # run locate-hud, or use calibration.mode = "fixed".
+    # by two-channel agreement in docs/vod-eval-r1r6. Timer box measured on the
+    # YouTube 1080p recording; it excludes the "Round N/24" line right above.
     "fl0m-ibp-2026": HudProfile(
         name="fl0m-ibp-2026",
-        name_boxes=[(860, 1030, 160, 40), (700, 1025, 560, 55)],
-        timer_box=None,
+        name_boxes=[(860, 1030, 160, 40), (840, 1030, 240, 40)],
+        timer_box=(915, 42, 90, 36),
         name_scale=5,
         notes="bottom-centre player cam label = observed player",
     ),

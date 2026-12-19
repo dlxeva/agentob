@@ -34,15 +34,19 @@ def _binary() -> Path:
     return _BIN
 
 
-def words(img: Image.Image) -> list[dict]:
-    """Text lines with pixel boxes: [{t, c, x, y, w, h}]."""
+def words(img: Image.Image, fast: bool = False) -> list[dict]:
+    """Text lines with pixel boxes: [{t, c, x, y, w, h}].
+
+    The accurate model silently drops isolated two-letter words ("JT"); the fast
+    character-based one reads them.
+    """
     p = getattr(_local, "proc", None)
     if p is None or p.poll() is not None:
         p = _local.proc = subprocess.Popen([str(_binary())], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     buf = io.BytesIO()
     img.save(buf, format="PNG", compress_level=1)
     b = buf.getvalue()
-    p.stdin.write(struct.pack("<I", len(b)) + b)
+    p.stdin.write(struct.pack("<BI", int(fast), len(b)) + b)
     p.stdin.flush()
     head = p.stdout.read(4)
     if len(head) < 4:
@@ -50,5 +54,5 @@ def words(img: Image.Image) -> list[dict]:
     return json.loads(p.stdout.read(struct.unpack("<I", head)[0]))
 
 
-def text(img: Image.Image) -> str:
-    return " ".join(w["t"] for w in words(img)).strip()
+def text(img: Image.Image, fast: bool = False) -> str:
+    return " ".join(w["t"] for w in words(img, fast)).strip()

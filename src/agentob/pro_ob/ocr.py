@@ -78,8 +78,16 @@ def backend() -> str:
     raise RuntimeError("no OCR engine: install tesseract (or run on macOS with swiftc)")
 
 
-def ocr_text(img: Image.Image, engine: str, whitelist: str | None = None) -> str:
-    return vision.text(img) if engine == "vision" else tesseract(img, whitelist=whitelist)
+def name_text(crop: np.ndarray, scale: int, engine: str) -> str:
+    if engine == "vision":  # reads the plain greyscale crop better than the binarised one
+        im = Image.fromarray(crop)
+        return vision.text(im.resize((im.width * 3, im.height * 3), Image.LANCZOS), fast=True)
+    return tesseract(prep(crop, scale))
+
+
+def timer_text(crop: np.ndarray, scale: int, engine: str) -> str:
+    im = prep(crop, scale)
+    return vision.text(im) if engine == "vision" else tesseract(im, whitelist="0123456789:.")
 
 
 def tesseract(img: Image.Image, psm: int = 7, whitelist: str | None = None) -> str:
@@ -155,7 +163,7 @@ def read_names(stacks: list[np.ndarray], scales: list[int], matcher: RosterMatch
         keys.append(row)
     engine = backend()
     with ThreadPoolExecutor(workers) as ex:
-        texts = ex.map(lambda kv: (kv[0], ocr_text(prep(kv[1], scales[kv[0][0]]), engine)), jobs.items())
+        texts = ex.map(lambda kv: (kv[0], name_text(kv[1], scales[kv[0][0]], engine)), jobs.items())
         cache.update(texts)
     out = []
     for row in keys:
@@ -192,6 +200,6 @@ def read_timers(stack: np.ndarray, scale: int, workers: int = 8) -> list[tuple[f
     jobs = {k: stack[i] for i, k in enumerate(keys) if k != "BLANK"}
     engine = backend()
     with ThreadPoolExecutor(workers) as ex:
-        res = dict(ex.map(lambda kv: (kv[0], ocr_text(prep(kv[1], scale), engine, "0123456789:.")),
+        res = dict(ex.map(lambda kv: (kv[0], timer_text(kv[1], scale, engine)),
                           jobs.items()))
     return [(None, "") if k == "BLANK" else (parse_timer(res[k]), res[k]) for k in keys]

@@ -1,0 +1,37 @@
+{
+  "match_id": "liquid-nrg-ibp-fml-2026-m2-mirage-yt-auto",
+  "map": "de_mirage",
+  "hltv_match": "https://www.hltv.org/matches/2398289/liquid-vs-nrg-ibuypower-masters-fml-2026",
+  "roster": [
+    "Sonic",
+    "Grim",
+    "nitr0",
+    "hallzerk",
+    "jeorge",
+    "NAF",
+    "EliGE",
+    "JT",
+    "jorko",
+    "malbsMd"
+  ],
+  "demo": {
+    "path": "../../demos/liquid-vs-nrg-m2-mirage.dem",
+    "sha256": "d619e3c00435cbfa32762c065eea43453b87c66e9efede00b5f5dcb4f716ed1f",
+    "parsed_dir": "../../derived/liquid-vs-nrg-m2-mirage"
+  },
+  "vod": {
+    "platform": "youtube",
+    "id": "ecTsDyPfb_U",
+    "start_s": 9140,
+    "end_s": 10500,
+    "path": "../../derived/pro_ob/vod/liquid-nrg-m2-r1r6-yt.mp4"
+  },
+  "hud": "fl0m-ibp-2026",
+  "calibration": {
+    "mode": "auto"
+  },
+  "tickrate": 64,
+  "sample_fps": 4,
+  "_notes": "Same broadcast as the Twitch manifest (that VOD has expired). YouTube time = Twitch time -1621.38 s; golden times shifted by that constant.",
+  "golden_csv": "../golden/liquid-nrg-ibp-fml-2026-m2-mirage-yt.csv"
+}

@@ -224,3 +224,36 @@ def test_end_to_end_synthetic(tmp_path):
     seg = pl.read_parquet(d / "segments.parquet")
     named = seg.filter(~pl.col("pov_player").is_in([NONE, UNKNOWN]))
     assert named.height >= 12  # 12 scripted shots
+
+
+def test_sidx_fragment_ranges():
+    import struct
+
+    from agentob.pro_ob.video import _sidx_fragments
+
+    def box(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I4s", 8 + len(body), kind) + body
+
+    init = box(b"ftyp", b"x" * 8) + box(b"moov", b"y" * 20)
+    refs = struct.pack(">III", 100, 5000, 0) + struct.pack(">III", 200, 4000, 0)
+    sidx = box(b"sidx", struct.pack(">IIIIIHH", 0, 1, 1000, 0, 0, 0, 2) + refs)
+    n, frags = _sidx_fragments(init + sidx + b"rest")
+    base = len(init + sidx)
+    assert n == len(init)
+    assert frags == [(0.0, 5.0, base, 100), (5.0, 9.0, base + 100, 200)]
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_grab_frame_on_clip_with_nonzero_start(tmp_path):
+    from PIL import Image
+
+    from agentob.pro_ob.video import grab_frame, probe
+
+    clip = tmp_path / "c.mp4"
+    # black for 2 s, then white; the timeline starts at 9000 s like a VOD cut
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=black:s=320x240:d=2:r=10",
+                    "-f", "lavfi", "-i", "color=white:s=320x240:d=2:r=10", "-filter_complex", "[0][1]concat=n=2",
+                    *_h264_args(), "-pix_fmt", "yuv420p", "-output_ts_offset", "9000", "-y", str(clip)], check=True)
+    assert abs(probe(clip).start_time - 9000) < 0.5
+    assert np.asarray(Image.open(grab_frame(clip, 9001, tmp_path / "a.png"))).mean() < 60
+    assert np.asarray(Image.open(grab_frame(clip, 9003, tmp_path / "b.png"))).mean() > 190

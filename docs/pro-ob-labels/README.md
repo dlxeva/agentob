@@ -27,10 +27,10 @@ python -m agentob.pro_ob locate-hud data/pro_ob/manifests/<match>.json # 新转�
 
 七个阶段，每个阶段的产物已存在就跳过（`--force` 重跑，`--stages ocr,calibrate` 只跑部分）：
 
-1. **fetch**：下载录像片段，不重新编码。Twitch 走官方播放令牌（沿用 `tools/vod-eval/twitch_token.py` 的做法），YouTube 走 `yt-dlp --download-sections`。
+1. **fetch**：下载录像片段，不重新编码。Twitch 走官方播放令牌（沿用 `tools/vod-eval/twitch_token.py` 的做法），YouTube 用 `yt-dlp` 取播放地址，再按 MP4 分片索引只下载所需区间，时间戳保留原视频时间。
 2. **demo**：解析 demo（stride 8），取每回合 `freeze_end`/`round_end`、存活状态、死亡事件。
 3. **extract**：一次解码，按 `sample_fps`（默认 4）只裁出名字条和计时器两小块灰度图。
-4. **ocr**：tesseract 读名字和计时器，对名单做模糊匹配。相同画面去重后再识别。
+4. **ocr**：tesseract（没装时在 macOS 上自动用系统自带的 Vision，也可用 `AGENTOB_OCR=tesseract|vision` 指定）读名字和计时器，对名单做模糊匹配。相同画面去重后再识别。
 5. **calibrate**：求 `vod秒 = tick/64 + A_r`，每回合一个 `A_r`。
 6. **label**：每个采样点映射到 demo tick 和回合，去掉单帧闪烁，拼成镜头段，并标注被看的人此刻在 demo 里是否还活着。
 7. **qa**：质检报告。
@@ -59,7 +59,11 @@ python -m agentob.pro_ob locate-hud data/pro_ob/manifests/<match>.json # 新转�
 ## 已验证 / 未验证
 
 - **已验证（合成录像）**：`tests/test_pro_ob.py` 画一段 960×540、x264 压缩、带名字条和计时器的假转播，跑完全部阶段：自动对齐误差 ≤0.2 秒，回合内标签 100% 正确，故意让镜头停在死人身上 3 秒能被质检抓到。
-- **未验证（真实录像）**：Liquid–NRG R1–R6 的清单已配好，但录像（约 1 GB）还没在这台机器上跑过。fl0m 包装的计时器坐标未测，目前用 `fixed` 模式沿用手工偏移；测出坐标后切到 `auto`，和手工值对比就是对自动对齐的真实检验。
+- **已验证（真实录像，2026-12-20）**：Liquid–NRG Mirage，fl0m 官方 YouTube 录像 1080p30，片段含 R1–R11，macOS Vision 识别。原 Twitch VOD 已过期。
+  - 自动对齐：11 个回合的偏移全部拟合成功，极差 0.16 秒，每回合区间宽 0.25 秒。R1/R2/R4/R6 与手工值（整体平移后）相差不到 0.01 秒；R3/R5 的手工值比其他回合大约 0.75 秒，自动值没有这个跳变。
+  - 回合进行中的 3617 个采样点：读出名字 74.7%，没有名字条 25.3%（Logo 转场、广告、自由视角，抽样看过画面），有字但对不上 0.03%。被看的人已死超过 3 秒的比例为 0。
+  - 16 个人工核对点命中 12 个。4 个未命中都在切镜后约 0.3 秒内；核对点时间整体提前 0.25–0.375 秒则 16 个全中，说明差在时间换算，不是认错人。
+- **未验证**：tesseract 在真实录像上的效果；其他赛事的转播包装。
 
 ## 已知限制
 
