@@ -10,6 +10,7 @@ import pytest
 
 from agentob.map_event_prior import DEVELOPMENT_DEMO, main as experiment_main, run_experiment
 from agentob.map_event_prior_adapter import (
+    build_anchor_samples,
     build_samples,
     cadence_step,
     events_complete_from_receipt,
@@ -222,6 +223,7 @@ def test_damage_uses_dmg_health_and_inferred_round():
         {"tick": 140, "type": "player_hurt", "attacker_id": "T", "victim_id": "CT_near", "dmg_health": 27},
         {"tick": 800, "type": "round_end"},
     ]
+    match["event_parse"]["player_death"]["rows"] = 0
     match["event_parse"]["player_hurt"]["rows"] = 1
     samples, _events, summary = build_samples([match], targets=("damage",), horizons=(1,))
     opening = next(row for row in samples if row["tick"] == 100 and row["target"] == "damage")
@@ -242,8 +244,68 @@ def test_incomplete_receipt_and_broken_hurt_censor_every_pair():
     broken["events"] = list(broken["events"]) + [
         {"tick": 180, "round": 1, "type": "player_hurt", "attacker_id": "T", "victim_id": "CT_near"},
     ]
+    broken["event_parse"]["player_hurt"]["rows"] = 1
     samples, _events, summary = build_samples([broken])
     assert summary["matches"][0]["events_complete"] is False
+    assert summary["matches"][0]["event_receipt_errors"] == []
+    assert summary["matches"][0]["event_attribution_complete"] is False
+    assert all(pair["label"] is None for row in samples for pair in row["pairs"])
+
+
+@pytest.mark.parametrize("field", ["type", "event_name"])
+@pytest.mark.parametrize("event_type", ["player_death", "player_hurt"])
+@pytest.mark.parametrize("mutation", ["remove", "duplicate", "stale_receipt"])
+def test_raw_event_count_mismatch_censors_every_pair(field, event_type, mutation):
+    match = _pattern_match()
+    match["events"].append({"tick": 230, "round": 1, "type": "player_hurt",
+                            "attacker_id": "T", "victim_id": "CT_near", "dmg_health": 15})
+    match["event_parse"]["player_hurt"]["rows"] = 1
+    row = next(row for row in match["events"] if row["type"] == event_type)
+    if mutation == "remove":
+        match["events"].remove(row)
+    elif mutation == "duplicate":
+        match["events"].append(dict(row))
+    else:
+        match["event_parse"][event_type]["rows"] = 3
+    if field == "event_name":
+        for event in match["events"]:
+            event[field] = event.pop("type")
+
+    samples, _events, summary = build_samples([match], targets=("kill", "damage"))
+    result = summary["matches"][0]
+    assert result["events_complete"] is False
+    assert result["event_attribution_complete"] is True
+    assert result["event_receipt_errors"] == [{
+        "event_type": event_type,
+        "expected_rows": 3 if mutation == "stale_receipt" else 1,
+        "actual_rows": {"remove": 0, "duplicate": 2, "stale_receipt": 1}[mutation],
+        "reason": "row_count_mismatch",
+    }]
+    assert samples
+    assert all(pair["label"] is None for row in samples for pair in row["pairs"])
+
+
+def test_anchor_samples_censor_on_unmatched_hurt_receipt():
+    match = _pattern_match()
+    match["event_parse"]["player_hurt"]["rows"] = 1
+    samples, summary = build_anchor_samples([match])
+    assert len(samples) == 1
+    assert all(pair["label"] is None for pair in samples[0]["pairs"])
+    assert summary["matches"][0]["event_receipt_errors"][0]["reason"] == "row_count_mismatch"
+
+
+def test_confirmed_zero_rows_allow_negative_labels_and_failed_parse_censors():
+    match = _pattern_match()
+    match["events"] = [row for row in match["events"] if row["type"] != "player_death"]
+    match["event_parse"]["player_death"]["rows"] = 0
+    samples, _events, summary = build_samples([match])
+    assert summary["matches"][0]["events_complete"] is True
+    assert any(pair["label"] == 0 for row in samples for pair in row["pairs"])
+
+    match["event_parse"]["player_death"]["ok"] = False
+    samples, _events, summary = build_samples([match])
+    assert summary["matches"][0]["events_complete"] is False
+    assert summary["matches"][0]["event_receipt_errors"][0]["reason"] == "event_parse_failed"
     assert all(pair["label"] is None for row in samples for pair in row["pairs"])
 
 
@@ -258,14 +320,16 @@ def test_round_end_censors_even_when_the_export_is_complete():
     assert all(pair["label"] is None for row in samples for pair in row["pairs"])
 
 
-def test_world_kill_does_not_fail_attribution():
+def test_world_and_self_kills_count_in_raw_export_but_not_in_duels():
     match = _pattern_match("world-kill")
     match["events"] = list(match["events"]) + [
         {"tick": 180, "round": 1, "type": "player_death", "victim_id": "CT_near"},
+        {"tick": 190, "round": 1, "type": "player_death", "attacker_id": "CT_near", "victim_id": "CT_near"},
     ]
+    match["event_parse"]["player_death"]["rows"] = 3
     _samples, events, summary = build_samples([match])
     assert summary["matches"][0]["events_complete"] is True
-    assert all(event["attacker_id"] and event["victim_id"] for event in events)
+    assert [event["tick"] for event in events] == [292]
 
 
 def test_post_round_exit_frag_is_dropped_not_fail_closed():
@@ -276,6 +340,8 @@ def test_post_round_exit_frag_is_dropped_not_fail_closed():
         {"tick": end + 41, "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
     ]
     match["events"].sort(key=lambda row: row["tick"])
+    match["event_parse"]["player_death"]["rows"] = 2
+    match["event_parse"]["player_hurt"]["rows"] = 1
     samples, events, summary = build_samples([match])
     assert summary["matches"][0]["events_complete"] is True
     assert summary["matches"][0]["post_round_duels_dropped"] == 2
@@ -289,6 +355,7 @@ def test_duel_before_first_live_window_still_fails_closed():
     match["events"] = [
         {"tick": max(start - 10, 0), "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
     ] + list(match["events"])
+    match["event_parse"]["player_death"]["rows"] = 2
     _samples, _events, summary = build_samples([match])
     assert summary["matches"][0]["events_complete"] is False
 
@@ -343,6 +410,37 @@ def test_derived_directory_without_receipt_censors(tmp_path):
     assert samples[0]["map_revision"] == "cs2-mirage-experimental-geometry-v0"
     assert summary["matches"][0]["events_complete"] is False
     assert all(pair["label"] is None for row in samples for pair in row["pairs"])
+
+
+def test_derived_and_manifest_resolve_relative_metadata_from_correct_base(tmp_path, monkeypatch, capsys):
+    match = _pattern_match()
+    monkeypatch.chdir(tmp_path)
+    derived = Path("data/derived/match")
+    derived.mkdir(parents=True)
+    for table in ("ticks", "events"):
+        (derived / f"{table}.json").write_text(json.dumps(match[table]), encoding="utf-8")
+    (derived / "parse_meta.json").write_text(json.dumps({
+        "map_name": "de_mirage", "event_parse": match["event_parse"],
+    }), encoding="utf-8")
+    context = {**match["context"], "tick_rate": match["tick_rate"]}
+    Path("context.json").write_text(json.dumps(context), encoding="utf-8")
+    manifest = derived.parent / "manifest.json"
+    manifest.write_text(json.dumps({"schema_version": 1, "entries": [{
+        **context, "ticks_path": "match/ticks.json", "events_path": "match/events.json",
+        "parse_meta_path": "match/parse_meta.json",
+    }]}), encoding="utf-8")
+
+    results = []
+    for i, args in enumerate((
+        ["--derived", str(derived), "--context", "context.json"],
+        ["--derived", str(derived.resolve()), "--context", "context.json"],
+        ["--manifest", str(manifest)],
+    )):
+        output = Path(f"samples-{i}.jsonl")
+        assert adapter_main([*args, "--out", str(output)]) == 0
+        results.append((output.read_text(encoding="utf-8"), json.loads(capsys.readouterr().out)))
+    assert results[0] == results[1] == results[2]
+    assert results[0][1]["matches"][0]["events_complete"] is True
 
 
 def test_parquet_tables_roundtrip(tmp_path):
@@ -412,6 +510,7 @@ def test_duel_before_first_live_window_can_be_dropped_when_opted_in():
     match["events"] = [
         {"tick": max(start - 10, 0), "type": "player_death", "attacker_id": "T", "victim_id": "CT_near"},
     ] + list(match["events"])
+    match["event_parse"]["player_death"]["rows"] = 2
     samples, events, summary = build_samples([match], drop_pre_live_duels=True)
     assert summary["matches"][0]["events_complete"] is True
     assert summary["matches"][0]["pre_live_duels_dropped"] == 1

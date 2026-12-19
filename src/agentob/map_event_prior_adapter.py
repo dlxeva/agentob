@@ -4,9 +4,9 @@ Reads tick/event tables already shaped like ``parse_demo`` / ``StateBuilder``
 output (JSON, JSONL, or parquet). Snapshots are taken at a fixed cadence
 (default 0.5s) with ``StateBuilder.at(T)``. Labels go through ``make_sample``.
 
-``events_complete`` is derived from an ``event_parse`` receipt
-(``player_death`` and ``player_hurt`` each ``ok: true``). The requested
-``event_names`` list is not that receipt. A caller-supplied boolean is refused.
+``events_complete`` requires successful ``player_death`` and ``player_hurt``
+receipts, matching raw export counts, and valid duel attribution. The requested
+``event_names`` list is not a receipt. A caller-supplied boolean is refused.
 
 Missing coordinates stay null (distance null). Every alive T×CT pair is kept.
 Windows that cross round end, or incomplete event exports, censor every pair.
@@ -93,21 +93,12 @@ def weapon_class(name: str | None) -> str | None:
 
 
 def events_complete_from_receipt(receipt: Any) -> bool:
-    """True only when death and hurt parses are recorded as successful.
+    """Check receipt metadata only; the adapter also checks the loaded table.
 
     ``rows: 0`` with ``ok: true`` is a successful empty export. A missing
     receipt, a stringly ok flag, or ``event_names`` alone is not complete.
     """
-    if not isinstance(receipt, dict):
-        return False
-    for name in _REQUIRED_EVENTS:
-        row = receipt.get(name)
-        if not isinstance(row, dict) or row.get("ok") is not True:
-            return False
-        rows = row.get("rows")
-        if type(rows) is not int or rows < 0:
-            return False
-    return True
+    return not _event_receipt_errors(receipt)
 
 
 def cadence_step(cadence_s: float, tick_rate: int) -> int:
@@ -131,6 +122,34 @@ def _as_int(value: Any, name: str) -> int:
 
 def _event_type(row: dict[str, Any]) -> str:
     return str(row.get("type") or row.get("event_name") or "")
+
+
+def _event_receipt_errors(receipt: Any, events: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """Compare the receipt with the raw table, before excluding non-duels."""
+    actual = dict.fromkeys(_REQUIRED_EVENTS, 0)
+    for event in events or ():
+        name = _event_type(event)
+        if name in actual:
+            actual[name] += 1
+
+    errors = []
+    for name in _REQUIRED_EVENTS:
+        count = actual[name] if events is not None else None
+        row = receipt.get(name) if isinstance(receipt, dict) else None
+        rows = row.get("rows") if isinstance(row, dict) else None
+        expected = rows if type(rows) is int and rows >= 0 else None
+        if not isinstance(row, dict):
+            reason = "missing_event_receipt"
+        elif row.get("ok") is False:
+            reason = "event_parse_failed"
+        elif row.get("ok") is not True or expected is None:
+            reason = "invalid_event_receipt"
+        elif count is not None and expected != count:
+            reason = "row_count_mismatch"
+        else:
+            continue
+        errors.append({"event_type": name, "expected_rows": expected, "actual_rows": count, "reason": reason})
+    return errors
 
 
 def _first_text(row: dict[str, Any], keys: tuple[str, ...]) -> str | None:
@@ -268,17 +287,17 @@ def match_from_derived(derived: Path, context_path: Path) -> dict[str, Any]:
     if "tick_rate" not in context_raw:
         raise ValueError("tick_rate is required (do not guess 64 vs 128)")
     entry = {**context_raw, "ticks_path": str(ticks_path), "events_path": str(events_path)}
-    # Missing parse_meta, or a meta that only lists requested event_names, is an
-    # incomplete receipt. Samples can still be built; labels are then censored.
-    if "event_parse" not in entry and meta_path.exists():
-        entry["parse_meta_path"] = str(meta_path)
+    # Reuse the metadata already loaded from derived, without resolving its
+    # path against derived a second time. Keep inline receipts supported.
+    event_parse = (meta.get("event_parse") if "event_parse" not in entry and meta_path.exists()
+                   else _receipt_from_entry(entry, derived))
     anchor_path = derived / "anchor_ticks.parquet"
     return {
         "context": _context_from_entry(entry),
         "tick_rate": _as_int(entry["tick_rate"], "tick_rate"),
         "ticks": load_table(ticks_path),
         "events": load_table(events_path),
-        "event_parse": _receipt_from_entry(entry, derived),
+        "event_parse": event_parse,
         "anchor_ticks_path": str(anchor_path) if anchor_path.exists() else None,
     }
 
@@ -557,7 +576,7 @@ def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None, drop_pre_l
     tick_rate = match["tick_rate"]
     ticks = match["ticks"]
     events = match["events"]
-    receipt_ok = events_complete_from_receipt(match.get("event_parse"))
+    receipt_errors = _event_receipt_errors(match.get("event_parse"), events)
     builder = StateBuilder.from_frames(ticks, events, map_name=MAP_NAME, tick_rate=float(tick_rate))
     windows = _round_windows(events)
     for window in windows:
@@ -567,7 +586,8 @@ def _prepare(match: dict[str, Any], zone_fill: dict[str, Any] | None, drop_pre_l
     dropped: dict[str, int] = {}
     duels, attribution_ok = normalize_duels(events, windows, dropped, drop_pre_live)
     return {"context": context, "tick_rate": tick_rate, "builder": builder, "windows": windows,
-            "duels": duels, "complete": receipt_ok and attribution_ok, "dropped": dropped,
+            "duels": duels, "complete": not receipt_errors and attribution_ok, "dropped": dropped,
+            "event_receipt_errors": receipt_errors, "event_attribution_complete": attribution_ok,
             "observed_until": _observed_until(ticks, events)}
 
 
@@ -631,6 +651,8 @@ def build_samples(matches: list[dict[str, Any]], *, cadence_s: float = 0.5,
         summaries.append({
             "match_id": match_id, "split": context["split"], "source_kind": context["source_kind"],
             "events_complete": prep["complete"], "step_ticks": step, "samples": emitted,
+            "event_receipt_errors": prep["event_receipt_errors"],
+            "event_attribution_complete": prep["event_attribution_complete"],
             "censored_samples": censored, "skipped_snapshots": skipped,
             "post_round_duels_dropped": prep["dropped"].get("post_round", 0),
             **({"pre_live_duels_dropped": prep["dropped"].get("pre_live", 0)} if drop_pre_live_duels else {}),
@@ -735,7 +757,9 @@ def build_anchor_samples(matches: list[dict[str, Any]], *, targets: Iterable[str
                     if sample["pairs"][0]["label"] is None:
                         counts["censored"] += 1
         summaries.append({"match_id": match_id, "split": context["split"],
-                          "anchor_ticks_table": bool(anchor_rows), **counts})
+                          "anchor_ticks_table": bool(anchor_rows), "events_complete": prep["complete"],
+                          "event_receipt_errors": prep["event_receipt_errors"],
+                          "event_attribution_complete": prep["event_attribution_complete"], **counts})
     if samples:
         validate_samples(samples)
     return samples, {"adapter": "map_event_prior_adapter", "sample_kind": EVENT_ANCHOR,
