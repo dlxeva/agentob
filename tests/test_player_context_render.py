@@ -2,10 +2,14 @@
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 
+import pytest
+
 TEMPLATE = Path(__file__).resolve().parents[1] / 'player/index.template.html'
-NODE = '/Users/hu/.local/bin/node'
+NODE = shutil.which('node')
+pytestmark = pytest.mark.skipif(not NODE, reason='Node is required for the renderer checks')
 
 
 def run(script):

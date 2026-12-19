@@ -8,8 +8,7 @@ import pytest
 
 
 CLOCK = Path(__file__).resolve().parents[1] / "player" / "playback_clock.js"
-LOCAL_NODE = Path("/Users/hu/.local/bin/node")
-NODE = str(LOCAL_NODE) if LOCAL_NODE.is_file() else shutil.which("node")
+NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(not NODE, reason="Node is required for the pure JS clock")
 
 

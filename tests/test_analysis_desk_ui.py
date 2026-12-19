@@ -2,12 +2,15 @@
 import hashlib
 import importlib.util
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
+NODE=shutil.which('node')
+pytestmark=pytest.mark.skipif(not NODE,reason='Node is required for the analysis UI helpers')
 TEMPLATE=ROOT/'player/index.template.html'
 sys.path.insert(0,str(ROOT/'player'))
 SPEC=importlib.util.spec_from_file_location('analysis_build',ROOT/'player/build.py')
@@ -18,7 +21,7 @@ SPEC.loader.exec_module(build)
 def js(body):
     text=TEMPLATE.read_text()
     helpers=text[text.index('  // Analysis helpers:'):text.index('  // End analysis helpers.')]
-    result=subprocess.run(['/Users/hu/.local/bin/node','-e',
+    result=subprocess.run([NODE,'-e',
                           'const assert=require("node:assert/strict");\n'+helpers+body],
                           capture_output=True,text=True)
     assert result.returncode==0,result.stderr
