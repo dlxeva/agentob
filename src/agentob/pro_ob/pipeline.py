@@ -115,7 +115,7 @@ class Run:
             cols["timer_s"] = [t for t, _ in tr]
             cols["timer_raw"] = [r for _, r in tr]
         pl.DataFrame(cols, schema_overrides={"timer_s": pl.Float64}).write_parquet(self._p("ocr.parquet"))
-        self.log(f"[ocr] {len(reads)} samples in {time.time() - t0:.0f}s")
+        self.log(f"[ocr:{ocrmod.backend()}] {len(reads)} samples in {time.time() - t0:.0f}s")
 
     def calibrate(self) -> calmod.Calibration:
         p = self._p("calibration.json")

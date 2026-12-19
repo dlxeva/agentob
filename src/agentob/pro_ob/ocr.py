@@ -10,14 +10,17 @@ from __future__ import annotations
 import difflib
 import hashlib
 import io
-import re
 import os
+import re
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import numpy as np
 from PIL import Image, ImageOps
+
+from agentob.pro_ob import vision
 
 NONE = "none"  # no readable name bar (replay, caster cam, break, scoreboard)
 UNKNOWN = "unknown"  # text present but no roster match
@@ -59,6 +62,24 @@ def crop_key(crop: np.ndarray) -> str:
 
 # Tesseract's OpenMP threads thrash when several processes run in parallel.
 _TESS_ENV = {**os.environ, "OMP_THREAD_LIMIT": "1"}
+
+
+def backend() -> str:
+    """AGENTOB_OCR=tesseract|vision, else tesseract if installed, else macOS Vision."""
+    b = os.environ.get("AGENTOB_OCR")
+    if b:
+        if b not in ("tesseract", "vision"):
+            raise ValueError(f"AGENTOB_OCR={b!r}; use tesseract or vision")
+        return b
+    if shutil.which("tesseract"):
+        return "tesseract"
+    if vision.available():
+        return "vision"
+    raise RuntimeError("no OCR engine: install tesseract (or run on macOS with swiftc)")
+
+
+def ocr_text(img: Image.Image, engine: str, whitelist: str | None = None) -> str:
+    return vision.text(img) if engine == "vision" else tesseract(img, whitelist=whitelist)
 
 
 def tesseract(img: Image.Image, psm: int = 7, whitelist: str | None = None) -> str:
@@ -132,8 +153,9 @@ def read_names(stacks: list[np.ndarray], scales: list[int], matcher: RosterMatch
                 jobs[k] = c
             row.append(k)
         keys.append(row)
+    engine = backend()
     with ThreadPoolExecutor(workers) as ex:
-        texts = ex.map(lambda kv: (kv[0], tesseract(prep(kv[1], scales[kv[0][0]]))), jobs.items())
+        texts = ex.map(lambda kv: (kv[0], ocr_text(prep(kv[1], scales[kv[0][0]]), engine)), jobs.items())
         cache.update(texts)
     out = []
     for row in keys:
@@ -168,7 +190,8 @@ def parse_timer(raw: str) -> float | None:
 def read_timers(stack: np.ndarray, scale: int, workers: int = 8) -> list[tuple[float | None, str]]:
     keys = ["BLANK" if is_blank(c, 8.0) else crop_key(c) for c in stack]
     jobs = {k: stack[i] for i, k in enumerate(keys) if k != "BLANK"}
+    engine = backend()
     with ThreadPoolExecutor(workers) as ex:
-        res = dict(ex.map(lambda kv: (kv[0], tesseract(prep(kv[1], scale), whitelist="0123456789:.")),
+        res = dict(ex.map(lambda kv: (kv[0], ocr_text(prep(kv[1], scale), engine, "0123456789:.")),
                           jobs.items()))
     return [(None, "") if k == "BLANK" else (parse_timer(res[k]), res[k]) for k in keys]

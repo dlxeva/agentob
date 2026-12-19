@@ -17,6 +17,7 @@ import numpy as np
 import polars as pl
 import pytest
 
+from agentob.pro_ob import vision
 from agentob.pro_ob.calibrate import fit_from_timer
 from agentob.pro_ob.demo_side import RoundWindow, map_roster_to_demo, rounds_from_events
 from agentob.pro_ob.label import smooth
@@ -97,12 +98,20 @@ def test_calibration_recovers_offset_without_round_numbers():
 
 # ---------------------------------------------------------------- end to end
 
-pytestmark_e2e = pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("tesseract")),
-                                    reason="needs ffmpeg + tesseract")
+pytestmark_e2e = pytest.mark.skipif(not (shutil.which("ffmpeg") and (shutil.which("tesseract") or vision.available())),
+                                    reason="needs ffmpeg + an OCR engine")
 
 FONT = next((p for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
                          "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
                          "/Library/Fonts/Arial Bold.ttf") if Path(p).exists()), None)
+
+
+def _h264_args() -> list[str]:
+    """LGPL ffmpeg builds have no libx264; use the macOS encoder there."""
+    enc = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
+    if "libx264" in enc:
+        return ["-c:v", "libx264", "-crf", "26"]
+    return ["-c:v", "h264_videotoolbox", "-allow_sw", "1", "-b:v", "4M"]
 
 
 def _render(tmp: Path):
@@ -122,7 +131,7 @@ def _render(tmp: Path):
     tfont = ImageFont.truetype(FONT, 22) if FONT else ImageFont.load_default()
     clip = tmp / "clip.mp4"
     ff = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "26",
+                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *_h264_args(),
                            "-pix_fmt", "yuv420p", "-y", str(clip)], stdin=subprocess.PIPE)
     truth = []
     yy, xx = np.mgrid[0:H, 0:W]

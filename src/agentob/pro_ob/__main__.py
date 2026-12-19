@@ -14,6 +14,20 @@ from agentob.pro_ob.manifest import load_manifest
 from agentob.pro_ob.pipeline import STAGES, Run
 
 
+def _words(img) -> list[tuple[str, float, float, float, float]]:
+    """OCR words with pixel boxes, from whichever engine is active."""
+    from agentob.pro_ob import ocr, vision
+    if ocr.backend() == "vision":
+        return [(t, r["x"], r["y"], r["w"], r["h"]) for r in vision.words(img) for t in r["t"].split()]
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "band.png"
+        img.save(p)
+        tsv = subprocess.run(["tesseract", str(p), "stdout", "--psm", "11", "tsv"],
+                             capture_output=True, text=True, check=True).stdout
+    rows = [ln.split("\t") for ln in tsv.splitlines()[1:]]
+    return [(c[11].strip(), *map(float, c[6:10])) for c in rows if len(c) >= 12 and c[11].strip()]
+
+
 def _locate(args) -> int:
     """Find name-bar / timer boxes on a new overlay by OCR word boxes over sample frames."""
     from PIL import Image
@@ -32,16 +46,8 @@ def _locate(args) -> int:
             W, H = im.size
             for band, y0, y1 in (("top", 0, int(H * 0.14)), ("bottom", int(H * 0.80), H)):
                 crop = im.crop((0, y0, W, y1)).resize((W * 2, (y1 - y0) * 2))
-                p = Path(td) / "band.png"
-                crop.save(p)
-                tsv = subprocess.run(["tesseract", str(p), "stdout", "--psm", "11", "tsv"],
-                                     capture_output=True, text=True).stdout
-                for line in tsv.splitlines()[1:]:
-                    c = line.split("\t")
-                    if len(c) < 12 or not c[11].strip():
-                        continue
-                    x, y, w, h = (int(c[6]) // 2, int(c[7]) // 2 + y0, int(c[8]) // 2, int(c[9]) // 2)
-                    word = c[11].strip()
+                for word, bx, by, bw, bh in _words(crop):
+                    x, y, w, h = int(bx) // 2, int(by) // 2 + y0, int(bw) // 2, int(bh) // 2
                     if re.fullmatch(r"\d{1,2}[:.]\d{2}", word) and band == "top":
                         timer_hits.append((x, y, w, h))
                     if re.sub(r"[^a-z0-9]", "", word.lower()) in roster:
