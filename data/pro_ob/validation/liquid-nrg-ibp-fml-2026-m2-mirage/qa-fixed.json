@@ -1,0 +1,65 @@
+{
+ "samples": 5474,
+ "live_samples": 3615,
+ "live_named_frac": 0.748,
+ "live_none_frac": 0.2517,
+ "live_unknown_frac": 0.0003,
+ "raw_unknown_frac": 0.0061,
+ "smoothing_changed_frac": 0.0058,
+ "pov_alive_known": 2704,
+ "pov_death_cam_frac": 0.0129,
+ "pov_dead_beyond_grace_frac": 0.0,
+ "rounds_labelled": 11,
+ "shots_per_round_median": 15.0,
+ "shot_duration_median_s": 2.75,
+ "golden": {
+  "n": 16,
+  "agree": 12,
+  "rate": 0.75,
+  "misses": [
+   {
+    "vod_s": 9345.22,
+    "expected": "NAF",
+    "got": "jeorge",
+    "id": "FB_R1_3628_nitr0@-3s"
+   },
+   {
+    "vod_s": 9565.82,
+    "expected": "jorko",
+    "got": "nitr0",
+    "id": "FB_R3_17615_EliGE@-1s"
+   },
+   {
+    "vod_s": 9566.82,
+    "expected": "nitr0",
+    "got": "jeorge",
+    "id": "FB_R3_17615_EliGE@+0s"
+   },
+   {
+    "vod_s": 9636.92,
+    "expected": "jeorge",
+    "got": "Sonic",
+    "id": "FB_R4_21977_EliGE@+2s"
+   }
+  ]
+ },
+ "calibration": {
+  "mode": "fixed",
+  "tickrate": 64,
+  "global_offset_s": 9291.571,
+  "per_round_offset_s": {
+   "1": 9291.391,
+   "2": 9291.281,
+   "3": 9292.031,
+   "4": 9291.341,
+   "5": 9292.011,
+   "6": 9291.371
+  },
+  "per_round_reads": {},
+  "per_round_interval_width_s": {},
+  "n_timer_reads": 0,
+  "n_reads_used": 0,
+  "notes": []
+ },
+ "match_id": "liquid-nrg-ibp-fml-2026-m2-mirage-yt-fixed"
+}

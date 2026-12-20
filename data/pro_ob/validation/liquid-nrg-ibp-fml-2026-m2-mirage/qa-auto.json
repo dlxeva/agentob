@@ -1,0 +1,96 @@
+{
+ "samples": 5474,
+ "live_samples": 3617,
+ "live_named_frac": 0.7465,
+ "live_none_frac": 0.2532,
+ "live_unknown_frac": 0.0003,
+ "raw_unknown_frac": 0.0061,
+ "smoothing_changed_frac": 0.0058,
+ "pov_alive_known": 2700,
+ "pov_death_cam_frac": 0.0185,
+ "pov_dead_beyond_grace_frac": 0.0,
+ "rounds_labelled": 11,
+ "shots_per_round_median": 15.0,
+ "shot_duration_median_s": 2.75,
+ "golden": {
+  "n": 16,
+  "agree": 12,
+  "rate": 0.75,
+  "misses": [
+   {
+    "vod_s": 9345.22,
+    "expected": "NAF",
+    "got": "jeorge",
+    "id": "FB_R1_3628_nitr0@-3s"
+   },
+   {
+    "vod_s": 9565.82,
+    "expected": "jorko",
+    "got": "nitr0",
+    "id": "FB_R3_17615_EliGE@-1s"
+   },
+   {
+    "vod_s": 9566.82,
+    "expected": "nitr0",
+    "got": "jeorge",
+    "id": "FB_R3_17615_EliGE@+0s"
+   },
+   {
+    "vod_s": 9636.92,
+    "expected": "jeorge",
+    "got": "Sonic",
+    "id": "FB_R4_21977_EliGE@+2s"
+   }
+  ]
+ },
+ "calibration": {
+  "mode": "auto",
+  "tickrate": 64,
+  "global_offset_s": 9291.281,
+  "per_round_offset_s": {
+   "1": 9291.391,
+   "2": 9291.281,
+   "3": 9291.281,
+   "4": 9291.344,
+   "5": 9291.266,
+   "6": 9291.375,
+   "7": 9291.25,
+   "8": 9291.234,
+   "9": 9291.312,
+   "10": 9291.25,
+   "11": 9291.281
+  },
+  "per_round_reads": {
+   "1": 176,
+   "2": 169,
+   "3": 306,
+   "4": 168,
+   "5": 386,
+   "6": 79,
+   "7": 248,
+   "8": 176,
+   "9": 361,
+   "10": 253,
+   "11": 210
+  },
+  "per_round_interval_width_s": {
+   "1": 0.25,
+   "2": 0.25,
+   "3": 0.25,
+   "4": 0.25,
+   "5": 0.25,
+   "6": 0.25,
+   "7": 0.25,
+   "8": 0.25,
+   "9": 0.25,
+   "10": 0.25,
+   "11": 0.25
+  },
+  "n_timer_reads": 2751,
+  "n_reads_used": 2532,
+  "notes": [
+   "rounds without own offset (use global): [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]"
+  ]
+ },
+ "match_id": "liquid-nrg-ibp-fml-2026-m2-mirage-yt-auto"
+}

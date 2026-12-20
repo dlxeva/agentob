@@ -17,10 +17,12 @@ dependencies = [
 
 [project.optional-dependencies]
 demo = ["demoparser2"]
-dev = ["pytest>=7.0", "demoparser2", "scikit-learn"]
+dev = ["pytest>=7.0", "demoparser2", "scikit-learn", "pillow"]
 # Offline pair scorers / zone-fill fitting (agentob.pair_scorer, agentob.pair_scorer_v2, mirage_zones fit-fill).
 research = ["scikit-learn", "numpy", "scipy"]
 jev = ["typesafe-sdk"]
+# Pro-broadcast POV label pipeline (agentob.pro_ob). OCR also needs tesseract or macOS Vision; video needs ffmpeg.
+pro_ob = ["pillow"]
 
 [project.scripts]
 agentob-harness = "agentob.harness:main"
