@@ -34,6 +34,7 @@ agentob-r1-compare = "agentob.r1_compare:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
+"agentob" = ["kill_model.json"]
 "agentob.pro_ob" = ["*.swift"]
 
 [tool.pytest.ini_options]

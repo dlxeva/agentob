@@ -55,7 +55,11 @@ def main():
     ap.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
     ap.add_argument("--mode", choices=("delayed", "nodelay"),
                     help="Take decisions from the live_stream service instead of in-process workers")
+    ap.add_argument("--picker", choices=("planner", "kill_model"), default="planner",
+                    help="kill_model needs --mode nodelay")
     args = ap.parse_args()
+    if args.picker == "kill_model" and args.mode != "nodelay":
+        ap.error("kill_model needs --mode nodelay")
     delay = None
     if args.mode:
         from agentob.live_stream import resolve_mode
@@ -155,7 +159,7 @@ def main():
             if args.mode:
                 from service_sim import service
                 sender = stack.enter_context(service(args.mode, args.horizon, args.out.parent.name,
-                                                     args.out.with_name("service.jsonl")))
+                                                     args.out.with_name("service.jsonl"), args.picker))
                 director = ServicePlayback(packets(feed), sender, delay, args.horizon, roster)
             else:
                 director = Playback(packets(feed), stack.enter_context(worker("rule")),

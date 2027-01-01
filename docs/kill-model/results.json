@@ -1,0 +1,1382 @@
+{
+ "model_sha256": "da56defd6d08669351b1320e5f15daacad015e5e3df4b7a6db72118f08547d46",
+ "dataset": "blanchon/opencs2_dataset_demo@912a363098feec3f220e41d68634d2f71676c28b",
+ "sets": {
+  "mirage_reference": {
+   "matches": [
+    {
+     "file": "demos/shard-europe-e2593cb6/2392193/rottweilers-vs-diamant-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "76d48731fe929f77127c1d7497ee1f81b3d81e0466d7d689d7a52137df9c2fa7",
+      "events.parquet": "d916fda319cb8576ed2600c9bfb1074d1f70e7e3eb5b578001f30bd0c55f154a"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 152,
+       "peak": 102,
+       "full_action": 75,
+       "within_round_switches": 503,
+       "short_shots": 189,
+       "peak_half_second_late": 102
+      },
+      "kill_model": {
+       "kills": 152,
+       "peak": 128,
+       "full_action": 101,
+       "within_round_switches": 175,
+       "short_shots": 0,
+       "peak_half_second_late": 121
+      },
+      "H0": {
+       "kills": 152,
+       "peak": 91,
+       "full_action": 66,
+       "within_round_switches": 440,
+       "short_shots": 0,
+       "peak_half_second_late": 86
+      },
+      "H10": {
+       "kills": 152,
+       "peak": 139,
+       "full_action": 129,
+       "within_round_switches": 324,
+       "short_shots": 0,
+       "peak_half_second_late": 139
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-0dd909b0/2392420/rare-atom-vs-last-bullet-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "385e3ade1941384d6158474ad21dc54b3daffb9e803be9485b4261ce0ca989e5",
+      "events.parquet": "b1f280245c04bee9bffdacfb9e2d31b3289e823a061901102ce7348d106fd688"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 153,
+       "peak": 103,
+       "full_action": 84,
+       "within_round_switches": 358,
+       "short_shots": 100,
+       "peak_half_second_late": 102
+      },
+      "kill_model": {
+       "kills": 153,
+       "peak": 118,
+       "full_action": 93,
+       "within_round_switches": 145,
+       "short_shots": 0,
+       "peak_half_second_late": 114
+      },
+      "H0": {
+       "kills": 153,
+       "peak": 104,
+       "full_action": 66,
+       "within_round_switches": 359,
+       "short_shots": 0,
+       "peak_half_second_late": 95
+      },
+      "H10": {
+       "kills": 153,
+       "peak": 138,
+       "full_action": 126,
+       "within_round_switches": 268,
+       "short_shots": 0,
+       "peak_half_second_late": 140
+      }
+     }
+    }
+   ],
+   "total": {
+    "Rule": {
+     "kills": 305,
+     "peak": 205,
+     "full_action": 159,
+     "within_round_switches": 861,
+     "short_shots": 289,
+     "peak_half_second_late": 204,
+     "v2": {
+      "matches": 1,
+      "kills": 148,
+      "peak": 101,
+      "full_action": 74,
+      "fallback_kills": 0,
+      "multikills": 21,
+      "multikills_full": 5,
+      "clutches": 18,
+      "clutches_full": 14,
+      "switches": 503,
+      "unproductive_switches": 417,
+      "conflicts": 19,
+      "conflicts_both": 5
+     }
+    },
+    "kill_model": {
+     "kills": 305,
+     "peak": 246,
+     "full_action": 194,
+     "within_round_switches": 320,
+     "short_shots": 0,
+     "peak_half_second_late": 235,
+     "v2": {
+      "matches": 1,
+      "kills": 148,
+      "peak": 127,
+      "full_action": 100,
+      "fallback_kills": 0,
+      "multikills": 21,
+      "multikills_full": 7,
+      "clutches": 18,
+      "clutches_full": 15,
+      "switches": 175,
+      "unproductive_switches": 94,
+      "conflicts": 19,
+      "conflicts_both": 5
+     }
+    },
+    "H0": {
+     "kills": 305,
+     "peak": 195,
+     "full_action": 132,
+     "within_round_switches": 799,
+     "short_shots": 0,
+     "peak_half_second_late": 181,
+     "v2": {
+      "matches": 1,
+      "kills": 148,
+      "peak": 90,
+      "full_action": 65,
+      "fallback_kills": 0,
+      "multikills": 21,
+      "multikills_full": 3,
+      "clutches": 18,
+      "clutches_full": 5,
+      "switches": 440,
+      "unproductive_switches": 363,
+      "conflicts": 19,
+      "conflicts_both": 1
+     }
+    },
+    "H10": {
+     "kills": 305,
+     "peak": 277,
+     "full_action": 255,
+     "within_round_switches": 592,
+     "short_shots": 0,
+     "peak_half_second_late": 279,
+     "v2": {
+      "matches": 1,
+      "kills": 148,
+      "peak": 137,
+      "full_action": 127,
+      "fallback_kills": 0,
+      "multikills": 21,
+      "multikills_full": 11,
+      "clutches": 18,
+      "clutches_full": 9,
+      "switches": 324,
+      "unproductive_switches": 237,
+      "conflicts": 19,
+      "conflicts_both": 10
+     }
+    }
+   }
+  },
+  "mirage_validation": {
+   "matches": [
+    {
+     "file": "demos/shard-europe-54251ae7/2393230/mouz-vs-aurora-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "1cc8dd7d0b303e98bd0378349e9c37770cefc1d2779623c97da26f539bedaa03",
+      "events.parquet": "05d9a7271556373d97a22dd25b232b1f46ee7eb0a7023080dd34213198858ee6"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 128,
+       "peak": 81,
+       "full_action": 67,
+       "within_round_switches": 445,
+       "short_shots": 137,
+       "peak_half_second_late": 82
+      },
+      "kill_model": {
+       "kills": 128,
+       "peak": 100,
+       "full_action": 83,
+       "within_round_switches": 159,
+       "short_shots": 0,
+       "peak_half_second_late": 98
+      },
+      "H0": {
+       "kills": 128,
+       "peak": 80,
+       "full_action": 61,
+       "within_round_switches": 421,
+       "short_shots": 0,
+       "peak_half_second_late": 79
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-5457b143/2393232/red-canids-vs-spirit-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "c40d2ebff8f9946e61c3642d0ac5d41042ab333111195f312be9e9b6334e0f00",
+      "events.parquet": "0afbea8eb895ad16761df495c97e23dcf6f0478d635a5ba4db700fd8a832e9b7"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 151,
+       "peak": 94,
+       "full_action": 89,
+       "within_round_switches": 572,
+       "short_shots": 174,
+       "peak_half_second_late": 94
+      },
+      "kill_model": {
+       "kills": 151,
+       "peak": 107,
+       "full_action": 90,
+       "within_round_switches": 137,
+       "short_shots": 0,
+       "peak_half_second_late": 101
+      },
+      "H0": {
+       "kills": 151,
+       "peak": 89,
+       "full_action": 81,
+       "within_round_switches": 523,
+       "short_shots": 0,
+       "peak_half_second_late": 88
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-5457b143/2393234/b8-vs-aurora-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "b5c2a76685bd8646cb6657cb37d58cdaf3162924d07ccf48545598f28ee0892a",
+      "events.parquet": "e9abbe0a1b6315baae234817033429fe0ce794d2cde876835451c67cc8b81252"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 141,
+       "peak": 83,
+       "full_action": 65,
+       "within_round_switches": 489,
+       "short_shots": 161,
+       "peak_half_second_late": 78
+      },
+      "kill_model": {
+       "kills": 141,
+       "peak": 112,
+       "full_action": 90,
+       "within_round_switches": 152,
+       "short_shots": 0,
+       "peak_half_second_late": 102
+      },
+      "H0": {
+       "kills": 141,
+       "peak": 91,
+       "full_action": 61,
+       "within_round_switches": 456,
+       "short_shots": 0,
+       "peak_half_second_late": 80
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-5457b143/2393237/g2-vs-spirit-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "a7c27b7a36e0f1dd1a453151a00dc9052454b3a0e63b2251790f005b88890c92",
+      "events.parquet": "292729f334fcd3ab721962943641c5eea98c4e26ac87db8f3f9907063df7ab7a"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 139,
+       "peak": 92,
+       "full_action": 79,
+       "within_round_switches": 486,
+       "short_shots": 158,
+       "peak_half_second_late": 96
+      },
+      "kill_model": {
+       "kills": 139,
+       "peak": 108,
+       "full_action": 91,
+       "within_round_switches": 149,
+       "short_shots": 0,
+       "peak_half_second_late": 105
+      },
+      "H0": {
+       "kills": 139,
+       "peak": 90,
+       "full_action": 77,
+       "within_round_switches": 462,
+       "short_shots": 0,
+       "peak_half_second_late": 90
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-5457b143/2393236/vitality-vs-falcons-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "f0712c9af382218a63e7cc044e8d3aa8616709ddf45db3b7caa40a2129976348",
+      "events.parquet": "62557306bcf5a485dca106c8c12d296f14ee4db9d19e87ae68de774a18e07878"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 157,
+       "peak": 105,
+       "full_action": 83,
+       "within_round_switches": 514,
+       "short_shots": 139,
+       "peak_half_second_late": 98
+      },
+      "kill_model": {
+       "kills": 157,
+       "peak": 137,
+       "full_action": 106,
+       "within_round_switches": 186,
+       "short_shots": 0,
+       "peak_half_second_late": 126
+      },
+      "H0": {
+       "kills": 157,
+       "peak": 108,
+       "full_action": 75,
+       "within_round_switches": 493,
+       "short_shots": 0,
+       "peak_half_second_late": 97
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-5457b143/2393239/natus-vincere-vs-aurora-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "21b4d5c3dbcdffbe3d1410a8bc9fd44722db76dcdd6d592f51d54da1fb763281",
+      "events.parquet": "243f4bb7fac7dd9018805363b688afdf2806d0fd9aa95a19e70e8b4e3a7e99c8"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 164,
+       "peak": 107,
+       "full_action": 89,
+       "within_round_switches": 532,
+       "short_shots": 169,
+       "peak_half_second_late": 103
+      },
+      "kill_model": {
+       "kills": 164,
+       "peak": 133,
+       "full_action": 111,
+       "within_round_switches": 192,
+       "short_shots": 0,
+       "peak_half_second_late": 126
+      },
+      "H0": {
+       "kills": 164,
+       "peak": 113,
+       "full_action": 87,
+       "within_round_switches": 493,
+       "short_shots": 0,
+       "peak_half_second_late": 109
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-89712e19/2393238/furia-vs-mouz-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "ba5153707216b4e950d705929f0cf94e6995594a592830e51b84bf2f4794cd29",
+      "events.parquet": "d79d24cd547555492cd37c8c11a7b484472c34e9820441fa3c91e88ba3a0d07f"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 105,
+       "peak": 62,
+       "full_action": 52,
+       "within_round_switches": 453,
+       "short_shots": 151,
+       "peak_half_second_late": 56
+      },
+      "kill_model": {
+       "kills": 105,
+       "peak": 70,
+       "full_action": 60,
+       "within_round_switches": 109,
+       "short_shots": 0,
+       "peak_half_second_late": 63
+      },
+      "H0": {
+       "kills": 105,
+       "peak": 57,
+       "full_action": 46,
+       "within_round_switches": 416,
+       "short_shots": 0,
+       "peak_half_second_late": 51
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-6ac92abd/2393240/spirit-vs-mouz-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "f8fcdb594ba92d875bb1150f94ceee8d0dcc90702c0f2605122e3f0f8d0024b0",
+      "events.parquet": "0b94a60d58b8594ac587a380baa94106053a24b255ba965df0d19a9656f725f2"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 137,
+       "peak": 89,
+       "full_action": 78,
+       "within_round_switches": 445,
+       "short_shots": 143,
+       "peak_half_second_late": 88
+      },
+      "kill_model": {
+       "kills": 137,
+       "peak": 104,
+       "full_action": 90,
+       "within_round_switches": 145,
+       "short_shots": 0,
+       "peak_half_second_late": 101
+      },
+      "H0": {
+       "kills": 137,
+       "peak": 90,
+       "full_action": 70,
+       "within_round_switches": 420,
+       "short_shots": 0,
+       "peak_half_second_late": 85
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-e407f24a/2393242/falcons-vs-spirit-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "0ca68b03f912996fbe5043931671420a35128337a60b1e887e6f171cc03310f1",
+      "events.parquet": "bf0ae43a50b8c0707be8d7cb86b136687f588f3c04ddb338f02c6190e0a986fd"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 110,
+       "peak": 75,
+       "full_action": 68,
+       "within_round_switches": 433,
+       "short_shots": 145,
+       "peak_half_second_late": 70
+      },
+      "kill_model": {
+       "kills": 110,
+       "peak": 81,
+       "full_action": 73,
+       "within_round_switches": 123,
+       "short_shots": 0,
+       "peak_half_second_late": 77
+      },
+      "H0": {
+       "kills": 110,
+       "peak": 70,
+       "full_action": 57,
+       "within_round_switches": 392,
+       "short_shots": 0,
+       "peak_half_second_late": 66
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-6f388a63/2393244/falcons-vs-furia-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "8eb78a6f342bf440aef67103e72aeb922e2fd50b1c98d22fe40878c219b92714",
+      "events.parquet": "1ebdcc43cd6b2dcdb9ee569be162987a3373a92cc0e06689827ef968f63f8941"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 175,
+       "peak": 121,
+       "full_action": 99,
+       "within_round_switches": 545,
+       "short_shots": 159,
+       "peak_half_second_late": 111
+      },
+      "kill_model": {
+       "kills": 175,
+       "peak": 134,
+       "full_action": 107,
+       "within_round_switches": 208,
+       "short_shots": 0,
+       "peak_half_second_late": 124
+      },
+      "H0": {
+       "kills": 175,
+       "peak": 117,
+       "full_action": 87,
+       "within_round_switches": 519,
+       "short_shots": 0,
+       "peak_half_second_late": 105
+      }
+     }
+    }
+   ],
+   "total": {
+    "Rule": {
+     "kills": 1407,
+     "peak": 909,
+     "full_action": 769,
+     "within_round_switches": 4914,
+     "short_shots": 1536,
+     "peak_half_second_late": 876,
+     "v2": {
+      "matches": 9,
+      "kills": 1223,
+      "peak": 785,
+      "full_action": 667,
+      "fallback_kills": 0,
+      "multikills": 155,
+      "multikills_full": 40,
+      "clutches": 158,
+      "clutches_full": 145,
+      "switches": 4366,
+      "unproductive_switches": 3846,
+      "conflicts": 175,
+      "conflicts_both": 28
+     }
+    },
+    "kill_model": {
+     "kills": 1407,
+     "peak": 1086,
+     "full_action": 901,
+     "within_round_switches": 1560,
+     "short_shots": 0,
+     "peak_half_second_late": 1023,
+     "v2": {
+      "matches": 9,
+      "kills": 1223,
+      "peak": 948,
+      "full_action": 790,
+      "fallback_kills": 0,
+      "multikills": 155,
+      "multikills_full": 39,
+      "clutches": 158,
+      "clutches_full": 142,
+      "switches": 1349,
+      "unproductive_switches": 806,
+      "conflicts": 175,
+      "conflicts_both": 48
+     }
+    },
+    "H0": {
+     "kills": 1407,
+     "peak": 905,
+     "full_action": 702,
+     "within_round_switches": 4595,
+     "short_shots": 0,
+     "peak_half_second_late": 850,
+     "v2": {
+      "matches": 9,
+      "kills": 1223,
+      "peak": 785,
+      "full_action": 612,
+      "fallback_kills": 0,
+      "multikills": 155,
+      "multikills_full": 31,
+      "clutches": 158,
+      "clutches_full": 52,
+      "switches": 4073,
+      "unproductive_switches": 3475,
+      "conflicts": 175,
+      "conflicts_both": 18
+     }
+    }
+   }
+  },
+  "mirage_fresh": {
+   "matches": [
+    {
+     "file": "demos/shard-europe-020c2c03/2393266/ding-cuts-vs-abyssal-m1-mirage.dem",
+     "held_gaps": 2,
+     "inputs": {
+      "ticks.parquet": "fb10347389d8209a7aa3ab4d5e3947e26084cb049025e46f627131a328d64f12",
+      "events.parquet": "d27871693c2b2d10c9b4a3e833460734ff5650938c5ebdf7e50509e4062e6a7e"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 155,
+       "peak": 89,
+       "full_action": 73,
+       "within_round_switches": 499,
+       "short_shots": 142,
+       "peak_half_second_late": 88
+      },
+      "kill_model": {
+       "kills": 155,
+       "peak": 124,
+       "full_action": 93,
+       "within_round_switches": 189,
+       "short_shots": 0,
+       "peak_half_second_late": 118
+      },
+      "H0": {
+       "kills": 155,
+       "peak": 90,
+       "full_action": 61,
+       "within_round_switches": 487,
+       "short_shots": 0,
+       "peak_half_second_late": 84
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-a86bcb3f/2393281/aab-vs-entropy-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "d4ac6150f37a270dd5e75c802eb65f66ad93883d32ca494ef5608b84bafba131",
+      "events.parquet": "4669eb1c455d16234779529f285e256d14f57d6e07dbb9eeca88d3dc20e93b7b"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 130,
+       "peak": 76,
+       "full_action": 60,
+       "within_round_switches": 419,
+       "short_shots": 145,
+       "peak_half_second_late": 72
+      },
+      "kill_model": {
+       "kills": 130,
+       "peak": 98,
+       "full_action": 83,
+       "within_round_switches": 138,
+       "short_shots": 0,
+       "peak_half_second_late": 89
+      },
+      "H0": {
+       "kills": 130,
+       "peak": 80,
+       "full_action": 50,
+       "within_round_switches": 386,
+       "short_shots": 0,
+       "peak_half_second_late": 68
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-f0e90ede/2392147/ex-ruby-vs-state-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "f6a4f946b8975b2739945849ad754d2759c24f7627be6c0cdcdb3f56ab06cbe3",
+      "events.parquet": "c52713b9ef3a8715ba9ba8c245673e321d3ff5aab0a8814dbad454ea6f2757ad"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 162,
+       "peak": 95,
+       "full_action": 79,
+       "within_round_switches": 465,
+       "short_shots": 137,
+       "peak_half_second_late": 92
+      },
+      "kill_model": {
+       "kills": 162,
+       "peak": 118,
+       "full_action": 100,
+       "within_round_switches": 180,
+       "short_shots": 0,
+       "peak_half_second_late": 108
+      },
+      "H0": {
+       "kills": 162,
+       "peak": 100,
+       "full_action": 81,
+       "within_round_switches": 427,
+       "short_shots": 0,
+       "peak_half_second_late": 91
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-b3609172/2392125/state-vs-olybet-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "d5869c99ac5c397c0fab6378f1a992b4d355cb5cf68488cdb48dca0dd8f4c220",
+      "events.parquet": "cbaaa9b6b4d8667118b55375f54dbf9cdf3d265acefe47abc4b2f52c77c23a91"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 180,
+       "peak": 116,
+       "full_action": 97,
+       "within_round_switches": 400,
+       "short_shots": 128,
+       "peak_half_second_late": 116
+      },
+      "kill_model": {
+       "kills": 180,
+       "peak": 120,
+       "full_action": 96,
+       "within_round_switches": 181,
+       "short_shots": 0,
+       "peak_half_second_late": 112
+      },
+      "H0": {
+       "kills": 180,
+       "peak": 105,
+       "full_action": 81,
+       "within_round_switches": 359,
+       "short_shots": 0,
+       "peak_half_second_late": 103
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-020c2c03/2393396/tnc-vs-phantom-academy-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "87acc8556f1a215f08aa33e54cbd4727723e55e8930f2eb365b752f8080ff9da",
+      "events.parquet": "9d08ffd4802d7a93f98c04174a9070669dbfc1bd2d55977f001450e7ecff890b"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 155,
+       "peak": 94,
+       "full_action": 77,
+       "within_round_switches": 327,
+       "short_shots": 108,
+       "peak_half_second_late": 90
+      },
+      "kill_model": {
+       "kills": 155,
+       "peak": 115,
+       "full_action": 84,
+       "within_round_switches": 168,
+       "short_shots": 0,
+       "peak_half_second_late": 103
+      },
+      "H0": {
+       "kills": 155,
+       "peak": 93,
+       "full_action": 68,
+       "within_round_switches": 314,
+       "short_shots": 0,
+       "peak_half_second_late": 89
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-cee3a67c/2391960/m80-vs-heroic-academy-m2-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "26e7571f58b17f7a45688d280dff55d84b1020bd411c6e430b31c36cbc4d6007",
+      "events.parquet": "7726e018c92eca2459634c57b997104ed039b0bbe77cfd8d8cfd95d549aeaa48"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 161,
+       "peak": 101,
+       "full_action": 83,
+       "within_round_switches": 538,
+       "short_shots": 161,
+       "peak_half_second_late": 93
+      },
+      "kill_model": {
+       "kills": 161,
+       "peak": 121,
+       "full_action": 102,
+       "within_round_switches": 173,
+       "short_shots": 0,
+       "peak_half_second_late": 105
+      },
+      "H0": {
+       "kills": 161,
+       "peak": 100,
+       "full_action": 77,
+       "within_round_switches": 493,
+       "short_shots": 0,
+       "peak_half_second_late": 91
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-54251ae7/2393340/insane-players-vs-aether-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "9f60db524200dc335e4534fd24b667969fb61db3a0ecd6ca13b5afece8b4ece4",
+      "events.parquet": "a1427acdb942ca176e3dbdbffd56b875f05f526283c38c3b8c2ecd510a2403b7"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 269,
+       "peak": 181,
+       "full_action": 137,
+       "within_round_switches": 630,
+       "short_shots": 212,
+       "peak_half_second_late": 176
+      },
+      "kill_model": {
+       "kills": 269,
+       "peak": 208,
+       "full_action": 155,
+       "within_round_switches": 270,
+       "short_shots": 1,
+       "peak_half_second_late": 178
+      },
+      "H0": {
+       "kills": 269,
+       "peak": 171,
+       "full_action": 127,
+       "within_round_switches": 549,
+       "short_shots": 0,
+       "peak_half_second_late": 167
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-e2593cb6/2392264/hyperspirit-vs-ecstatic-m3-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "fab7bf997667959b67f5d10948cd7423d5485921308f6a85fb82c5d4b154adc8",
+      "events.parquet": "28ddd79ba049024cb3eacf4b59313a527c203cdda96a685a2cc6190260baed14"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 149,
+       "peak": 105,
+       "full_action": 89,
+       "within_round_switches": 499,
+       "short_shots": 172,
+       "peak_half_second_late": 104
+      },
+      "kill_model": {
+       "kills": 149,
+       "peak": 119,
+       "full_action": 102,
+       "within_round_switches": 152,
+       "short_shots": 0,
+       "peak_half_second_late": 109
+      },
+      "H0": {
+       "kills": 149,
+       "peak": 100,
+       "full_action": 81,
+       "within_round_switches": 467,
+       "short_shots": 0,
+       "peak_half_second_late": 98
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-b3c43f3a/2392839/pain-vs-shinden-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "70203a5ec5034dbfa5f4a08f4caed9f8312b050f8ca8510b30ff0c0c0a2f5077",
+      "events.parquet": "bd20e969a9038eaeba816b2775515b6d71c22ccf9944a6142b1ff942d4e2015a"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 138,
+       "peak": 82,
+       "full_action": 68,
+       "within_round_switches": 447,
+       "short_shots": 148,
+       "peak_half_second_late": 84
+      },
+      "kill_model": {
+       "kills": 138,
+       "peak": 110,
+       "full_action": 92,
+       "within_round_switches": 164,
+       "short_shots": 0,
+       "peak_half_second_late": 99
+      },
+      "H0": {
+       "kills": 138,
+       "peak": 82,
+       "full_action": 67,
+       "within_round_switches": 403,
+       "short_shots": 0,
+       "peak_half_second_late": 82
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-cee3a67c/2391941/1win-vs-nemiga-m1-mirage.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "5e509ad541d2ba1ca857bd8f1fd5f7f16e5bc495b91fdd5590f8f5d817c4f15b",
+      "events.parquet": "d0936a3018161de72f78ed1358b6fcfe9a6e092930c706dc93f2cac9ea1b7559"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 154,
+       "peak": 104,
+       "full_action": 90,
+       "within_round_switches": 455,
+       "short_shots": 131,
+       "peak_half_second_late": 96
+      },
+      "kill_model": {
+       "kills": 154,
+       "peak": 120,
+       "full_action": 80,
+       "within_round_switches": 187,
+       "short_shots": 0,
+       "peak_half_second_late": 108
+      },
+      "H0": {
+       "kills": 154,
+       "peak": 102,
+       "full_action": 80,
+       "within_round_switches": 428,
+       "short_shots": 0,
+       "peak_half_second_late": 100
+      }
+     }
+    }
+   ],
+   "total": {
+    "Rule": {
+     "kills": 1653,
+     "peak": 1043,
+     "full_action": 853,
+     "within_round_switches": 4679,
+     "short_shots": 1484,
+     "peak_half_second_late": 1011,
+     "v2": {
+      "matches": 6,
+      "kills": 881,
+      "peak": 548,
+      "full_action": 453,
+      "fallback_kills": 0,
+      "multikills": 133,
+      "multikills_full": 25,
+      "clutches": 112,
+      "clutches_full": 106,
+      "switches": 2648,
+      "unproductive_switches": 2255,
+      "conflicts": 141,
+      "conflicts_both": 13
+     }
+    },
+    "kill_model": {
+     "kills": 1653,
+     "peak": 1253,
+     "full_action": 987,
+     "within_round_switches": 1802,
+     "short_shots": 1,
+     "peak_half_second_late": 1129,
+     "v2": {
+      "matches": 6,
+      "kills": 881,
+      "peak": 677,
+      "full_action": 536,
+      "fallback_kills": 0,
+      "multikills": 133,
+      "multikills_full": 28,
+      "clutches": 112,
+      "clutches_full": 105,
+      "switches": 1007,
+      "unproductive_switches": 573,
+      "conflicts": 141,
+      "conflicts_both": 43
+     }
+    },
+    "H0": {
+     "kills": 1653,
+     "peak": 1023,
+     "full_action": 773,
+     "within_round_switches": 4313,
+     "short_shots": 0,
+     "peak_half_second_late": 973,
+     "v2": {
+      "matches": 6,
+      "kills": 881,
+      "peak": 553,
+      "full_action": 419,
+      "fallback_kills": 0,
+      "multikills": 133,
+      "multikills_full": 28,
+      "clutches": 112,
+      "clutches_full": 33,
+      "switches": 2448,
+      "unproductive_switches": 1997,
+      "conflicts": 141,
+      "conflicts_both": 10
+     }
+    }
+   }
+  },
+  "other_maps": {
+   "matches": [
+    {
+     "file": "demos/shard-europe-ac4f6840/2393241/vitality-vs-natus-vincere-m2-dust2.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "79dfa227fc1a6d35f81868b20505a5870196e1356e5f53c05f31b2995a94b2f8",
+      "events.parquet": "fbaf350dc37d1850fb934b85437041ff50c46c200c0268e12c0a97461d8751b5"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 118,
+       "peak": 77,
+       "full_action": 62,
+       "within_round_switches": 446,
+       "short_shots": 131,
+       "peak_half_second_late": 73
+      },
+      "kill_model": {
+       "kills": 118,
+       "peak": 87,
+       "full_action": 62,
+       "within_round_switches": 131,
+       "short_shots": 0,
+       "peak_half_second_late": 78
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-54251ae7/2393233/g2-vs-3dmax-m2-dust2.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "67fa86b01ae687c7c1aabfd0e3fa5c6eb3c4b7a9e4d0972224c48a7a2930c4aa",
+      "events.parquet": "2af1bdd312391a1aaaeacfd01220c9446db1b0f41f737a96fc89fb04b4b23a73"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 98,
+       "peak": 60,
+       "full_action": 55,
+       "within_round_switches": 293,
+       "short_shots": 75,
+       "peak_half_second_late": 56
+      },
+      "kill_model": {
+       "kills": 98,
+       "peak": 70,
+       "full_action": 59,
+       "within_round_switches": 99,
+       "short_shots": 0,
+       "peak_half_second_late": 68
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-a0327671/2393408/infinite-vs-zajezdzacze-m1-dust2.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "40e70bffc39f4e4fa567a5d0e6a6e9ebc3c3170bc5268bfbfbe86058e5853c2f",
+      "events.parquet": "b69994fd2c224f2df18493d897bc6a614cc8f68f92aadb31980d02c6a1df7af6"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 140,
+       "peak": 80,
+       "full_action": 67,
+       "within_round_switches": 336,
+       "short_shots": 78,
+       "peak_half_second_late": 79
+      },
+      "kill_model": {
+       "kills": 140,
+       "peak": 108,
+       "full_action": 83,
+       "within_round_switches": 150,
+       "short_shots": 0,
+       "peak_half_second_late": 97
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-a0327671/2393302/sinners-vs-sashi-m2-dust2.dem",
+     "held_gaps": 6,
+     "inputs": {
+      "ticks.parquet": "02185515a4fa767aecab75a3eef202ed0872713e45abaf037438a9f17b6f6b1b",
+      "events.parquet": "d20173d96513e1c6caf8a469389dcbb8261e6fb7bef97754de2df7269813aa5f"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 113,
+       "peak": 82,
+       "full_action": 62,
+       "within_round_switches": 419,
+       "short_shots": 111,
+       "peak_half_second_late": 73
+      },
+      "kill_model": {
+       "kills": 113,
+       "peak": 95,
+       "full_action": 77,
+       "within_round_switches": 128,
+       "short_shots": 0,
+       "peak_half_second_late": 88
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-17bc5760/2393224/vitality-vs-g2-m2-inferno.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "2d022419c7463f09611218fe3fa56e1f1af06c203f8e0966851f7ce536bc6984",
+      "events.parquet": "46e037e682a74a5756f2c5e72d466d5123199860f24beed1bce064438c7fd5a2"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 184,
+       "peak": 128,
+       "full_action": 96,
+       "within_round_switches": 708,
+       "short_shots": 184,
+       "peak_half_second_late": 117
+      },
+      "kill_model": {
+       "kills": 184,
+       "peak": 152,
+       "full_action": 115,
+       "within_round_switches": 246,
+       "short_shots": 0,
+       "peak_half_second_late": 133
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-1574a6a2/2393086/b8-vs-natus-vincere-m2-inferno.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "8ee16c6a47c0c5fd05bb69c19cee335636b98816055c91f67fda5f4456d4916f",
+      "events.parquet": "9c1c1451f5814f2d7ab0424cce74c27f47fac8998a9d58086805ad65047d97c1"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 100,
+       "peak": 76,
+       "full_action": 68,
+       "within_round_switches": 444,
+       "short_shots": 138,
+       "peak_half_second_late": 73
+      },
+      "kill_model": {
+       "kills": 100,
+       "peak": 85,
+       "full_action": 72,
+       "within_round_switches": 145,
+       "short_shots": 0,
+       "peak_half_second_late": 79
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-55d96a26/2393181/mana-vs-bebop-m2-inferno.dem",
+     "held_gaps": 2,
+     "inputs": {
+      "ticks.parquet": "ff8c10c6daf75473489025767d8fa9e6306f1ab34e769d22a826d04408582617",
+      "events.parquet": "2936c4872a33859a84092f981897483222ac85562d7b6b12bfe503b2c1a1c6fc"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 130,
+       "peak": 92,
+       "full_action": 73,
+       "within_round_switches": 378,
+       "short_shots": 108,
+       "peak_half_second_late": 85
+      },
+      "kill_model": {
+       "kills": 130,
+       "peak": 114,
+       "full_action": 91,
+       "within_round_switches": 146,
+       "short_shots": 0,
+       "peak_half_second_late": 106
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-55d96a26/2393402/infinite-vs-rebels-m2-inferno.dem",
+     "held_gaps": 2,
+     "inputs": {
+      "ticks.parquet": "1fd2c086963bb560f14b3e1f00a854c821b0bc0ffcd5aac0f52a58710958b3b2",
+      "events.parquet": "c4e72236f0702285d38ffd94d99cc995e1f14c2583871dd0bd3dd2f673b213bd"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 123,
+       "peak": 86,
+       "full_action": 68,
+       "within_round_switches": 516,
+       "short_shots": 149,
+       "peak_half_second_late": 82
+      },
+      "kill_model": {
+       "kills": 123,
+       "peak": 106,
+       "full_action": 89,
+       "within_round_switches": 154,
+       "short_shots": 0,
+       "peak_half_second_late": 101
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-10892ed9/2393081/vitality-vs-red-canids-m1-nuke.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "20f9f7608715d6d79458f3062508f29b6150a2af4dcd4288f764a8484a8c9b19",
+      "events.parquet": "ccc5821bafdd6f5809a288f45de89d7297a736de52130fdd57f2b83b0e6fc6b7"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 115,
+       "peak": 78,
+       "full_action": 63,
+       "within_round_switches": 526,
+       "short_shots": 230,
+       "peak_half_second_late": 73
+      },
+      "kill_model": {
+       "kills": 115,
+       "peak": 94,
+       "full_action": 75,
+       "within_round_switches": 161,
+       "short_shots": 0,
+       "peak_half_second_late": 86
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-40e2d3ed/2393039/mibr-vs-3dmax-m3-nuke.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "8dadb18bb1533fc1af0350aa550782a44d4eba03272278847dec159cba0715e5",
+      "events.parquet": "9cbfc94789a0842b4294ea4fd4d167c84545cfa16ae68b36958fb4e92073aed4"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 143,
+       "peak": 84,
+       "full_action": 66,
+       "within_round_switches": 536,
+       "short_shots": 215,
+       "peak_half_second_late": 82
+      },
+      "kill_model": {
+       "kills": 143,
+       "peak": 96,
+       "full_action": 79,
+       "within_round_switches": 163,
+       "short_shots": 0,
+       "peak_half_second_late": 90
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-25d1a04b/2393182/mouz-nxt-vs-cyberstoke-m3-nuke.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "8956332eadaa7800a45e5a20ab9024e83b6b2f100d3438f204c9f11b3ce93d84",
+      "events.parquet": "c423a47d8d61a4cbc825deca3aeaa735b02807223465bc41d1534cc66f27446b"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 363,
+       "peak": 245,
+       "full_action": 204,
+       "within_round_switches": 1407,
+       "short_shots": 595,
+       "peak_half_second_late": 237
+      },
+      "kill_model": {
+       "kills": 363,
+       "peak": 273,
+       "full_action": 223,
+       "within_round_switches": 425,
+       "short_shots": 0,
+       "peak_half_second_late": 257
+      }
+     }
+    },
+    {
+     "file": "demos/shard-europe-25d1a04b/2393405/tnc-vs-rebels-m2-nuke.dem",
+     "held_gaps": 0,
+     "inputs": {
+      "ticks.parquet": "3f0c9c26dbbdc3d70916f62eb662a2864dc49ed407e03bfb96975f51f77e8dd2",
+      "events.parquet": "dacca7d754f0321abdde9766661b5038a96726bc8d091ea3da3a33fa6eb6e1aa"
+     },
+     "arms": {
+      "Rule": {
+       "kills": 167,
+       "peak": 111,
+       "full_action": 90,
+       "within_round_switches": 563,
+       "short_shots": 238,
+       "peak_half_second_late": 107
+      },
+      "kill_model": {
+       "kills": 167,
+       "peak": 127,
+       "full_action": 96,
+       "within_round_switches": 214,
+       "short_shots": 0,
+       "peak_half_second_late": 120
+      }
+     }
+    }
+   ],
+   "total": {
+    "Rule": {
+     "kills": 1794,
+     "peak": 1199,
+     "full_action": 974,
+     "within_round_switches": 6572,
+     "short_shots": 2252,
+     "peak_half_second_late": 1137,
+     "v2": {
+      "matches": 9,
+      "kills": 1099,
+      "peak": 732,
+      "full_action": 599,
+      "fallback_kills": 0,
+      "multikills": 149,
+      "multikills_full": 36,
+      "clutches": 146,
+      "clutches_full": 136,
+      "switches": 3936,
+      "unproductive_switches": 3401,
+      "conflicts": 162,
+      "conflicts_both": 26
+     }
+    },
+    "kill_model": {
+     "kills": 1794,
+     "peak": 1407,
+     "full_action": 1121,
+     "within_round_switches": 2162,
+     "short_shots": 0,
+     "peak_half_second_late": 1303,
+     "v2": {
+      "matches": 9,
+      "kills": 1099,
+      "peak": 868,
+      "full_action": 687,
+      "fallback_kills": 0,
+      "multikills": 149,
+      "multikills_full": 38,
+      "clutches": 146,
+      "clutches_full": 131,
+      "switches": 1332,
+      "unproductive_switches": 792,
+      "conflicts": 162,
+      "conflicts_both": 63
+     }
+    }
+   }
+  }
+ }
+}

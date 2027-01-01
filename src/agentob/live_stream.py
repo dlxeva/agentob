@@ -5,11 +5,11 @@ import json
 import time
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, TypeAdapter, model_validator
 
 from agentob.engines.lookahead_input import normalize_event
 from agentob.stream_maps import DEFAULT_MAP, check_map
-from agentob.window_stream import HORIZONS, RATE, STEP, Relay, WindowStream
+from agentob.window_stream import HORIZONS, PICKERS, RATE, STEP, Relay, WindowStream
 
 DELAY = 30 * RATE
 # Broadcast delay seconds and default lookahead. "nodelay" is both the control
@@ -34,6 +34,7 @@ class Frame(BaseModel):
     live: list[str] = Field(max_length=10)
     target_player_id: str | None
     events: list[dict] = Field(max_length=512)
+    scores: dict[str, FiniteFloat] | None = None
 
     @model_validator(mode="after")
     def check_frame(self):
@@ -42,6 +43,8 @@ class Frame(BaseModel):
             raise ValueError("ambiguous roster")
         if self.target_player_id not in (self.live or [None]):
             raise ValueError("invalid target")
+        if self.scores is not None and self.scores.keys() != set(self.live):
+            raise ValueError("scores do not match the living players")
         for event in self.events:
             tick = event.get("tick")
             if type(tick) is not int or not max(0, self.tick-STEP+1) <= tick <= self.tick:
@@ -86,13 +89,14 @@ MESSAGE = TypeAdapter(Frame | ClockControl | Playout)
 
 class LiveSession:
     def __init__(self, match, horizon=10, clock=time.monotonic, *, emit=None,
-                 delay=DELAY // RATE, external=False):
+                 delay=DELAY // RATE, external=False, picker="planner"):
         if not match or len(match) > 128:
             raise ValueError("invalid match")
         if type(delay) is not int or delay < 0 or horizon > delay:
             raise ValueError("lookahead cannot exceed the broadcast delay")
         self.delay = delay * RATE
         self.external = external
+        self.picker = picker
         self.clock = clock
         self.emit = emit
         self.used_matches = set()
@@ -108,7 +112,7 @@ class LiveSession:
         self.sample_tick = self.drift = None
         self.started = None
         self.relay = Relay(horizon)
-        self.planner = WindowStream(horizon)
+        self.planner = WindowStream(horizon, self.picker)
         self.holding = False
         self.last_playout = self.last_row = None
 
@@ -197,6 +201,8 @@ class LiveSession:
             return dict(status="retry", next_tick=0)
         if frame.tick > self.relay.published + self.relay.limit * STEP:
             return dict(status="retry", next_tick=self.relay.arrived + STEP)
+        if self.picker == "kill_model" and frame.scores is None:
+            raise ValueError("sender does not provide scores")
         accepted = self.relay.ingest(frame.model_dump(exclude={"match"}))
         if self.started is None:
             self.map_name = frame.map_name
@@ -259,7 +265,8 @@ async def listen(session, port):
 
 async def serve(args):
     delay, horizon = resolve_mode(args.mode, args.horizon)
-    session = LiveSession(args.match, horizon, delay=delay, external=args.clock == "external")
+    session = LiveSession(args.match, horizon, delay=delay, external=args.clock == "external",
+                          picker=args.picker)
     async with await listen(session, args.port) as server:
         def emit(row):
             if row["status"] == "ready":
@@ -281,6 +288,8 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--horizon", type=int, choices=HORIZONS, help="Default: 10 delayed, 0 nodelay")
     parser.add_argument("--mode", choices=MODES, default="delayed")
+    parser.add_argument("--picker", choices=PICKERS, default="planner",
+                        help="kill_model: causal kill scores from the sender, only without lookahead")
     parser.add_argument("--clock", choices=("wall", "external"), default="wall",
                         help="external: publish only when the player reports its playout tick")
     asyncio.run(serve(parser.parse_args()))

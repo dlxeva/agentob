@@ -23,16 +23,16 @@ from agentob.gsi_replay import SimulatedSpectator, synthetic_tables  # noqa: E40
 from agentob.live_sender import Sender  # noqa: E402
 from agentob.live_stream import MODES, resolve_mode  # noqa: E402
 from agentob.stream_playback import ServicePlayback  # noqa: E402
-from agentob.window_stream import RATE, STEP  # noqa: E402
+from agentob.window_stream import PICKERS, RATE, STEP  # noqa: E402
 from stream_benchmark import packets  # noqa: E402
 
 
 @contextlib.contextmanager
-def service(mode, horizon, match, log):
+def service(mode, horizon, match, log, picker="planner"):
     """Start live_stream with an external clock. Its decisions are kept in log."""
     with log.open("x", encoding="utf8") as out:
         proc = subprocess.Popen([sys.executable, "-B", "-m", "agentob.live_stream", "--match", match,
-                                 "--mode", mode, "--horizon", str(horizon), "--clock", "external"], stdout=out)
+                                 "--mode", mode, "--horizon", str(horizon), "--clock", "external", "--picker", picker], stdout=out)
     sender = None
     try:
         deadline = time.monotonic() + 30
@@ -40,7 +40,7 @@ def service(mode, horizon, match, log):
             if proc.poll() is not None or time.monotonic() > deadline:
                 raise RuntimeError("live_stream did not start")
             time.sleep(.05)
-        sender = Sender(json.loads(first.splitlines()[0])["port"], match)
+        sender = Sender(json.loads(first.splitlines()[0])["port"], match, picker=picker)
         yield sender
     finally:
         if sender is not None:
@@ -98,6 +98,7 @@ def main(argv=None):
     src.add_argument("--synthetic", action="store_true")
     ap.add_argument("--mode", choices=MODES, required=True)
     ap.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
+    ap.add_argument("--picker", choices=PICKERS, default="planner")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int)
     ap.add_argument("--latency", type=float, default=.25)
@@ -110,12 +111,12 @@ def main(argv=None):
     roster = {str(r["steamid"]): r["name"] for r in
               feed._ticks.select("steamid", "name").unique().iter_rows(named=True)}
     a.out.mkdir(parents=True)
-    with service(a.mode, horizon, "sim", a.out / "service.jsonl") as sender, \
+    with service(a.mode, horizon, "sim", a.out / "service.jsonl", a.picker) as sender, \
             (a.out / "live.jsonl").open("x", encoding="utf8") as log:
         rows = simulate(feed, ServicePlayback(packets(feed), sender, delay, horizon, roster),
                         start=a.start, end=end, latency_s=a.latency, drop_rate=a.drop_rate,
                         emit=lambda r: print(json.dumps(r, ensure_ascii=False), file=log))
-    report = dict(mode=a.mode, delay_seconds=delay, horizon_seconds=horizon, simulated_camera=True,
+    report = dict(mode=a.mode, picker=a.picker, delay_seconds=delay, horizon_seconds=horizon, simulated_camera=True,
                   audit=audit(rows, delay, horizon))
     if a.derived:
         from tools.judge.event_window import load_events

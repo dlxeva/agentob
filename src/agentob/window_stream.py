@@ -5,10 +5,12 @@ from dataclasses import asdict, dataclass
 from agentob.engines.delayed_director import PlannerConfig, PlanningFrame
 from agentob.engines.delayed_terminal_safe import TerminalSafeKnownDeathPlanner
 from agentob.engines.lookahead_input import EventWindowSource
+from agentob.score_picker import ScorePicker
 
 STEP = 32
 RATE = 64
 HORIZONS = (0, 5, 10, 20, 30)
+PICKERS = ("planner", "kill_model")
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,7 +76,10 @@ class Relay:
 
 class WindowStream:
     """Stdin contains only authorized deltas, never the unreleased relay queue."""
-    def __init__(self, horizon):
+    def __init__(self, horizon, picker="planner"):
+        if picker not in PICKERS or picker != "planner" and horizon:
+            raise ValueError("kill_model only chooses without lookahead")
+        self.picker = ScorePicker() if picker == "kill_model" else None
         self.planner = TerminalSafeKnownDeathPlanner(StreamConfig(horizon_seconds=horizon, scope="live"))
         self.span = RATE * horizon
         self.frames = deque()
@@ -88,7 +93,12 @@ class WindowStream:
             raise ValueError("unauthorized or incomplete window")
         for i, frame in enumerate(batch, 1):
             validate(frame, self.seen + STEP * i)
+        scores = None
         for frame in batch:
+            if self.picker:
+                scores = frame.get("scores")
+                if scores is None or scores.keys() != set(frame["live"]):
+                    raise ValueError("kill_model needs a score for every living player")
             live = tuple(frame["live"])
             self.frames.append(PlanningFrame(frame["tick"], frame["round"], live,
                                              frame["target_player_id"], live))
@@ -110,6 +120,12 @@ class WindowStream:
             self.planner.current = name
             self.planner.entered_tick = since
             self.planner.round_id = current.round_id
+            if self.picker:
+                self.picker.observe(name, since, current.round_id)
+        if self.picker:
+            target = self.picker.decide(p, current.round_id, scores)
+            return dict(tick=p, round=current.round_id, target_player_id=target,
+                        cutoff=end, support=p, short_window=False)
         source = EventWindowSource(self.events, data_end_tick=end)
         window = source.window(p, self.span, available_until_tick=end)
         future = [f for f in self.frames if f.round_id == current.round_id]
