@@ -20,21 +20,23 @@ from agentob.state_builder import StateBuilder
 class CausalDemoFeed:
     """Full tables stay in the feeder; even StateBuilder only sees the prefix."""
 
-    def __init__(self, ticks: pl.DataFrame, events: pl.DataFrame, *, map_name="de_mirage"):
-        if map_name != "de_mirage":
+    def __init__(self, ticks: pl.DataFrame, events: pl.DataFrame, *, map_name="de_mirage",
+                 maps=("de_mirage",)):
+        if map_name not in maps:
             raise ValueError("This integration preparation only supports verified Mirage inputs")
         if ticks.is_empty() or "tick" not in ticks.columns:
             raise ValueError("Nonempty parsed ticks are required")
         self._ticks, self._events, self.map_name = ticks, events, map_name
 
     @classmethod
-    def from_parquet(cls, directory: Path):
+    def from_parquet(cls, directory: Path, *, maps=("de_mirage",)):
+        """Mirage only by default. Offline benchmarks may pass other stream maps."""
         import json
         directory = Path(directory)
         meta = json.loads((directory / "parse_meta.json").read_text())
         map_name = meta.get("map_name") or meta.get("header", {}).get("map_name")
-        if map_name != "de_mirage":
-            raise ValueError("Parsed map metadata must declare de_mirage")
+        if map_name not in maps:
+            raise ValueError("Parsed map metadata must declare " + " or ".join(maps))
         evidence = meta.get("tick_rate_evidence", {})
         samples = evidence.get("samples", [])
         if meta.get("tick_rate") != 64 or len(samples) < 3:
@@ -46,7 +48,7 @@ class CausalDemoFeed:
             if abs((b - a) / (tb - ta) - 64) > .1:
                 raise ValueError("Parse clock evidence does not support 64 tick/s")
         return cls(pl.read_parquet(directory / "ticks.parquet"),
-                   pl.read_parquet(directory / "events.parquet"), map_name=map_name)
+                   pl.read_parquet(directory / "events.parquet"), map_name=map_name, maps=maps)
 
     def at(self, tick: int):
         if type(tick) is not int or tick < 0:

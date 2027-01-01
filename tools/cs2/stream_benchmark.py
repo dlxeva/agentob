@@ -1,4 +1,4 @@
-"""Replay a local Mirage table as incremental packets, then judge the resulting intent."""
+"""Replay a local parsed match table as incremental packets, then judge the resulting intent."""
 import argparse
 import contextlib
 import json
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.judge.stream_score import digest, evaluate
 from agentob.cs2_realtime import CausalDemoFeed
+from agentob.stream_maps import STREAM_MAPS
 
 
 @contextlib.contextmanager
@@ -41,7 +42,15 @@ def worker(kind):
                 raise RuntimeError(f"{kind} exited with {proc.returncode}")
 
 
-def packets(feed):
+def hold_gap(batch, t, events):
+    """Restamp the t-8 sample when the recording has no frame at t. Past data only."""
+    if (not batch or any(r["tick"] == t for r in batch) or
+            any(e["event_name"] == "round_start" for e in events)):
+        return batch, False
+    return batch + [dict(r, tick=t) for r in batch if r["tick"] == t - 8], True
+
+
+def packets(feed, held_ticks=None):
     ticks = feed._ticks
     events = iter(feed._events.sort("tick", maintain_order=True).iter_rows(named=True))
     event = next(events, None)
@@ -56,10 +65,14 @@ def packets(feed):
         while event is not None and event["tick"] <= t:
             delta.append(event)
             event = next(events, None)
-        yield dict(tick=t, players=batch, events=delta)
+        if held_ticks is not None:
+            batch, held = hold_gap(batch, t, delta)
+            if held:
+                held_ticks.append(t)
+        yield dict(tick=t, map_name=feed.map_name, players=batch, events=delta)
 
 
-def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
+def drive(feed, horizons, delay, tracks, allow_empty_boundary=False, held_ticks=None):
     from agentob.window_stream import Relay
     with contextlib.ExitStack() as stack:
         rule = stack.enter_context(worker("rule"))
@@ -77,7 +90,7 @@ def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
                 tracks[f"H{h}"].append(row)
 
         next_tick = 0
-        for packet in packets(feed):
+        for packet in packets(feed, held_ticks):
             if allow_empty_boundary:
                 packet["allow_empty_boundary"] = True
             frame = rule(packet)
@@ -94,16 +107,18 @@ def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
 
 def run(args):
     directory = args.derived.resolve()
-    feed = CausalDemoFeed.from_parquet(directory)
+    feed = CausalDemoFeed.from_parquet(directory, maps=STREAM_MAPS)
     files = {name: digest(directory / name) for name in ("ticks.parquet", "events.parquet", "parse_meta.json")}
     args.out.mkdir(parents=True, exist_ok=False)
     tracks = {"Rule": []}
     started = time.monotonic()
     if len(set(args.horizons)) != len(args.horizons):
         raise ValueError("duplicate horizon")
-    drive(feed, args.horizons, args.delay, tracks, args.allow_empty_boundary)
-    summary = dict(inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
+    held_ticks = [] if args.hold_gaps else None
+    drive(feed, args.horizons, args.delay, tracks, args.allow_empty_boundary, held_ticks)
+    summary = dict(map_name=feed.map_name, inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
                    metrics=evaluate(directory, tracks))
+    summary["held_gap_ticks"] = held_ticks or []
     summary["empty_boundary_ticks"] = [r["tick"] for r in tracks["Rule"] if r.get("empty_boundary")]
     frozen = json.loads((ROOT / "tools/judge/vitality_mirage_rule_v1.json").read_text())
     if all(files[k] == frozen["inputs"][k] for k in ("ticks.parquet", "events.parquet")):
@@ -131,6 +146,8 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--allow-empty-boundary", action="store_true",
                         help="Emit no POV at missing initial or round-start frames only")
+    parser.add_argument("--hold-gaps", action="store_true",
+                        help="Reuse the sample 8 ticks earlier when a mid-round frame is absent")
     parser.add_argument("--delay", type=int, choices=range(31), default=30)
     parser.add_argument("--horizons", type=int, nargs="*", choices=(0, 5, 10, 20, 30), default=[0, 5, 10, 20, 30])
     run(parser.parse_args())
