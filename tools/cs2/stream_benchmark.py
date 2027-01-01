@@ -1,0 +1,125 @@
+"""Replay a local Mirage table as incremental packets, then judge the resulting intent."""
+import argparse
+import contextlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+import polars as pl
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.judge.stream_score import digest, evaluate
+from agentob.cs2_realtime import CausalDemoFeed
+
+
+@contextlib.contextmanager
+def worker(kind):
+    with tempfile.TemporaryDirectory() as cwd:
+        env = dict(os.environ, POLARS_MAX_THREADS="2", PYTHONUTF8="1")
+        proc = subprocess.Popen([sys.executable, "-I", "-B", "-u", "-m", "agentob.stream_worker", str(kind)],
+                                cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                text=True, encoding="utf8")
+
+        def ask(message):
+            proc.stdin.write(json.dumps(message, allow_nan=False) + "\n")
+            proc.stdin.flush()
+            line = proc.stdout.readline()
+            if not line:
+                raise RuntimeError(f"{kind} worker stopped")
+            return json.loads(line)
+        try:
+            yield ask
+        finally:
+            proc.stdin.close()
+            proc.stdout.close()
+            if proc.wait(timeout=10):
+                raise RuntimeError(f"{kind} exited with {proc.returncode}")
+
+
+def packets(feed):
+    ticks = feed._ticks
+    events = iter(feed._events.sort("tick", maintain_order=True).iter_rows(named=True))
+    event = next(events, None)
+    groups = ticks.filter((pl.col("tick") % 32).is_in([0, 24])).sort("tick", maintain_order=True)
+    players = iter(groups.iter_rows(named=True))
+    player = next(players, None)
+    for t in range(0, int(ticks["tick"].max()) + 1, 32):
+        batch, delta = [], []
+        while player is not None and player["tick"] <= t:
+            batch.append(player)
+            player = next(players, None)
+        while event is not None and event["tick"] <= t:
+            delta.append(event)
+            event = next(events, None)
+        yield dict(tick=t, players=batch, events=delta)
+
+
+def drive(feed, horizons, delay, tracks):
+    from agentob.window_stream import Relay
+    with contextlib.ExitStack() as stack:
+        rule = stack.enter_context(worker("rule"))
+        lanes = {}
+        for h in horizons:
+            tracks[f"H{h}"] = []
+            lanes[h] = (Relay(h), stack.enter_context(worker(h)))
+
+        def publish(t):
+            for h, (relay, ask) in lanes.items():
+                row = ask(relay.release(t))
+                row["arrived"] = relay.arrived
+                if row["support"] > row["cutoff"] or row["cutoff"] != min(relay.arrived, t + h*64):
+                    raise ValueError("window audit failed")
+                tracks[f"H{h}"].append(row)
+
+        next_tick = 0
+        for packet in packets(feed):
+            frame = rule(packet)
+            tracks["Rule"].append(frame)
+            for relay, _ in lanes.values():
+                relay.ingest(dict(frame, events=packet["events"]))
+            if frame["tick"] >= next_tick + delay * 64:
+                publish(next_tick)
+                next_tick += 32
+        while next_tick <= tracks["Rule"][-1]["tick"]:
+            publish(next_tick)
+            next_tick += 32
+
+
+def run(args):
+    directory = args.derived.resolve()
+    feed = CausalDemoFeed.from_parquet(directory)
+    files = {name: digest(directory / name) for name in ("ticks.parquet", "events.parquet", "parse_meta.json")}
+    args.out.mkdir(parents=True, exist_ok=False)
+    tracks = {"Rule": []}
+    started = time.monotonic()
+    if len(set(args.horizons)) != len(args.horizons):
+        raise ValueError("duplicate horizon")
+    drive(feed, args.horizons, args.delay, tracks)
+    summary = dict(inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
+                   metrics=evaluate(directory, tracks))
+    frozen = json.loads((ROOT / "tools/judge/vitality_mirage_rule_v1.json").read_text())
+    if all(files[k] == frozen["inputs"][k] for k in ("ticks.parquet", "events.parquet")):
+        if summary["metrics"]["Rule"] != frozen["metrics"]["Rule"]:
+            raise ValueError("Rule regression against frozen trace")
+    for name, rows in tracks.items():
+        with (args.out / (name + ".jsonl")).open("x", encoding="utf8") as output:
+            for row in rows:
+                print(json.dumps(row), file=output)
+    report = json.dumps(summary, indent=2)
+    (args.out / "summary.json").write_text(report, encoding="utf8")
+    print(report, flush=True)
+    print("Wall seconds", round(time.monotonic() - started, 2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--derived", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--delay", type=int, choices=range(31), default=30)
+    parser.add_argument("--horizons", type=int, nargs="*", choices=(0, 5, 10, 20, 30), default=[0, 5, 10, 20, 30])
+    run(parser.parse_args())
