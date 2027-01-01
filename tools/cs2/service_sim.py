@@ -4,6 +4,7 @@ The service, TCP connection, Rule, planner and confirmation logic are the ones t
 Windows probe uses. Only the game is simulated: clock, camera, command latency.
   python tools/cs2/service_sim.py --synthetic --mode nodelay --out /tmp/sim-nodelay
   python tools/cs2/service_sim.py --derived <parsed dir> --mode delayed --out <new dir>
+  python tools/cs2/service_sim.py --cstv <tap output.jsonl> --mode delayed --out <new dir>
 """
 import argparse
 from collections import Counter
@@ -80,6 +81,21 @@ def simulate(feed, playback, *, start, end, step_s=.5, latency_s=.25, drop_rate=
     return rows
 
 
+def cstv_tables(path):
+    """Last segment of a saved tools/cs2/cstv tap output as parsed tables."""
+    from agentob.cstv_feed import packets as read
+    ticks, events = [], []
+    with path.open("rb") as lines:
+        for kind, row in read(lines):
+            if kind == "segment":
+                ticks, events, map_name = [], [], row["map_name"]
+            else:
+                ticks += row["players"]
+                events += [dict(e, player_id=e.get("user_name"), type=e["event_name"]) for e in row["events"]]
+    return CausalDemoFeed(pl.DataFrame(ticks, infer_schema_length=None),
+                          pl.DataFrame(events, infer_schema_length=None), map_name=map_name)
+
+
 def audit(rows, delay, horizon):
     for row in rows:
         if row["support"] is not None and not row["publish"] <= row["support"] <= row["cutoff"]:
@@ -96,6 +112,7 @@ def main(argv=None):
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--derived", type=Path)
     src.add_argument("--synthetic", action="store_true")
+    src.add_argument("--cstv", type=Path)
     ap.add_argument("--mode", choices=MODES, required=True)
     ap.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
     ap.add_argument("--start", type=int, default=0)
@@ -105,7 +122,10 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     delay, horizon = resolve_mode(a.mode, a.horizon)
-    feed = CausalDemoFeed(*synthetic_tables()) if a.synthetic else CausalDemoFeed.from_parquet(a.derived)
+    if a.cstv:
+        feed = cstv_tables(a.cstv)
+    else:
+        feed = CausalDemoFeed(*synthetic_tables()) if a.synthetic else CausalDemoFeed.from_parquet(a.derived)
     end = min(a.end or 2**53, int(feed._ticks["tick"].max()))
     roster = {str(r["steamid"]): r["name"] for r in
               feed._ticks.select("steamid", "name").unique().iter_rows(named=True)}
@@ -117,10 +137,13 @@ def main(argv=None):
                         emit=lambda r: print(json.dumps(r, ensure_ascii=False), file=log))
     report = dict(mode=a.mode, delay_seconds=delay, horizon_seconds=horizon, simulated_camera=True,
                   audit=audit(rows, delay, horizon))
-    if a.derived:
+    if a.cstv:
+        feed._events.write_parquet(a.out / "events.parquet")  # what load_events reads
+    scored = a.out if a.cstv else a.derived
+    if scored:
         from tools.judge.event_window import load_events
         from tools.judge.stream_score import score
-        events = [e for e in load_events(a.derived) if rows[0]["tick"] <= e.tick <= rows[-1]["tick"]]
+        events = [e for e in load_events(scored) if rows[0]["tick"] <= e.tick <= rows[-1]["tick"]]
         report["on_screen"] = score(events, [dict(tick=r["tick"], round=r["round_number"],
                                                   target_player_id=r["observed_name"]) for r in rows])
     text = json.dumps(report, indent=2, ensure_ascii=False)
