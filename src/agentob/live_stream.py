@@ -3,8 +3,9 @@ import argparse
 import asyncio
 import json
 import time
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 from agentob.engines.lookahead_input import normalize_event
 from agentob.window_stream import HORIZONS, RATE, STEP, Relay, WindowStream
@@ -35,21 +36,95 @@ class Frame(BaseModel):
         return self
 
 
+class ClockControl(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    match: str = Field(min_length=1, max_length=128)
+    control: Literal["pause", "resume", "sample", "restart"]
+    seq: int = Field(ge=0)
+    tick: int | None = Field(default=None, ge=0)
+    new_match: str | None = Field(default=None, min_length=1, max_length=128)
+
+    @model_validator(mode="after")
+    def check_fields(self):
+        if ((self.control == "sample") != (self.tick is not None)
+                or (self.control == "restart") != (self.new_match is not None)):
+            raise ValueError("incorrect clock control fields")
+        return self
+
+
+MESSAGE = TypeAdapter(Frame | ClockControl)
+
+
 class LiveSession:
-    def __init__(self, match, horizon=10, clock=time.monotonic):
+    def __init__(self, match, horizon=10, clock=time.monotonic, *, emit=None):
         if not match or len(match) > 128:
             raise ValueError("invalid match")
-        self.match = match
         self.clock = clock
+        self.emit = emit
+        self.used_matches = set()
+        self._reset(match, horizon)
+
+    def _reset(self, match, horizon):
+        self.used_matches.add(match)
+        self.match = match
+        self.paused_at = None
+        self.pause_duration = 0.
+        self.last_control = self.last_reply = None
+        self.sample_tick = self.drift = None
         self.started = None
         self.relay = Relay(horizon)
         self.planner = WindowStream(horizon)
         self.holding = False
 
+    def _elapsed(self):
+        if self.started is None:
+            return None
+        now = self.clock() if self.paused_at is None else self.paused_at
+        return int((now - self.started - self.pause_duration) * RATE)
+
+    def clock_state(self):
+        return dict(match=self.match, paused=self.paused_at is not None,
+                    elapsed_tick=self._elapsed(), drift_ticks=self.drift,
+                    drift_warning=self.drift is not None and abs(self.drift) >= STEP)
+
+    def _control(self, msg):
+        if self.last_control is not None:
+            if msg == self.last_control:
+                return self.last_reply.copy()
+            if msg.seq <= self.last_control.seq:
+                raise ValueError("stale clock control")
+        if msg.control == "restart":
+            if msg.new_match in self.used_matches:
+                raise ValueError("match identifier already used")
+            self._reset(msg.new_match, self.relay.horizon)
+            reply = dict(status="ready", match=self.match, horizon=self.relay.horizon)
+        else:
+            if self.started is None:
+                raise ValueError("clock not started")
+            if msg.control == "pause":
+                if self.paused_at is None:
+                    self.paused_at = self.clock()
+            elif msg.control == "resume":
+                if self.paused_at is not None:
+                    self.pause_duration += self.clock() - self.paused_at
+                    self.paused_at = None
+            else:
+                if self.sample_tick is not None and msg.tick < self.sample_tick:
+                    raise ValueError("clock sample moved backwards")
+                self.sample_tick = msg.tick
+                self.drift = msg.tick - self._elapsed()
+            reply = dict(status="clock", control=msg.control, seq=msg.seq, **self.clock_state())
+            self.last_control, self.last_reply = msg, reply.copy()
+        if self.emit is not None:
+            self.emit(reply)
+        return reply
+
     def ingest(self, raw):
-        frame = Frame.model_validate_json(raw)
+        frame = MESSAGE.validate_json(raw)
         if frame.match != self.match:
             raise ValueError("wrong match")
+        if isinstance(frame, ClockControl):
+            return self._control(frame)
         if self.started is None and frame.tick != 0:
             return dict(status="retry", next_tick=0)
         if frame.tick > self.relay.published + self.relay.limit * STEP:
@@ -60,9 +135,9 @@ class LiveSession:
         return dict(status="accepted" if accepted else "duplicate", next_tick=self.relay.arrived + STEP)
 
     def poll(self):
-        if self.started is None:
+        if self.started is None or self.paused_at is not None:
             return None
-        due = (int((self.clock()-self.started)*RATE) - DELAY) // STEP * STEP
+        due = (self._elapsed() - DELAY) // STEP * STEP
         tick = self.relay.published + STEP
         skipped = 0
         # Drain expired windows without committing historical camera choices.
@@ -108,12 +183,17 @@ async def listen(session, port):
 async def serve(args):
     session = LiveSession(args.match, args.horizon)
     async with await listen(session, args.port) as server:
-        print(json.dumps(dict(status="ready", port=server.sockets[0].getsockname()[1],
-                              match=args.match, horizon=args.horizon)), flush=True)
+        def emit(row):
+            if row["status"] == "ready":
+                row = dict(row, port=server.sockets[0].getsockname()[1])
+            print(json.dumps(row, allow_nan=False), flush=True)
+
+        session.emit = emit
+        emit(dict(status="ready", match=args.match, horizon=args.horizon))
         while True:
             result = session.poll()
             if result:
-                print(json.dumps(result, allow_nan=False), flush=True)
+                emit(result)
             await asyncio.sleep(.02)
 
 

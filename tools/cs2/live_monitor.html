@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentOB · 导播监控</title>
+<style nonce="__NONCE__">
+:root{color-scheme:dark;--ink:#f4f7ff;--fade:#9daabd;--line:#2b3543;--mint:#65ebc3;--gold:#ffbf61;--rose:#fa7787}
+*{box-sizing:border-box}
+body{margin:0;background:#0d1118;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1140px;margin:auto;padding:26px 24px}
+header,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.logo{font-size:21px;letter-spacing:-.6px;font-weight:800}.logo b,.good{color:var(--mint)}
+small,.sub,.legend,footer,th{color:var(--fade);font-weight:400;font-size:13px}
+small{margin-left:12px;letter-spacing:1px}
+#status{font-weight:600;padding:5px 13px;border:1px solid currentColor;border-radius:32px;font-size:13px}
+#status:before{content:"●";margin-right:8px}
+section{border-radius:16px;background:#151c26;border:1px solid var(--line);padding:21px 24px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.focus{background:radial-gradient(ellipse at 105% 0,#20443f,transparent 60%),#151c26}
+h1{margin:10px 0 18px;font-size:clamp(34px,6vw,64px);letter-spacing:-1px;line-height:1.2;overflow-wrap:anywhere}
+h2{margin:0;font-size:16px;font-weight:600}
+#match{overflow-wrap:anywhere;max-width:100%}
+.num,td:not(:nth-child(3)),#time{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.num{font-size:30px;font-weight:600}
+#span{font-size:42px}
+.warn{color:var(--gold)}.bad{color:var(--rose)}
+progress{width:100%;height:9px;accent-color:var(--mint);margin:10px 0 17px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.stats div{display:flex;flex-direction:column;gap:5px}
+.legend{justify-content:flex-start;font-size:12px}.legend span:before{content:"■";margin-right:6px}
+canvas{display:block;width:100%;height:101px;margin:12px 0 5px}
+.scroll{overflow:auto;max-height:335px}
+table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap;font-size:14px;margin-top:10px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line)}
+td:nth-child(3){max-width:260px;overflow:hidden;text-overflow:ellipsis}
+th{position:sticky;top:0;background:#151c26}
+button{padding:5px 12px;color:var(--fade);border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+footer{padding-bottom:24px}
+@media(max-width:720px){main{padding:16px 12px}.grid{display:block}.stats{grid-template-columns:repeat(3,1fr)}section{padding:16px}.num{font-size:24px}}
+</style></head>
+<body><main>
+<header><div class="logo">Agent<b>OB</b><small>导播监控</small></div><span id="match">等待比赛</span><span role="status" id="status">连接中</span></header>
+<div class="grid">
+<section class="focus"><div class="row"><h2>最近建议视角</h2><span id="round" class="sub"></span></div>
+<h1 id="name" dir="auto">—</h1><div class="row"><span id="time">—</span><span id="age" class="sub"></span></div></section>
+<section><div class="row"><h2>可用前瞻</h2><span class="sub" id="horizon"></span></div>
+<div><strong class="num" id="span">—</strong> 秒</div>
+<progress id="bar" aria-label="可用前瞻比例" value="0" max="1"></progress>
+<div class="row sub"><span id="support">规划使用 —</span><span id="drift">时钟偏差 —</span></div></section>
+</div>
+<section class="stats" id="stats"></section>
+<section><div class="row"><h2>前瞻窗口 <small>最近 120 条</small></h2>
+<div class="legend"><span class="good">完整</span><span class="warn">缩短</span><span class="bad">等待补帧</span></div></div>
+<canvas id="chart" aria-label="最近前瞻窗口趋势"></canvas><div class="row sub"><span id="start">—</span><span id="end">—</span></div></section>
+<section><div class="row"><h2>决策日志</h2><button id="filter" aria-pressed="false">只看异常及恢复</button></div>
+<div class="scroll"><table><thead><tr><th>播出 tick</th><th>回合</th><th>建议视角</th><th>可用前瞻</th><th>跳过</th><th>状态</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<footer>本机只读 · 每 0.5 秒刷新 · 建议视角未经游戏画面确认 · 时间按 64 tick/s 换算</footer>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(id,v,cls)=>{const el=$(id);el.textContent=v;if(cls!==undefined)el.className=cls};
+const span=r=>(r.cutoff-r.tick)/64;
+const duration=t=>Math.floor(t/3840)+':'+String(Math.floor(t/64)%60).padStart(2,'0');
+const color=r=>r.status==='hold'?'bad':r.short?'warn':'good';
+const state=r=>r.status==='hold'?'等待补帧':(r.status==='resumed'?'已恢复':'')+(r.short?' 窗口缩短':r.status==='decision'?'已发布':'');
+function chart(history,h){
+ const canvas=$('chart'), ratio=window.devicePixelRatio||1;
+ canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;
+ const c=canvas.getContext('2d'),w=canvas.width/120,y=canvas.height;
+ c.fillStyle='#283340';
+ for(let i=0;i<120;i++)c.fillRect(i*w,0,w*.72,y);
+ history.forEach((r,i)=>{
+  const height=r.status==='hold'||h===0?y:Math.max(4,y*span(r)/(h||30));
+  c.fillStyle={good:'#65ebc3',warn:'#ffbf61',bad:'#fa7787'}[color(r)];
+  c.fillRect((120-history.length+i)*w,y-height,.72*w,height);
+ });
+ put('start',history.length?'起点 '+duration(history[0].tick):'暂无记录');
+ put('end',history.length?'最新 '+duration(history.at(-1).tick):'');
+}
+let filtered=false,last=[];
+function logs(rows){
+ const body=$('log'); body.replaceChildren();
+ for(const r of rows.slice().reverse()){
+  if(filtered&&r.status==='decision'&&!r.short&&!r.skipped)continue;
+  const tr=body.insertRow();
+  for(const v of [r.tick,r.round??'—',r.name??'—',r.status==='hold'?'—':span(r).toFixed(1)+' s',r.skipped,state(r)]){
+   const td=tr.insertCell();td.textContent=v;
+  }
+  tr.lastElementChild.className=color(r);
+ }
+ if(!body.children.length){const cell=body.insertRow().insertCell();cell.colSpan=6;cell.textContent=filtered?'暂无异常或恢复记录':'等待首条决策'}
+}
+$('filter').onclick=()=>{filtered=!filtered;$('filter').setAttribute('aria-pressed',filtered);logs(last)};
+function render(d){
+ const {clock,history,stats,horizon:h}=d,r=history.at(-1),hold=r?.status==='hold',active=r&&!hold;
+ const [label,cls]=d.closed?['输入已结束','warn']:clock.paused?['比赛暂停','warn']:hold?['等待补帧','bad']:
+ !r?['等待决策','sub']:d.age>2?['数据未更新','bad']:clock.drift_warning?['时钟偏差','warn']:r.short?['前瞻缩短','warn']:['正常发布','good'];
+ put('status',label,cls);put('match',d.match??'等待比赛');
+ put('name',hold?'等待补帧':active?r.name??'无可用选手':'—');put('round',active?'第 '+r.round+' 回合':'');
+ put('time',r?duration(r.tick)+'  ·  '+(hold?'缺失 ':'')+'tick '+r.tick:'—');
+ put('age',d.age===null?'':'距上条记录 '+d.age.toFixed(1)+' 秒');
+ put('span',active?span(r).toFixed(1):'—','num '+(r?color(r):''));
+ put('horizon',h===null?'未收到配置':'目标 '+h+' 秒');
+ $('bar').value=active&&h!==null?(h?span(r)/h:1):0;
+ put('support',active?'规划使用 '+((r.support-r.tick)/64).toFixed(1)+' 秒':'规划使用 —');
+ put('drift','时钟偏差 '+(clock.drift_ticks===null?'—':clock.drift_ticks+' tick'),clock.drift_warning?'warn':'');
+ $('stats').replaceChildren();
+ for(const [k,name] of Object.entries({decisions:'已发布',short:'窗口缩短',holds:'缺帧停顿',resumed:'恢复',skipped:'过期跳过',invalid:'无效输入'})){
+  const box=document.createElement('div'),title=document.createElement('span'),value=document.createElement('span');
+  title.className='sub';title.textContent=name;value.className='num';value.textContent=stats[k];
+  box.append(title,value);$('stats').append(box);
+ }
+ chart(history,h);last=history;logs(last);
+}
+async function refresh(){
+ try{
+  const reply=await fetch('/snapshot',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+  if(!reply.ok)throw Error();
+  render(await reply.json());
+ }catch{put('status','监控连接中断','bad')}
+ setTimeout(refresh,500);
+}
+refresh();
+</script></body></html>
