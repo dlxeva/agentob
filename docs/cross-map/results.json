@@ -1,0 +1,983 @@
+{
+ "matches": [
+  {
+   "match": "vitality-vs-natus-vincere-m2-dust2",
+   "map": "de_dust2",
+   "stars": 5,
+   "file": "demos/shard-europe-ac4f6840/2393241/vitality-vs-natus-vincere-m2-dust2.dem",
+   "sha256": "a881a426fd39fbd99cb3a43ddbbcfcb94f7607820a831348b8e45b132f0a13b6",
+   "held": [],
+   "empty": [
+    0
+   ],
+   "kills": 118,
+   "arms": {
+    "Rule": [
+     77,
+     62,
+     23,
+     446
+    ],
+    "H0": [
+     73,
+     49,
+     21,
+     422
+    ],
+    "H5": [
+     100,
+     94,
+     10,
+     322
+    ],
+    "H10": [
+     101,
+     95,
+     10,
+     322
+    ],
+    "H20": [
+     101,
+     95,
+     10,
+     322
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     26,
+     2
+    ],
+    "H0": [
+     31,
+     3
+    ]
+   },
+   "h10_same_as_h20": false,
+   "official_kills": 117,
+   "official_peak": {
+    "Rule": 77,
+    "H0": 73,
+    "H5": 99,
+    "H10": 100,
+    "H20": 100
+   }
+  },
+  {
+   "match": "g2-vs-3dmax-m2-dust2",
+   "map": "de_dust2",
+   "stars": 2,
+   "file": "demos/shard-europe-54251ae7/2393233/g2-vs-3dmax-m2-dust2.dem",
+   "sha256": "7acc3e5ae9644150e8bdd6995bc706f4091e9fbb946a13d07d7240d7e26e73f9",
+   "held": [],
+   "empty": [
+    0
+   ],
+   "kills": 98,
+   "arms": {
+    "Rule": [
+     60,
+     55,
+     27,
+     293
+    ],
+    "H0": [
+     60,
+     52,
+     23,
+     283
+    ],
+    "H5": [
+     87,
+     80,
+     6,
+     219
+    ],
+    "H10": [
+     88,
+     81,
+     4,
+     222
+    ],
+    "H20": [
+     88,
+     81,
+     4,
+     222
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     29,
+     1
+    ],
+    "H0": [
+     30,
+     2
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 98,
+   "official_peak": {
+    "Rule": 60,
+    "H0": 60,
+    "H5": 87,
+    "H10": 88,
+    "H20": 88
+   }
+  },
+  {
+   "match": "infinite-vs-zajezdzacze-m1-dust2",
+   "map": "de_dust2",
+   "stars": 0,
+   "file": "demos/shard-europe-a0327671/2393408/infinite-vs-zajezdzacze-m1-dust2.dem",
+   "sha256": "0b83d805ce7805697d80fceff6b5c6f248ea50e2cacc4b5e0e928d07d9036be8",
+   "held": [],
+   "empty": [],
+   "kills": 140,
+   "arms": {
+    "Rule": [
+     80,
+     67,
+     41,
+     336
+    ],
+    "H0": [
+     78,
+     62,
+     41,
+     331
+    ],
+    "H5": [
+     119,
+     114,
+     15,
+     286
+    ],
+    "H10": [
+     119,
+     115,
+     15,
+     282
+    ],
+    "H20": [
+     119,
+     115,
+     15,
+     282
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     43,
+     4
+    ],
+    "H0": [
+     45,
+     4
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 127,
+   "official_peak": {
+    "Rule": 79,
+    "H0": 77,
+    "H5": 117,
+    "H10": 117,
+    "H20": 117
+   }
+  },
+  {
+   "match": "sinners-vs-sashi-m2-dust2",
+   "map": "de_dust2",
+   "stars": 0,
+   "file": "demos/shard-europe-a0327671/2393302/sinners-vs-sashi-m2-dust2.dem",
+   "sha256": "a93f59ba9615a7b0c4326b63c5dadba7cc82fa2fa5693afe5254895c200a95f7",
+   "held": [
+    91776,
+    91904,
+    92448,
+    92576,
+    94080,
+    94208
+   ],
+   "empty": [],
+   "kills": 113,
+   "arms": {
+    "Rule": [
+     82,
+     62,
+     19,
+     419
+    ],
+    "H0": [
+     75,
+     57,
+     24,
+     387
+    ],
+    "H5": [
+     101,
+     95,
+     9,
+     328
+    ],
+    "H10": [
+     101,
+     95,
+     9,
+     328
+    ],
+    "H20": [
+     101,
+     95,
+     9,
+     328
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     22,
+     3
+    ],
+    "H0": [
+     30,
+     4
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 109,
+   "official_peak": {
+    "Rule": 79,
+    "H0": 72,
+    "H5": 99,
+    "H10": 99,
+    "H20": 99
+   }
+  },
+  {
+   "match": "vitality-vs-g2-m2-inferno",
+   "map": "de_inferno",
+   "stars": 2,
+   "file": "demos/shard-europe-17bc5760/2393224/vitality-vs-g2-m2-inferno.dem",
+   "sha256": "400653830b68230f4bdab6f48d517993a3abf666b4a3e4c7046e590f3af06d13",
+   "held": [],
+   "empty": [
+    0,
+    14368,
+    110528,
+    184160
+   ],
+   "kills": 184,
+   "arms": {
+    "Rule": [
+     128,
+     96,
+     35,
+     708
+    ],
+    "H0": [
+     126,
+     85,
+     36,
+     688
+    ],
+    "H5": [
+     165,
+     152,
+     9,
+     534
+    ],
+    "H10": [
+     164,
+     152,
+     10,
+     535
+    ],
+    "H20": [
+     164,
+     152,
+     10,
+     535
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     40,
+     4
+    ],
+    "H0": [
+     44,
+     6
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 184,
+   "official_peak": {
+    "Rule": 128,
+    "H0": 126,
+    "H5": 165,
+    "H10": 164,
+    "H20": 164
+   }
+  },
+  {
+   "match": "b8-vs-natus-vincere-m2-inferno",
+   "map": "de_inferno",
+   "stars": 2,
+   "file": "demos/shard-europe-1574a6a2/2393086/b8-vs-natus-vincere-m2-inferno.dem",
+   "sha256": "92989b95ba908b0e06d5fb631f791170a22ca774c8ebf3aa9718e4cf73cd5d9a",
+   "held": [],
+   "empty": [
+    0
+   ],
+   "kills": 100,
+   "arms": {
+    "Rule": [
+     76,
+     68,
+     9,
+     444
+    ],
+    "H0": [
+     77,
+     63,
+     10,
+     414
+    ],
+    "H5": [
+     93,
+     89,
+     2,
+     314
+    ],
+    "H10": [
+     94,
+     90,
+     1,
+     316
+    ],
+    "H20": [
+     94,
+     90,
+     1,
+     316
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     19,
+     1
+    ],
+    "H0": [
+     19,
+     2
+    ]
+   },
+   "h10_same_as_h20": false,
+   "official_kills": 100,
+   "official_peak": {
+    "Rule": 76,
+    "H0": 77,
+    "H5": 93,
+    "H10": 94,
+    "H20": 94
+   }
+  },
+  {
+   "match": "mana-vs-bebop-m2-inferno",
+   "map": "de_inferno",
+   "stars": 0,
+   "file": "demos/shard-europe-55d96a26/2393181/mana-vs-bebop-m2-inferno.dem",
+   "sha256": "27dfde2cba294a1de7d41b33e0cb646eb7fba9659b5697d47562b9f1d59c95f6",
+   "held": [
+    6880,
+    58624
+   ],
+   "empty": [],
+   "kills": 130,
+   "arms": {
+    "Rule": [
+     92,
+     73,
+     15,
+     378
+    ],
+    "H0": [
+     89,
+     69,
+     17,
+     355
+    ],
+    "H5": [
+     120,
+     112,
+     4,
+     293
+    ],
+    "H10": [
+     120,
+     113,
+     4,
+     290
+    ],
+    "H20": [
+     120,
+     113,
+     4,
+     290
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     32,
+     4
+    ],
+    "H0": [
+     35,
+     4
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 128,
+   "official_peak": {
+    "Rule": 90,
+    "H0": 87,
+    "H5": 118,
+    "H10": 118,
+    "H20": 118
+   }
+  },
+  {
+   "match": "infinite-vs-rebels-m2-inferno",
+   "map": "de_inferno",
+   "stars": 0,
+   "file": "demos/shard-europe-55d96a26/2393402/infinite-vs-rebels-m2-inferno.dem",
+   "sha256": "059230aa7dd3c7937c16e4eb374538459a31e4634cbf0b67ef243ed7fa659e9b",
+   "held": [
+    30080,
+    104128
+   ],
+   "empty": [
+    37760,
+    111808
+   ],
+   "kills": 123,
+   "arms": {
+    "Rule": [
+     86,
+     68,
+     21,
+     516
+    ],
+    "H0": [
+     88,
+     68,
+     20,
+     472
+    ],
+    "H5": [
+     112,
+     105,
+     3,
+     384
+    ],
+    "H10": [
+     111,
+     104,
+     4,
+     379
+    ],
+    "H20": [
+     111,
+     104,
+     4,
+     379
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     29,
+     4
+    ],
+    "H0": [
+     25,
+     2
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 122,
+   "official_peak": {
+    "Rule": 85,
+    "H0": 87,
+    "H5": 111,
+    "H10": 110,
+    "H20": 110
+   }
+  },
+  {
+   "match": "vitality-vs-red-canids-m1-nuke",
+   "map": "de_nuke",
+   "stars": 1,
+   "file": "demos/shard-europe-10892ed9/2393081/vitality-vs-red-canids-m1-nuke.dem",
+   "sha256": "552c87d8a6cba57c6f8f86c680aae67fda38131856712df8449b296de1085d14",
+   "held": [],
+   "empty": [
+    0
+   ],
+   "kills": 115,
+   "arms": {
+    "Rule": [
+     78,
+     63,
+     22,
+     526
+    ],
+    "H0": [
+     78,
+     62,
+     21,
+     435
+    ],
+    "H5": [
+     109,
+     107,
+     4,
+     329
+    ],
+    "H10": [
+     109,
+     107,
+     4,
+     330
+    ],
+    "H20": [
+     109,
+     107,
+     4,
+     330
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     32,
+     1
+    ],
+    "H0": [
+     34,
+     3
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 115,
+   "official_peak": {
+    "Rule": 78,
+    "H0": 78,
+    "H5": 109,
+    "H10": 109,
+    "H20": 109
+   }
+  },
+  {
+   "match": "mibr-vs-3dmax-m3-nuke",
+   "map": "de_nuke",
+   "stars": 1,
+   "file": "demos/shard-europe-40e2d3ed/2393039/mibr-vs-3dmax-m3-nuke.dem",
+   "sha256": "ae6d19ce90dc70624f8af17b05e611f3dc77d916aea82d0af97f9eebf1afee3a",
+   "held": [],
+   "empty": [
+    0
+   ],
+   "kills": 143,
+   "arms": {
+    "Rule": [
+     84,
+     66,
+     26,
+     536
+    ],
+    "H0": [
+     83,
+     55,
+     25,
+     463
+    ],
+    "H5": [
+     127,
+     117,
+     8,
+     346
+    ],
+    "H10": [
+     127,
+     117,
+     8,
+     345
+    ],
+    "H20": [
+     127,
+     117,
+     8,
+     345
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     45,
+     2
+    ],
+    "H0": [
+     49,
+     5
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 142,
+   "official_peak": {
+    "Rule": 84,
+    "H0": 82,
+    "H5": 126,
+    "H10": 126,
+    "H20": 126
+   }
+  },
+  {
+   "match": "mouz-nxt-vs-cyberstoke-m3-nuke",
+   "map": "de_nuke",
+   "stars": 0,
+   "file": "demos/shard-europe-25d1a04b/2393182/mouz-nxt-vs-cyberstoke-m3-nuke.dem",
+   "sha256": "64b04a6e090ba62d280779757f023970c4ac211c50e03c93be96313a809e0483",
+   "held": [],
+   "empty": [
+    211168
+   ],
+   "kills": 363,
+   "arms": {
+    "Rule": [
+     245,
+     204,
+     74,
+     1407
+    ],
+    "H0": [
+     233,
+     183,
+     77,
+     1184
+    ],
+    "H5": [
+     339,
+     320,
+     15,
+     895
+    ],
+    "H10": [
+     339,
+     320,
+     14,
+     890
+    ],
+    "H20": [
+     339,
+     320,
+     14,
+     890
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     96,
+     2
+    ],
+    "H0": [
+     109,
+     3
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 336,
+   "official_peak": {
+    "Rule": 227,
+    "H0": 214,
+    "H5": 318,
+    "H10": 318,
+    "H20": 318
+   }
+  },
+  {
+   "match": "tnc-vs-rebels-m2-nuke",
+   "map": "de_nuke",
+   "stars": 0,
+   "file": "demos/shard-europe-25d1a04b/2393405/tnc-vs-rebels-m2-nuke.dem",
+   "sha256": "404184f6428c74ed3746af8bd3a7c919647c7cb9beeae9512283a7a52d7ce27f",
+   "held": [],
+   "empty": [],
+   "kills": 167,
+   "arms": {
+    "Rule": [
+     111,
+     90,
+     35,
+     563
+    ],
+    "H0": [
+     108,
+     78,
+     33,
+     472
+    ],
+    "H5": [
+     154,
+     135,
+     6,
+     383
+    ],
+    "H10": [
+     154,
+     135,
+     6,
+     382
+    ],
+    "H20": [
+     154,
+     135,
+     6,
+     382
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     44,
+     1
+    ],
+    "H0": [
+     49,
+     3
+    ]
+   },
+   "h10_same_as_h20": true,
+   "official_kills": 162,
+   "official_peak": {
+    "Rule": 109,
+    "H0": 106,
+    "H5": 150,
+    "H10": 150,
+    "H20": 150
+   }
+  }
+ ],
+ "totals": {
+  "de_dust2": {
+   "kills": 469,
+   "official_kills": 451,
+   "arms": {
+    "Rule": [
+     299,
+     246,
+     110,
+     1494
+    ],
+    "H0": [
+     286,
+     220,
+     109,
+     1423
+    ],
+    "H5": [
+     407,
+     383,
+     40,
+     1155
+    ],
+    "H10": [
+     409,
+     386,
+     38,
+     1154
+    ],
+    "H20": [
+     409,
+     386,
+     38,
+     1154
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     120,
+     10
+    ],
+    "H0": [
+     136,
+     13
+    ]
+   },
+   "official_peak": {
+    "Rule": 295,
+    "H0": 282,
+    "H5": 402,
+    "H10": 404,
+    "H20": 404
+   }
+  },
+  "de_inferno": {
+   "kills": 537,
+   "official_kills": 534,
+   "arms": {
+    "Rule": [
+     382,
+     305,
+     80,
+     2046
+    ],
+    "H0": [
+     380,
+     285,
+     83,
+     1929
+    ],
+    "H5": [
+     490,
+     458,
+     18,
+     1525
+    ],
+    "H10": [
+     489,
+     459,
+     19,
+     1520
+    ],
+    "H20": [
+     489,
+     459,
+     19,
+     1520
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     120,
+     13
+    ],
+    "H0": [
+     123,
+     14
+    ]
+   },
+   "official_peak": {
+    "Rule": 379,
+    "H0": 377,
+    "H5": 487,
+    "H10": 486,
+    "H20": 486
+   }
+  },
+  "de_nuke": {
+   "kills": 788,
+   "official_kills": 755,
+   "arms": {
+    "Rule": [
+     518,
+     423,
+     157,
+     3032
+    ],
+    "H0": [
+     502,
+     378,
+     156,
+     2554
+    ],
+    "H5": [
+     729,
+     679,
+     33,
+     1953
+    ],
+    "H10": [
+     729,
+     679,
+     32,
+     1947
+    ],
+    "H20": [
+     729,
+     679,
+     32,
+     1947
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     217,
+     6
+    ],
+    "H0": [
+     241,
+     14
+    ]
+   },
+   "official_peak": {
+    "Rule": 498,
+    "H0": 480,
+    "H5": 703,
+    "H10": 703,
+    "H20": 703
+   }
+  },
+  "all": {
+   "kills": 1794,
+   "official_kills": 1740,
+   "arms": {
+    "Rule": [
+     1199,
+     974,
+     347,
+     6572
+    ],
+    "H0": [
+     1168,
+     883,
+     348,
+     5906
+    ],
+    "H5": [
+     1626,
+     1520,
+     91,
+     4633
+    ],
+    "H10": [
+     1627,
+     1524,
+     89,
+     4621
+    ],
+    "H20": [
+     1627,
+     1524,
+     89,
+     4621
+    ]
+   },
+   "h10_vs": {
+    "Rule": [
+     457,
+     29
+    ],
+    "H0": [
+     500,
+     41
+    ]
+   },
+   "official_peak": {
+    "Rule": 1172,
+    "H0": 1139,
+    "H5": 1592,
+    "H10": 1593,
+    "H20": 1593
+   }
+  }
+ }
+}
