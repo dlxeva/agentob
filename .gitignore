@@ -65,3 +65,6 @@ player/*.faceit.json
 .env
 .env.*
 !.env.example
+
+# Built CSTV reader
+tools/cs2/cstv/bin/

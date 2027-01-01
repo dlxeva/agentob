@@ -16,6 +16,7 @@ class Sender:
     def __init__(self, port, match, map_name=None, picker="planner"):
         self.port = port
         self.match = match
+        self.map_name = map_name
         self.rule = RuleStream(map_name)
         self.scorer = KillScorer() if picker == "kill_model" else None
         self.sock = None
@@ -53,6 +54,17 @@ class Sender:
                 raise ValueError(f"no decision for playout {tick}: {reply['status']}")
             return True
         return self._ask(body, accept)
+
+    def restart(self, match):
+        """Begin a new match on the same service. Ticks and Rule start over."""
+        body = json.dumps(dict(match=self.match, control="restart", seq=0, new_match=match)).encode() + b"\n"
+
+        def accept(reply):
+            if reply.get("status") != "ready" or reply.get("match") != match:
+                raise ValueError("receiver did not restart")
+            return True
+        self._ask(body, accept)
+        self.match, self.rule = match, RuleStream(self.map_name)
 
     def _ask(self, body, accept):
         deadline = time.monotonic() + 60
