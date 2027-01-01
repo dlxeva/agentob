@@ -1,4 +1,4 @@
-"""Replay a local Mirage table as incremental packets, then judge the resulting intent."""
+"""Replay a local parsed match table as incremental packets, then judge the resulting intent."""
 import argparse
 import contextlib
 import json
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.judge.stream_score import digest, evaluate
 from agentob.cs2_realtime import CausalDemoFeed
+from agentob.stream_maps import STREAM_MAPS
 
 
 @contextlib.contextmanager
@@ -56,7 +57,7 @@ def packets(feed):
         while event is not None and event["tick"] <= t:
             delta.append(event)
             event = next(events, None)
-        yield dict(tick=t, players=batch, events=delta)
+        yield dict(tick=t, map_name=feed.map_name, players=batch, events=delta)
 
 
 def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
@@ -94,7 +95,7 @@ def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
 
 def run(args):
     directory = args.derived.resolve()
-    feed = CausalDemoFeed.from_parquet(directory)
+    feed = CausalDemoFeed.from_parquet(directory, maps=STREAM_MAPS)
     files = {name: digest(directory / name) for name in ("ticks.parquet", "events.parquet", "parse_meta.json")}
     args.out.mkdir(parents=True, exist_ok=False)
     tracks = {"Rule": []}
@@ -102,7 +103,7 @@ def run(args):
     if len(set(args.horizons)) != len(args.horizons):
         raise ValueError("duplicate horizon")
     drive(feed, args.horizons, args.delay, tracks, args.allow_empty_boundary)
-    summary = dict(inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
+    summary = dict(map_name=feed.map_name, inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
                    metrics=evaluate(directory, tracks))
     summary["empty_boundary_ticks"] = [r["tick"] for r in tracks["Rule"] if r.get("empty_boundary")]
     frozen = json.loads((ROOT / "tools/judge/vitality_mirage_rule_v1.json").read_text())
