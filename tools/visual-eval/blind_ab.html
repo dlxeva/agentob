@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>导播画面盲评</title>
+<style>
+:root { color-scheme: dark; --bg: #14161a; --panel: #1e2127; --line: #3a3f49; --text: #eceef2; --dim: #a3a9b5; --accent: #e9b44c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+header b { font-size: 18px; }
+.dim { color: var(--dim); }
+.stage { background: #000; aspect-ratio: 16 / 9; max-height: calc(100vh - 360px); margin: 0 auto; }
+video { width: 100%; height: 100%; display: block; }
+video[hidden], section[hidden], button[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.row > span:first-child { min-width: 15em; }
+button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+button:hover:enabled { border-color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed=true] { background: var(--accent); color: #17130a; border-color: var(--accent); }
+.main button { font-size: 18px; padding: 12px 22px; }
+.end { justify-content: space-between; }
+textarea { width: 100%; height: 160px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: 13px/1.4 monospace; padding: 8px; }
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+  <h1>导播画面盲评</h1>
+  <p>每题是同一段比赛，由两套导播各拍一遍，先后放给你看。选你更愿意看的那一段。</p>
+  <p>只看镜头给得好不好：能不能看懂、切得舒不舒服、有没有拍到该看的。不用管选手打得好不好。</p>
+  <p class="dim">共 <span id="count"></span> 题，约 <span id="minutes"></span> 分钟。没有声音。可以随时关掉，下次打开会接着做。</p>
+  <div class="row main"><button id="start">开始</button></div>
+</section>
+<section id="task" hidden>
+  <header><b id="title"></b><span class="dim" id="now" aria-live="polite"></span></header>
+  <div class="stage"><video id="v1" muted playsinline preload="auto"></video><video id="v2" muted playsinline preload="auto" hidden></video></div>
+  <div class="row"><button id="r1">重看第一段</button><button id="r2">重看第二段</button><button id="full">全屏</button></div>
+  <div class="row main" id="choice"><span>更愿意看哪一段？</span>
+    <button data-v="1">第一段 (1)</button><button data-v="same">差不多 (2)</button><button data-v="2">第二段 (3)</button></div>
+  <div class="row" id="problem"><span>较差那段最大的问题（可不选）</span>
+    <button data-v="missed">漏掉关键交火</button><button data-v="late">到得太晚</button><button data-v="flash">切得太快</button>
+    <button data-v="empty">空等没内容</button><button data-v="confusing">看不懂局势</button><button data-v="other">其他</button></div>
+  <div class="row" id="bad"><span>完全不能接受的（没有就不选）</span>
+    <button data-v="1">第一段</button><button data-v="2">第二段</button></div>
+  <div class="row end"><span><button id="back">上一题</button> <button id="broken">录像有问题，跳过</button></span>
+    <span class="main"><button id="next">下一题 (回车)</button></span></div>
+</section>
+<section id="done" hidden>
+  <h1>做完了</h1>
+  <p>点“复制结果”，粘贴到对话里就行。</p>
+  <div class="row main"><button id="copy">复制结果</button><button id="save">保存为文件</button><span id="copied" class="dim" aria-live="polite"></span></div>
+  <textarea id="text" readonly aria-label="结果"></textarea>
+</section>
+</main>
+<script>
+const PACK = /*PACK*/null;
+const $ = id => document.getElementById(id);
+const store = "blind-ab-" + PACK.pack;
+let state = { i: 0, answers: [] };
+try { state = JSON.parse(localStorage.getItem(store)) || state; } catch {}
+const keep = () => { try { localStorage.setItem(store, JSON.stringify(state)); } catch {} };
+let answer, watched, playing = 1;
+const videos = [$("v1"), $("v2")];
+
+$("count").textContent = PACK.pairs.length;
+$("minutes").textContent = Math.round(PACK.pairs.length * 50 / 60);
+if (state.i) $("start").textContent = "继续第 " + Math.min(state.i + 1, PACK.pairs.length) + " 题";
+
+function show(id) { for (const s of ["intro", "task", "done"]) $(s).hidden = s !== id; }
+
+function play(n) {
+  playing = n;
+  videos.forEach((v, k) => { v.hidden = k !== n - 1; if (v.hidden) v.pause(); });
+  const v = videos[n - 1];
+  v.currentTime = 0;
+  v.play().catch(() => {});
+  $("now").textContent = "正在放第" + "一二"[n - 1] + "段";
+}
+
+function paint() {
+  const ready = watched[0] && watched[1];
+  for (const b of $("choice").querySelectorAll("button")) { b.disabled = !ready; b.setAttribute("aria-pressed", answer.choice === b.dataset.v); }
+  const picked = answer.choice === "1" || answer.choice === "2";
+  for (const b of $("problem").querySelectorAll("button")) { b.disabled = !picked; b.setAttribute("aria-pressed", picked && answer.problem === b.dataset.v); }
+  for (const b of $("bad").querySelectorAll("button")) { b.disabled = !ready; b.setAttribute("aria-pressed", answer.unacceptable.includes(b.dataset.v)); }
+  $("r2").disabled = !watched[0];
+  $("next").disabled = !answer.choice || answer.choice === "broken";
+  $("back").hidden = state.i === 0;
+}
+
+function load() {
+  keep();
+  if (state.i >= PACK.pairs.length) return finish();
+  show("task");
+  const old = state.answers[state.i];
+  answer = old ? { ...old } : { choice: null, problem: null, unacceptable: [], replays: 0 };
+  watched = old ? [true, true] : [false, false];
+  $("title").textContent = "第 " + (state.i + 1) + " / " + PACK.pairs.length + " 题";
+  PACK.pairs[state.i].forEach((file, k) => { videos[k].src = file; });
+  play(1);
+  paint();
+}
+
+function advance() {
+  if (answer.choice !== "1" && answer.choice !== "2") answer.problem = null;
+  state.answers[state.i++] = answer;
+  load();
+}
+
+function finish() {
+  videos.forEach(v => v.pause());
+  show("done");
+  $("text").value = JSON.stringify({ pack: PACK.pack, answers: state.answers });
+}
+
+videos.forEach((v, k) => {
+  v.onended = () => {
+    const first = !watched[k];
+    watched[k] = true;
+    if (k === 0 && first) play(2); else $("now").textContent = "放完了";
+    paint();
+  };
+  v.onerror = () => { if (v.getAttribute("src")) $("now").textContent = "这段放不出来，请点“录像有问题”"; };
+  v.onclick = () => v.paused ? v.play() : v.pause();
+});
+$("start").onclick = load;
+$("r1").onclick = () => { answer.replays++; play(1); };
+$("r2").onclick = () => { answer.replays++; play(2); };
+$("full").onclick = () => document.querySelector(".stage").requestFullscreen();
+$("choice").onclick = e => { if (e.target.dataset.v) { answer.choice = e.target.dataset.v; paint(); } };
+$("problem").onclick = e => { const v = e.target.dataset.v; if (v) { answer.problem = answer.problem === v ? null : v; paint(); } };
+$("bad").onclick = e => {
+  const v = e.target.dataset.v;
+  if (v) { const s = answer.unacceptable; answer.unacceptable = s.includes(v) ? s.filter(x => x !== v) : [...s, v]; paint(); }
+};
+$("broken").onclick = () => { answer.choice = "broken"; answer.unacceptable = []; advance(); };
+$("back").onclick = () => { state.i--; load(); };
+$("next").onclick = advance;
+$("copy").onclick = async () => {
+  $("text").select();
+  try { await navigator.clipboard.writeText($("text").value); } catch { document.execCommand("copy"); }
+  $("copied").textContent = "已复制";
+};
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("text").value], { type: "application/json" }));
+  a.download = "answers-" + PACK.pack + ".json";
+  a.click();
+};
+document.addEventListener("keydown", e => {
+  if ($("task").hidden || e.repeat || e.ctrlKey || e.metaKey) return;
+  const v = { 1: "1", 2: "same", 3: "2" }[e.key];
+  if (v && watched[0] && watched[1]) { answer.choice = v; paint(); }
+  if (e.key === "Enter" && !$("next").disabled && e.target.tagName !== "BUTTON") advance();
+});
+</script>
+</body>
+</html>
