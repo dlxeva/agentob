@@ -1,0 +1,33 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentOB · 实机配对复盘</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1520;color:#e6edf4;font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1100px,94%);margin:32px auto}header{font-size:14px;letter-spacing:2px;color:#6de1cd;border-bottom:1px solid #364458;padding-bottom:10px}
+h1{font-size:clamp(22px,4vw,36px);margin:24px 0 0}h2{font-size:19px;margin:0 0 8px}
+p{color:#b5c6d9;margin:4px 0 22px}section{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+article{padding:22px 26px;background:#162333;border:1px solid #324255;border-radius:10px;color:#bcccdc}
+strong{color:white;font-size:29px;font-variant-numeric:tabular-nums}.bar{height:7px;background:#314257;margin:8px 0 16px}
+.bar span{display:block;height:100%;background:#84abfb}article+article span{background:#66d9be}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 10px}
+button{padding:8px 14px;background:transparent;color:#d3deef;border:1px solid #49617b;border-radius:6px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#8be6d4;color:#0a1d23}
+aside{overflow:auto;max-height:65vh}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:left}
+td,th{padding:9px 12px;border-bottom:1px solid #29394a;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:#213145}
+tr:hover{background:#1a293f}.gained td:last-child{color:#67e1ba}.lost td:last-child,.neither td:last-child{color:#ffb07c}
+footer{margin:16px 0;color:#a8bdd1;font-size:14px}
+</style>
+<main><header>AGENTOB　/　CS2 实机对照</header><h1>Vitality vs FURIA · Mirage</h1>
+<p>同一场录像，两次独立执行。H0 只看当前和过去，H20 最多可用随后 20 秒内已到达的信息。</p>
+<section><!--CARDS--></section>
+<nav><button data-key="" aria-pressed="true">全部击杀</button><!--FILTERS--></nav>
+<aside><table><thead><tr><th>回合</th><th>击杀 tick</th><th>击杀者 → 受害者</th><th>H0 镜头</th><th>H20 镜头</th><th>H0 间隔</th><th>H20 间隔</th><th>结果</th></tr></thead><tbody><!--EVENTS--></tbody></table></aside>
+<footer>间隔为最近一次观战采样至击杀之间的 tick 数，64 tick 约为 1 秒。覆盖指镜头在交战双方之一，不代表击杀在屏幕中清晰可见。画面和观战数据异步采样，四倍速会放大误差。未进入共同采样范围的击杀 tick 为 <!--EXCLUDED-->。</footer></main>
+<script>
+const buttons=document.querySelectorAll("button");
+for(const btn of buttons)btn.onclick=()=>{
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b===btn));
+ for(const row of document.querySelectorAll("tbody tr"))row.hidden=!!btn.dataset.key&&row.className!==btn.dataset.key;
+ document.querySelector("aside").scrollTop=0;
+};
+</script></html>

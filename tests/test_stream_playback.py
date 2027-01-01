@@ -40,3 +40,15 @@ def test_dead_target_and_timeout():
         else:
             assert c.step(160, "1", NAMES, 1, alive, 1)["status"] == "target_lost_reset"
             assert c.pending is None
+
+
+def test_late_confirmation_does_not_read_past_eof():
+    c = controller(20)
+    c.source = iter(dict(tick=t, events=[]) for t in range(0, 129, 32))
+    c.step(0, "1", NAMES, 1, NAMES, 0)
+    request = c.step(128, "1", NAMES, 1, NAMES, .5)
+    assert request["status"] == "proposal_requires_manual_execution"
+    row = c.step(192, "2", NAMES, 1, NAMES, 1)
+    assert row["status"] == "confirmed_at_clock_sample"
+    assert row["support"] is None and row["cutoff"] == 128
+    assert c.pending is None

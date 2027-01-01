@@ -44,7 +44,12 @@ class Playback:
         if self.actual != sid or self.current_round != round_no:
             self.entered = tick // STEP * STEP
         self.current_round, self.actual = round_no, sid
-        row = self.pump(tick, names[sid])
+        # A pending request can still be confirmed by a late GSI packet
+        # after the last parsed snapshot. Never read or plan past that snapshot.
+        if self.pending and self.exhausted and tick // STEP * STEP > self.relay.arrived:
+            row = None
+        else:
+            row = self.pump(tick, names[sid])
         audit = dict(tick=tick, clock_source="cs2_hud", horizon=self.relay.horizon,
                      publish=self.grid, arrived=self.relay.arrived, cutoff=self.relay.sent,
                      support=row["support"] if row else None)

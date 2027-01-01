@@ -62,6 +62,7 @@ def main():
         if hashlib.file_digest(file, "sha256").hexdigest() != meta["raw_demo"]["sha256"]:
             raise ValueError("Demo mismatch")
     feed = CausalDemoFeed.from_parquet(args.derived)
+    last_input = int(feed._ticks["tick"].max()) // 32 * 32
     ids = {p.steamid for p in feed.at(args.start).players}
     director = RealtimeDirector(feed, confirmation_timeout=2)
     cfg = demo.parent / "cfg/agentob_step_local.cfg"
@@ -211,6 +212,8 @@ def main():
             last = tick
             if tick >= args.end and not director.pending:
                 break
+            if args.horizon is not None and tick > last_input and not director.pending:
+                break
             sid = status["observed"]["steamid"]
             if args.horizon is not None:
                 if time.monotonic() - status["last_received_monotonic"] > 2:
@@ -229,7 +232,8 @@ def main():
                                        "awaiting_confirmation", "target_lost_reset", "manual_takeover_reset"}:
                 raise RuntimeError(rec["status"])
             time.sleep(max(0, (.5 if speed == 1 else .25) - (time.monotonic() - start)))
-        query("demo_pause", r"CGameRules - paused on tick \d+")
+        if args.end < int(feed._ticks["tick"].max()) - 128:
+            query("demo_pause", r"CGameRules - paused on tick \d+")
         print("Finished", last, "pending", bool(director.pending))
 
 

@@ -106,6 +106,12 @@ def run(args):
     if all(files[k] == frozen["inputs"][k] for k in ("ticks.parquet", "events.parquet")):
         if summary["metrics"]["Rule"] != frozen["metrics"]["Rule"]:
             raise ValueError("Rule regression against frozen trace")
+    if "H0" in tracks:
+        from tools.cs2.compare_stream_runs import flips
+        from tools.judge.event_window import load_events
+        events = load_events(directory)
+        summary["peak_vs_H0"] = {name: flips(events, tracks["H0"], rows)
+                                 for name, rows in tracks.items() if name != "H0"}
     for name, rows in tracks.items():
         with (args.out / (name + ".jsonl")).open("x", encoding="utf8") as output:
             for row in rows:
