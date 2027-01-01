@@ -12,7 +12,7 @@ import sys
 
 from agentob.live_sender import Sender
 from agentob.stream_maps import STREAM_MAPS, check_map
-from agentob.window_stream import STEP
+from agentob.window_stream import PICKERS, STEP
 
 
 def packets(lines):
@@ -79,8 +79,9 @@ def main(argv=None):
     parser.add_argument("--port", type=int, required=True, help="port of the running live_stream service")
     parser.add_argument("--tap", required=True, help="binary built from tools/cs2/cstv")
     parser.add_argument("--wait", default="30s", help="stop after this long without a new fragment")
+    parser.add_argument("--picker", choices=PICKERS, default="planner", help="must match the service")
     args = parser.parse_args(argv)
-    sender = Sender(args.port, args.match)
+    sender = Sender(args.port, args.match, picker=args.picker)
     try:
         with tap([args.tap, "-url", args.url, "-wait", args.wait]) as lines:
             reason = forward(lines, sender, lambda row: print(json.dumps(row), flush=True))

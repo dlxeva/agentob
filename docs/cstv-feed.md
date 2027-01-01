@@ -1,6 +1,6 @@
 # CSTV 转播接入延迟导播服务
 
-CSTV 网络转播就是观众在游戏里用 `playcast` 看比赛的那一路。适配器读取它的最新片段，转成服务需要的半秒快照和事件。它只发 HTTP GET，不操作游戏。来源对比见[调研文档](https://claude.ai/artifact/3v2sSWNXEDyn9yyZhDqevi)。
+CSTV 网络转播就是观众在游戏里用 `playcast` 看比赛的那一路。适配器读取它的最新片段，转成服务需要的半秒快照和事件。它只发 HTTP GET，不操作游戏。为什么先接这一路，见[数据来源对比](cs2-data-sources.md)。
 
 **目前只用 demo 模拟的转播验证过，没有连过真实 CS2 服务器。** 连接他人的转播前，先确认主办方允许程序读取。
 
@@ -29,6 +29,7 @@ tools/cs2/cstv/bin/replay -demo data/demos/liquid-vs-nrg-m2-mirage.dem -from 460
 ```
 
 - **对照组**：同一路转播，服务改用 `--horizon 0`。
+- **选人模型**：服务用 `--horizon 0 --picker kill_model` 时，适配器也要加 `--picker kill_model`。默认不启用。
 - **没有延迟的比赛**：不要用这一路。转播按 3 秒一段发送，数据天生晚 1 至 3 秒。
 
 ## 行为

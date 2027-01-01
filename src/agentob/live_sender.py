@@ -5,7 +5,6 @@ import socket
 import sys
 import time
 
-from agentob.kill_picker import KillScorer
 from agentob.rule_stream import RuleStream
 from agentob.stream_maps import STREAM_MAPS
 from agentob.window_stream import PICKERS, STEP
@@ -17,9 +16,17 @@ class Sender:
         self.port = port
         self.match = match
         self.map_name = map_name
-        self.rule = RuleStream(map_name)
-        self.scorer = KillScorer() if picker == "kill_model" else None
+        self.picker = picker
         self.sock = None
+        self._reset()
+
+    def _reset(self):
+        """Everything that remembers earlier packets. Must be fresh for each match."""
+        self.rule = RuleStream(self.map_name)
+        self.scorer = None
+        if self.picker == "kill_model":
+            from agentob.kill_picker import KillScorer  # needs numpy, the default does not
+            self.scorer = KillScorer()
 
     def close(self):
         if self.sock is not None:
@@ -56,7 +63,7 @@ class Sender:
         return self._ask(body, accept)
 
     def restart(self, match):
-        """Begin a new match on the same service. Ticks and Rule start over."""
+        """Begin a new match on the same service. Ticks, Rule and scores start over."""
         body = json.dumps(dict(match=self.match, control="restart", seq=0, new_match=match)).encode() + b"\n"
 
         def accept(reply):
@@ -64,7 +71,8 @@ class Sender:
                 raise ValueError("receiver did not restart")
             return True
         self._ask(body, accept)
-        self.match, self.rule = match, RuleStream(self.map_name)
+        self.match = match
+        self._reset()
 
     def _ask(self, body, accept):
         deadline = time.monotonic() + 60

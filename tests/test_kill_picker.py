@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -103,6 +105,10 @@ def test_service_refuses_lookahead_and_missing_or_partial_scores():
 
 def test_default_sender_format_is_unchanged():
     assert Sender(1, "m").scorer is None
+    # The default path must not need numpy, which is only an optional dependency.
+    code = ("import sys; import agentob.live_stream; from agentob.live_sender import Sender; "
+            "Sender(1, 'm'); sys.exit('agentob.kill_picker' in sys.modules)")
+    subprocess.run([sys.executable, "-c", code], check=True)
 
 
 def test_whole_service_runs_with_the_kill_model(tmp_path):

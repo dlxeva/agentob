@@ -60,6 +60,30 @@ def test_service_gets_every_step_and_restarts_on_a_new_segment(tmp_path):
     assert [r["match"] for r in log if r["status"] == "ready"] == ["m", "m#2"]
 
 
+def test_new_segment_starts_with_fresh_kill_scores(tmp_path):
+    def alive(tick, *who):
+        rows = players(tick)
+        for i, row in enumerate(rows):
+            row["health"] = 100 if i in who else 0
+            row["is_alive"] = i in who
+        return dict(step(tick), players=rows)
+
+    sent = []
+    with service("nodelay", 0, "m", tmp_path / "log", "kill_model") as sender:
+        ask = sender._ask
+        sender._ask = lambda body, accept: (sent.append(json.loads(body)), ask(body, accept))[1]
+        # P0 is alone against two, which raises his score until that round is over.
+        forward(lines(segment(1), alive(0, 0, 5, 6), alive(32, 0, 5, 6),
+                      segment(2, base=1920), alive(0, 0, 5), dict(end="finished")), sender, lambda row: None)
+    with service("nodelay", 0, "m", tmp_path / "log2", "kill_model") as sender:
+        ask2 = sender._ask
+        sender._ask = lambda body, accept: (sent.append(json.loads(body)), ask2(body, accept))[1]
+        forward(lines(segment(1), alive(0, 0, 5), dict(end="finished")), sender, lambda row: None)
+    scores = [f["scores"] for f in sent if "scores" in f]
+    assert len(scores) == 4 and scores[1]["P0"] > 2
+    assert scores[2] == scores[3]
+
+
 def fake_tap(tmp_path, *rows):
     data = tmp_path / "rows"
     data.write_text("\n".join(lines(*rows)) + "\n")
