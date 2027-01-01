@@ -49,7 +49,7 @@ Rule 是现有规则，H 后面的数字是相对播出时刻最多能看到的�
 
 ## 比赛怎么选的
 
-名单在下载任何录像、跑任何分之前提交（6c25834，docs/cross-map/selection.json）。规则只用数据集元数据：每张地图取日期最近的两场有星级比赛和两场无星级比赛，同一地图内队伍不重复，任何比赛只用一次，并排除仓库里出现过的比赛编号。12 场全部跑完并列在上表，备选比赛没有启用。
+名单在下载任何录像、跑任何分之前提交（4e6a973，docs/cross-map/selection.json）。规则只用数据集元数据：每张地图取日期最近的两场有星级比赛和两场无星级比赛，同一地图内队伍不重复，任何比赛只用一次，并排除仓库里出现过的比赛编号。12 场全部跑完并列在上表，备选比赛没有启用。
 
 只测了流式模块已支持的三张地图。Ancient、Anubis、Overpass 不在 stream_maps 白名单内，没有测。
 
@@ -66,7 +66,7 @@ Rule 是现有规则，H 后面的数字是相对播出时刻最多能看到的�
 
 ## 复现
 
-无中途缺帧的 9 场使用提交 92aa13d，有缺帧的 3 场使用 bd0adde（未加 --hold-gaps 时两者的决策逻辑相同）。均基于 main 的 5ea2c98，没有使用 feat/live-service-dual-mode。录像来自 blanchon/opencs2_dataset_demo 的固定版本 912a363098feec3f220e41d68634d2f71676c28b，已核对 LFS SHA256。解析用 demoparser2 0.42.2，--tick-stride 8，再把 9 个 game_time 取样写入 parse_meta.json 的 tick_rate_evidence。
+无中途缺帧的 9 场使用提交 61b6737，有缺帧的 3 场使用 e290ce1（未加 --hold-gaps 时两者的决策逻辑相同）。均基于 main 的 5ea2c98，没有使用 feat/live-service-dual-mode。录像来自 blanchon/opencs2_dataset_demo 的固定版本 912a363098feec3f220e41d68634d2f71676c28b，已核对 LFS SHA256。解析用 demoparser2 0.42.2，--tick-stride 8，再把 9 个 game_time 取样写入 parse_meta.json 的 tick_rate_evidence。
 
 ```bash
 python -B tools/cs2/stream_benchmark.py --derived <解析目录> --out <新输出目录> --horizons 0 5 10 20 --allow-empty-boundary
