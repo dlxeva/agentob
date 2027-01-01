@@ -1,5 +1,6 @@
 """Launch the local offline demo and run Rule. Windows, Steam and prepared inputs required."""
 import argparse
+import contextlib
 import ctypes
 import json
 from pathlib import Path
@@ -65,6 +66,7 @@ def main():
     parser.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
     parser.add_argument("--mode", choices=("delayed", "nodelay"),
                         help="Use the live_stream service: delayed looks 10 s ahead, nodelay never does")
+    parser.add_argument("--record", action="store_true", help="Record the screen in the background, needs ffmpeg")
     parser.add_argument("--restore-binding", action="store_true", help="Recover an AgentOB F8 binding and exit")
     a = parser.parse_args()
     hud = ROOT / "data/derived/cs2-phase2-inputs/digits-1440.npy"
@@ -85,6 +87,11 @@ def main():
         binding = re.search(r'"F8"\s+"([^"]+)"', keys.read_text(encoding="utf8"), re.I)
         if binding and binding[1] != "exec agentob_step_local":
             raise RuntimeError("F8 already assigned")
+    capture = None
+    if a.record:
+        import record_screen
+        # The time limit only matters if this process is killed and cannot stop ffmpeg.
+        capture = record_screen.prepare(ROOT, (a.end - a.start) / 64 / a.speed + 600)
     run = ROOT / "data/derived/cs2-phase2-runs" / time.strftime("show-%Y%m%d-%H%M%S")
     run.mkdir(parents=True)
     print(run, flush=True)
@@ -152,12 +159,15 @@ def main():
             text = log.read_text(errors="ignore")
             if text.rfind("CGameRules - paused on tick") > text.rfind("CGameRules - unpaused on tick") and store.status()["observed"]["name"] == "ZywOo":
                 break
-        subprocess.run([sys.executable, "-u", str(ROOT / "tools/cs2/windows_demo_probe.py"),
-                        "--derived", str(a.derived), "--pid", str(pid), "--start", str(a.start),
-                        "--end", str(a.end), "--speed", str(a.speed), "--out", str(run / "live.jsonl")] +
-                       (["--horizon", str(a.horizon)] if a.horizon is not None else []) +
-                       (["--mode", a.mode] if a.mode else []) +
-                       (["--hud", str(hud)] if hud.exists() and not a.console_clock else []), check=True)
+        if capture:
+            record_screen.check_primary(hwnd)
+        with record_screen.recording(run, capture) if capture else contextlib.nullcontext():
+            subprocess.run([sys.executable, "-u", str(ROOT / "tools/cs2/windows_demo_probe.py"),
+                            "--derived", str(a.derived), "--pid", str(pid), "--start", str(a.start),
+                            "--end", str(a.end), "--speed", str(a.speed), "--out", str(run / "live.jsonl")] +
+                           (["--horizon", str(a.horizon)] if a.horizon is not None else []) +
+                           (["--mode", a.mode] if a.mode else []) +
+                           (["--hud", str(hud)] if hud.exists() and not a.console_clock else []), check=True)
     finally:
         if pid and active():
             press("demo_timescale 1; unbind F8; host_writeconfig")
