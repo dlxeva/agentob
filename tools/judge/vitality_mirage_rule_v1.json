@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "ticks.parquet": "67ed9ee42dce3b9077c011c4a2521742eecb22382cc2150f0061264ee6c8a243",
+    "events.parquet": "7f4c7ba5f81d99b7ee35f1ca1fcd2c403578c0fa53b84fd48dd7593f1f8d2c4d",
+    "parse_meta.json": "661272679142477677832c8a6b5fa5ae0a0ea46f0b14873b25a78bc0df13dea3"
+  },
+  "grid_ticks": 32,
+  "tick_rate": 64,
+  "scope": "live",
+  "metrics": {
+    "Rule": {
+      "kills": 143,
+      "peak": 89,
+      "full_action": 74,
+      "within_round_switches": 489,
+      "samples": 5548,
+      "trace_sha256": "97c9297827c63d1201ef04c349edfece7733e2d7ce3df8ca8e24561aeeff3e08",
+      "predict": 79,
+      "pass_by": 22,
+      "react": 11,
+      "miss": 31
+    }
+  }
+}
