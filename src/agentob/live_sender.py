@@ -26,11 +26,31 @@ class Sender:
 
     def send(self, packet):
         frame = self.rule.accept(packet)
+        frame.pop("empty_boundary", None)  # local audit flag, not part of the wire format
         body = json.dumps(dict(frame, match=self.match, map_name=self.rule.map_name,
                                events=packet["events"]),
                           allow_nan=False).encode() + b"\n"
         if len(body) > 256*1024:
             raise ValueError("oversized frame")
+        def accept(ack):
+            if ack["status"] in ("accepted", "duplicate") and ack["next_tick"] == frame["tick"] + STEP:
+                return True
+            if ack != dict(status="retry", next_tick=frame["tick"]):
+                raise ValueError("receiver rejected frame or lost session state")
+            return False
+        return self._ask(body, accept)
+
+    def playout(self, tick, camera=None, since=None):
+        """Report the tick on screen, get the decision for it. Safe to resend."""
+        body = json.dumps(dict(match=self.match, playout=tick, camera=camera, since=since)).encode() + b"\n"
+
+        def accept(reply):
+            if reply["status"] not in ("decision", "advanced") or reply["tick"] != tick:
+                raise ValueError(f"no decision for playout {tick}: {reply['status']}")
+            return True
+        return self._ask(body, accept)
+
+    def _ask(self, body, accept):
         deadline = time.monotonic() + 60
         backoff = .1
         while time.monotonic() < deadline:
@@ -43,10 +63,8 @@ class Sender:
                 if not line.endswith(b"\n"):
                     raise ConnectionError("incomplete acknowledgement")
                 ack = json.loads(line)
-                if ack["status"] in ("accepted", "duplicate") and ack["next_tick"] == frame["tick"] + STEP:
+                if accept(ack):
                     return ack
-                if ack != dict(status="retry", next_tick=frame["tick"]):
-                    raise ValueError("receiver rejected frame or lost session state")
             except OSError:
                 self.close()
             time.sleep(backoff)

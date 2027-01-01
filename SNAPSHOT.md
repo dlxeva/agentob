@@ -1,8 +1,14 @@
 # Project Snapshot
 
-**Updated:** 2026-10-11（H0过程任务实验完成，未采纳；第二阶段实机仍未验收）
+**Updated:** 2027-01-01（CS2 实机切镜已跑通整场；延迟服务支持两种模式，已在模拟镜头下联调）
 
 > 新对话接手时**先读这个文件**。需要深入时再展开 FRAMING / DECISIONS / PROGRESS。
+
+**2027-01-01 当前停点（D-029）：有延迟的比赛看未来，没有延迟的比赛不看未来并兼作对照组。**
+- 已完成：Windows 上 4 倍速跑完一整场 Mirage，自动切镜由 GSI 确认（[记录](docs/stream-benchmark-v1.md)）；[延迟导播服务](docs/live-stream-v1.md)；播放脚本以 `--mode delayed / nodelay` 接入服务，[模拟镜头联调](docs/live-service-sim.md)通过。
+- 未完成：`--mode` 的实机验证和正常播放速度整场；真实赛事数据源（GSI 不带精确 tick 和击杀事件）；画面观感评测。
+- 下一步：在 Windows 上用正常速度各跑一遍两种模式，再做小规模人工盲评。
+- 下文提到“实机待测试”“只用过去信息”的段落均为历史记录。
 
 **2026-10-04分析台修正已验收。** 用户追加授权检查分析台；伤害代理、冻结装备、结算后补杀、比分/换边/来源和击杀跳转修正，703 passed/2 skipped，实际两场浏览器与导出核对完成。FACEIT原件与旧统计边界未知。见 `docs/playback-context-v1/analysis-desk-audit.md`；默认Rule和冻结模型未改，本轮不计导播收益。
 

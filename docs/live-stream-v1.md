@@ -11,6 +11,25 @@
 
 第一条命令运行约 35 秒，结束时自动关掉临时回环端口。在同一进程内实时生成两名虚构选手，调用 Rule 后通过 TCP 发送。故意扣住 tick 64，约 32.5 秒时重连并补传。预期依次看到 decision、hold、resumed 和后续 decision。恢复时 skipped 表示这次丢弃的过期建议数，具体数量取决于主机调度。测试中的补传由故障脚本主动安排。发送端自动重连由单独的丢确认测试覆盖。
 
+## 两种播出模式（D-029）
+
+| --mode | 播出延迟 | 默认前瞻 | 用途 |
+|---|---:|---:|---|
+| delayed（默认） | 30 秒 | 10 秒 | 有延迟推流的比赛 |
+| nodelay | 0 秒 | 0 秒 | 本来就没有延迟的比赛，同时是对照组 |
+
+`--horizon` 可以改前瞻，但不能超过播出延迟，否则拒绝启动。nodelay 没有缓冲，直接使用最新到达的帧，当前帧晚到一步（0.5 秒）以上才报 hold。
+
+`--clock external` 时服务不自己计时，由播放端报告画面上的 tick，并附上实际观察到的镜头：
+
+```json
+{"match":"example-01","playout":96,"camera":"A","since":64}
+```
+
+playout 必须是 32 的倍数且只能前进。since 是当前镜头开始的 tick。返回 status 为 decision 的一行，含 target_player_id、cutoff、support 和 arrived。省略 camera 和 since 只推进时钟，返回 advanced。当前帧未到返回 hold，原样重发上一条会得到相同结果。服务按实际镜头规划，不假设自己的建议已经执行。
+
+实机脚本用 `Watch-AgentOB.cmd --mode delayed` 或 `--mode nodelay` 走这条通路，服务由脚本自动启停，决策另存 service.jsonl。不带 --mode 时仍走原来的进程内规划器，便于复现旧结果。没有 CS2 时用 `python tools/cs2/service_sim.py --synthetic --mode nodelay --out <新目录>`，[模拟结果](live-service-sim.md)。
+
 ## 对接标准化数据
 
 先启动接收端。默认前瞻 10 秒，可显式指定 0、5、10、20、30 秒。省略端口时从 ready 行读取系统分配的端口。

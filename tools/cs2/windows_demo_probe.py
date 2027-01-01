@@ -53,7 +53,13 @@ def main():
     ap.add_argument("--speed", type=int, choices=(1, 2, 4), default=1)
     ap.add_argument("--hud", type=Path)
     ap.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
+    ap.add_argument("--mode", choices=("delayed", "nodelay"),
+                    help="Take decisions from the live_stream service instead of in-process workers")
     args = ap.parse_args()
+    delay = None
+    if args.mode:
+        from agentob.live_stream import resolve_mode
+        delay, args.horizon = resolve_mode(args.mode, args.horizon)
     if args.horizon is not None and not args.hud:
         ap.error("Stream mode requires HUD clock")
     meta = json.loads((args.derived / "parse_meta.json").read_text(encoding="utf8"))
@@ -144,10 +150,16 @@ def main():
         observe()
         if args.horizon is not None:
             from stream_benchmark import packets, worker
-            from agentob.stream_playback import Playback
+            from agentob.stream_playback import Playback, ServicePlayback
             roster = {p.steamid: p.name for p in feed.at(args.start).players}
-            director = Playback(packets(feed), stack.enter_context(worker("rule")),
-                                stack.enter_context(worker(args.horizon)), args.horizon, roster)
+            if args.mode:
+                from service_sim import service
+                sender = stack.enter_context(service(args.mode, args.horizon, args.out.parent.name,
+                                                     args.out.with_name("service.jsonl")))
+                director = ServicePlayback(packets(feed), sender, delay, args.horizon, roster)
+            else:
+                director = Playback(packets(feed), stack.enter_context(worker("rule")),
+                                    stack.enter_context(worker(args.horizon)), args.horizon, roster)
             director.pump(args.start - 32)
         hud = None
         if args.hud:

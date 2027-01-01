@@ -75,3 +75,38 @@ class Playback:
         self.pending = (target, now, sid)
         return dict(audit, status="proposal_requires_manual_execution",
                     target_name=name, target_steamid=target)
+
+
+class ServicePlayback(Playback):
+    """Same observation and confirmation rules, decisions from a live_stream service.
+
+    The service must run with --clock external. This side feeds frames only up to
+    the playout tick plus the broadcast delay, as a delayed (or undelayed) feed would.
+    """
+    def __init__(self, source, sender, delay, horizon, roster):
+        super().__init__(source, None, None, horizon, roster)
+        if horizon > delay:
+            raise ValueError("lookahead cannot exceed the broadcast delay")
+        self.sender, self.delay = sender, delay
+
+    def pump(self, tick, observed=None):
+        p = tick // STEP * STEP
+        row = None
+        while self.grid < p:
+            self.grid += STEP
+            while self.relay.arrived < self.grid + self.delay * RATE and not self.exhausted:
+                packet = next(self.source, None)
+                if packet is None:
+                    self.exhausted = True
+                    break
+                # Some demos lack the snapshot at a round boundary. Rule still rejects other gaps.
+                self.sender.send(dict(packet, allow_empty_boundary=True))
+                self.relay.arrived = packet["tick"]
+            if self.grid > self.relay.arrived:
+                raise BufferError("playback past stream end")
+            seen = dict(camera=observed, since=self.entered) if self.grid == p and observed is not None else {}
+            row = self.sender.playout(self.grid, **seen)
+            self.relay.published, self.relay.sent = self.grid, row["cutoff"]
+            if row["cutoff"] != min(self.relay.arrived, self.grid + self.relay.horizon * RATE):
+                raise ValueError("service used a different lookahead window")
+        return row if row and row["status"] == "decision" else None

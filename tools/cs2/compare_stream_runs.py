@@ -53,12 +53,12 @@ def flips(events, ref, arm):
                 both=pairs.count((True, True)), neither=pairs.count((False, False)))
 
 
-def compare(derived, h0, h20):
+def compare(derived, h0, h20, horizon=20):
     events = load_events(derived)
     roster = set(pl.read_parquet(derived / "ticks.parquet", columns=["name"])["name"].unique())
     results = {}
     tracks = []
-    for h, path in [(0, h0), (20, h20)]:
+    for h, path in [(0, h0), (horizon, h20)]:
         meta = json.loads((derived / "parse_meta.json").read_text(encoding="utf8"))
         demo = Path(meta["raw_demo"]["path"])
         if digest(demo) != meta["raw_demo"]["sha256"]:
@@ -89,4 +89,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("derived", "h0", "h20"):
         parser.add_argument("--"+key, type=Path, required=True)
+    parser.add_argument("--horizon", type=int, choices=(5, 10, 20, 30), default=20,
+                        help="Lookahead of the --h20 run, 10 for --mode delayed")
     print(json.dumps(compare(**vars(parser.parse_args())), indent=2))

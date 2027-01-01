@@ -63,10 +63,12 @@ def main():
     parser.add_argument("--end", type=int, default=177465)
     parser.add_argument("--console-clock", action="store_true")
     parser.add_argument("--horizon", type=int, choices=(0, 5, 10, 20, 30))
+    parser.add_argument("--mode", choices=("delayed", "nodelay"),
+                        help="Use the live_stream service: delayed looks 10 s ahead, nodelay never does")
     parser.add_argument("--restore-binding", action="store_true", help="Recover an AgentOB F8 binding and exit")
     a = parser.parse_args()
     hud = ROOT / "data/derived/cs2-phase2-inputs/digits-1440.npy"
-    if (a.speed != 1 or a.horizon is not None) and (a.console_clock or not hud.exists()):
+    if (a.speed != 1 or a.horizon is not None or a.mode) and (a.console_clock or not hud.exists()):
         raise ValueError("Accelerated playback requires calibrated HUD digits")
     raw = json.loads((a.derived / "parse_meta.json").read_text(encoding="utf8"))["raw_demo"]
     demo = Path(raw["path"])
@@ -154,6 +156,7 @@ def main():
                         "--derived", str(a.derived), "--pid", str(pid), "--start", str(a.start),
                         "--end", str(a.end), "--speed", str(a.speed), "--out", str(run / "live.jsonl")] +
                        (["--horizon", str(a.horizon)] if a.horizon is not None else []) +
+                       (["--mode", a.mode] if a.mode else []) +
                        (["--hud", str(hud)] if hud.exists() and not a.console_clock else []), check=True)
     finally:
         if pid and active():

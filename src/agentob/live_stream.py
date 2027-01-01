@@ -12,6 +12,17 @@ from agentob.stream_maps import DEFAULT_MAP, check_map
 from agentob.window_stream import HORIZONS, RATE, STEP, Relay, WindowStream
 
 DELAY = 30 * RATE
+# Broadcast delay seconds and default lookahead. "nodelay" is both the control
+# group and the mode for matches published without any delay.
+MODES = {"delayed": (30, 10), "nodelay": (0, 0)}
+
+
+def resolve_mode(mode, horizon=None):
+    delay, default = MODES[mode]
+    horizon = default if horizon is None else horizon
+    if horizon > delay:
+        raise ValueError("lookahead cannot exceed the broadcast delay")
+    return delay, horizon
 
 
 class Frame(BaseModel):
@@ -55,13 +66,33 @@ class ClockControl(BaseModel):
         return self
 
 
-MESSAGE = TypeAdapter(Frame | ClockControl)
+class Playout(BaseModel):
+    """What is on screen now: grid tick and, once known, the observed camera."""
+    model_config = ConfigDict(strict=True, extra="forbid")
+    match: str = Field(min_length=1, max_length=128)
+    playout: int = Field(ge=0, multiple_of=STEP)
+    camera: str | None = Field(default=None, min_length=1, max_length=128)
+    since: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def check_camera(self):
+        if (self.camera is None) != (self.since is None) or (self.since or 0) > self.playout:
+            raise ValueError("incorrect camera observation")
+        return self
+
+
+MESSAGE = TypeAdapter(Frame | ClockControl | Playout)
 
 
 class LiveSession:
-    def __init__(self, match, horizon=10, clock=time.monotonic, *, emit=None):
+    def __init__(self, match, horizon=10, clock=time.monotonic, *, emit=None,
+                 delay=DELAY // RATE, external=False):
         if not match or len(match) > 128:
             raise ValueError("invalid match")
+        if type(delay) is not int or delay < 0 or horizon > delay:
+            raise ValueError("lookahead cannot exceed the broadcast delay")
+        self.delay = delay * RATE
+        self.external = external
         self.clock = clock
         self.emit = emit
         self.used_matches = set()
@@ -79,6 +110,7 @@ class LiveSession:
         self.relay = Relay(horizon)
         self.planner = WindowStream(horizon)
         self.holding = False
+        self.last_playout = self.last_row = None
 
     def _elapsed(self):
         if self.started is None:
@@ -123,12 +155,42 @@ class LiveSession:
             self.emit(reply)
         return reply
 
+    def _playout(self, msg):
+        """External clock: publish exactly the grid tick the player reports."""
+        if not self.external:
+            raise ValueError("session uses its own clock")
+        if msg == self.last_playout:
+            return self.last_row.copy()
+        p = msg.playout
+        if p <= self.relay.published:
+            raise ValueError("playout moved backwards")
+        if p > self.relay.arrived:
+            return dict(status="hold", next_tick=self.relay.arrived + STEP)
+        skipped = 0
+        while self.relay.published + STEP < p:
+            self.planner.accept(dict(self.relay.release(self.relay.published + STEP), skip=True))
+            skipped += 1
+        batch = self.relay.release(p)
+        if msg.camera is None:
+            self.planner.accept(dict(batch, skip=True))
+            row = dict(status="advanced", tick=p, cutoff=self.relay.sent)
+        else:
+            row = dict(self.planner.accept(dict(batch, camera=[msg.camera, msg.since])),
+                       status="decision", camera=msg.camera, map_name=self.map_name)
+        row.update(arrived=self.relay.arrived, skipped=skipped)
+        self.last_playout, self.last_row = msg, row
+        if self.emit is not None and msg.camera is not None:
+            self.emit(row)
+        return row.copy()
+
     def ingest(self, raw):
         frame = MESSAGE.validate_json(raw)
         if frame.match != self.match:
             raise ValueError("wrong match")
         if isinstance(frame, ClockControl):
             return self._control(frame)
+        if isinstance(frame, Playout):
+            return self._playout(frame)
         if self.map_name is not None and frame.map_name != self.map_name:
             raise ValueError("map changed within a match")
         if self.started is None and frame.tick != 0:
@@ -142,10 +204,14 @@ class LiveSession:
         return dict(status="accepted" if accepted else "duplicate", next_tick=self.relay.arrived + STEP)
 
     def poll(self):
-        if self.started is None or self.paused_at is not None:
+        if self.external or self.started is None or self.paused_at is not None:
             return None
-        due = (self._elapsed() - DELAY) // STEP * STEP
+        due = (self._elapsed() - self.delay) // STEP * STEP
         tick = self.relay.published + STEP
+        if not self.delay and tick <= self.relay.arrived:
+            # Nothing is buffered: the newest frame here is the best available,
+            # even when it arrives after its own deadline.
+            due = min(due, self.relay.arrived)
         skipped = 0
         # Drain expired windows without committing historical camera choices.
         while tick < due and tick <= self.relay.arrived:
@@ -156,6 +222,10 @@ class LiveSession:
             return None
         if tick > self.relay.arrived:
             if self.holding and not skipped:
+                return None
+            # Without a buffer the current frame is always still in flight when it
+            # falls due. Report a hold only once it is a whole step late.
+            if not self.delay and self._elapsed() < tick + STEP:
                 return None
             self.holding = True
             return dict(status="hold", next_tick=tick, skipped=skipped)
@@ -188,7 +258,8 @@ async def listen(session, port):
 
 
 async def serve(args):
-    session = LiveSession(args.match, args.horizon)
+    delay, horizon = resolve_mode(args.mode, args.horizon)
+    session = LiveSession(args.match, horizon, delay=delay, external=args.clock == "external")
     async with await listen(session, args.port) as server:
         def emit(row):
             if row["status"] == "ready":
@@ -196,7 +267,7 @@ async def serve(args):
             print(json.dumps(row, allow_nan=False), flush=True)
 
         session.emit = emit
-        emit(dict(status="ready", match=args.match, horizon=args.horizon))
+        emit(dict(status="ready", match=args.match, horizon=horizon))
         while True:
             result = session.poll()
             if result:
@@ -208,5 +279,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--match", required=True)
     parser.add_argument("--port", type=int, default=0)
-    parser.add_argument("--horizon", type=int, choices=HORIZONS, default=10)
+    parser.add_argument("--horizon", type=int, choices=HORIZONS, help="Default: 10 delayed, 0 nodelay")
+    parser.add_argument("--mode", choices=MODES, default="delayed")
+    parser.add_argument("--clock", choices=("wall", "external"), default="wall",
+                        help="external: publish only when the player reports its playout tick")
     asyncio.run(serve(parser.parse_args()))
