@@ -5,17 +5,19 @@ import socket
 import sys
 import time
 
+from agentob.kill_picker import KillScorer
 from agentob.rule_stream import RuleStream
 from agentob.stream_maps import STREAM_MAPS
-from agentob.window_stream import STEP
+from agentob.window_stream import PICKERS, STEP
 
 
 class Sender:
     """One outstanding frame. Retry transport failures without running Rule twice."""
-    def __init__(self, port, match, map_name=None):
+    def __init__(self, port, match, map_name=None, picker="planner"):
         self.port = port
         self.match = match
         self.rule = RuleStream(map_name)
+        self.scorer = KillScorer() if picker == "kill_model" else None
         self.sock = None
 
     def close(self):
@@ -27,6 +29,8 @@ class Sender:
     def send(self, packet):
         frame = self.rule.accept(packet)
         frame.pop("empty_boundary", None)  # local audit flag, not part of the wire format
+        if self.scorer:
+            frame["scores"] = self.scorer.accept(packet)
         body = json.dumps(dict(frame, match=self.match, map_name=self.rule.map_name,
                                events=packet["events"]),
                           allow_nan=False).encode() + b"\n"
@@ -77,8 +81,9 @@ if __name__ == "__main__":
     parser.add_argument("--match", required=True)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--map-name", choices=STREAM_MAPS)
+    parser.add_argument("--picker", choices=PICKERS, default="planner", help="Must match the receiver")
     args = parser.parse_args()
-    sender = Sender(args.port, args.match, args.map_name)
+    sender = Sender(args.port, args.match, args.map_name, args.picker)
     try:
         for line in sys.stdin.buffer:
             print(json.dumps(sender.send(json.loads(line))), flush=True)
