@@ -29,8 +29,8 @@ python -m agentob.live_sender --match example-01 --port 18432
 {"tick":0,"players":[{"tick":0,"round":1,"player_id":"A","steamid":"1","team":"CT","x":100.0,"y":0.0,"z":0.0,"health":100},{"tick":0,"round":1,"player_id":"B","steamid":"2","team":"T","x":0.0,"y":0.0,"z":0.0,"health":100}],"events":[]}
 ```
 
-- 输入使用 Mirage 比赛相对时钟，每秒 64 tick，从 0 开始每 32 tick 一帧。按顺序提供当前选手快照，可附加 tick 减 8 的位置样本。events 仅含上一帧之后至当前帧的事件，使用 event_name 和 tick，击杀事件使用 attacker_name 和 user_name。身份与 player_id 保持一致。上游需处理原始数据包的时间映射、排序和补齐。
+- 输入使用比赛相对时钟，每秒 64 tick，从 0 开始每 32 tick 一帧。按顺序提供当前选手快照，可附加 tick 减 8 的位置样本。events 仅含上一帧之后至当前帧的事件，使用 event_name 和 tick，击杀事件使用 attacker_name 和 user_name。身份与 player_id 保持一致。上游需处理原始数据包的时间映射、排序和补齐。
 - 发送端调用 RuleStream，位置数据留在发送端。线上帧包含 match、tick、round、live、target_player_id、events。每行最多 256 KiB。接收端允许首帧之后的乱序，最多缓存 128 个决策步。首帧必须为 0。
 - 每帧返回 accepted、duplicate、retry 或 rejected，next_tick 为首个不连续点。已释放的旧帧按 tick 去重。自带发送端串行等待确认，网络错误会重连并重发同一帧，约 60 秒后超时。拒绝、状态丢失或不可恢复的序号不一致会终止。发送端和接收端均无跨进程重启的持久化恢复。
 - 首帧收到时启动单调时钟，30 秒后开始发布，每半秒一次。连续数据不足会缩短前瞻，缺当前帧则 hold。补齐后丢弃错过的发布点，继续输出当前建议。决策中 support 不得越过 cutoff。时钟从首帧到达起算，尚未和外部播出时钟校准。可通过[时钟控制](live-clock.md)暂停、恢复、检查漂移和重开，暂停时上游也需要同步冻结比赛时间。
-- 该通道没有接入真实赛事源、原生 GSI 转换或画面确认。已通过[十人合成负载](live-load.md)与[本机监控](live-monitor.md)联调。真实比赛时钟、画面同步和实际切镜效果仍待验证。[镜头排序实验](ranking-pilot.md)保持独立，未改变实际选人。
+- 已支持[对时后的观战快照与外部事件转换](spectator-feed.md)。通过 map_name 或发送端 --map-name 指定地图，旧输入默认 de_mirage。尚未连接真实赛事源或实际画面确认。已通过[十人合成负载](live-load.md)与[本机监控](live-monitor.md)联调。真实比赛时钟、画面同步和实际切镜效果仍待验证。[镜头排序](ranking-pilot.md)与[叙事奖励](learned-story.md)均为离线实验。

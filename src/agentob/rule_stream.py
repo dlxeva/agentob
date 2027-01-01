@@ -1,10 +1,12 @@
 """Causal Rule worker. One self-contained player snapshot plus event deltas per step."""
 from agentob.engines.rule_baseline import RuleBaselineEngine
 from agentob.state_builder import StateBuilder
+from agentob.stream_maps import DEFAULT_MAP, check_map
 
 
 class RuleStream:
-    def __init__(self):
+    def __init__(self, map_name=None):
+        self.map_name = check_map(map_name) if map_name is not None else None
         self.last = -1
         self.events = []
         self.current = None
@@ -14,6 +16,9 @@ class RuleStream:
         t = packet["tick"]
         if type(t) is not int or t != self.last + 32 and not (self.last == -1 and t == 0):
             raise ValueError("missing, duplicate or unordered snapshot")
+        world = check_map(packet.get("map_name", self.map_name or DEFAULT_MAP))
+        if self.map_name is not None and world != self.map_name:
+            raise ValueError("map changed within a match")
         rows = packet["players"]
         events = packet["events"]
         if any(r["tick"] not in (t, t-8) or r["tick"] < 0 for r in rows):
@@ -24,6 +29,7 @@ class RuleStream:
             raise ValueError("missing current player frame")
         if any(not self.last < r["tick"] <= t for r in events):
             raise ValueError("event outside causal delta")
+        self.map_name = world
         self.events.extend(events)
         # Score history plus current-round bomb history and recent event context.
         if any(e["event_name"] == "round_start" for e in events):
@@ -32,7 +38,7 @@ class RuleStream:
             # No player evidence. Isolate the gap from both rounds.
             self.last, self.round, self.current = t, None, None
             return dict(tick=t, round=0, live=[], target_player_id=None, empty_boundary=True)
-        state = StateBuilder.from_frames(rows, self.events, map_name="de_mirage").at(t)
+        state = StateBuilder.from_frames(rows, self.events, map_name=world).at(t)
         if state.round != self.round:
             self.round = state.round
             self.engine = RuleBaselineEngine()

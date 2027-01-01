@@ -40,6 +40,7 @@ class Monitor:
 
     def _start(self, match, horizon):
         self.match, self.horizon = match, horizon
+        self.map_name = None
         self.history = deque(maxlen=HISTORY)
         self.stats = dict(decisions=0, short=0, skipped=0, holds=0, resumed=0, invalid=0)
         self.clock = dict(paused=False, drift_ticks=None, drift_warning=False)
@@ -73,6 +74,11 @@ class Monitor:
             item = dict(status=status, tick=tick, skipped=skipped, round=integer(row["round"]),
                         name=None if name is None else label(name), short=flag(row["short_window"]),
                         cutoff=cutoff, support=support)
+            if "map_name" in row:
+                world = label(row["map_name"])
+                if self.map_name is not None and self.map_name != world:
+                    raise ValueError("unexpected map change")
+                self.map_name = world
             self.stats["decisions"] += 1
             self.stats["short"] += item["short"]
             self.stats["resumed"] += status == "resumed"
@@ -100,7 +106,7 @@ class Monitor:
 
     def snapshot(self):
         with self.lock:
-            return dict(match=self.match, horizon=self.horizon, clock=self.clock.copy(),
+            return dict(match=self.match, map_name=self.map_name, horizon=self.horizon, clock=self.clock.copy(),
                         stats=self.stats.copy(), closed=self.closed, history=list(self.history),
                         age=None if self.updated is None else round(time.monotonic()-self.updated, 1))
 

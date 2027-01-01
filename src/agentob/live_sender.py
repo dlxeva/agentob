@@ -1,4 +1,4 @@
-"""Forward ordered, normalized Mirage snapshots from stdin to a local LiveSession."""
+"""Forward ordered, normalized CS2 snapshots from stdin to a local LiveSession."""
 import argparse
 import json
 import socket
@@ -6,15 +6,16 @@ import sys
 import time
 
 from agentob.rule_stream import RuleStream
+from agentob.stream_maps import STREAM_MAPS
 from agentob.window_stream import STEP
 
 
 class Sender:
     """One outstanding frame. Retry transport failures without running Rule twice."""
-    def __init__(self, port, match):
+    def __init__(self, port, match, map_name=None):
         self.port = port
         self.match = match
-        self.rule = RuleStream()
+        self.rule = RuleStream(map_name)
         self.sock = None
 
     def close(self):
@@ -25,7 +26,8 @@ class Sender:
 
     def send(self, packet):
         frame = self.rule.accept(packet)
-        body = json.dumps(dict(frame, match=self.match, events=packet["events"]),
+        body = json.dumps(dict(frame, match=self.match, map_name=self.rule.map_name,
+                               events=packet["events"]),
                           allow_nan=False).encode() + b"\n"
         if len(body) > 256*1024:
             raise ValueError("oversized frame")
@@ -56,8 +58,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--match", required=True)
     parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--map-name", choices=STREAM_MAPS)
     args = parser.parse_args()
-    sender = Sender(args.port, args.match)
+    sender = Sender(args.port, args.match, args.map_name)
     try:
         for line in sys.stdin.buffer:
             print(json.dumps(sender.send(json.loads(line))), flush=True)

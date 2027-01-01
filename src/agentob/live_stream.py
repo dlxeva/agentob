@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 from agentob.engines.lookahead_input import normalize_event
+from agentob.stream_maps import DEFAULT_MAP, check_map
 from agentob.window_stream import HORIZONS, RATE, STEP, Relay, WindowStream
 
 DELAY = 30 * RATE
@@ -16,6 +17,7 @@ DELAY = 30 * RATE
 class Frame(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     match: str = Field(min_length=1, max_length=128)
+    map_name: str = DEFAULT_MAP
     tick: int = Field(ge=0, multiple_of=STEP)
     round: int = Field(ge=0)
     live: list[str] = Field(max_length=10)
@@ -24,6 +26,7 @@ class Frame(BaseModel):
 
     @model_validator(mode="after")
     def check_frame(self):
+        check_map(self.map_name)
         if len(set(self.live)) != len(self.live) or not all(self.live):
             raise ValueError("ambiguous roster")
         if self.target_player_id not in (self.live or [None]):
@@ -67,6 +70,7 @@ class LiveSession:
     def _reset(self, match, horizon):
         self.used_matches.add(match)
         self.match = match
+        self.map_name = None
         self.paused_at = None
         self.pause_duration = 0.
         self.last_control = self.last_reply = None
@@ -125,12 +129,15 @@ class LiveSession:
             raise ValueError("wrong match")
         if isinstance(frame, ClockControl):
             return self._control(frame)
+        if self.map_name is not None and frame.map_name != self.map_name:
+            raise ValueError("map changed within a match")
         if self.started is None and frame.tick != 0:
             return dict(status="retry", next_tick=0)
         if frame.tick > self.relay.published + self.relay.limit * STEP:
             return dict(status="retry", next_tick=self.relay.arrived + STEP)
         accepted = self.relay.ingest(frame.model_dump(exclude={"match"}))
         if self.started is None:
+            self.map_name = frame.map_name
             self.started = self.clock()
         return dict(status="accepted" if accepted else "duplicate", next_tick=self.relay.arrived + STEP)
 
@@ -153,7 +160,7 @@ class LiveSession:
             self.holding = True
             return dict(status="hold", next_tick=tick, skipped=skipped)
         result = self.planner.accept(self.relay.release(tick))
-        result.update(status="resumed" if self.holding else "decision", skipped=skipped)
+        result.update(map_name=self.map_name, status="resumed" if self.holding else "decision", skipped=skipped)
         self.holding = False
         return result
 

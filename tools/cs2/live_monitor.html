@@ -97,7 +97,7 @@ function render(d){
  const {clock,history,stats,horizon:h}=d,r=history.at(-1),hold=r?.status==='hold',active=r&&!hold;
  const [label,cls]=d.closed?['输入已结束','warn']:clock.paused?['比赛暂停','warn']:hold?['等待补帧','bad']:
  !r?['等待决策','sub']:d.age>2?['数据未更新','bad']:clock.drift_warning?['时钟偏差','warn']:r.short?['前瞻缩短','warn']:['正常发布','good'];
- put('status',label,cls);put('match',d.match??'等待比赛');
+ put('status',label,cls);put('match',d.map_name?[d.match,d.map_name].filter(Boolean).join('  /  '):d.match??'等待比赛');
  put('name',hold?'等待补帧':active?r.name??'无可用选手':'—');put('round',active?'第 '+r.round+' 回合':'');
  put('time',r?duration(r.tick)+'  ·  '+(hold?'缺失 ':'')+'tick '+r.tick:'—');
  put('age',d.age===null?'':'距上条记录 '+d.age.toFixed(1)+' 秒');
