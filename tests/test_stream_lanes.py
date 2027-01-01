@@ -98,3 +98,21 @@ def test_no_silent_event_exclusion_and_no_using_peak_as_full_action():
         score([event], [frame(0)])
     result = score([event], [frame(0), frame(96, "B"), frame(128, "B")])
     assert result["peak"] == 1 and result["full_action"] == 0
+
+
+def test_missing_boundary_opt_in_only_and_no_future_fill():
+    rule = RuleStream()
+    first = dict(tick=0, players=[], events=[])
+    with pytest.raises(ValueError):
+        rule.accept(first)
+    empty = rule.accept(dict(first, allow_empty_boundary=True))
+    assert empty["live"] == [] and empty["target_player_id"] is None
+    assert WindowStream(0).accept(dict(publish=0, available=0, frames=[
+        dict(empty, events=[])]))["target_player_id"] is None
+    gap = dict(tick=32, players=[dict(tick=24)], events=[], allow_empty_boundary=True)
+    with pytest.raises(ValueError):
+        rule.accept(gap)
+    with pytest.raises(ValueError):
+        rule.accept(dict(gap, events=[dict(tick=33, event_name="round_start")]))
+    boundary = rule.accept(dict(gap, events=[dict(tick=31, event_name="round_start")]))
+    assert boundary["empty_boundary"] and boundary["target_player_id"] is None

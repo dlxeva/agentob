@@ -69,4 +69,4 @@ HUD 时钟独立于 GSI。读到当前播放进度后只处理该时点及之前
 $env:PYTHONUTF8='1'; $py='.\.venv\Scripts\python.exe'; $dir='data/derived/cs2-phase2-inputs/vitality-vs-furia-m1-mirage'; & $py -B tools/cs2/paired_review.py --derived $dir --h0 data/derived/cs2-phase2-runs/show-20270101-200959 --h20 data/derived/cs2-phase2-runs/show-20270101-203937 --output data/derived/benchmark/paired02/mirage.html
 ```
 
-下一步优先验证未见过的 Mirage 比赛、正常播放速度和实际网络抖动，复核 H20 独漏的五个事件。另一项独立验收是接入真实数据源，控制真实播出延迟并实施操作系统级输入隔离。暂不修改 Rule 权重。
+[新增两场 Mirage 对照和五次漏镜复核](mirage-coverage-review.md)已完成。下一步验证正常播放速度和实际网络抖动。另一项独立验收是接入真实数据源，控制真实播出延迟并实施操作系统级输入隔离。暂不修改 Rule 权重。

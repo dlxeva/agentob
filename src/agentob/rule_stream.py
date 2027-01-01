@@ -16,9 +16,11 @@ class RuleStream:
             raise ValueError("missing, duplicate or unordered snapshot")
         rows = packet["players"]
         events = packet["events"]
-        if not rows or any(r["tick"] not in (t, t-8) or r["tick"] < 0 for r in rows):
+        if any(r["tick"] not in (t, t-8) or r["tick"] < 0 for r in rows):
             raise ValueError("unexpected player sample")
-        if not any(r["tick"] == t for r in rows):
+        missing = not any(r["tick"] == t for r in rows)
+        boundary = t == 0 or any(e["event_name"] == "round_start" for e in events)
+        if missing and not (packet.get("allow_empty_boundary") is True and boundary):
             raise ValueError("missing current player frame")
         if any(not self.last < r["tick"] <= t for r in events):
             raise ValueError("event outside causal delta")
@@ -26,6 +28,10 @@ class RuleStream:
         # Score history plus current-round bomb history and recent event context.
         if any(e["event_name"] == "round_start" for e in events):
             self.events = [e for e in self.events if e["tick"] >= t-320 or e["event_name"] == "round_end"]
+        if missing:
+            # No player evidence. Isolate the gap from both rounds.
+            self.last, self.round, self.current = t, None, None
+            return dict(tick=t, round=0, live=[], target_player_id=None, empty_boundary=True)
         state = StateBuilder.from_frames(rows, self.events, map_name="de_mirage").at(t)
         if state.round != self.round:
             self.round = state.round

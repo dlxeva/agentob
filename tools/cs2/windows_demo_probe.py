@@ -107,9 +107,11 @@ def main():
         if pid.value != args.pid:
             raise RuntimeError("CS2 lost focus")
         cfg.write_text(command + "\n", encoding="ascii")
+        issued = time.monotonic()
         user.keybd_event(119, 66, 8, 0)
         time.sleep(.045)
         user.keybd_event(119, 66, 10, 0)
+        return issued
 
     with ExitStack() as stack, log.open("rb") as stream, args.out.open("x", encoding="utf8") as out:
         header = stream.read().decode(errors="replace")
@@ -209,6 +211,7 @@ def main():
             else:
                 text = query("demo_pause; demo_resume", r"unpaused on tick \d+, pause duration was \d+ ticks")
                 tick = sample_tick(text, offset, last)
+            clock_read = time.monotonic()
             last = tick
             if tick >= args.end and not director.pending:
                 break
@@ -225,10 +228,12 @@ def main():
                 rec = director.step(ProbeClock(tick, "cs2-demo", source="cs2_hud" if hud else "console_pair"), sid,
                                     observation_age=time.monotonic() - status["last_received_monotonic"])
             rec.update(round_number=round_no+1, speed=speed, observed_name=names[sid], packet=previous_count, offset=offset)
-            print(json.dumps(rec, ensure_ascii=False), file=out, flush=True)
+            rec.update(gsi_received=status["last_received_monotonic"], clock_read=clock_read)
             if rec["status"] == "proposal_requires_manual_execution":
-                send(target_command(rec["target_steamid"], names))
-            elif rec["status"] not in {"keep_observed_camera", "confirmed_at_clock_sample",
+                rec["command_issued"] = send(target_command(rec["target_steamid"], names))
+            print(json.dumps(rec, ensure_ascii=False), file=out, flush=True)
+            if rec["status"] not in {"proposal_requires_manual_execution", "keep_observed_camera",
+                                        "confirmed_at_clock_sample",
                                        "awaiting_confirmation", "target_lost_reset", "manual_takeover_reset"}:
                 raise RuntimeError(rec["status"])
             time.sleep(max(0, (.5 if speed == 1 else .25) - (time.monotonic() - start)))

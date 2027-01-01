@@ -59,7 +59,7 @@ def packets(feed):
         yield dict(tick=t, players=batch, events=delta)
 
 
-def drive(feed, horizons, delay, tracks):
+def drive(feed, horizons, delay, tracks, allow_empty_boundary=False):
     from agentob.window_stream import Relay
     with contextlib.ExitStack() as stack:
         rule = stack.enter_context(worker("rule"))
@@ -78,6 +78,8 @@ def drive(feed, horizons, delay, tracks):
 
         next_tick = 0
         for packet in packets(feed):
+            if allow_empty_boundary:
+                packet["allow_empty_boundary"] = True
             frame = rule(packet)
             tracks["Rule"].append(frame)
             for relay, _ in lanes.values():
@@ -99,9 +101,10 @@ def run(args):
     started = time.monotonic()
     if len(set(args.horizons)) != len(args.horizons):
         raise ValueError("duplicate horizon")
-    drive(feed, args.horizons, args.delay, tracks)
+    drive(feed, args.horizons, args.delay, tracks, args.allow_empty_boundary)
     summary = dict(inputs=files, simulated_delay_seconds=args.delay, grid_ticks=32, tick_rate=64, scope="live",
                    metrics=evaluate(directory, tracks))
+    summary["empty_boundary_ticks"] = [r["tick"] for r in tracks["Rule"] if r.get("empty_boundary")]
     frozen = json.loads((ROOT / "tools/judge/vitality_mirage_rule_v1.json").read_text())
     if all(files[k] == frozen["inputs"][k] for k in ("ticks.parquet", "events.parquet")):
         if summary["metrics"]["Rule"] != frozen["metrics"]["Rule"]:
@@ -126,6 +129,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--allow-empty-boundary", action="store_true",
+                        help="Emit no POV at missing initial or round-start frames only")
     parser.add_argument("--delay", type=int, choices=range(31), default=30)
     parser.add_argument("--horizons", type=int, nargs="*", choices=(0, 5, 10, 20, 30), default=[0, 5, 10, 20, 30])
     run(parser.parse_args())
