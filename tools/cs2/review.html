@@ -1,0 +1,71 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentOB · Mirage 实机复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1219;color:#edf2f8;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:4vw 4vw 90px}header,nav,.metrics,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid #344050;padding-bottom:16px;color:#aab9cc}
+b{color:#73eac1;letter-spacing:1px}h1{font-size:clamp(25px,4vw,42px);margin:32px 0 6px;line-height:1.25}
+p,small{color:#aab9cc}p{margin:6px 0 26px}.metrics{margin:26px 0;gap:1px;background:#303c4a;border:1px solid #303c4a}
+.metrics div{background:#141e29;flex:1 0 134px;padding:17px 22px;color:#adbdcf}.metrics strong{display:block;font:600 30px/1.3 Consolas,monospace;color:white}
+button{color:#b8c7d8;border:1px solid #344050;background:transparent;cursor:pointer;padding:6px 10px;border-radius:4px}
+button:hover,button[aria-pressed=true]{background:#73eac1;color:#09171b}h2{font-size:20px;margin-top:32px}
+#track{display:flex;height:62px;border-radius:5px;overflow:hidden;margin:18px 0 4px}
+#track button{border:0;border-right:1px solid #0d1219;padding:0;border-radius:0;min-width:1px}#track button:hover{filter:brightness(1.4)}
+.legend{margin:16px 0}.legend span{margin-right:6px;font:14px Consolas,monospace}i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+#axis{display:flex;justify-content:space-between;color:#9cacbd;font:13px Consolas,monospace}
+section{overflow:auto;max-height:460px;border:1px solid #303c4a;border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:620px}td,th{text-align:left;border-bottom:1px solid #283342;padding:10px 16px;white-space:nowrap}
+td{font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:#1b2735;color:#aab9cc}tr:hover{background:#172331}
+footer{margin-top:24px;font-size:13px;color:#93a6ba}.ok{color:#73eac1}.lost{color:#ffb972}
+</style>
+<main>
+<header><b>AGENTOB　/　DEMO</b><span>CS2　·　Mirage　·　Rule</span></header>
+<h1>Vitality <span style="color:#607890">vs</span> FURIA</h1>
+<p id="intro"></p><div class="metrics" id="metrics"></div>
+<h2>逐回合复盘</h2><nav id="rounds"></nav>
+<h2 id="heading"></h2><small id="counts"></small>
+<div id="track"></div><div id="axis"></div><div class="legend" id="legend"></div>
+<p id="focus">选择色块查看观战选手、起止 tick 和持续时间。</p>
+<section><table><thead><tr><th>请求 tick</th><th>当前视角</th><th>请求目标</th><th>结果</th><th>回传 tick</th><th>GSI 包号</th></tr></thead><tbody id="log"></tbody></table></section>
+<footer>色带按实机采样的观战对象绘制，包含游戏自动切人。切镜确认以请求之后的独立 GSI 包为准。时间按录像每秒 64 tick 换算，精度受采样间隔影响。确认数只衡量命令执行，无法说明镜头质量。</footer>
+</main>
+<script>
+const [summary,rows]=/*RUN_DATA*/;
+const $=id=>document.getElementById(id);
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+const colors=['#5ec7e8','#f7b768','#b09cee','#e48f91','#5ed0ad','#f0d26b','#6d92ed','#c6df9a','#dd93d7','#91acb7'];
+const names=[...new Set(rows.map(r=>r[2]))].sort();
+const actions=[];let pending=null;
+for(const r of rows){
+ if(r[3]==='proposal_requires_manual_execution'){pending={row:r,result:'未确认'};actions.push(pending)}
+ else if(pending&&['confirmed_at_clock_sample','target_lost_reset','manual_takeover_reset','confirmation_timeout'].includes(r[3])){
+ pending.result=({confirmed_at_clock_sample:'已确认',target_lost_reset:'目标死亡',manual_takeover_reset:'视角变化',confirmation_timeout:'超时'})[r[3]];pending.end=r;pending=null}
+}
+$('intro').textContent='实机回放 · '+summary.samples.toLocaleString()+' 次采样 · tick '+summary.first_tick+' – '+summary.last_tick;
+for(const [label,value] of [['回合',summary.rounds.length],['切镜请求',actions.length],['已确认',summary.statuses.confirmed_at_clock_sample||0],['目标死亡',summary.statuses.target_lost_reset||0],['超时',summary.statuses.confirmation_timeout||0]]){
+ const cell=add($('metrics'),'div',label);add(cell,'strong',value)
+}
+function render(round){
+ for(const b of $('rounds').children)b.setAttribute('aria-pressed',Number(b.textContent)===round);
+ const r=rows.filter(x=>x[1]===round), a=actions.filter(x=>x.row[1]===round), groups=[];
+ for(const row of r){
+ const prev=groups.at(-1);
+ if(!prev||prev.name!==row[2])groups.push({name:row[2],start:row[0]});
+ }
+ $('heading').textContent='第 '+round+' 回合 · 观战时间线';
+ $('counts').textContent=r.length+' 次采样　'+a.length+' 次请求　'+a.filter(x=>x.result==='已确认').length+' 次确认';
+ for(const key of ['track','legend','axis','log'])$(key).replaceChildren();
+ $('focus').textContent='选择色块查看观战选手、起止 tick 和持续时间。';
+ for(const [index,g] of groups.entries()){
+ const end=groups[index+1]?.start??r.at(-1)[0],caption=g.name+'　·　tick '+g.start+' – '+end+'　·　'+((end-g.start)/64).toFixed(2)+' 秒';
+ const b=add($('track'),'button','');b.title=caption;b.setAttribute('aria-label',caption);b.style.flex=Math.max(1,end-g.start);b.style.background=colors[names.indexOf(g.name)%10];b.onclick=()=>{$('focus').textContent=caption};
+ }
+ for(const tick of [r[0][0],r.at(-1)[0]])add($('axis'),'span',tick);
+ for(const name of names){const s=add($('legend'),'span','');add(s,'i','').style.background=colors[names.indexOf(name)%10];s.append(name)}
+ for(const x of a){const tr=add($('log'),'tr','');[x.row[0],x.row[2],x.row[4],x.result,x.end?.[0]??'—',x.end?.[5]??'—'].forEach((v,i)=>{const td=add(tr,'td',v);if(i===3)td.className=v==='已确认'?'ok':'lost'})}
+ document.querySelector('section').scrollTop=0;
+}
+for(const round of summary.rounds)add($('rounds'),'button',String(round)).onclick=()=>render(round);
+render(summary.rounds[0]);
+</script></html>

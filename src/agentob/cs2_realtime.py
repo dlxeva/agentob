@@ -79,8 +79,8 @@ class ProbeClock:
             raise ValueError("Explicit short session ID required")
         if type(self.paused) is not bool or type(self.jump) is not bool:
             raise ValueError("Invalid pause/jump flags")
-        if self.source not in {"manual_probe", "fixture"}:
-            raise ValueError("Native clock is not implemented or verified in this version")
+        if self.source not in {"manual_probe", "fixture", "console_pair", "cs2_hud"}:
+            raise ValueError("Unsupported clock source")
 
 
 class RealtimeDirector:
@@ -107,7 +107,7 @@ class RealtimeDirector:
         if reset:
             self._reset(clock.session)
         base = {"tick": clock.tick, "session": clock.session,
-                "clock_source": clock.source, "mode": "manual_single_step_probe",
+                "clock_source": clock.source, "mode": "windows_demo_probe" if clock.source in {"console_pair", "cs2_hud"} else "manual_single_step_probe",
                 "automatic_takeover_verified": False, "session_reset": reset}
         if clock.paused:
             self.pending = None

@@ -1,0 +1,72 @@
+"""Player-side transport. Workers see only pipe packets at their own clock."""
+import time
+
+from agentob.window_stream import Relay, STEP, RATE
+
+
+class Playback:
+    def __init__(self, source, rule, plan, horizon, roster):
+        self.source = iter(source)
+        self.rule, self.plan = rule, plan
+        self.relay = Relay(horizon)
+        self.ids = {name: sid for sid, name in roster.items()}
+        if len(self.ids) != len(roster):
+            raise ValueError("duplicate names")
+        self.delay = 30 if horizon else 0
+        self.pending = self.actual = self.current_round = None
+        self.grid = -STEP
+        self.exhausted = False
+
+    def pump(self, tick, observed=None):
+        p = tick // STEP * STEP
+        while self.grid < p:
+            self.grid += STEP
+            while self.relay.arrived < self.grid + self.delay * RATE and not self.exhausted:
+                packet = next(self.source, None)
+                if packet is None:
+                    self.exhausted = True
+                    break
+                frame = self.rule(packet)
+                self.relay.ingest(dict(frame, events=packet["events"]))
+            if self.grid > self.relay.arrived:
+                raise BufferError("playback past stream end")
+            batch = self.relay.release(self.grid)
+            if self.grid != p or observed is None:
+                self.plan(dict(batch, skip=True))
+            else:
+                return self.plan(dict(batch, camera=[observed, self.entered]))
+        return None
+
+    def step(self, tick, sid, names, round_no, alive, now=None):
+        now = time.monotonic() if now is None else now
+        if names.get(sid) is None or self.ids.get(names[sid]) != sid:
+            raise ValueError("unmatched observation")
+        if self.actual != sid or self.current_round != round_no:
+            self.entered = tick // STEP * STEP
+        self.current_round, self.actual = round_no, sid
+        row = self.pump(tick, names[sid])
+        audit = dict(tick=tick, clock_source="cs2_hud", horizon=self.relay.horizon,
+                     publish=self.grid, arrived=self.relay.arrived, cutoff=self.relay.sent,
+                     support=row["support"] if row else None)
+        if self.pending:
+            target, sent, prior = self.pending
+            if now - sent > 2:
+                raise RuntimeError("unconfirmed switch")
+            if sid == target:
+                status = "confirmed_at_clock_sample"
+            elif target not in alive:
+                status = "target_lost_reset"
+            elif sid != prior:
+                status = "manual_takeover_reset"
+            else:
+                return dict(audit, status="awaiting_confirmation")
+            self.pending = None
+            return dict(audit, status=status)
+        name = row["target_player_id"] if row else None
+        target = self.ids.get(name)
+        if not target or target == sid or target not in alive:
+            return dict(audit, status="keep_observed_camera", target_steamid=sid,
+                        target_name=names[sid], held=name != names[sid])
+        self.pending = (target, now, sid)
+        return dict(audit, status="proposal_requires_manual_execution",
+                    target_name=name, target_steamid=target)

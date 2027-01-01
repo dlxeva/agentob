@@ -99,6 +99,17 @@ class WindowStream:
             raise ValueError("publish frame missing")
         while self.events and self.events[0]["tick"] < p - RATE * 3:
             self.events.popleft()
+        if message.get("skip"):
+            return {"tick": p}
+        if "camera" in message:
+            # In execution mode the proposal never becomes actual history on its own.
+            # Seed every decision from the latest acknowledged observation.
+            name, since = message["camera"]
+            if type(since) is not int or not 0 <= since <= p:
+                raise ValueError("invalid camera clock")
+            self.planner.current = name
+            self.planner.entered_tick = since
+            self.planner.round_id = current.round_id
         source = EventWindowSource(self.events, data_end_tick=end)
         window = source.window(p, self.span, available_until_tick=end)
         future = [f for f in self.frames if f.round_id == current.round_id]

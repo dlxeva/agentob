@@ -58,7 +58,7 @@ class ProbeStore:
         player = data.get("player") if isinstance(data.get("player"), dict) else {}
         allplayers = data.get("allplayers") if isinstance(data.get("allplayers"), dict) else {}
         roster = [{"steamid": sid, "name": entry.get("name"),
-                   "observer_slot": entry.get("observer_slot")}
+                   "observer_slot": entry.get("observer_slot"), "health": (entry.get("state") or {}).get("health") if isinstance(entry.get("state"), dict) else None}
                   for sid, entry in sorted(allplayers.items()) if isinstance(entry, dict)]
         observed_id = player.get("steamid")
         roster_player = allplayers.get(str(observed_id), {}) if observed_id else {}
